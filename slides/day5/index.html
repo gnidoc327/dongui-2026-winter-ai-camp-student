@@ -408,7 +408,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <div class="agenda">
     <div><div class="n">10:00</div><b>미니 프로젝트 공유</b><span>어제 바꾼 기능과 배포 주소</span></div>
     <div><div class="n">11:00</div><b>제조 데이터 연계</b><span>전력 × 생산(MES) → 원가(ERP)</span></div>
-    <div><div class="n">13:00</div><b>예제 프로젝트 1</b><span>대시보드, 예측, 이상 알리미</span></div>
+    <div><div class="n">13:00</div><b>예제 프로젝트 1</b><span>대시보드, 예측, 이상탐지 알리미</span></div>
     <div><div class="n">14:00</div><b>예제 프로젝트 2</b><span>탄소 리포트, 원가 정산, AI 어시스턴트</span></div>
     <div><div class="n">15:00</div><b>팀 구성</b><span>팀, 주제 선정</span></div>
     <div><div class="n">16:00</div><b>프로젝트 OT</b><span>일정, 데이터, 결과물, 발표, Specs 시작</span></div>
@@ -419,7 +419,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 <section class="slide divider">
   <div class="part">1교시</div>
   <h2>미니 프로젝트 공유</h2>
-  <p class="lede">어제 Kiro로 바꾼 서비스를 한 사람씩 3분 동안 보여 줍니다. 잘 된 것보다 막힌 곳과 푼 방법이 더 쓸모 있습니다.</p>
+  <p class="lede">어제까지 첫날 본 흐름(데이터 → 예측 → 판단 → 행동)을 끝까지 한 번 갔습니다. 오늘은 그것을 팀 프로젝트로 넘기는 날입니다. 먼저 어제 Kiro로 바꾼 서비스를 한 사람씩 3분 동안 보여 줍니다. 잘 된 것보다 막힌 곳과 푼 방법이 더 쓸모 있습니다.</p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
@@ -485,7 +485,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <h2>보고 끝내지 말고 직접 돌려 보기 (교시마다 20분)</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
-      <div><div class="n">1</div><div><b>예제 하나 실행</b><span><code>cd labs && uv run python examples/03_anomaly/app.py</code> (폴더 이름만 바꾸면 다른 예제)</span></div></div>
+      <div><div class="n">1</div><div><b>예제 하나 실행</b><span><code>cd labs && uv run python examples/03_anomaly/app.py</code> (폴더 이름만 바꾸면 다른 예제. 바꾸기 전에 터미널에서 Ctrl+C로 먼저 끄기)</span></div></div>
       <div><div class="n">2</div><div><b>입력을 바꿔 보기</b><span>설비, 기간, 기준값을 바꾸면 결과가 어떻게 달라지나요?</span></div></div>
       <div><div class="n">3</div><div><b><code>app.py</code> 열어 보기</b><span>계산하는 함수가 어디인지 찾기. 대부분 100줄 안팎입니다</span></div></div>
       <div><div class="n">4</div><div><b>키울 것 하나 적기</b><span>예제 README의 "이렇게 키워 보세요"에서 고르거나 새로 생각해서 슬랙에 한 줄</span></div></div>
@@ -494,7 +494,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
       <h3 style="font-size:21px; color:var(--ink)">바꿔 볼 것 (예)</h3>
       <ul class="plain" style="gap:12px; margin-top:16px">
         <li style="font-size:19px"><strong>01 대시보드</strong><span>설비 3대를 바꿔 최대부하 비중이 가장 높은 조합 찾기</span></li>
-        <li style="font-size:19px"><strong>03 이상 알리미</strong><span>3호기로 바꾸고 기준을 2 ~ 4.5로. 경보 수와 맞힌 구간은?</span></li>
+        <li style="font-size:19px"><strong>03 이상탐지 알리미</strong><span>3호기로 바꾸고 기준을 2 ~ 4.5로. 경보 수와 맞힌 구간은?</span></li>
         <li style="font-size:19px"><strong>05 원가 정산</strong><span>배분 기준을 가동 시간으로. 어느 제품 원가가 내려가나요?</span></li>
         <li style="font-size:19px"><strong>06 어시스턴트</strong><span>날짜 없이 "3호기 역률이 낮았던 날은?"</span></li>
       </ul>
@@ -510,8 +510,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <thead><tr><th>예제 · 배운 곳</th><th>화면</th><th>시연 결과 (수업용 데이터)</th></tr></thead>
     <tbody>
       <tr><td>01 설비 대시보드<br><small>노트북 2-1 · 2-2</small></td><td>추이 그래프, 요일×시간 히트맵, 설비별 사용량·요금</td><td>설비 3대 한 주 4,234kWh, 55만 원. 이 요금의 40%가 가장 비싼 시간대(최대부하)에서 나옴</td></tr>
-      <tr><td>02 사용량·요금 예측<br><small>노트북 2-4 · 2-2</small></td><td>시작일 이후 한 달을 미리 예측(시각·요일·공휴일), 요금·탄소 예측 vs 실제</td><td>MAE(평균 오차, 작을수록 좋음) 5.14kW, 단순 기준(마지막 주 되풀이) 6.36kW. 요금 655만 vs 실제 646만 원</td></tr>
-      <tr><td>03 이상 알리미<br><small>노트북 2-5</small></td><td>전력·역률 경보, 정답 구간 표시, 경보 많은 날</td><td>분쇄기(1) 베어링 마모, 3호기 역률 저하 경보</td></tr>
+      <tr><td>02 사용량·요금 예측<br><small>노트북 2-4 · 2-2</small></td><td>최근 4주로 학습해 시작일 이후 한 달을 미리 예측(시각·요일·공휴일), 요금·탄소 예측 vs 실제</td><td>MAE(평균 오차, 작을수록 좋음) 5.14kW, 단순 기준(마지막 주 되풀이) 6.36kW. 요금 655만 vs 실제 646만 원</td></tr>
+      <tr><td>03 이상탐지 알리미<br><small>노트북 2-5</small></td><td>전력·역률 경보, 정답 구간 표시, 경보 많은 날</td><td>분쇄기(1) 베어링 마모, 3호기 역률 저하 경보</td></tr>
     </tbody>
   </table>
   <p class="mini" style="margin-top:14px">02의 오차가 노트북 2-4(5.40kW, 단순 기준 6.18kW)와 다른 것은 문제가 달라서입니다. 2-4는 1시간 앞, 02는 한 달 앞을 예측합니다. 한 달 앞에서는 '지난주 같은 시각'의 실제 값을 아직 모르니, 학습 마지막 주를 되풀이한 것을 단순 기준으로 씁니다. 기준보다 나아야 모델이 쓸모 있습니다.<br>실행: <code>cd labs && uv run python examples/01_dashboard/app.py</code>. 실제 수집 데이터로 바꾼 화면은 강사가 보여 줍니다.</p>
@@ -544,6 +544,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
+<section class="slide divider">
+  <div class="part">5·6교시</div>
+  <h2>팀 구성과 프로젝트 OT</h2>
+  <p class="lede">3·4교시에 돌려 본 예제와 주제 10선에서 팀이 하나를 고릅니다. 1/6부터 1/14까지 온라인으로 진행하고 1/15에 발표합니다. 오늘 끝날 때 팀, 주제 한 문장, 저장소, 요구사항 초안을 갖고 갑니다.</p>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
+</section>
+
 <section class="slide">
   <h2>3일차에 배운 것은 골라 붙입니다</h2>
   <table class="tbl wide" style="margin-top:22px; font-size:17px">
@@ -555,14 +562,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
       <tr><td>딥러닝<br><small>노트북 3-1</small></td><td>트리 모델과 견줘 보고 싶을 때</td><td>주제 2(예제 02)에서 신경망으로도 예측해 오차(MAE)를 나란히 놓습니다</td></tr>
     </tbody>
   </table>
-  <div class="punch" style="margin-top:18px; font-size:18px">3일차에 배운 것은 4일차 템플릿과 예제에 들어 있지 않습니다. <strong>전부 붙이는 것이 아니라, 주제에 필요한 것만 골라 붙입니다.</strong></div>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
-</section>
-
-<section class="slide divider">
-  <div class="part">5·6교시</div>
-  <h2>팀 구성과 프로젝트 OT</h2>
-  <p class="lede">3·4교시에 돌려 본 예제와 주제 10선에서 팀이 하나를 고릅니다. 1/6부터 1/14까지 온라인으로 진행하고 1/15에 발표합니다. 오늘 끝날 때 팀, 주제 한 문장, 저장소, 요구사항 초안을 갖고 갑니다.</p>
+  <p class="mini" style="margin-top:14px">붙이는 곳은 Gradio 화면(예제)입니다. 문서 검색은 내 노트북 안(<code>localhost</code>)에서 돌아, 배포한 사이트에서는 그대로는 못 씁니다. 방법은 주제 10선 맨 아래.</p>
+  <div class="punch" style="margin-top:18px; font-size:18px">3일차의 RAG·전문가 팀·증류·신경망은 4일차 템플릿과 예제에 들어 있지 않습니다(도구를 골라 쓰는 에이전트 하나는 예제 06에 있습니다). <strong>전부 붙이는 것이 아니라, 주제에 필요한 것만 골라 붙입니다.</strong></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
@@ -607,15 +608,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <table class="tbl wide" style="margin-top:22px; font-size:17px">
     <thead><tr><th>무엇</th><th>어떻게</th><th>안 하면</th></tr></thead>
     <tbody>
-      <tr><td>AWS 예측 서버</td><td><code>bash day4/lambda/cleanup_aws.sh</code></td><td>같이 쓰는 계정에 내 것이 남습니다</td></tr>
-      <tr><td>API 키 (Gemini·Upstage)</td><td>발급한 곳에서 키를 삭제</td><td>붙여 넣은 키가 계속 살아 있습니다</td></tr>
-      <tr><td>Vercel 사이트와 DB</td><td>남길지 지울지 고르기 (지울 때는 DB 먼저)</td><td>누구나 여는 주소가 남습니다</td></tr>
-      <tr><td>받은 실제 데이터</td><td><code>labs/data/power_daton/</code>과 복사본 삭제</td><td>교육용으로 받은 데이터가 남습니다</td></tr>
-      <tr><td>노트북의 Docker 데이터</td><td><code>bash cleanup.sh --delete</code></td><td>끄기만 하면 볼륨(꺼도 남는 데이터)·이미지 약 4GB가 남습니다</td></tr>
-      <tr><td>스마트 앱 컨트롤 (Windows 11)</td><td>Kiro IDE를 더 안 쓰면 다시 <b>켬</b></td><td>보호가 꺼진 채로 남습니다</td></tr>
+      <tr><td>① AWS 예측 서버 <b>(꼭)</b></td><td><code>bash day4/lambda/cleanup_aws.sh</code></td><td>같이 쓰는 계정에 내 것이 남습니다</td></tr>
+      <tr><td>② Vercel 사이트와 DB (고르기)</td><td>남길지 지울지 고르기 (지울 때는 DB 먼저)</td><td>누구나 여는 주소가 남습니다</td></tr>
+      <tr><td>③ API 키 <b>(꼭)</b></td><td>Gemini·Upstage 키를 발급한 곳에서 삭제</td><td>붙여 넣은 키가 계속 살아 있습니다</td></tr>
+      <tr><td>④ 받은 실제 데이터 <b>(꼭)</b></td><td><code>labs/data/power_daton/</code>과 복사본 삭제</td><td>교육용으로 받은 데이터가 남습니다</td></tr>
+      <tr><td>노트북의 Docker 데이터 (원하면)</td><td><code>bash cleanup.sh --delete</code></td><td>볼륨(데이터를 따로 두는 저장 공간)과 이미지 약 4GB가 남습니다</td></tr>
+      <tr><td>스마트 앱 컨트롤 (원하면)</td><td>(Windows 11) Kiro IDE를 더 안 쓰면 다시 <b>켬</b></td><td>보호가 꺼진 채로 남습니다</td></tr>
     </tbody>
   </table>
-  <div class="punch" style="margin-top:18px; font-size:18px"><strong>발표 전에는 지우지 않습니다.</strong> 위 두 줄은 꼭 합니다. 순서와 명령은 정리 가이드(<code>guides/cleanup-guide.md</code>).</div>
+  <div class="punch" style="margin-top:18px; font-size:18px"><strong>발표 전에는 지우지 않습니다.</strong> ①·③·④는 꼭 합니다. 번호는 정리 가이드(<code>guides/cleanup-guide.md</code>) 2절과 같습니다.</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 

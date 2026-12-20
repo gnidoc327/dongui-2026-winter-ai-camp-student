@@ -88,7 +88,7 @@ gh repo create 팀이름 --private --source=. --push
 
 이후는 [`labs/day4/README.md`](../labs/day4/README.md)의 2-5 ~ 2-7절(Vercel 가져오기, DB 만들기, 환경변수, 검사)과 같습니다.
 
-- **배포 담당을 한 명 정합니다.** Vercel 프로젝트와 DB는 그 사람 계정으로 만듭니다. 팀원은 GitHub 저장소의 Settings → Collaborators에서 초대합니다.
+- **배포 담당을 한 명 정합니다.** Vercel 프로젝트와 DB는 그 사람 계정으로 만듭니다. 팀원은 GitHub 저장소의 Settings → Collaborators에서 초대합니다(아래 '팀이 함께 고칠 때').
 - **배포는 배포 담당의 커밋으로만 됩니다.** Vercel 무료(Hobby) 플랜은 비공개 저장소에서 계정 주인이 만든 커밋만 배포합니다(Vercel 문서: "The Hobby Plan does not support collaboration for private repositories"). 팀원이 올린 변경을 배포하려면 배포 담당이 받아서 자기 이름으로 커밋을 하나 더 올립니다: `git pull` → `git commit --allow-empty -m "배포"` → `git push`. 배포 담당 노트북의 `git config user.email`이 GitHub 계정 메일과 같아야 합니다.
 - DB 주소와 API 키는 슬랙에 붙여 넣지 않습니다. 배포 담당만 Vercel에 넣고, 팀원은 각자 내 노트북의 DB(`docker compose`)와 내 키로 개발합니다.
 - **실제 데이터로 배포할 때**: 템플릿의 `load_to_postgres.py`는 1시간 단위 값을 그대로 DB에 넣습니다. 실제 데이터는 그렇게 올리지 않습니다. 이 스크립트에서 **하루 단위로 묶은 표**를 만들어 넣고(Kiro에게 "데이톤 데이터를 설비·날짜별 합계로 묶어 daily 표로 넣어 줘"), 시간별 그래프처럼 1시간 값이 필요한 화면은 수업용 데이터로 만듭니다.
@@ -120,10 +120,21 @@ cd labs && NO_LAUNCH=1 bash setup.sh      # 새 폴더에서 한 번 (패키지�
 uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
 ```
 
-- 팀원은 `gh repo clone 팀이름` 뒤 `cd 팀이름/labs && NO_LAUNCH=1 bash setup.sh`.
+- 팀원은 초대를 받은 뒤(아래 '팀이 함께 고칠 때') `gh repo clone 만든사람아이디/팀이름`으로 받고 `cd 팀이름/labs && NO_LAUNCH=1 bash setup.sh`. `만든사람아이디/`를 빼면 내 계정에서 찾다가 못 찾습니다.
 - 실제 데이터는 각자 `labs/data/power_daton/`에 둡니다. 이 폴더는 git에 올라가지 않습니다.
 - Gradio의 공개 링크 기능(`share=True`)은 쓰지 않습니다. 내 노트북의 데이터가 인터넷으로 열립니다.
 - 쓰지 않는 일차 폴더(`day1` ~ `day5`)는 지워도 됩니다. `common/`, `examples/_shared.py`, `tools/`, `pyproject.toml`, `uv.lock`, `setup.sh`는 남겨 둡니다.
+
+### 팀이 함께 고칠 때 (두 길 공통)
+
+4일차에는 혼자 올리기만 했습니다. 여럿이 한 저장소를 고칠 때는 **받기 → 고치기 → 올리기** 순서를 지킵니다.
+
+1. 저장소를 만든 사람이 팀원을 초대합니다. GitHub 저장소 화면의 **Settings → Collaborators**에서 팀원의 GitHub 아이디를 넣습니다. 팀원은 메일이나 GitHub 알림으로 온 초대를 수락합니다.
+2. 팀원은 `gh repo clone 만든사람아이디/팀이름`으로 받습니다. 배포하는 길이면 받은 폴더에서 `cp .env.example .env.local`로 설정 파일을 만들어 내 값을 넣고 `npm install`을 합니다(`.env.local`과 `node_modules`는 저장소에 올라가지 않습니다).
+3. 고치기 전에 `git pull`로 팀원이 올린 것을 먼저 받습니다.
+4. 고친 뒤 `git add . && git commit -m "바꾼 내용" && git push`로 올립니다.
+5. `git push`가 `rejected`로 거절되면 그 사이에 팀원이 먼저 올린 것입니다. `git pull --no-rebase --no-edit`로 받아 합친 뒤 다시 `git push` 합니다. `CONFLICT`가 나오면 같은 파일의 같은 곳을 둘이 고친 것입니다. 화면 캡처와 함께 슬랙에 올리거나 Kiro에게 "충돌을 풀어 줘"라고 시킵니다.
+6. 같은 파일을 동시에 고치지 않게, 역할별로 맡을 파일을 나눠 둡니다.
 
 ## 발표 구성 (팀당 시간과 평가 기준은 확정되면 안내)
 
@@ -139,7 +150,7 @@ uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
 - 매일 짧게라도 팀 슬랙에 진행 상황을 남깁니다(무엇을 했고, 막힌 것은 무엇인지).
 - 막히면 혼자 오래 붙잡지 말고 **화면 캡처와 함께** 슬랙에 질문합니다.
 - Kiro 크레딧을 아낍니다: 파일을 짚어서(#File) 한 번에 구체적으로 시키고, 주제가 바뀌면 새 대화로.
-- API 키는 `.env`(또는 `.env.local`)와 Vercel 환경변수에만. **GitHub에 키가 올라가면 바로 키를 폐기하고 새로 발급**합니다.
+- API 키는 `.env`(또는 `.env.local`)와 Vercel 환경변수에만. **GitHub에 키가 올라가면 바로 키를 폐기(발급한 곳에서 삭제)하고 새로 발급**합니다.
 
 ## 1/5 끝날 때 팀이 가진 것
 
@@ -150,8 +161,10 @@ uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
 
 ## 발표가 끝난 뒤
 
-발표 전에는 아무것도 지우지 않습니다. 발표가 끝나면 [정리 가이드](cleanup-guide.md) 2절 순서대로 합니다.
+발표 전에는 아무것도 지우지 않습니다. 발표가 끝나면 [정리 가이드](cleanup-guide.md) 2절의 ① ~ ④를 위에서부터 합니다.
 
-- **꼭**: AWS 예측 서버 지우기(`bash day4/lambda/cleanup_aws.sh`), Gemini·Upstage 키 삭제, 받은 실제 데이터 삭제
-- **고르기**: Vercel 사이트와 DB를 남길지 지울지 (실제 데이터로 배포했다면 DB는 지웁니다)
-- **원하면**: 내 노트북의 Docker 데이터(`bash cleanup.sh --delete`), 모델, 실습 폴더
+- **① 꼭**: AWS 예측 서버 지우기(`bash day4/lambda/cleanup_aws.sh`)
+- **② 고르기**: Vercel 사이트와 DB를 남길지 지울지 (실제 데이터로 배포했다면 DB는 지웁니다. 팀 프로젝트로 만든 것은 배포 담당이 합니다)
+- **③ 꼭**: Gemini·Upstage 키 삭제
+- **④ 꼭**: 받은 실제 데이터 삭제
+- **원하면**: 내 노트북의 Docker 데이터(`bash cleanup.sh --delete`), 모델, 실습 폴더 (정리 가이드 3절)

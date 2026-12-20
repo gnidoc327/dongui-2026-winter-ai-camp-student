@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# 실습으로 켜진 것을 끕니다. 과정이 끝난 뒤에는 수업에서 만든 Docker 데이터까지 지울 수 있습니다.
+# 실습으로 켜진 것을 끕니다. 발표(1/15)가 끝난 뒤에는 수업에서 만든 Docker 데이터까지 지울 수 있습니다.
 # (macOS 터미널 / Windows는 Ubuntu(WSL2) 창)
 #
 #   cd ~/dongui-2026-winter-ai-camp-student/labs
 #   bash cleanup.sh            # 끄기: 수업이 끝날 때마다. DB 데이터·이미지는 그대로 둡니다
 #   bash cleanup.sh --status   # 보기만: 무엇이 켜져 있고 무엇이 남아 있는지
-#   bash cleanup.sh --delete   # 끄고 지우기: 과정이 끝난 뒤. 수업용 Docker 볼륨·이미지를 지웁니다 (먼저 물어봄)
+#   bash cleanup.sh --delete   # 끄고 지우기: 발표(1/15)가 끝난 뒤. 수업용 Docker 볼륨·이미지를 지웁니다 (먼저 물어봄)
 #
 # 건드리지 않는 것: 실습 폴더와 내 파일, .env 의 키, Ollama 모델, 인터넷에 올린 것(AWS·Vercel·GitHub).
 # 이것들은 정리 가이드(guides/cleanup-guide.md)를 보고 직접 합니다.
@@ -22,7 +22,7 @@ for a in "$@"; do
     --status) MODE="status" ;;
     --delete) MODE="delete" ;;
     --yes|-y) YES=1 ;;
-    -h|--help) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,11p' "$(basename "$0")" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "모르는 옵션: $a   (쓸 수 있는 것: --status, --delete)"; exit 2 ;;
   esac
 done
@@ -135,7 +135,7 @@ report() {
     echo "   이미지 $(count "$i")개 (같은 내용을 나눠 쓰므로 실제 용량은 합보다 작습니다)"
     docker images --format '{{.Repository}}:{{.Tag}}  {{.Size}}' 2>/dev/null | grep -E "$CLASS_IMAGES" | while read -r line; do info "$line"; done
   fi
-  [ "$MODE" != "delete" ] && info "과정이 끝난 뒤 지우려면: bash cleanup.sh --delete"
+  [ "$MODE" != "delete" ] && info "발표(1/15)가 끝난 뒤 지우려면: bash cleanup.sh --delete"
 }
 
 # ---------------------------------------------------------------------------
@@ -149,7 +149,7 @@ delete_all() {
   info "이미지 만들 때 생긴 캐시 (쓰지 않는 것 전부)"
   title "지우지 않는 것"
   info "실습 폴더와 내 파일, .env 의 키, Ollama 모델, 수업과 상관없는 Docker 이미지·이름 있는 볼륨"
-  info "인터넷에 올린 것(AWS·Vercel·GitHub) → 정리 가이드를 보고 직접"
+  info "인터넷에 올린 것(AWS·Vercel·GitHub) → 정리 가이드(guides/cleanup-guide.md) 2절을 보고 직접"
   echo ""
   echo "   지우고 나서 3·4일차 실습을 다시 하려면 이미지를 다시 받고(1~2GB) DB에 데이터를 다시 넣어야 합니다."
   echo "   팀 프로젝트에서 내 노트북의 DB·Floci를 쓰고 있다면 발표(1/15) 뒤에 하세요."
@@ -192,4 +192,9 @@ case "$MODE" in
     ;;
 esac
 report
+if [ "$MODE" = "stop" ]; then
+  title "다시 켤 때"
+  info "Docker Desktop을 켜고 labs 폴더에서:  (cd day4 && docker compose up -d --wait)    3일차 것은 (cd day3 && docker compose up -d)"
+  info "DB에 넣은 데이터는 그대로 있습니다. 가짜 AWS(Floci)에 올린 것만 사라져서, 내 노트북의 Floci를 쓸 때는 bash day4/lambda/deploy_floci.sh 를 다시 실행합니다."
+fi
 echo ""

@@ -122,7 +122,7 @@ wsl --set-default Ubuntu-24.04
 
 > - 기존 Ubuntu에 Ollama를 설치해 켜 두었다면, 새 Ubuntu에서도 그 Ollama 서버가 보입니다(WSL끼리는 네트워크를 같이 씀). `setup.sh`가 알아서 그것을 쓰니 그대로 두어도 됩니다.
 > - Docker Desktop은 설정 → WSL integration에서 **새 Ubuntu도 골라 줘야** 합니다(5단계).
-> - 과정이 끝나고 수업용 Ubuntu를 지우려면 PowerShell에서 `wsl --unregister Ubuntu-24.04` (안의 파일이 **모두 지워집니다**. 필요한 파일은 먼저 옮기기). 지우기 전에 할 일과 순서는 [정리 가이드](cleanup-guide.md) 3-4에 있습니다.
+> - 발표(1/15)가 끝난 뒤 수업용 Ubuntu를 지우려면 PowerShell에서 `wsl --unregister Ubuntu-24.04` (안의 파일이 **모두 지워집니다**. 필요한 파일은 먼저 옮기기). 지우기 전에 할 일과 순서는 [정리 가이드](cleanup-guide.md) 3-4에 있습니다.
 
 7. 이어서 [터미널 설정 가이드](terminal-guide.md)를 처음부터 따라 합니다(기본 도구, zsh, Oh My Zsh, Homebrew, 테마, 플러그인). **2단계(uv)보다 먼저** 해야 경로 설정이 꼬이지 않습니다.
 
@@ -378,7 +378,7 @@ LLM은 **어디서 계산하느냐**에 따라 둘로 나뉩니다. 이 과정�
 | `bge-m3` | 답을 쓰지 않고 **글을 숫자 묶음으로 바꾸기만** 하는 모델 파일입니다. 약 1.2GB | 3일차 문서 찾기 |
 | Gemini·Upstage **API 키** | 클라우드 LLM을 쓸 때 내는 출입증입니다 | 정확해야 하는 리포트 |
 
-### 4-1. Ollama(로컬 LLM)
+### 4-1. Ollama와 로컬 모델(gemma3)
 
 Ollama는 모델이 아니라, 모델 파일을 내려받아 내 노트북에서 돌려 주는 프로그램입니다. 동영상 재생 프로그램과 동영상 파일을 떠올리면 됩니다. 재생 프로그램이 Ollama이고, 파일이 `gemma3:4b`입니다. 그래서 Ollama를 먼저 설치하고, 그다음에 모델 파일을 받습니다. 한 번 받아 두면 인터넷·API 키 없이 씁니다.
 
@@ -647,7 +647,7 @@ kiro --install-extension ms-toolsai.jupyter
 2. **Restricted Mode(제한 모드) 끄기** (처음 한 번): Kiro는 처음 여는 폴더를 제한 모드로 열어 Python·Jupyter 확장을 꺼 둡니다. 실습 중 계속 뜨지 않게 꺼 둡니다.
    - `Cmd/Ctrl + ,` 로 설정 열기 → 검색창에 `workspace trust` → **Security › Workspace › Trust: Enabled** 체크 해제
    - 설정 파일로 하려면 Kiro 사용자 설정(`settings.json`)에 `"security.workspace.trust.enabled": false` 를 넣습니다.
-   - 이 설정은 Kiro로 여는 **모든 폴더**에 적용됩니다. 출처를 모르는 저장소를 열 때는 조심하고, 과정이 끝나면 다시 켜도 됩니다([정리 가이드](cleanup-guide.md) 4절).
+   - 이 설정은 Kiro로 여는 **모든 폴더**에 적용됩니다. 출처를 모르는 저장소를 열 때는 조심하고, 발표(1/15)가 끝난 뒤 다시 켜도 됩니다([정리 가이드](cleanup-guide.md) 4절).
 3. Kiro에서 **`labs` 폴더**를 엽니다(File → Open Folder).
 4. 확장을 방금 설치했다면 `Cmd/Ctrl + Shift + P` → **Developer: Reload Window** 로 창을 다시 불러옵니다.
 5. `00_check_notebook.ipynb`를 열고 오른쪽 위 **Select Kernel** → **Python Environments...** → **`.venv`** 를 고릅니다.
@@ -695,7 +695,7 @@ my-laptop · wsl2 · 1단계 OK | 2단계 OK | 3단계 OK | 4단계 OK | 5단계
 
 노트북 **`day1/1_05_missions.ipynb`** 를 엽니다(JupyterLab 왼쪽 파일 목록에서 `day1` → `1_05_missions.ipynb`. 여는 법은 위 "실습 노트북 여는 법"). 미션 세 개가 들어 있고, 셀을 위에서부터 실행하면 됩니다.
 
-1. **미션 A. LLM과 대화하기**: 같은 질문을 로컬 모델(Ollama)과 클라우드 모델(Gemini·Upstage)에 보내 답과 걸린 시간을 비교하기. 키가 없는 쪽은 안내 문구만 나오고 넘어갑니다
+1. **미션 A. LLM과 대화하기**: 같은 질문을 로컬 모델(Ollama로 돌리는 gemma3)과 클라우드 모델(Gemini·Upstage)에 보내 답과 걸린 시간을 비교하기. 키가 없는 쪽은 안내 문구만 나오고 넘어갑니다
 2. **미션 B. Kiro에게 그래프 코드 시키기**: 노트북에 적힌 문장을 Kiro 채팅창에 붙여 넣어 설비별 평균 전력 막대그래프 코드를 받고, 새 셀에서 실행하기
 3. **미션 C. 숫자 → LLM 요약 → 웹 화면**: 설비를 고르면 한 주 사용량을 집계하고 LLM이 요약해 주는 화면(Gradio)을 띄우기
 4. 옆 사람이 막혀 있으면 도와주세요. 가장 빠른 도움이 됩니다.

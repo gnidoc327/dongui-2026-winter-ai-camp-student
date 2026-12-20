@@ -429,9 +429,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <table class="tbl wide" style="margin-top:22px; font-size:18px">
     <thead><tr><th>날짜</th><th>주제</th><th>끝나면 할 수 있는 것</th></tr></thead>
     <tbody>
-      <tr><td>12/28 (월)</td><td>개발환경, AI 기초</td><td>Kiro·LLM이 동작하는 내 노트북</td></tr>
+      <tr><td>12/28 (월)</td><td>개발환경, AI 기초</td><td>AI 코딩 도구(Kiro)와 글 쓰는 AI(LLM)가 도는 내 노트북</td></tr>
       <tr><td>12/29 (화)</td><td>시계열(시간순 데이터) 분석과 LLM</td><td>공장 전력 예측·이상탐지, LLM 리포트</td></tr>
-      <tr><td>12/30 (수)</td><td>딥러닝, RAG, 멀티에이전트</td><td>문서를 찾아 답하는 AI, 전문가 팀 에이전트</td></tr>
+      <tr><td>12/30 (수)</td><td>딥러닝, RAG, 멀티에이전트, 증류</td><td>문서를 찾아 답하는 AI, 전문가 팀 에이전트</td></tr>
       <tr><td>1/4 (월)</td><td>서비스 만들고 배포하기</td><td>인터넷에서 열리는 내 AI 서비스</td></tr>
       <tr><td>1/5 (화)</td><td>제조 데이터 연계, 예제 프로젝트</td><td>팀과 프로젝트 주제</td></tr>
       <tr><td>1/6 ~ 1/14</td><td>팀 프로젝트 (온라인)</td><td>슬랙 허들 피드백 2회</td></tr>
@@ -594,14 +594,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 <section class="slide divider">
   <div class="part">4교시 · 개발환경 3</div>
   <h2>로컬 LLM과 클라우드 LLM</h2>
-  <p class="lede">3교시까지 Python과 Kiro를 준비했습니다. 이번에는 내일부터 쓸 LLM을 준비합니다. 내 노트북에서 도는 것(Ollama)과 인터넷 너머에서 도는 것(Gemini·Upstage) 두 가지입니다. 무엇을 까는지 먼저 보고 설치합니다. 끝나면 Docker와 MCP를 가이드대로 이어서 합니다.</p>
+  <p class="lede">3교시까지 Python과 Kiro를 준비했습니다. 이번에는 내일부터 쓸 LLM을 준비합니다. 내 노트북에서 도는 것(gemma3. Ollama라는 프로그램으로 돌립니다)과 인터넷 너머에서 도는 것(Gemini·Upstage) 두 가지입니다. 먼저 Ollama를 설치하고 모델 받기를 걸어 둡니다. 받는 동안 무엇을 받고 있는지 봅니다. 끝나면 Docker와 MCP를 가이드대로 이어서 합니다.</p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
   <h2>LLM이 뭔가요? 로컬과 클라우드</h2>
   <div class="cols3" style="margin-top:34px">
-    <div><h3>무엇</h3><p><strong>LLM</strong>(Large Language Model, 큰 언어 모델)은 글을 아주 많이 읽고 <b>다음에 올 조각</b>을 맞히도록 배운 모델입니다. 글로 물으면 글로 답합니다. ChatGPT, Gemini가 LLM입니다.</p></div>
+    <div><h3>무엇</h3><p><strong>LLM</strong>(Large Language Model, 큰 언어 모델)은 글을 아주 많이 읽고 <b>다음에 올 조각</b>을 맞히도록 배운 모델입니다. "공장 전기요금을" 뒤에 "절감하는 방법"을 한 조각씩 이어 붙이는 식입니다. 글로 물으면 글로 답합니다. ChatGPT, Gemini가 LLM입니다.</p></div>
     <div><h3>로컬 LLM</h3><p><strong>내 노트북</strong>이 계산합니다(Ollama + gemma3). 무료이고, 인터넷이 없어도 되고, 데이터가 밖으로 나가지 않습니다. 모델이 작아 사실을 틀릴 때가 있습니다. <b>연습·초안</b>에 씁니다.</p></div>
     <div><h3>클라우드 LLM</h3><p><strong>회사의 큰 컴퓨터</strong>가 계산하고 답만 보내 줍니다(Gemini, Upstage). 더 큰 모델을 돌려 대체로 더 정확합니다. API 키(출입증)가 필요하고 무료로 쓰는 양에 한도가 있습니다. <b>정확해야 하는 리포트</b>에 씁니다.</p></div>
   </div>
@@ -619,8 +619,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
       <tr><td><code>gemma3:12b</code></td><td>약 120억 개</td><td>약 8.1GB</td><td>약 14GB</td><td>더 똑똑하지만 무겁고 느림</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px"><code>gemma3</code>는 구글이 공개한 모델의 이름입니다. 다른 모델의 3B·7B도 같은 식으로 읽습니다(약 30억·70억 개. M은 million, 100만). GB 값은 대략이고, 메모리는 GPU 없이 CPU로 돌릴 때 기준입니다. 이 숫자들이 무슨 일을 하는지는 6교시에 봅니다.</p>
-  <div class="punch" style="margin-top:18px; font-size:18px">모델은 숫자가 아주 많이 담긴 파일입니다. <code>4b</code>는 그 숫자(<strong>파라미터</strong>)가 <strong>약 40억 개</strong>라는 뜻입니다(b = billion, 10억). 많을수록 잘 답하지만 파일이 크고, 메모리를 많이 쓰고, 느립니다. 쓸 때 파일을 통째로 메모리에 올리기 때문입니다. <code>4b</code>(개수)와 4GB(크기)는 다른 단위입니다.</div>
+  <p class="mini" style="margin-top:14px"><code>4b</code>(개수)와 4GB(크기)는 다른 단위입니다. 모델을 쓸 때 파일을 통째로 메모리에 올리기 때문에 메모리가 파일 크기보다 커야 합니다. 다른 모델의 3B·7B도 같은 식으로 읽습니다(약 30억·70억 개. M은 million, 100만). GB 값은 대략이고, 메모리는 CPU로 돌릴 때 기준입니다. 이 숫자들이 무슨 일을 하는지는 6교시에 봅니다.</p>
+  <div class="punch" style="margin-top:18px; font-size:18px"><code>gemma3:4b</code>는 <code>이름:크기</code>로 읽습니다. <code>4b</code>는 버전이 아닙니다. 모델 파일에 담긴 숫자(<strong>파라미터</strong>)가 <strong>약 40억 개</strong>라는 뜻입니다(b = billion, 10억). 많을수록 잘 답하지만 파일이 크고, 메모리를 많이 쓰고, 느립니다.</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
@@ -686,7 +686,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
       <h3 style="font-size:21px; color:var(--ink)">이 과정에서 쓰는 순서</h3>
       <ul class="plain" style="gap:12px; margin-top:16px">
         <li style="font-size:19px"><strong>2일차</strong><span>데이터 읽기, LLM 사용법, 머신러닝(나무 모델)으로 예측·이상탐지, LLM 리포트</span></li>
-        <li style="font-size:19px"><strong>3일차</strong><span>딥러닝, 임베딩(글을 숫자 묶음으로 바꾸기), RAG(문서를 찾아 답하기), 에이전트(도구를 골라 쓰는 LLM)</span></li>
+        <li style="font-size:19px"><strong>3일차</strong><span>딥러닝, 임베딩(글을 숫자 묶음으로 바꾸기), RAG(문서를 찾아 답하기), 에이전트(도구를 골라 쓰는 LLM), 증류(큰 모델의 판단을 작은 모델에게 가르치기)</span></li>
         <li style="font-size:19px"><strong>4일차</strong><span>2일차에 만든 데이터·예측 모델·LLM 답변을 서비스로</span></li>
         <li style="font-size:19px"><strong>팀 프로젝트</strong><span>3일차의 RAG·에이전트를 골라서 붙이기</span></li>
       </ul>
@@ -709,11 +709,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <thead><tr><th>말</th><th>뜻</th><th>오늘 실습(노트북 1-6)에서</th></tr></thead>
     <tbody>
       <tr><td>모델</td><td>입력을 넣으면 답이 나오는 계산식. 다 배운 모델은 숫자가 담긴 파일 하나</td><td>위 식의 숫자 3개(8시, 2kW, 20.7kW)가 모델의 전부</td></tr>
-      <tr><td>학습</td><td>예측과 정답의 차이(오차)가 줄도록 모델 속 숫자를 조금씩 고치는 일</td><td>첫날 데이터에 가장 잘 맞는 숫자 3개를 찾음</td></tr>
+      <tr><td>학습</td><td>예측과 정답의 차이(오차)가 줄도록 모델 속 숫자를 조금씩 고치는 일</td><td>3월 4일 하루 데이터에 가장 잘 맞는 숫자 3개를 찾음</td></tr>
       <tr><td>파라미터</td><td>모델 속 숫자 하나하나. 학습이 고치는 것이 이 숫자들</td><td>4교시의 <code>gemma3:4b</code>는 이 숫자가 약 40억 개(4b)</td></tr>
       <tr><td>피처</td><td>모델에 넣는 입력 정보</td><td>오늘은 "몇 시인지" 하나. 내일은 요일, 어제·지난주 사용량도 넣음</td></tr>
     </tbody>
   </table>
+  <p class="mini" style="margin-top:14px">예시는 프레스 한 대(PM-3)의 실제 값입니다. 3월 4일 하루로 배우고, 3월 5일 오후 2시를 맞혀 본 것입니다. kW는 전기를 쓰는 세기입니다.</p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
@@ -739,7 +740,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <div>
       <h3 style="font-size:21px; color:var(--ink)">평가 지표 (숫자로 얼마나 잘했나)</h3>
       <ul class="plain" style="gap:12px; margin-top:16px">
-        <li style="font-size:19px"><strong>MAE (평균 절대 오차, Mean Absolute Error)</strong><span>예측 20.7kW, 실제 18.0kW면 2.7kW 틀린 것. 이런 차이를 모두 평균 낸 값. 작을수록 좋음 (예측)</span></li>
+        <li style="font-size:19px"><strong>MAE (평균 절대 오차, Mean Absolute Error)</strong><span>예측 20.7kW, 실제 18.0kW면 2.7kW 틀린 것. 높게 틀렸든 낮게 틀렸든 크기만 재서(절대) 평균 낸 값. 작을수록 좋음 (예측)</span></li>
         <li style="font-size:19px"><strong>재현율</strong><span>실제 이상 중 몇 개를 찾았나 (이상탐지)</span></li>
         <li style="font-size:19px"><strong>정밀도</strong><span>이상이라고 한 것 중 진짜 비율</span></li>
       </ul>

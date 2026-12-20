@@ -8,23 +8,26 @@ React나 FastAPI를 배우는 시간이 아닙니다. **이미 돌아가는 서�
 |---|---|
 | git / GitHub | 파일의 바뀐 기록을 남기는 도구 / 그 기록을 인터넷에 올려 두는 곳. Vercel이 여기서 코드를 가져갑니다 |
 | 배포 | 내 노트북에서 돌던 것을 인터넷 주소로 누구나 열 수 있게 올리는 것 |
-| API | 프로그램끼리 주고받는 창구. 정해진 주소(`/api/usage`)로 요청하면 정해진 모양의 데이터를 돌려줍니다. 'API 키'는 그 창구를 쓰는 열쇠입니다 |
+| API | 프로그램끼리 주고받는 창구. 정해진 주소(`/api/usage`)로 요청하면 정해진 모양의 데이터를 돌려줍니다. 'API 키'는 Gemini처럼 남이 만든 API를 쓸 때 내는 열쇠입니다(우리 서비스의 API에는 키가 없습니다) |
 | DB (PostgreSQL) | 표 모양 데이터를 넣어 두고 필요한 줄만 골라 꺼내 주는 프로그램. PostgreSQL은 그 프로그램의 이름입니다(노트북 3-2에서 벡터를 넣어 둔 것과 같은 프로그램) |
 | Vercel | 화면과 API를 인터넷에 올려 주는 서비스. GitHub에 올린 코드를 가져가 자동으로 배포합니다 |
 | Next.js / npm | 화면과 API를 한 묶음으로 만드는 도구 / 그 도구와 부품(패키지)을 설치하고 실행하는 명령(Python의 `uv`와 같은 자리) |
-| `localhost` | '지금 이 컴퓨터 자신'을 가리키는 주소. `http://localhost:3000`은 내 노트북에서만 열립니다. 인터넷에 있는 서버에서는 내 노트북이 보이지 않습니다 |
+| `localhost` | '지금 이 컴퓨터 자신'을 가리키는 주소. `http://localhost:3000`은 내 노트북에서만 열립니다. 인터넷에 있는 서버에서는 내 노트북이 보이지 않습니다. 주소 끝의 `:3000`은 포트입니다. 한 컴퓨터 안에서 프로그램마다 따로 쓰는 문 번호입니다(화면 3000, DB 5432, 가짜 AWS 4566). 두 프로그램이 같은 번호를 함께 쓸 수는 없습니다(Docker에서는 `port is already allocated` 오류가 납니다) |
+| 서버 | 요청을 받으면 답을 돌려주는 프로그램, 또는 그 프로그램이 켜져 있는 컴퓨터. '예측 서버'는 값을 보내면 예측 kW를 돌려주는 프로그램입니다. '키는 서버에만 둔다'는 사용자의 브라우저로 보내지 않는다는 뜻입니다 |
 | 서버리스 | 서버 컴퓨터를 직접 켜 두지 않고, 요청이 올 때만 잠깐 실행되고 쓴 만큼만 내는 방식. 한동안 안 부르면 첫 요청은 몇 초 걸립니다(콜드 스타트). 고장이 아닙니다 |
 | 환경변수 | 코드 밖에 두는 설정 값(키, 주소). 로컬은 `.env.local`, 배포는 Vercel 화면에 넣습니다. 밖에 두는 이유는 둘입니다. ① 같은 코드가 내 노트북에서는 Floci 주소를, 배포한 곳에서는 AWS 주소를 쓰도록 값만 갈아 끼우려고 ② 코드는 GitHub에 올라가지만 키는 올라가면 안 되어서 |
 | fetch | 화면이 API 주소로 데이터를 달라고 요청하는 것 |
-| Docker 이미지 / 컨테이너 | 프로그램과 필요한 것 전부를 한 덩어리로 묶은 것(그림이 아닙니다) / 그 이미지를 켜서 돌아가고 있는 것. 이미지는 어디서나 똑같이 돕니다(CPU 종류만 맞추면 됩니다: 애플 칩·AWS Graviton은 arm64, 인텔·AMD는 x86) |
+| Docker 이미지 / 컨테이너 | 프로그램과 그것이 도는 데 필요한 것을 통째로 담은 상자(그림이 아닙니다) / 그 상자를 켠 것. 이미지는 어디서나 똑같이 돕니다(CPU 종류만 맞추면 됩니다: 애플 칩·AWS Graviton은 arm64, 인텔·AMD는 x86) |
 | 볼륨 | 컨테이너를 꺼도 데이터가 남도록 따로 두는 저장 공간. DB에 넣은 데이터가 여기에 있습니다 |
 | ECR / Lambda / 함수 / 함수 URL | AWS의 이미지 보관소 / 요청이 오면 이미지를 실행하는 서버리스 서비스 / Lambda에 올린 프로그램 하나 / 그 함수를 부르는 인터넷 주소 |
 | S3 / 버킷 / 역할 | AWS의 파일 저장소 / 그 안에서 파일을 담는 가장 큰 통 / "이 함수는 이 버킷을 읽어도 된다" 같은 허가 묶음(3계층에서 말하는 '역할'과는 다른 말입니다) |
-| 에뮬레이터 (Floci) | 진짜 AWS 대신 내 노트북에서 AWS처럼 대답해 주는 프로그램 |
+| 에뮬레이터 (Floci) | 진짜 AWS 대신 내 노트북에서 AWS처럼 대답해 주는 프로그램(그래서 '가짜 AWS'라고도 부릅니다). 노트북 3-2에서 S3 흉내로 쓴 그 프로그램입니다. 오늘은 S3에 더해 이미지 보관소(ECR)와 Lambda도 흉내 냅니다 |
 | Redeploy | 환경변수를 바꾼 뒤 Vercel에서 다시 배포하는 버튼 |
 | HTTP 200 · 400 · 401·403 · 404 · 429 | 요청에 돌아오는 상태 숫자. 정상 / 보낸 내용이 잘못됨 / 허가가 없음 / 그런 주소가 없음 / 요청이 너무 많음 |
 
-**번호 읽는 법**: 이 문서의 `2-1` ~ `2-7`은 **이 문서의 절 번호**입니다. 2일차 노트북 번호(2-4, 2-6)와 다릅니다. 앞 날의 노트북은 "노트북 2-4"처럼 적었습니다. 검사 화면에 나오는 `1-1` ~ `5-1`은 **검사 번호**이고 "검사 3-2"처럼 적었습니다.
+**번호 읽는 법**: 번호가 네 가지 나옵니다. ① 이 문서의 `1-1`, `2-1` ~ `2-7`은 **이 문서의 절 번호**이고 "2-2절"처럼 적었습니다. ② 앞 날의 노트북은 "노트북 2-4"처럼 적었습니다. ③ 서비스 검사(`/check` 화면, `npm run check`)에 나오는 `1-1` ~ `5-1`은 **검사 번호**이고 "검사 3-2"처럼 적었습니다. ④ 예측 서버 검사(`check_aws.py`)는 `1` ~ `10`번으로 따로 셉니다. 거기의 `6-1 모델 출처`와 ③의 `3-2 모델 출처`는 같은 것(모델을 S3에서 읽었는지)을 봅니다.
+
+**검사 표시 읽는 법**: 검사 결과에는 표시가 네 가지 나옵니다. ✅는 통과, ❌는 고칠 것(바로 아래에 '고치는 법'이 나옵니다), ⚠️는 되긴 하지만 확인할 것, ⏭️는 건너뛴 것입니다(앞 검사가 안 됐거나 지금은 하지 않는 검사). ⏭️는 실패가 아닙니다. 예를 들어 1절의 Floci 검사에서는 `5 역할 권한`이 늘 ⏭️로 나옵니다(Floci는 권한 검사를 하지 않습니다). ❌가 여러 개면 맨 위 것부터 고칩니다. 뒤의 ❌는 앞의 것 때문인 경우가 많습니다.
 
 ## 서비스 구조 (3계층)
 
@@ -113,6 +116,8 @@ npm run dev                                 # http://localhost:3000
 
 ### 1-1. 모델만 바꾸기: S3 연동 (약 1분)
 
+수업에서는 3교시에 합니다. Docker 이미지가 무엇인지 본 다음입니다. 연휴에 미리 해 볼 때는 이어서 해도 됩니다.
+
 예측 모델 파일(`model.joblib`)은 Docker 이미지 안에도 있지만, 배포 스크립트가 **S3에도 올려 두고** Lambda는 켜질 때 S3에서 받아 씁니다.
 그래서 모델을 다시 학습했을 때 **이미지를 새로 만들지 않고 S3에 올리기만 하면** 예측 서버가 바뀝니다.
 
@@ -133,7 +138,7 @@ bash day4/lambda/update_model.sh                # 원래 설정으로 되돌리�
 
 ## 2. 인터넷에 배포하기
 
-1절에서 쓴 `http://localhost:3000`(화면), DB, Floci는 모두 내 노트북 안에 있습니다. `localhost`는 '지금 이 컴퓨터 자신'을 가리키는 주소라서, 인터넷에 있는 Vercel에서는 내 노트북이 보이지 않습니다. 그래서 내 노트북에 있던 것을 인터넷 쪽에 한 번씩 더 만듭니다. 예측 서버는 AWS에(2-1), DB는 Neon에(2-5), 키와 주소는 Vercel 환경변수에(2-6) 둡니다.
+1절에서 쓴 `http://localhost:3000`(화면), DB, Floci는 모두 내 노트북 안에 있습니다. `localhost`는 '지금 이 컴퓨터 자신'을 가리키는 주소라서, 인터넷에 있는 Vercel에서는 내 노트북이 보이지 않습니다. 그래서 내 노트북에 있던 것을 인터넷 쪽에 한 번씩 더 만듭니다. 예측 서버는 AWS에(2-1절), DB는 Neon에(2-5절), 키와 주소는 Vercel 환경변수에(2-6절) 둡니다.
 
 순서가 중요합니다. **AWS(예측 서버) → 검사 → 내 노트북에서 AWS에 붙여 테스트 → Vercel** 순서로 갑니다.
 한 단계씩 검사를 통과한 뒤 다음으로 넘어가면, 안 될 때 어디가 문제인지 바로 압니다.
@@ -172,7 +177,7 @@ cd ~/dongui-2026-winter-ai-camp-student/labs
 STUDENT=s07 bash day4/lambda/deploy_aws.sh   # s07 자리에 내 이름. 다음부터는 STUDENT= 생략 가능
 ```
 
-스크립트가 하는 일: 모델 파일을 S3의 내 폴더에 올림 → 공용 이미지로 내 Lambda 함수를 만듦 → 함수 URL을 엶 → **바로 검사(2-2)까지** 돌림.
+스크립트가 하는 일: 모델 파일을 S3의 내 폴더에 올림 → 공용 이미지로 내 Lambda 함수를 만듦 → 함수 URL을 엶 → **바로 검사(2-2절)까지** 돌림.
 
 - `app.py`를 고쳐서 내 이미지를 쓰고 싶으면 `BUILD=1 bash day4/lambda/deploy_aws.sh` (처음 3~5분. 내 이름의 저장소에 올라감).
 - 모델만 다시 학습해서 바꾸려면 `TARGET=aws bash day4/lambda/update_model.sh` (이미지는 그대로, 약 1분).
@@ -205,7 +210,7 @@ PREDICT_URL=https://….lambda-url.ap-northeast-2.on.aws/     ← 이 줄을 복
 
 ❌가 나오면 **위에서 처음 나온 ❌부터** 고칩니다. 줄마다 "고치는 법"이 같이 나옵니다.
 
-| 처음 ❌ | 뜻 | 고치는 법 |
+| 처음 ❌ (`check_aws.py`의 번호) | 뜻 | 고치는 법 |
 |---|---|---|
 | 1 로그인 | AWS에 로그인이 안 됨 | `aws configure` 또는 `aws sso login` 후 `aws sts get-caller-identity` |
 | 2 Lambda 함수 | 내 함수가 없거나 아직 준비 중 | 1~2분 뒤 다시. 계속이면 `deploy_aws.sh` 다시 |
@@ -222,7 +227,7 @@ Vercel에 올리기 전에, 1절에서 띄운 내 노트북 서비스가 **AWS �
 
 ```bash
 cd ~/dongui-2026-winter-ai-camp-student/labs/day4/service
-#   .env.local 의 PREDICT_URL 을 2-2 에서 복사한 AWS 주소로 바꾸기 (Floci 주소는 지우기)
+#   .env.local 의 PREDICT_URL 을 2-2절에서 복사한 AWS 주소로 바꾸기 (Floci 주소는 지우기)
 #   1절의 npm run dev 가 켜져 있으면 그대로 둡니다(.env.local 을 저장하면 자동 반영). 꺼져 있으면 npm run dev
 #   다른 터미널에서:
 cd ~/dongui-2026-winter-ai-camp-student/labs/day4/service && npm run check    # 계층별 검사
@@ -230,13 +235,15 @@ cd ~/dongui-2026-winter-ai-camp-student/labs/day4/service && npm run check    # 
 
 브라우저로 http://localhost:3000/check 를 열어도 같은 검사를 봅니다. **LLM까지 검사** 버튼은 LLM을 실제로 한 번 부릅니다.
 
-| 번호 | 검사 | 보는 것 |
+| 검사 번호 | 검사 | 보는 것 |
 |---|---|---|
 | 1-1~1-3 | 설정 | `DATABASE_URL`, `PREDICT_URL`, LLM 키가 있는지 (값은 보여 주지 않음) |
 | 2-1~2-2 | 데이터 | DB 연결, 표와 행 수 (로컬 46,813행) |
 | 3-1~3-2 | 모델 | 예측 서버 호출, 모델을 S3에서 읽었는지 |
 | 4-1 | 전체 | 화면의 "예측하기"와 같은 길: DB → 피처 → Lambda (2025-04-09 14시: 예측 121.8, 실제 126.8) |
 | 5-1 | LLM | `--llm` 또는 버튼을 눌렀을 때만 실제 호출 |
+
+표시(✅ ❌ ⚠️ ⏭️) 읽는 법은 맨 위 '검사 표시 읽는 법'에 있습니다. 여기서도 ❌가 여러 개면 맨 위 것부터 고칩니다. 5-1은 시키지 않으면 ⏭️로 나오는 것이 정상입니다.
 
 검사 `3-2 모델 출처`가 `s3://power-predict-models-…/models/s07/`이면 AWS 예측 서버에 붙은 것입니다. 화면에서 "예측하기"를 눌러 봐도 됩니다.
 
@@ -258,14 +265,14 @@ git init && git add . && git commit -m "첫 배포"
 gh repo create my-energy-service --private --source=. --push
 ```
 
-- `.env.local`, `node_modules`는 올라가지 않습니다(`.gitignore`). **키가 GitHub에 올라가면 바로 폐기하고 새로 발급**하세요.
+- `.env.local`, `node_modules`는 올라가지 않습니다(`.gitignore`). **키가 GitHub에 올라가면 바로 폐기(발급한 곳에서 그 키를 삭제)하고 새로 발급**하세요. 삭제하는 곳은 [정리 가이드](../../guides/cleanup-guide.md) 2절 ③에 있습니다.
 - Kiro에게 "이 폴더를 GitHub 비공개 저장소로 올려 줘"라고 시켜도 됩니다(`gh auth login`은 먼저 해 둡니다).
 
 ### 2-5. Vercel에서 가져오고 DB 만들기
 
 아래 화면은 강사가 실제로 배포하며 찍은 것입니다(계정 이름 등은 가림). 버튼 위치는 Vercel이 화면을 바꾸면 조금 달라질 수 있습니다.
 
-**① 가져오기(Import)**: https://vercel.com 에 GitHub 계정으로 가입(Hobby, 무료) → **Add New → Project** → 2-4에서 만든 저장소 옆 **Import**.
+**① 가져오기(Import)**: https://vercel.com 에 GitHub 계정으로 가입(Hobby, 무료) → **Add New → Project** → 2-4절에서 만든 저장소 옆 **Import**.
 
 ![Vercel 저장소 가져오기](img/vercel-01-import.jpg)
 
@@ -319,7 +326,7 @@ uv run python day4/db/load_to_postgres.py --ask    # 복사한 주소를 붙여 
 | `LLM_PROVIDER` | `gemini` (또는 `upstage`. Vercel 에서는 `ollama` 불가) | Config |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | Gemini 키 (노트북 `.env`의 `GEMINI_API_KEY`와 **이름이 다름**) | **Secret** |
 | `UPSTAGE_API_KEY` | Upstage 키 (Upstage 를 쓸 때만) | Secret |
-| `PREDICT_URL` | 2-2 의 AWS 함수 URL (`…on.aws/`). **Floci 주소(localhost)는 Vercel에서 못 부릅니다** | Config |
+| `PREDICT_URL` | 2-2절의 AWS 함수 URL (`…on.aws/`). **Floci 주소(localhost)는 Vercel에서 못 부릅니다** | Config |
 | `DATABASE_URL` | Neon 이 자동으로 넣음 (직접 넣지 않음) | |
 
 `ollama`를 쓸 수 없는 것과 Floci 주소를 부를 수 없는 것은 같은 이유입니다. Ollama도 Floci도 내 노트북 안(`localhost`)에서만 돕니다.
@@ -347,7 +354,7 @@ npm run check -- https://my-energy-service.vercel.app --llm    # LLM 까지
 
 맨 위의 `[검사 대상]`이 `Vercel`인지 확인합니다. ❌가 나오면 처음 나온 것부터 고칩니다.
 
-아래는 강사가 AWS 예측 서버를 연결하기 전에 찍은 결과입니다. 설정·DB·LLM은 ✅, `PREDICT_URL`이 없어 예측 쪽만 ❌/⏭️입니다. 2-2의 AWS 주소를 넣고 Redeploy하면 전부 ✅가 됩니다.
+아래는 강사가 AWS 예측 서버를 연결하기 전에 찍은 결과입니다. 설정·DB·LLM은 ✅, `PREDICT_URL`이 없어 예측 쪽만 ❌/⏭️입니다. 2-2절의 AWS 주소를 넣고 Redeploy하면 전부 ✅가 됩니다.
 수업 순서대로 하면 4교시 끝에는 반대로 **예측은 ✅, LLM 칸만 ❌/⏭️** 입니다. 5교시에 LLM 키를 넣으면 전부 ✅가 됩니다.
 
 ![/check 결과 (예측 서버 연결 전)](img/vercel-13-check.jpg)
@@ -369,16 +376,16 @@ npm run check -- https://my-energy-service.vercel.app --llm    # LLM 까지
 - Aside는 **내 계정으로** 움직입니다. 환경변수 값 보기, 삭제, 결제, 권한 변경은 시키지 않습니다. 이메일 인증 코드·GitHub 권한 허용·비밀번호는 사람이 직접 합니다(강사 시험 때도 이 단계는 사람이 했습니다).
 - 화면 캡처를 자료에 쓸 때는 계정 이름·이메일·다른 프로젝트 이름이 찍히지 않게 가립니다.
 
-> 템플릿 챗봇은 **4/7~4/13 설비별 합계만** 알고, 모르는 건 "모른다"고 답하게 만들었습니다(지어내지 않게). "4월 9일 사용량"처럼 범위 밖을 물으면 모른다고 합니다. 일별 데이터도 알게 하는 것이 미니 프로젝트 과제 예시입니다(조회 함수를 하나 더 만들어 그 결과를 instructions에 넣는 방식으로. LLM이 SQL을 직접 쓰게 하지는 않습니다. 3절 참고).
+> 템플릿 챗봇은 **4/7~4/13 설비별 합계만** 알고, 모르는 건 "모른다"고 답하게 만들었습니다(지어내지 않게). "4월 9일 사용량"처럼 범위 밖을 물으면 모른다고 합니다. 일별 데이터도 알게 하는 것이 미니 프로젝트 과제 예시입니다(조회 함수를 하나 더 만들어 그 결과를 instructions(챗봇에게 미리 주는 역할과 조건. 노트북 2-3의 `ROLE`과 같은 자리)에 넣는 방식으로. LLM이 SQL을 직접 쓰게 하지는 않습니다. 3절 참고).
 >
 > ![범위 밖(4월 9일)을 물으면 모른다고 답하는 화면](img/vercel-15-chat-out-of-range.jpg)
 
-| 처음 ❌ | 흔한 원인 | 고치는 법 |
+| 처음 ❌ (검사 번호) | 흔한 원인 | 고치는 법 |
 |---|---|---|
 | 1-1 `DATABASE_URL` 없음 / localhost | Neon을 프로젝트에 연결하지 않음, 또는 로컬 주소를 손으로 넣음 | Storage에서 Connect, 손으로 넣은 값은 지우고 Redeploy |
-| 1-2 `PREDICT_URL` Floci 주소 | `.env.local` 값을 그대로 복사함 | 2-2의 `…on.aws/` 주소로 바꾸고 Redeploy |
+| 1-2 `PREDICT_URL` Floci 주소 | `.env.local` 값을 그대로 복사함 | 2-2절의 `…on.aws/` 주소로 바꾸고 Redeploy |
 | 1-3 LLM 키 없음 / `ollama` | 키 이름이 다름(`GEMINI_API_KEY`가 아님) | `GOOGLE_GENERATIVE_AI_API_KEY`로 넣고 Redeploy |
-| 2-2 DB 데이터 없음 | Neon에 아직 안 넣음 | 2-5의 4번 (`load_to_postgres.py`) |
+| 2-2 DB 데이터 없음 | Neon에 아직 안 넣음 | 2-5절의 ④ (`load_to_postgres.py --ask`) |
 | 3-1 예측 서버 `403` | 주소가 잘렸거나 공개 권한 문제 | 주소를 끝까지 다시 복사, labs 폴더에서 `TARGET=aws uv run python day4/lambda/check_aws.py` |
 | 5-1 LLM `API key not valid` | 키가 틀림 또는 폐기됨 | 새 키로 바꾸고 Redeploy |
 | `npm run check`가 `401`/`403` | 미리보기 주소(`…-git-…vercel.app`)는 Vercel 로그인이 막음 | Production 주소(`프로젝트이름.vercel.app`)로 검사 |
@@ -395,9 +402,11 @@ API 키는 비밀번호와 같습니다. 새면 남이 내 이름으로 LLM을 �
 - **키 이름 앞에 `NEXT_PUBLIC_`을 붙이지 않습니다.** 그 이름이 붙은 값은 브라우저로 내려가 누구나 볼 수 있습니다. 화면 코드(`components/`)에 키 글자를 직접 적는 것도 마찬가지입니다. Kiro가 "화면에서 키가 안 읽힌다"며 이렇게 고치려 하면 받아들이지 않습니다.
 - **챗봇에 DB를 붙일 때는 정해진 조회 함수만** 부르게 합니다(`src/lib/power.ts`처럼). LLM이 SQL을 직접 만들어 실행하게 하면, 채팅창에 "표를 지워"라고 쓰는 것만으로 DB가 지워질 수 있습니다(Vercel이 넣어 준 `DATABASE_URL`은 지우기까지 되는 계정입니다).
 - 배포한 주소는 누구나 열 수 있습니다. **원본 데이터는 올리지 말고 집계 결과만** 보여 줍니다.
-- AWS 자원은 **1/15 발표가 끝난 뒤에** 지웁니다: `bash day4/lambda/cleanup_aws.sh` (내 이름이 붙은 것만 지움). 오늘 지우면 내 Vercel 사이트의 예측이 멈춥니다. 공용 자원은 강사가 과정이 끝나면 지웁니다. 키 삭제, Vercel 사이트와 DB까지 포함한 전체 순서는 [정리 가이드](../../guides/cleanup-guide.md) 2절에 있습니다.
+- AWS 자원은 **1/15 발표가 끝난 뒤에** 지웁니다: `bash day4/lambda/cleanup_aws.sh` (내 이름이 붙은 것만 지움). 오늘 지우면 내 Vercel 사이트의 예측이 멈춥니다. 공용 자원은 강사가 발표 뒤에 지웁니다. 키 삭제, Vercel 사이트와 DB까지 포함한 전체 순서는 [정리 가이드](../../guides/cleanup-guide.md) 2절에 있습니다.
 
 ## 4. 개인 미니 프로젝트: Kiro로 바꾸기
+
+미니 프로젝트는 2-4절에서 복사한 **`~/my-energy-service`** 폴더에서 합니다(실습 저장소의 `labs/day4/service`가 아닙니다. `.env.local`도 함께 복사되어 있습니다). 1절에서 켠 `npm run dev`는 예전 폴더의 것이니 그 창에서 `Ctrl + C`로 끄고, `cd ~/my-energy-service && npm run dev`로 다시 켭니다. 그래야 고친 것이 http://localhost:3000 에 바로 보입니다. Kiro도 이 폴더를 엽니다.
 
 먼저 Kiro **Specs**로 무엇을 바꿀지 정하고(요구사항 → 설계 → 작업), 작업 목록대로 Kiro에게 시킵니다. 예:
 
@@ -415,19 +424,27 @@ API 키는 비밀번호와 같습니다. 새면 남이 내 이름으로 LLM을 �
 
 Specs를 처음 써 본다면 [`specs-example/`](specs-example/)의 예시(드롭다운 추가)를 Kiro 프로젝트의 `.kiro/specs/` 에 복사해 보고 시작하세요.
 
-끝나면 [`../day5/mini_share.md`](../day5/mini_share.md)의 틀을 채워 **수업이 끝나기 전에** 슬랙 `#미니프로젝트` 채널에 올립니다. 내일(5일차) 1교시에 **올린 순서대로** 한 사람씩 보여 줍니다.
+끝나면 [`../day5/mini_share.md`](../day5/mini_share.md)의 틀을 채워 **수업이 끝나기 전에** 슬랙 `#미니프로젝트` 채널에 올립니다. 내일(5일차) 1교시에 **올린 순서대로** 한 사람씩 보여 줍니다. 배포까지 못 했으면 로컬 화면 캡처나 Spec 문서를 붙여 올립니다.
 
 ## 5. 수업이 끝나면: 끄기
 
-```bash
-cd ~/dongui-2026-winter-ai-camp-student/labs
-bash cleanup.sh        # 3·4일차 Docker 컨테이너를 끄고, 아직 켜져 있는 것을 알려 줍니다. 지우는 것은 없습니다
-```
+끄기만 합니다. 지우는 것은 1/15 발표 뒤에 [정리 가이드](../../guides/cleanup-guide.md)대로 합니다.
 
+1. labs 폴더에서 `bash cleanup.sh`를 실행합니다. 3·4일차 Docker 컨테이너를 끄고, 아직 켜져 있는 것을 알려 줍니다. 지우는 것은 없습니다.
+
+   ```bash
+   cd ~/dongui-2026-winter-ai-camp-student/labs
+   bash cleanup.sh
+   ```
+
+2. 알려 준 것을 끕니다. `npm run dev`는 그 창에서 `Ctrl + C`, JupyterLab은 `Ctrl + C` 두 번, Docker Desktop은 고래 아이콘 → Quit Docker Desktop.
+3. (Windows만) Docker Desktop을 끈 뒤 PowerShell에서 `wsl --shutdown`을 실행하면 WSL이 잡고 있던 메모리가 바로 돌아옵니다. 열려 있는 Ubuntu 창이 모두 닫히니 하던 일을 저장한 뒤에 합니다.
+
+- **DB에 넣은 데이터는 남습니다.** 컨테이너를 꺼도 볼륨(데이터를 따로 두는 저장 공간)에 남아 있습니다.
+- **가짜 AWS(Floci)에 올린 것은 사라집니다.** 다시 켠 뒤 내 노트북의 Floci로 예측하려면 `bash day4/lambda/deploy_floci.sh`를 한 번 더 실행합니다. 끝에 나오는 `PREDICT_URL=` 주소는 전과 같아서 `.env.local`은 그대로 둡니다(다르게 나오면 그 줄로 바꿉니다). `.env.local`의 `PREDICT_URL`을 AWS 주소로 바꿔 두었다면(2-3절) 할 일이 없습니다.
+- **다시 켤 때**는 Docker Desktop을 켜고 labs 폴더에서 `(cd day4 && docker compose up -d --wait)`, 서비스 폴더(2-4절에서 복사했다면 `~/my-energy-service`)에서 `npm run dev`. 3일차 것을 켜는 법까지는 [정리 가이드](../../guides/cleanup-guide.md) 1절 '다시 켤 때'에 있습니다.
 - `docker compose down`만 하면 Floci가 따로 띄운 컨테이너(`floci-aws-ecr-registry`)가 남습니다. `cleanup.sh`는 그것까지 끕니다.
-- **DB에 넣은 데이터는 지워지지 않습니다.** 컨테이너를 꺼도 볼륨(컨테이너와 따로 두는 저장 공간)에 남아 있어서 다음에 `docker compose up -d`로 켜면 그대로입니다. Floci(가짜 AWS)에 올린 함수는 다시 켤 때 `bash day4/lambda/deploy_floci.sh`를 한 번 더 실행합니다.
-- `npm run dev`는 그 창에서 `Ctrl + C`, Docker Desktop은 고래 아이콘 → Quit Docker Desktop.
-- 오늘 올린 AWS 예측 서버와 Vercel 사이트는 **지우지 않습니다**(팀 프로젝트와 1/15 발표에 씁니다). 무엇을 언제 지우는지는 [정리 가이드](../../guides/cleanup-guide.md)에 있습니다.
+- 오늘 올린 AWS 예측 서버와 Vercel 사이트는 **지우지 않습니다**(팀 프로젝트와 1/15 발표에 씁니다).
 
 ## 문제 해결
 
