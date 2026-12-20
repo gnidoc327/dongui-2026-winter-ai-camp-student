@@ -114,8 +114,9 @@ if [ "${OS}" = wsl ]; then
       ;;
   esac
   UBU="$(. /etc/os-release 2>/dev/null; echo "${VERSION_ID:-0}")"
-  if ! ver_ge "${UBU}.0" "22.04.0"; then
-    warn "Ubuntu ${UBU} 입니다. Kiro CLI는 22.04 이상이 필요합니다 (PowerShell: wsl --install -d Ubuntu-24.04)"
+  if [ "${UBU}" != "24.04" ]; then
+    # 수업 자료는 Ubuntu 24.04 기준. 버전 없이 wsl --install 하면 최신(26.04 등)이 깔려 학생마다 달라진다
+    warn "Ubuntu ${UBU} 입니다. 수업은 Ubuntu 24.04 기준입니다 → PowerShell에서 wsl --install Ubuntu-24.04 로 수업용을 새로 만들어 쓰세요 (가이드 1단계 '이미 WSL을 쓰고 있다면')"
   fi
 fi
 
@@ -287,6 +288,12 @@ fi
 step "6/7" "Ollama(로컬 LLM) 모델"
 
 ollama_up() { curl -fsS -m 3 http://localhost:11434/api/version >/dev/null 2>&1; }
+# ollama 명령이 이 Ubuntu 에 없어도 서버(다른 WSL Ubuntu 에 설치된 것 등)가 켜져 있으면 HTTP API 로 쓴다
+ollama_has() { curl -fsS -m 5 http://localhost:11434/api/tags 2>/dev/null | grep -q -e "\"name\":\"$1\"" -e "\"name\":\"$1:latest\""; }
+ollama_pull() {
+  if command -v ollama >/dev/null 2>&1; then ollama pull "$1"; return; fi
+  curl -fsS -N http://localhost:11434/api/pull -d "{\"model\":\"$1\"}" 2>>"${LOG}" | tail -1 | grep -q '"status":"success"'
+}
 
 if ! command -v ollama >/dev/null 2>&1 && [ "${OS}" = mac ] && [ -d /Applications/Ollama.app ]; then
   info "Ollama 앱을 켭니다 (설치 후 한 번도 실행하지 않은 것 같습니다)"
@@ -313,7 +320,12 @@ else
   if ! ollama_up; then
     warn "Ollama를 켜지 못했습니다. 다른 창에서 'ollama serve'(macOS는 Ollama 앱 실행) 후 다시 실행하세요"
   else
-    ok "Ollama 켜짐 ($(ollama --version 2>/dev/null | awk '{print $NF}'))"
+    OLLAMA_VER="$(curl -fsS -m 3 http://localhost:11434/api/version 2>/dev/null | sed -E 's/.*"version":"([^"]*)".*/\1/')"
+    ok "Ollama 켜짐 (${OLLAMA_VER:-?})"
+    if ! command -v ollama >/dev/null 2>&1; then
+      info "이 Ubuntu 에는 ollama 명령이 없지만, 켜져 있는 Ollama 서버(다른 WSL Ubuntu 등)를 그대로 씁니다"
+      info "터미널에서 ollama 명령도 쓰려면: sudo apt install -y zstd && curl -fsSL https://ollama.com/install.sh | sh"
+    fi
     # 사양(GPU·메모리)을 보고 모델 추천 → .env 에 적기. 직접 고른 값(OLLAMA_MODEL=...)은 그대로 (common/hardware.py)
     say ""
     "${VENV_PY}" -m common.hardware --apply 2>&1 | sed 's/^/   /' | tee -a "${LOG}"
@@ -324,11 +336,11 @@ else
       warn "SKIP_MODELS=1 이라 모델 내려받기를 건너뜁니다 (필요: ${CHAT_MODEL}, bge-m3)"
     else
       for m in "${CHAT_MODEL}" bge-m3; do
-        if ollama list 2>/dev/null | awk '{print $1}' | grep -qx -e "${m}" -e "${m}:latest"; then
+        if ollama_has "${m}"; then
           ok "${m} 있음"
         else
           info "${m} 내려받는 중 (gemma3:4b 3.3GB, bge-m3 1.2GB. 끊겨도 다시 실행하면 이어 받습니다)"
-          if ollama pull "${m}"; then ok "${m} 받음"; echo "ollama pull ${m} 완료" >> "${LOG}"
+          if ollama_pull "${m}"; then ok "${m} 받음"; echo "ollama pull ${m} 완료" >> "${LOG}"
           else warn "${m} 내려받기 실패. 인터넷 확인 후 다시 실행하세요"; fi
         fi
       done

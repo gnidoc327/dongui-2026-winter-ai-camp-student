@@ -19,7 +19,11 @@ echo "1) 이미지 만들기"
 docker build -q -t $NAME:latest . >/dev/null
 
 echo "2) ECR 저장소 만들고 이미지 올리기"
-aws ecr describe-repositories --repository-names $NAME >/dev/null 2>&1 || aws ecr create-repository --repository-name $NAME >/dev/null
+# 만들기 요청이 "이미 있음"으로 끝나도 괜찮다 (3일차 Floci 를 끄고 4일차 것을 켜면, 남아 있던 ECR 보조 컨테이너를
+# 다시 만드느라 첫 요청이 RepositoryAlreadyExistsException 으로 돌아오는 경우가 있음. 저장소는 만들어져 있음)
+aws ecr describe-repositories --repository-names $NAME >/dev/null 2>&1 || \
+  aws ecr create-repository --repository-name $NAME >/dev/null 2>&1 || \
+  aws ecr describe-repositories --repository-names $NAME >/dev/null
 URI=$(aws ecr describe-repositories --repository-names $NAME --query 'repositories[0].repositoryUri' --output text)
 TAG=$(date +%Y%m%d-%H%M%S)   # 배포마다 새 태그 (같은 :latest 를 다시 쓰면 예전 이미지로 도는 일이 있음)
 docker tag $NAME:latest "$URI:$TAG"

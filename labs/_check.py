@@ -450,14 +450,20 @@ def check_cp4(rep: Report, ram_gb: float | None, quick: bool, kind: str = "") ->
     rep.item(OK, "사양 기준 추천", f"{adv.model} · {adv.device}" + (f" (.env 에 직접 고른 {value} 사용)" if manual and value != adv.model else ""))
 
     code, out = run(["ollama", "--version"])
-    if code == 0:
-        rep.item(OK, "Ollama 설치", first_line(out).replace("ollama version is ", ""))
-    else:
-        rep.item(FAIL, "Ollama 설치", "명령을 찾지 못했습니다", "가이드 4단계 설치 명령 실행")
-
     try:
         tags = http_json(f"{OLLAMA_URL}/api/tags")
     except (urllib.error.URLError, OSError, ValueError):
+        tags = None
+    if code == 0:
+        rep.item(OK, "Ollama 설치", first_line(out).replace("ollama version is ", ""))
+    elif tags is not None:
+        # 다른 WSL Ubuntu(기존에 쓰던 것)에 설치된 Ollama 서버가 켜져 있으면 그대로 쓸 수 있다 (WSL은 네트워크를 같이 씀)
+        rep.item(WARN, "Ollama 설치", "이 Ubuntu에는 명령이 없지만 켜져 있는 Ollama 서버를 씁니다 (다른 WSL Ubuntu 등)",
+                 "터미널에서 `ollama` 명령도 쓰려면 가이드 4-1 설치 명령 실행")
+    else:
+        rep.item(FAIL, "Ollama 설치", "명령을 찾지 못했습니다", "가이드 4단계 설치 명령 실행")
+
+    if tags is None:
         rep.item(FAIL, "Ollama 서버", "응답 없음",
                  "새 터미널에서 `ollama serve` 실행 후 다시 점검 (macOS는 Ollama 앱 실행)")
         return
@@ -564,7 +570,7 @@ def check_cp5(rep: Report) -> None:
 
     code, out = run(["docker", "--version"])
     if code != 0:
-        rep.item(FAIL, "Docker", "없음", "가이드 5단계로 Docker Desktop 설치 (Windows는 설정 → WSL integration → additional distros에서 Ubuntu 고르기)")
+        rep.item(FAIL, "Docker", "없음", "가이드 5단계로 Docker Desktop 설치 (Windows는 설정 → WSL integration → additional distros에서 Ubuntu-24.04 고르기)")
     else:
         rep.item(OK, "Docker", first_line(out).replace("Docker version ", "").split(",")[0])
         code, out = run(["docker", "info", "--format", "{{.ServerVersion}}"], timeout=20)
@@ -576,7 +582,7 @@ def check_cp5(rep: Report) -> None:
                      "Ubuntu 창을 모두 닫고 새로 열기. 그래도 같으면 PowerShell에서 `wsl --shutdown` 후 Ubuntu 다시 열기")
         else:
             rep.item(FAIL, "Docker 실행 상태", "Docker 엔진에 연결할 수 없습니다",
-                     "Docker Desktop 앱을 켜세요 (Windows는 설정 → WSL integration → additional distros에서 Ubuntu 고르기 → Ubuntu 창 새로 열기)")
+                     "Docker Desktop 앱을 켜세요 (Windows는 설정 → WSL integration → additional distros에서 Ubuntu-24.04 고르기 → Ubuntu 창 새로 열기)")
 
     for name, path in DATA_ITEMS:
         if path.is_file():

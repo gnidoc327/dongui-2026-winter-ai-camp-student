@@ -65,10 +65,14 @@
 3. 시작 메뉴에서 **PowerShell**을 찾아 **마우스 오른쪽 → 관리자 권한으로 실행**:
 
 ```powershell
-wsl --install
+wsl --install Ubuntu-24.04
 ```
 
-4. 끝나면 **재부팅**합니다.
+> **버전을 꼭 붙여 주세요(`Ubuntu-24.04`).** 그냥 `wsl --install`만 치면 그때그때 최신 Ubuntu(지금은 26.04)가 깔려서, 수업 자료를 맞춰 둔 24.04와 달라집니다. 모두 같은 버전으로 맞춥니다.
+>
+> **이미 WSL을 쓰고 있다면** 먼저 아래 [이미 WSL을 쓰고 있다면](#이미-wsl을-쓰고-있다면-수업용-ubuntu-따로-만들기)을 읽으세요. 기존 Ubuntu는 그대로 두고 수업용을 따로 만듭니다.
+
+4. 끝나면 **재부팅**합니다(처음 WSL을 설치한 경우).
 5. 재부팅 후 Ubuntu 창이 열리면 **사용자 이름**(영문 소문자)과 **비밀번호**를 정합니다. 비밀번호는 입력해도 화면에 안 보이는 게 정상입니다(`*`도 안 나옴). 그대로 치고 Enter.
 
 > ⚠️ **이 비밀번호는 꼭 기억하세요! 수업 내내 계속 씁니다.**
@@ -82,7 +86,40 @@ wsl --install
 wsl -l -v
 ```
 
-`Ubuntu`의 `VERSION`이 **2**면 성공입니다.
+`Ubuntu-24.04`의 `VERSION`이 **2**면 성공입니다.
+
+이후 Ubuntu 창은 **Windows Terminal**에서 탭 옆 `∨` → **Ubuntu-24.04**(또는 시작 메뉴의 Ubuntu 24.04)로 엽니다. 이 가이드에서 "Ubuntu 창"은 모두 이 창입니다.
+
+#### 이미 WSL을 쓰고 있다면 (수업용 Ubuntu 따로 만들기)
+
+예전에 다른 수업·개인 용도로 WSL을 설치했다면, 거기에 이것저것 깔려 있어(다른 Python·conda, 예전 설정) 수업 중에 꼬일 수 있습니다. **기존 것은 그대로 두고, 수업용 Ubuntu 24.04를 하나 더 만듭니다.** 둘은 서로 다른 컴퓨터처럼 따로 움직이고, 기존 파일은 지워지지 않습니다.
+
+1. PowerShell에서 지금 있는 것을 확인합니다.
+
+```powershell
+wsl -l -v
+```
+
+2. 목록에 따라:
+
+| 목록에 보이는 것 | 할 일 |
+|---|---|
+| `Ubuntu`, `Ubuntu-22.04` 등 (`Ubuntu-24.04`는 없음) | 위 3번 명령 `wsl --install Ubuntu-24.04` 그대로. `Ubuntu-24.04`가 **새로** 생깁니다 |
+| `Ubuntu-24.04`가 이미 있음 | 이름을 붙여 따로 만듭니다: `wsl --update` 후 `wsl --install Ubuntu-24.04 --name dongui`. 이 경우 가이드의 `Ubuntu-24.04`를 모두 `dongui`로 바꿔 읽습니다(창은 Windows Terminal 목록의 **dongui**) |
+| `docker-desktop` | Docker가 쓰는 것이라 신경 쓰지 않습니다 |
+
+3. 새 Ubuntu 창이 열리면 사용자 이름·비밀번호를 **새로** 정합니다(위 5번과 같음. 기존 Ubuntu 비밀번호와 따로입니다. 이것도 꼭 적어 두기).
+4. 수업용을 기본으로 정합니다. 그러면 `wsl` 명령과 Docker가 이 Ubuntu를 먼저 씁니다.
+
+```powershell
+wsl --set-default Ubuntu-24.04
+```
+
+5. 이후 모든 실습은 **새 Ubuntu 창**에서 합니다. 터미널 설정 가이드부터 처음 순서대로 진행하세요.
+
+> - 기존 Ubuntu에 Ollama를 설치해 켜 두었다면, 새 Ubuntu에서도 그 Ollama 서버가 보입니다(WSL끼리는 네트워크를 같이 씀). `setup.sh`가 알아서 그것을 쓰니 그대로 두어도 됩니다.
+> - Docker Desktop은 설정 → WSL integration에서 **새 Ubuntu도 골라 줘야** 합니다(5단계).
+> - 과정이 끝나고 수업용 Ubuntu를 지우려면 PowerShell에서 `wsl --unregister Ubuntu-24.04` (안의 파일이 **모두 지워집니다**. 필요한 파일은 먼저 옮기기).
 
 7. 이어서 [터미널 설정 가이드](terminal-guide.md)를 처음부터 따라 합니다(기본 도구, zsh, Oh My Zsh, Homebrew, 테마, 플러그인). **2단계(uv)보다 먼저** 해야 경로 설정이 꼬이지 않습니다.
 
@@ -91,12 +128,14 @@ wsl -l -v
 | 증상 | 해결 |
 |---|---|
 | `0x80370102` 오류, "가상 머신 플랫폼을 사용하도록 설정" 안내 | BIOS에서 **가상화(Intel VT-x / AMD SVM)** 를 켜야 합니다. 노트북 제조사마다 방법이 달라 강사와 함께 합니다 |
-| `wsl -l -v`의 VERSION이 1 | PowerShell(관리자)에서 `wsl --set-version Ubuntu 2` |
-| 예전에 설치한 Ubuntu가 20.04 | Kiro CLI가 동작하지 않습니다. `wsl --install -d Ubuntu-24.04`로 새로 설치한 뒤 `wsl --set-default Ubuntu-24.04`. 이후 이 가이드의 `Ubuntu`는 `Ubuntu-24.04`로 바꿔 읽습니다(시작 메뉴, Docker WSL 연결, `\\wsl.localhost\Ubuntu-24.04\...`). 이름은 `wsl -l -v`로 확인 |
-| `wsl --install`이 도움말만 출력 | WSL이 이미 일부 설치된 상태. `wsl --install -d Ubuntu-24.04` |
+| `wsl -l -v`의 VERSION이 1 | PowerShell(관리자)에서 `wsl --set-version Ubuntu-24.04 2` |
+| `setup.sh`가 `Ubuntu 26.04 입니다`처럼 24.04가 아니라고 함 | 버전 없이 `wsl --install`로 설치한 것. 위 [이미 WSL을 쓰고 있다면](#이미-wsl을-쓰고-있다면-수업용-ubuntu-따로-만들기)대로 `Ubuntu-24.04`를 새로 만들어 씁니다 |
+| `wsl --install`이 도움말만 출력 | WSL이 오래된 버전. `wsl --update` 후 다시 `wsl --install Ubuntu-24.04` |
+| `--name`을 모른다는 오류 (`Invalid command line argument: --name`) | WSL이 오래된 버전. `wsl --update` 후 다시 |
 | 메모리 8GB 노트북에서 느림 | 아래 "WSL 메모리 늘리기" 참고 |
 | **sudo 비밀번호를 잊음** (`Sorry, try again`이 3번 나오고 멈춤) | 아래 [sudo 비밀번호를 잊었을 때](#sudo-비밀번호를-잊었을-때) |
 | `sudo` 비밀번호를 쳐도 화면에 아무것도 안 나옴 | 정상입니다. 안 보여도 입력되고 있으니 끝까지 치고 Enter |
+| `Sudo가 이 컴퓨터에서 사용하지 않도록 설정되어 있습니다` (또는 `sudo`·`apt`를 찾을 수 없음) | **PowerShell**에 친 것입니다. `sudo ...`, `bash ...`, `uv ...` 명령은 모두 **Ubuntu 창**에서 칩니다(프롬프트가 `PS C:\...>`면 PowerShell, `내이름@...:~$` 또는 `➜ ~`면 Ubuntu) |
 
 ### sudo 비밀번호를 잊었을 때
 
@@ -121,7 +160,7 @@ sudo: 3 incorrect password attempts
 wsl -u root
 ```
 
-   - `wsl -l -v`에 Ubuntu가 여러 개면 이름을 붙입니다: `wsl -d Ubuntu-24.04 -u root` (목록의 `docker-desktop`은 Docker가 쓰는 것이라 무시)
+   - 기본(`wsl -l -v`에서 `*`)이 수업용이 아니면 이름을 붙입니다: `wsl -d Ubuntu-24.04 -u root` (목록의 `docker-desktop`은 Docker가 쓰는 것이라 무시)
    - 프롬프트가 `root@컴퓨터이름:...#` 처럼 `#`으로 끝나면 들어간 것입니다.
 
 3. 내 Ubuntu **사용자 이름**을 확인합니다(이름도 잊었을 때). 나오는 폴더 이름이 사용자 이름입니다.
@@ -381,6 +420,8 @@ ollama run gemma3:4b "공장 전력 데이터를 분석할 때 먼저 볼 것을
 
 답이 나오면 성공입니다. 대화 모드에 들어갔다면 `/bye`로 나옵니다.
 
+> 컴퓨터를 켜고 **처음 묻는 답은 30초~1분 넘게** 걸릴 수 있습니다(모델 파일을 메모리·GPU에 올리는 시간). 두 번째부터는 빠릅니다.
+
 | 증상 | 해결 |
 |---|---|
 | `could not connect to ollama` (Windows) | Ubuntu 창을 하나 더 열어 `ollama serve`를 실행해 둔 채로 다시 시도 |
@@ -465,13 +506,13 @@ Docker는 프로그램을 실행 환경째 묶어(이미지) 어디서나 똑같
 **WSL 연결 켜기 (Windows만, 처음 한 번)** — 이걸 안 하면 Ubuntu 창에서 `docker` 명령이 안 보입니다. macOS는 할 일이 없습니다.
 
 1. Docker Desktop 오른쪽 위 **톱니바퀴(Settings)** → 오른쪽 목록에서 **WSL integration**
-2. **Enable integration with additional distros** 칸을 눌러 **Ubuntu**를 고릅니다(칸 안에 `UBUNTU`가 보이면 됨)
-   - Ubuntu를 `Ubuntu-24.04`로 설치했다면 그 이름을 고릅니다. `docker-desktop`은 고르지 않습니다
+2. **Enable integration with additional distros** 칸을 눌러 수업용 **Ubuntu-24.04**를 고릅니다(칸 안에 `UBUNTU-24.04`가 보이면 됨. `--name dongui`로 만들었다면 `dongui`)
+   - 기존에 쓰던 `Ubuntu`도 Docker를 쓰고 싶으면 같이 골라도 됩니다. `docker-desktop`은 고르지 않습니다
    - 위의 *Enable integration with my default WSL distro* 스위치는 켜져 있든 꺼져 있든 괜찮습니다
 3. 아래 **Apply & Restart Engine** 클릭 (엔진이 다시 켜질 때까지 잠깐 기다림)
 4. 열려 있던 Ubuntu 창을 **모두 닫고 새로 열어** 아래 확인 명령을 칩니다. 창을 새로 열지 않으면 `permission denied` 오류가 납니다
 
-![Docker Desktop 설정 → WSL integration. Enable integration with additional distros에서 Ubuntu를 고르고 Apply & Restart Engine을 누릅니다](img/setup-10-docker-wsl.jpg)
+![Docker Desktop 설정 → WSL integration. Enable integration with additional distros에서 Ubuntu(수업용은 Ubuntu-24.04)를 고르고 Apply & Restart Engine을 누릅니다](img/setup-10-docker-wsl.jpg)
 
 설치 후 Docker Desktop을 실행해 두고, Ubuntu 창(Windows) 또는 터미널(macOS)에서 확인합니다.
 
@@ -486,6 +527,8 @@ docker run --rm hello-world      # "Hello from Docker!" 가 나오면 성공
 |---|---|
 | `Cannot connect to the Docker daemon` | Docker Desktop 앱이 켜져 있는지 확인 |
 | (Windows) `permission denied while trying to connect to the docker API at unix:///var/run/docker.sock` | WSL 연결을 켜기 **전에** 열어 둔 Ubuntu 창이라 권한이 아직 반영 안 됨. Ubuntu 창을 **모두 닫고 새로 열기**. 그래도 같으면 PowerShell에서 `wsl --shutdown` 후 Ubuntu 다시 열기 |
+| (Windows) 잘 되던 `docker`가 갑자기 `command not found`, 또는 Ubuntu 창을 열 때 `compinit: no such file or directory: .../vendor-completions/_docker` 경고 | Docker Desktop과 Ubuntu의 연결이 끊긴 것. Docker Desktop을 **완전히 종료**(작업 표시줄 오른쪽 고래 아이콘 → Quit)하고 다시 실행 → Ubuntu 창을 새로 열기. 그래도 같으면 PowerShell에서 `wsl --shutdown` 후 Docker Desktop 실행 → Ubuntu 열기 |
+| (Windows) `explorer.exe .`·`powershell.exe` 등이 `MZ: not found` 또는 `Exec format error`로 안 됨 | WSL이 Windows 프로그램을 실행하는 설정이 풀린 것. PowerShell에서 `wsl --shutdown` 후 Ubuntu 다시 열기 |
 | (Windows) Ubuntu에서 `docker` 명령을 못 찾음 | 위 **WSL 연결 켜기**에서 Ubuntu가 골라져 있는지 확인 → Apply → Ubuntu 창 새로 열기 |
 | 노트북이 많이 느려짐 | 실습하지 않을 때는 Docker Desktop을 종료 |
 
@@ -559,7 +602,7 @@ kiro --install-extension ms-toolsai.jupyter
 | 목록에 `.venv`가 없음 | 터미널에서 `uv sync --inexact` 후 Reload Window. 그래도 없으면 `Python: Select Interpreter` → Enter interpreter path → `labs/.venv/bin/python` |
 
 > **Windows**: Kiro IDE는 Windows에, 실습 폴더는 WSL(Ubuntu) 안에 있습니다.
-> - Kiro IDE에서 File → Open Folder → 주소창에 `\\wsl.localhost\Ubuntu\home\내이름\dongui-2026-winter-ai-camp-labs\labs` 를 넣어 엽니다(`내이름`은 Ubuntu 사용자 이름. Ubuntu 창에서 `explorer.exe .`를 치면 지금 폴더가 탐색기로 열려 주소를 복사할 수 있습니다).
+> - Kiro IDE에서 File → Open Folder → 주소창에 `\\wsl.localhost\Ubuntu-24.04\home\내이름\dongui-2026-winter-ai-camp-labs\labs` 를 넣어 엽니다(`내이름`은 Ubuntu 사용자 이름. Ubuntu 창에서 `explorer.exe .`를 치면 지금 폴더가 탐색기로 열려 주소를 복사할 수 있습니다).
 > - 이렇게 열면 **파일 보기·고치기, Kiro 채팅, Steering, Specs**는 그대로 됩니다.
 > - **노트북 실행**은 Kiro가 WSL 안의 `.venv`를 잡지 못할 수 있어 **방법 1(브라우저)** 을 씁니다.
 > - Hook이 실행하는 명령(예: `uv run ...`)은 Windows 쪽에서 돌아 `uv`를 찾지 못할 수 있습니다. 2일차 Hook 실습이 안 되면 강사 화면으로 함께 봅니다.

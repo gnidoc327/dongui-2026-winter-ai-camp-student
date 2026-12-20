@@ -75,7 +75,7 @@ CLI는 터미널에서 Kiro와 대화하며 코드를 만드는 도구입니다.
 **Windows(WSL)만**: 먼저 Ubuntu 버전을 확인합니다. Kiro CLI는 glibc 2.34 이상이 필요해서 **Ubuntu 22.04 이상**이어야 합니다.
 
 ```bash
-lsb_release -d     # Ubuntu 22.04 또는 24.04면 OK (20.04면 강사에게 알려주세요)
+lsb_release -d     # Ubuntu 24.04 면 OK (다르면 세팅 가이드 1단계의 "이미 WSL을 쓰고 있다면"으로 수업용을 새로 만들기)
 sudo apt update && sudo apt install -y curl unzip
 ```
 
@@ -193,7 +193,7 @@ kiro-cli mcp add --name playwright --command npx --args "@playwright/mcp@latest"
 
 ```bash
 kiro-cli mcp add --name playwright --command npx --args '["@playwright/mcp@latest","--headless"]' --scope global --force
-npx -y playwright install --with-deps chrome       # playwright MCP가 기본으로 쓰는 Chrome과 필요한 라이브러리 설치 (Ubuntu 비밀번호)
+npx -y playwright install --with-deps chrome       # playwright MCP가 기본으로 쓰는 Chrome과 필요한 라이브러리 설치 (Ubuntu 비밀번호, 약 1~2분)
 ```
 
 > playwright MCP는 **Google Chrome**을 씁니다. macOS와 Windows(Kiro IDE용)에 Chrome이 없으면 설치해 두세요(https://www.google.com/chrome). WSL은 위 명령이 설치합니다.

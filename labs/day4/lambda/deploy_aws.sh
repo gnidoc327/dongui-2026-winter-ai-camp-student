@@ -35,8 +35,11 @@ if [ -z "$IMAGE" ]; then
   REPO_NAME=$NAME
   echo "   공용 이미지가 없거나 BUILD=1 → 내 이미지를 만들어 $REPO_NAME 에 올립니다 ($PLATFORM, 처음 3~5분)"
   if ! aws ecr describe-repositories --repository-names "$REPO_NAME" >/dev/null 2>&1; then
-    aws ecr create-repository --repository-name "$REPO_NAME" \
-      --tags Key=course,Value=$COURSE_TAG Key=student,Value=$STUDENT >/dev/null
+    # "이미 있음"(동시에 두 번 실행, Floci 시험 등)은 성공으로 본다
+    if ! OUT=$(aws ecr create-repository --repository-name "$REPO_NAME" \
+        --tags Key=course,Value=$COURSE_TAG Key=student,Value=$STUDENT 2>&1 >/dev/null); then
+      echo "$OUT" | grep -q RepositoryAlreadyExistsException || die "이미지 저장소(ECR)를 만들지 못했습니다: $OUT"
+    fi
     # 오래된 이미지는 최근 3개만 남기고 지움 (저장 비용)
     aws ecr put-lifecycle-policy --repository-name "$REPO_NAME" --lifecycle-policy-text \
       '{"rules":[{"rulePriority":1,"description":"keep 3","selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":3},"action":{"type":"expire"}}]}' \

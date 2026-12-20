@@ -22,7 +22,7 @@ Windows와 macOS가 **같은 순서, 거의 같은 명령**으로 진행됩니�
 
 | Windows | macOS |
 |---|---|
-| **Windows Terminal** (Windows 11은 기본 설치, Windows 10은 Microsoft Store에서 설치). 탭 옆 `∨` 를 눌러 **Ubuntu**를 엽니다 | 기본 **터미널** 앱. 원하면 **iTerm2** (https://iterm2.com/downloads.html) |
+| **Windows Terminal** (Windows 11은 기본 설치, Windows 10은 Microsoft Store에서 설치). 탭 옆 `∨` 를 눌러 **Ubuntu-24.04**(수업용)를 엽니다 | 기본 **터미널** 앱. 원하면 **iTerm2** (https://iterm2.com/downloads.html) |
 
 ### 기본 도구
 
@@ -107,7 +107,7 @@ brew install wget
 
 | 터미널 | 글꼴 바꾸는 곳 |
 |---|---|
-| Windows Terminal | 설정 → 프로필 **Ubuntu** → 모양 → 글꼴 |
+| Windows Terminal | 설정 → 프로필 **Ubuntu-24.04** → 모양 → 글꼴 |
 | macOS 기본 터미널 | 설정 → 프로필 → 텍스트 → 서체 |
 | iTerm2 | Settings → Profiles → Text → Font |
 | Kiro / VS Code 터미널 | 설정에서 `terminal.integrated.fontFamily` 검색 → `MesloLGS NF` |

@@ -343,6 +343,31 @@ def speed_test(model: str) -> dict:
     }
 
 
+def pull_http(model: str) -> bool:
+    """ollama 명령 없이 서버 API 로 모델을 받는다 (진행률을 10% 단위로 표시)."""
+    req = urllib.request.Request(OLLAMA_URL + "/api/pull", data=json.dumps({"model": model}).encode(),
+                                 headers={"Content-Type": "application/json"})
+    last = -10
+    try:
+        with urllib.request.urlopen(req, timeout=3600) as r:
+            for line in r:
+                ev = json.loads(line.decode() or "{}")
+                if ev.get("error"):
+                    print("  실패:", ev["error"])
+                    return False
+                if ev.get("total") and ev.get("completed"):
+                    pct = int(ev["completed"] / ev["total"] * 100)
+                    if pct >= last + 10:
+                        print(f"  {pct}%", flush=True)
+                        last = pct
+                if ev.get("status") == "success":
+                    print("  완료")
+                    return True
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        print("  실패:", e)
+    return False
+
+
 SLOW_TOK_S = 4.0   # 이보다 느리면 수업 중 답을 기다리기 답답함 → 한 단계 작은 모델 권장
 
 
@@ -422,9 +447,11 @@ def use_model(model: str) -> int:
     if not MODELS[model].vision:
         print("  (이 모델은 이미지를 못 읽습니다. 이미지 실습은 Gemini 키로 합니다)")
     names = installed_models()
-    if names is not None and model not in names and shutil.which("ollama"):
+    if names is not None and model not in names:
         print(f"{model} 내려받는 중 (약 {MODELS[model].size_gb}GB)...")
-        return subprocess.call(["ollama", "pull", model])
+        if shutil.which("ollama"):
+            return subprocess.call(["ollama", "pull", model])
+        return 0 if pull_http(model) else 1   # 명령은 없지만 서버(다른 WSL Ubuntu 등)는 켜져 있음
     if names is None:
         print(f"Ollama가 꺼져 있습니다. 켠 뒤 `ollama pull {model}`")
     return 0
