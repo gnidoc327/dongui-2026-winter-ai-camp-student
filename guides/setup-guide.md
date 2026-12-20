@@ -599,7 +599,7 @@ kiro --install-extension ms-toolsai.jupyter
 5. `00_check_notebook.ipynb`를 열고 오른쪽 위 **Select Kernel** → **Python Environments...** → **`.venv`** 를 고릅니다.
 6. 셀을 **Shift + Enter**로 실행해 `실습 환경(.venv) 사용: True`가 나오면 완료입니다. 막히면 같은 화면에서 Kiro 채팅으로 바로 질문할 수 있습니다.
 
-![Kiro IDE에서 labs 폴더와 00_check_notebook을 연 화면. 커널은 오른쪽 위 Select Kernel에서 고릅니다](img/setup-09-kiro-notebook.jpg)
+![Kiro IDE에서 labs 폴더를 열고 00_check_notebook을 실행한 화면(Windows). 왼쪽이 파일 목록, 오른쪽 위에 고른 커널 이름이 보입니다](img/setup-09-kiro-notebook.jpg)
 
 | 증상 | 해결 |
 |---|---|
@@ -609,8 +609,16 @@ kiro --install-extension ms-toolsai.jupyter
 
 > **Windows**: Kiro IDE는 Windows에, 실습 폴더는 WSL(Ubuntu) 안에 있습니다.
 > - Kiro IDE에서 File → Open Folder → 주소창에 `\\wsl.localhost\Ubuntu-24.04\home\내이름\dongui-2026-winter-ai-camp-student\labs` 를 넣어 엽니다(`내이름`은 Ubuntu 사용자 이름. Ubuntu 창에서 `explorer.exe .`를 치면 지금 폴더가 탐색기로 열려 주소를 복사할 수 있습니다).
+> - 폴더를 열자마자 **"An Invalid Python interpreter is selected"** 알림이 뜨면 닫습니다. 실습용 Python은 Ubuntu 안에 있어 Windows 쪽에서는 못 쓴다는 뜻이고, 아래 방법으로 실행하면 됩니다.
 > - 이렇게 열면 **파일 보기·고치기, Kiro 채팅, Steering, Specs**는 그대로 됩니다.
-> - **노트북 실행**은 Kiro가 WSL 안의 `.venv`를 잡지 못할 수 있어 **방법 1(브라우저)** 을 씁니다.
+> - **노트북 실행**: Windows에서는 위 5번의 **Python Environments...** 에 `.venv`가 나오지 않습니다("Install Python"만 보임). 대신 Ubuntu에서 켠 JupyterLab에 연결합니다.
+>   1. Ubuntu 창에서 `cd ~/dongui-2026-winter-ai-camp-student/labs && uv run jupyter lab --no-browser` 를 실행하고, 화면에 나온 `http://localhost:8888/lab?token=...` 주소를 복사합니다. 이 창은 켜 둡니다.
+>   2. Kiro에서 노트북 오른쪽 위 **Select Kernel** → **Existing Jupyter Server...** → 복사한 주소를 붙여 넣고 Enter → 이름을 묻는 칸은 비운 채 Enter → **Python 3 (ipykernel)** 을 고릅니다.
+>   3. 셀을 실행해 `실습 환경(.venv) 사용: True`가 나오면 됩니다. 위 그림이 이렇게 실행한 화면입니다. 번거로우면 **방법 1(브라우저)** 을 써도 같습니다.
+>
+>   ![Select Kernel을 누르면 나오는 목록. Windows에서는 Existing Jupyter Server...를 고릅니다](img/setup-11-kiro-kernel.jpg)
+>
+> - **터미널**: Kiro에서 터미널을 열면 PowerShell이 열리고 빨간 오류(`activate.ps1 ... 디지털 서명되지 않았습니다`)가 나옵니다. 무시해도 됩니다. 터미널 오른쪽 위 `+` 옆의 `∨`를 눌러 **Ubuntu-24.04 (WSL)** 을 고르면 실습 폴더에서 Ubuntu 셸이 열리고 `uv`·`aws`·`npm`을 쓸 수 있습니다. 매번 고르기 번거로우면 같은 목록의 **Select Default Profile**에서 바꿉니다.
 > - Hook이 실행하는 명령(예: `uv run ...`)은 Windows 쪽에서 돌아 `uv`를 찾지 못할 수 있습니다. 2일차 Hook 실습이 안 되면 강사 화면으로 함께 봅니다.
 
 ## 마지막 점검
