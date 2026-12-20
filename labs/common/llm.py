@@ -5,7 +5,7 @@
 설정 (labs/.env, 예시는 labs/.env.example):
     LLM_PROVIDER=gemini        # gemini | upstage | ollama
     LLM_MODEL=                 # 비우면 기본 모델 (LLM_PROVIDER 쪽 모델 이름)
-    OLLAMA_MODEL=gemma3:4b     # 로컬 모델 (메모리가 작으면 setup.sh 가 gemma3:1b 로 적어 둠)
+    OLLAMA_MODEL=gemma3:4b     # 로컬 모델 (setup.sh 가 사양에 맞춰 추천: python -m common.hardware)
     UPSTAGE_API_KEY=...
     GEMINI_API_KEY=...
 

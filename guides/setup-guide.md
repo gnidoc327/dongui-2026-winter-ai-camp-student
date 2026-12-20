@@ -69,7 +69,13 @@ wsl --install
 ```
 
 4. 끝나면 **재부팅**합니다.
-5. 재부팅 후 Ubuntu 창이 열리면 **사용자 이름**(영문 소문자)과 **비밀번호**를 정합니다. 비밀번호는 입력해도 화면에 안 보이는 게 정상입니다. 잊지 마세요(설치 때 계속 씁니다).
+5. 재부팅 후 Ubuntu 창이 열리면 **사용자 이름**(영문 소문자)과 **비밀번호**를 정합니다. 비밀번호는 입력해도 화면에 안 보이는 게 정상입니다(`*`도 안 나옴). 그대로 치고 Enter.
+
+> ⚠️ **이 비밀번호는 꼭 기억하세요! 수업 내내 계속 씁니다.**
+> - 이 비밀번호가 Ubuntu의 **관리자(`sudo`) 비밀번호**입니다. `sudo ...`로 시작하는 명령(프로그램 설치)을 칠 때마다 `[sudo] password for 내이름:`이라고 묻습니다. Windows 로그인 비밀번호·PIN과는 **별개**입니다.
+> - 잊어버리기 쉬우니 **지금 휴대폰 메모 등에 적어 두세요.** 수업 중 잊으면 설치가 멈춥니다.
+> - 짧고 쉬운 것도 괜찮습니다(내 노트북 안에서만 씀). 다만 다른 사람에게 알려 주지는 마세요.
+> - 잊었다면: 아래 [sudo 비밀번호를 잊었을 때](#sudo-비밀번호를-잊었을-때)를 보고 1분이면 다시 정할 수 있습니다.
 6. 확인 — PowerShell에서:
 
 ```powershell
@@ -89,6 +95,68 @@ wsl -l -v
 | 예전에 설치한 Ubuntu가 20.04 | Kiro CLI가 동작하지 않습니다. `wsl --install -d Ubuntu-24.04`로 새로 설치한 뒤 `wsl --set-default Ubuntu-24.04`. 이후 이 가이드의 `Ubuntu`는 `Ubuntu-24.04`로 바꿔 읽습니다(시작 메뉴, Docker WSL Integration, `\\wsl.localhost\Ubuntu-24.04\...`). 이름은 `wsl -l -v`로 확인 |
 | `wsl --install`이 도움말만 출력 | WSL이 이미 일부 설치된 상태. `wsl --install -d Ubuntu-24.04` |
 | 메모리 8GB 노트북에서 느림 | 아래 "WSL 메모리 늘리기" 참고 |
+| **sudo 비밀번호를 잊음** (`Sorry, try again`이 3번 나오고 멈춤) | 아래 [sudo 비밀번호를 잊었을 때](#sudo-비밀번호를-잊었을-때) |
+| `sudo` 비밀번호를 쳐도 화면에 아무것도 안 나옴 | 정상입니다. 안 보여도 입력되고 있으니 끝까지 치고 Enter |
+
+### sudo 비밀번호를 잊었을 때
+
+비밀번호는 암호화되어 저장되기 때문에 **원래 비밀번호를 찾아볼 방법은 없습니다.** 대신 **새 비밀번호로 다시 정하면** 됩니다. 실습 파일·설치한 프로그램은 그대로입니다.
+
+**이런 화면이면 비밀번호가 틀린 것입니다**
+
+```
+[sudo] password for hong:
+Sorry, try again.
+[sudo] password for hong:
+Sorry, try again.
+sudo: 3 incorrect password attempts
+```
+
+#### Windows (WSL) — 1분
+
+1. 열려 있는 Ubuntu 창은 그대로 두거나 닫아도 됩니다.
+2. 시작 메뉴에서 **PowerShell**을 엽니다(관리자 권한 아니어도 됨). 아래를 입력하면 비밀번호 없이 **관리자(root)** 로 Ubuntu에 들어갑니다.
+
+```powershell
+wsl -u root
+```
+
+   - `wsl -l -v`에 Ubuntu가 여러 개면 이름을 붙입니다: `wsl -d Ubuntu-24.04 -u root` (목록의 `docker-desktop`은 Docker가 쓰는 것이라 무시)
+   - 프롬프트가 `root@컴퓨터이름:...#` 처럼 `#`으로 끝나면 들어간 것입니다.
+
+3. 내 Ubuntu **사용자 이름**을 확인합니다(이름도 잊었을 때). 나오는 폴더 이름이 사용자 이름입니다.
+
+```bash
+ls /home
+```
+
+4. 새 비밀번호를 정합니다. `hong` 자리에 3번에서 본 이름을 넣습니다. 새 비밀번호를 **두 번** 칩니다(화면에 안 보이는 게 정상).
+
+```bash
+passwd hong
+```
+
+   `passwd: password updated successfully`가 나오면 성공입니다.
+
+5. `exit`로 나와 Ubuntu 창을 다시 열고, 바뀌었는지 확인합니다. 새 비밀번호를 치고 아무 오류가 없으면 끝입니다.
+
+```bash
+sudo -v
+```
+
+6. **이번엔 꼭 휴대폰 메모 등에 적어 두세요.**
+
+| 증상 | 해결 |
+|---|---|
+| `wsl -u root`에서 `There is no distribution with the supplied name` | `wsl -l -v`로 이름을 보고 `wsl -d 이름 -u root` |
+| `passwd: user 'hong' does not exist` | 이름이 틀림. `ls /home`에 나온 이름 그대로 (영문 소문자) |
+| `Password unchanged` / `The passwords do not match` | 두 번 친 비밀번호가 다름. 4번을 다시 |
+| `BAD PASSWORD: ...` 경고 | 경고일 뿐이라 그대로 바뀝니다. 그래도 걱정되면 조금 더 길게 |
+
+#### macOS
+
+macOS의 `sudo` 비밀번호는 **맥 로그인 비밀번호**(잠금 화면에서 치는 것)와 같습니다. 따로 정한 것이 없습니다.
+로그인 비밀번호까지 잊었다면 Apple 지원 사이트(support.apple.com)에서 "Mac 로그인 암호 재설정"을 검색해 따르거나 강사에게 알려 주세요.
 
 **WSL 메모리 늘리기 (8GB 노트북만, 필요할 때)**
 
@@ -132,7 +200,7 @@ bash setup.sh
 | 3/7 uv | 없으면 설치(관리자 암호 필요 없음), 오래됐으면 업데이트 |
 | 4/7 실습 패키지 | Python 3.12와 패키지를 `labs/.venv`에만 설치. Python 버전·pip·핵심 패키지를 실제로 불러와 확인. 깨진 `.venv`는 새로 만듦 |
 | 5/7 실습 데이터 | 수업용 전력 데이터 생성, `.env` 파일 만들기 |
-| 6/7 Ollama | 꺼져 있으면 켜고, `gemma3:4b`·`bge-m3` 내려받기(약 4.5GB). Docker 확인 |
+| 6/7 Ollama | 꺼져 있으면 켜고, **내 사양(GPU·메모리)에 맞는 모델을 추천**해 받기(보통 `gemma3:4b`·`bge-m3`, 약 4.5GB), 실제로 답을 받아 GPU·CPU 중 어디서 도는지와 속도 표시. Docker 확인 |
 | 7/7 점검 | `uv run check.py --quick` 결과 출력 → JupyterLab 실행 |
 
 - 처음엔 5~30분 걸립니다(대부분 모델 내려받기). 인터넷이 느리면 `SKIP_MODELS=1 bash setup.sh`로 모델을 건너뛰고 나중에 다시 실행합니다.
@@ -254,16 +322,48 @@ kiro-cli mcp list         # aws-knowledge, playwright가 보이면 OK
 
 ![Ollama 다운로드 화면(macOS). 앱은 회색 명령 상자 아래 Download manually에서 받습니다](img/setup-03-ollama-download.jpg)
 
-#### 모델 받기
+#### 내 컴퓨터에 맞는 모델 고르기 (자동)
 
-한국어와 이미지를 모두 이해하는 **gemma3:4b**를 씁니다.
+내 노트북 사양을 몰라도 됩니다. **실습 폴더에서 아래 한 줄**이면 사양을 읽어 모델을 추천해 줍니다(`setup.sh`도 같은 것을 자동으로 실행해 추천 모델을 받습니다).
 
-| 노트북 메모리 | 받을 모델 | 크기 |
+```bash
+cd ~/dongui-2026-winter-ai-camp-labs/labs
+uv run python -m common.hardware --test
+```
+
+화면 예시 (16GB 노트북, 내장 그래픽만 있는 경우):
+
+```
+== 내 컴퓨터 사양 ==
+  운영체제  Windows (WSL2 · Ubuntu 24.04 LTS)
+  CPU       Intel Core i5-1235U (12코어)
+  메모리    컴퓨터 전체 16GB 중 WSL이 쓰는 몫 7.7GB
+  그래픽    Intel(R) Iris(R) Xe Graphics (내장) ← 로컬 LLM에는 안 씀
+
+== 추천 모델 ==
+  ✅ gemma3:4b  (수업 기준 모델. 한국어·이미지, 내려받기 약 3.3GB)
+     실행 장치: CPU
+  ...
+== 실제로 답 받아 보기 (gemma3:4b) ==
+  실행 장치: CPU 100% · 속도 초당 9.5토큰
+  ✅ 수업에 충분한 속도입니다
+```
+
+**GPU는 Ollama가 알아서 씁니다.** 따로 설정할 것이 없습니다.
+
+| 내 컴퓨터 | 계산하는 곳 | 추천 |
 |---|---|---|
-| macOS 8GB 이상, Windows는 WSL이 쓰는 메모리 4GB 이상(WSL은 노트북 메모리의 약 절반을 씀. setup.sh가 알아서 판단) | `ollama pull gemma3:4b` | 약 3.3GB |
-| 그보다 작음 | `ollama pull gemma3:1b` (한국어만, 이미지 불가) | 약 0.8GB |
+| NVIDIA 그래픽카드 (RTX·GTX, 전용 메모리 6GB 이상) | GPU (가장 빠름) | `gemma3:4b`. 전용 메모리 11GB 이상이면 `gemma3:12b`도 선택 가능 |
+| NVIDIA 그래픽카드 (전용 메모리 4GB 정도) | GPU 일부 + CPU | `gemma3:4b` |
+| 맥 Apple 칩 (M1 이후) | 내장 GPU | 메모리 8GB 이상 `gemma3:4b`(16GB 이상이면 `gemma3:12b`도 선택), 8GB 미만 `gemma3:1b` |
+| 내장 그래픽만 있는 Windows 노트북 (Intel Iris·UHD, AMD Radeon 내장) | CPU (WSL에서는 내장 그래픽을 못 씀) | WSL 몫 메모리 4GB 이상 `gemma3:4b`, 그보다 작으면 `gemma3:1b` |
 
-`gemma3:1b`를 쓴다면 `labs/.env`에 `OLLAMA_MODEL=gemma3:1b`를 적어 둡니다(setup.sh는 자동으로 적어 줍니다). 나중에 메모리를 늘려 4b를 쓰게 되면 이 줄을 `OLLAMA_MODEL=`로 비웁니다.
+- `--test` 결과가 느리다고 나오면(초당 4토큰 미만) 한 단계 작은 모델을 권합니다.
+- 모델을 바꾸려면: `uv run python -m common.hardware --use gemma3:1b` (`.env`에 적고 내려받음. 노트북은 커널을 다시 시작하면 반영). 기본(자동 추천)으로 돌아가려면 `.env`의 `OLLAMA_MODEL=` 뒤를 비우고 `bash setup.sh`.
+- `gemma3:1b`는 이미지를 못 읽습니다. 이미지 실습은 Gemini 키로 합니다.
+- NVIDIA 그래픽카드가 있는데 "로컬 LLM에는 안 씀"으로 나오면: Windows에서 **NVIDIA 드라이버를 최신으로** 업데이트 → PowerShell에서 `wsl --shutdown` → Ubuntu 다시 열기. WSL 안에는 드라이버를 따로 설치하지 않습니다.
+
+직접 받으려면 `ollama pull gemma3:4b`(약 3.3GB) 또는 `ollama pull gemma3:1b`(약 0.8GB)입니다.
 
 #### 임베딩 모델 받기 (3일차 RAG용, 약 1.2GB)
 
@@ -285,7 +385,7 @@ ollama run gemma3:4b "공장 전력 데이터를 분석할 때 먼저 볼 것을
 |---|---|
 | `could not connect to ollama` (Windows) | Ubuntu 창을 하나 더 열어 `ollama serve`를 실행해 둔 채로 다시 시도 |
 | `could not connect to ollama` (macOS) | Ollama 앱을 실행(메뉴 막대에 라마 아이콘) |
-| 답이 너무 느림 | `ollama pull gemma3:1b` 후 `labs/.env`에 `OLLAMA_MODEL=gemma3:1b`. 브라우저 탭과 다른 프로그램도 닫기 |
+| 답이 너무 느림 | `uv run python -m common.hardware --test`로 속도 확인 → `uv run python -m common.hardware --use gemma3:1b`. 브라우저 탭과 다른 프로그램도 닫기 |
 
 작은 로컬 모델은 빠르고 무료지만 사실을 틀리게 말할 때가 있습니다. 정확한 답이 필요한 리포트·설명은 아래 클라우드 API(Gemini, Upstage)를 씁니다.
 

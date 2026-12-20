@@ -26,7 +26,11 @@ Windows와 macOS가 **같은 순서, 거의 같은 명령**으로 진행됩니�
 
 ### 기본 도구
 
-**Windows (Ubuntu 창)** — git, curl, 컴파일 도구를 설치합니다. 비밀번호는 WSL 설치 때 정한 것입니다.
+**Windows (Ubuntu 창)** — git, curl, 컴파일 도구를 설치합니다.
+
+> ⚠️ `[sudo] password for 내이름:`이 나오면 **WSL 설치 때(Ubuntu 첫 실행) 정한 비밀번호**를 칩니다. Windows 로그인 비밀번호·PIN이 아닙니다. 쳐도 화면에 안 보이는 게 정상입니다.
+> 이 가이드와 세팅 가이드에서 `sudo`를 여러 번 씁니다. 잊었다면 [세팅 가이드](setup-guide.md)의 "Windows에서 자주 생기는 문제 → sudo 비밀번호를 잊음"을 보고 다시 정하세요.
+> macOS는 맥 **로그인 비밀번호**를 묻습니다.
 
 ```bash
 sudo apt update && sudo apt install -y git curl unzip zstd build-essential procps file

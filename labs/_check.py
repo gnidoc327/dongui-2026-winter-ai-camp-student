@@ -33,9 +33,7 @@ MIN_NODE = 20
 MIN_UV = (0, 5, 0)  # uv.lock 형식 호환
 MCP_SERVERS = ["aws-knowledge", "playwright"]  # kiro-setup-guide.md 6단계에서 등록
 
-# 메모리(GB)별 권장 모델
-MODEL_BIG = "gemma3:4b"      # 한국어 + 이미지. 8GB 이상
-MODEL_SMALL = "gemma3:1b"    # 8GB 미만 (한국어만, 이미지 불가)
+# 로컬 모델 추천은 common/hardware.py (GPU·메모리 기준, setup.sh 와 같음)
 
 PACKAGES = [
     ("numpy", "numpy"),
@@ -443,11 +441,13 @@ def check_mcp(rep: Report, kind: str) -> None:
 
 def check_cp4(rep: Report, ram_gb: float | None, quick: bool, kind: str = "") -> None:
     rep.section("4단계", "LLM (Ollama·Upstage·Gemini)")
-    # setup.sh 와 같은 기준 (macOS 8GB 미만, WSL 몫 4GB 미만이면 작은 모델). .env 의 OLLAMA_MODEL 이 있으면 그것
-    from common import llm  # noqa: PLC0415
-    llm.load_env()   # setup.sh 가 .env 에 적어 둔 OLLAMA_MODEL 을 읽기 위해
-    small = int(ram_gb or 0) < (8 if kind == "mac" else 4)   # setup.sh 와 같은 기준(정수로 내림)
-    want = llm.ollama_model() if os.environ.get("OLLAMA_MODEL", "").strip() else (MODEL_SMALL if small else MODEL_BIG)
+    # 사양(GPU·메모리)으로 추천한 모델 (setup.sh 와 같은 common/hardware.py). .env 에 직접 고른 OLLAMA_MODEL 이 있으면 그것
+    from common import hardware, llm  # noqa: PLC0415
+    llm.load_env()
+    adv = hardware.recommend(hardware.detect())
+    value, manual = hardware.current_setting()
+    want = value if manual else adv.model
+    rep.item(OK, "사양 기준 추천", f"{adv.model} · {adv.device}" + (f" (.env 에 직접 고른 {value} 사용)" if manual and value != adv.model else ""))
 
     code, out = run(["ollama", "--version"])
     if code == 0:
@@ -464,13 +464,13 @@ def check_cp4(rep: Report, ram_gb: float | None, quick: bool, kind: str = "") ->
     rep.item(OK, "Ollama 서버", OLLAMA_URL)
 
     names = [m.get("name", "") for m in tags.get("models", [])]
-    have = [n for n in names if n in (MODEL_BIG, MODEL_SMALL)]
+    have = [n for n in names if n in hardware.MODELS]
     if want in names:
         model = want
-        rep.item(OK, "권장 모델", f"{want} (메모리 기준 권장)")
+        rep.item(OK, "권장 모델", f"{want} 있음")
     elif have:
         model = have[0]
-        rep.item(WARN, "권장 모델", f"{model} 있음, 메모리 기준 권장은 {want}", f"`ollama pull {want}`")
+        rep.item(WARN, "권장 모델", f"{model} 있음, 쓸 모델은 {want}", f"`ollama pull {want}`")
     else:
         rep.item(FAIL, "권장 모델", "없음", f"`ollama pull {want}`")
         return
@@ -496,8 +496,10 @@ def check_cp4(rep: Report, ram_gb: float | None, quick: bool, kind: str = "") ->
         toks = res.get("usage", {}).get("completion_tokens") or 0
         speed = f", 초당 약 {toks / sec:.1f}토큰" if toks and sec else ""
         rep.item(OK, "응답 테스트", f"{sec:.1f}초{speed} · \"{text[:40]}\"")
-        if sec > 60:
-            rep.item(WARN, "응답 속도", "느립니다", f"더 작은 모델 `{MODEL_SMALL}`을 쓰세요")
+        rep.item(OK, "실행 장치", hardware.processor(model))
+        small = hardware.smaller(model)
+        if small and (sec > 60 or (toks and sec and toks / sec < hardware.SLOW_TOK_S)):
+            rep.item(WARN, "응답 속도", "느립니다", f"`uv run python -m common.hardware --use {small}` 로 더 작은 모델")
     except (urllib.error.URLError, OSError, KeyError, ValueError) as e:
         rep.item(FAIL, "응답 테스트", str(e)[:80], f"`ollama run {model}`으로 직접 확인")
 

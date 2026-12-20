@@ -297,7 +297,7 @@ if ! command -v ollama >/dev/null 2>&1 && ! ollama_up; then
   if [ "${OS}" = mac ]; then
     warn "Ollama가 없습니다. https://ollama.com/download 에서 설치·실행한 뒤 bash setup.sh 를 다시 실행하세요"
   else
-    warn "Ollama가 없습니다. 아래 명령으로 설치한 뒤 bash setup.sh 를 다시 실행하세요 (Ubuntu 비밀번호 필요)"
+    warn "Ollama가 없습니다. 아래 명령으로 설치한 뒤 bash setup.sh 를 다시 실행하세요 (sudo 비밀번호 = Ubuntu 처음 열 때 정한 것)"
     info "sudo apt install -y zstd && curl -fsSL https://ollama.com/install.sh | sh"
   fi
 else
@@ -314,9 +314,12 @@ else
     warn "Ollama를 켜지 못했습니다. 다른 창에서 'ollama serve'(macOS는 Ollama 앱 실행) 후 다시 실행하세요"
   else
     ok "Ollama 켜짐 ($(ollama --version 2>/dev/null | awk '{print $NF}'))"
-    if [ "${OS}" = mac ] && [ "${MEM_GB}" -lt 8 ]; then CHAT_MODEL="gemma3:1b"
-    elif [ "${OS}" != mac ] && [ "${MEM_GB}" -lt 4 ]; then CHAT_MODEL="gemma3:1b"
-    else CHAT_MODEL="gemma3:4b"; fi
+    # 사양(GPU·메모리)을 보고 모델 추천 → .env 에 적기. 직접 고른 값(OLLAMA_MODEL=...)은 그대로 (common/hardware.py)
+    say ""
+    "${VENV_PY}" -m common.hardware --apply 2>&1 | sed 's/^/   /' | tee -a "${LOG}"
+    CHAT_MODEL="$("${VENV_PY}" -m common.hardware --model 2>>"${LOG}")"
+    [ -n "${CHAT_MODEL}" ] || CHAT_MODEL="gemma3:4b"
+    say ""
     if [ -n "${SKIP_MODELS:-}" ]; then
       warn "SKIP_MODELS=1 이라 모델 내려받기를 건너뜁니다 (필요: ${CHAT_MODEL}, bge-m3)"
     else
@@ -329,16 +332,8 @@ else
           else warn "${m} 내려받기 실패. 인터넷 확인 후 다시 실행하세요"; fi
         fi
       done
-      if [ "${CHAT_MODEL}" = "gemma3:4b" ] && [ -f .env ] && grep -q '^OLLAMA_MODEL=gemma3:1b # setup.sh' .env \
-         && ollama list 2>/dev/null | awk '{print $1}' | grep -qx 'gemma3:4b'; then
-        sed -i.bak 's/^OLLAMA_MODEL=.*/OLLAMA_MODEL=/' .env && rm -f .env.bak
-        info "메모리가 넉넉해져 .env 의 OLLAMA_MODEL 을 기본(gemma3:4b)으로 되돌렸습니다"
-      fi
-      if [ "${CHAT_MODEL}" = "gemma3:1b" ] && [ -f .env ]; then
-        if grep -q '^OLLAMA_MODEL=' .env; then sed -i.bak 's/^OLLAMA_MODEL=.*/OLLAMA_MODEL=gemma3:1b # setup.sh/' .env && rm -f .env.bak
-        else echo "OLLAMA_MODEL=gemma3:1b # setup.sh" >> .env; fi
-        info "메모리가 작아 gemma3:1b를 받고 .env 에 OLLAMA_MODEL=gemma3:1b 로 적었습니다 (로컬 LLM은 이 모델을 씁니다. 이미지는 Gemini로)"
-      fi
+      # 실제로 답을 받아 GPU·CPU 중 어디서 도는지, 속도가 충분한지 보여 준다
+      "${VENV_PY}" -m common.hardware --quiet --test 2>&1 | sed 's/^/   /' | tee -a "${LOG}"
     fi
   fi
 fi
