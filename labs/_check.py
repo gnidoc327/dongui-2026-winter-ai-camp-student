@@ -110,6 +110,22 @@ def run(cmd: list[str], timeout: int = 20) -> tuple[int, str]:
         return -3, str(e)
 
 
+def smart_app_control() -> int | None:
+    """Windows 스마트 앱 컨트롤 상태(0 꺼짐, 1 켜짐, 2 평가). WSL에서 Windows 설정 값을 읽는다. 못 읽으면 None."""
+    for exe in ("reg.exe", "/mnt/c/Windows/System32/reg.exe"):
+        code, out = run([exe, "query", r"HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy",
+                         "/v", "VerifiedAndReputablePolicyState"], timeout=10)
+        if code == 0:
+            for word in out.split():
+                if word.lower().startswith("0x"):
+                    try:
+                        return int(word, 16)
+                    except ValueError:
+                        return None
+            return None
+    return None
+
+
 def parse_version(text: str) -> tuple[int, ...] | None:
     """'0.8.4' 같은 문자열을 (0, 8, 4)로. 실패하면 None."""
     try:
@@ -348,6 +364,14 @@ def check_cp3(rep: Report, kind: str) -> None:
         ide_paths = list(Path("/mnt/c/Users").glob("*/AppData/Local/Programs/Kiro")) + \
                     [Path("/mnt/c/Program Files/Kiro")]
     found = next((p for p in ide_paths if p.exists()), None)
+    sac = smart_app_control() if kind == "wsl2" else None
+    if sac == 1:   # 켜져 있으면 Kiro IDE(서명 없는 파일 포함)를 Windows가 막아 창이 열리지 않는다
+        rep.item(WARN, "Windows 스마트 앱 컨트롤", "켜짐 — 이대로는 Kiro IDE가 열리지 않습니다",
+                 "kiro-setup-guide.md 3단계 'Smart App Control 확인': 끄거나, 켠 채로 Kiro CLI와 브라우저 JupyterLab으로 실습")
+    elif sac == 0:
+        rep.item(OK, "Windows 스마트 앱 컨트롤", "꺼짐 (Kiro IDE를 막지 않음)")
+    elif sac == 2:
+        rep.item(OK, "Windows 스마트 앱 컨트롤", "평가 상태 (나중에 차단 알림이 뜨면 kiro-setup-guide.md 3단계)")
     if found:
         rep.item(OK, "Kiro IDE", "설치됨 (로그인은 IDE 화면에서 직접 확인)")
     else:

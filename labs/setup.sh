@@ -85,6 +85,15 @@ case "$(uname -s)" in
       if uname -r | grep -qi -E "wsl2|microsoft-standard"; then
         OS=wsl
         ok "Windows WSL2 ($(. /etc/os-release 2>/dev/null; echo "${PRETTY_NAME:-Linux}"))"
+        # Windows 11 스마트 앱 컨트롤이 켜져 있으면 Kiro IDE(서명 없는 파일 포함)가 열리지 않는다 → 설치 전에 알려 준다
+        SAC_KEY='HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy'
+        SAC="$( (reg.exe query "${SAC_KEY}" /v VerifiedAndReputablePolicyState 2>/dev/null \
+                 || /mnt/c/Windows/System32/reg.exe query "${SAC_KEY}" /v VerifiedAndReputablePolicyState 2>/dev/null) \
+               | tr -d '\r' | grep -o '0x[0-9a-fA-F]*' | tail -1 || true)"
+        if [ "${SAC}" = "0x1" ]; then
+          warn "Windows 스마트 앱 컨트롤이 켜져 있습니다. 이대로는 Kiro IDE가 열리지 않습니다"
+          info "Kiro 가이드 3단계 'Windows 11: 설치하기 전에 Smart App Control 확인'을 먼저 읽으세요 (다른 도구는 막히지 않습니다)"
+        fi
       else
         die "WSL 1에서 실행 중입니다. 이 과정은 WSL 2가 필요합니다." \
             "Windows PowerShell(관리자)에서:  wsl --set-version Ubuntu-24.04 2   (이름이 다르면 wsl -l -v 로 확인)" \

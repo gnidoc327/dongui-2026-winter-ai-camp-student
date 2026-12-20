@@ -17,7 +17,7 @@ Kiro IDE 설치·로그인 절차에 **Kiro CLI** 설치·로그인을 추가한
 |---|---|---|---|
 | 1 | 계정 활성화 (비밀번호 설정) | 공통 | 공통 |
 | 2 | Access Portal 로그인 확인 | 공통 | 공통 |
-| 3 | Kiro IDE 설치·로그인 | Windows용 설치 파일 | macOS용 설치 파일 |
+| 3 | Kiro IDE 설치·로그인 | Windows용 설치 파일 (Windows 11은 먼저 Smart App Control 확인) | macOS용 설치 파일 |
 | 4 | Kiro CLI 설치·로그인 | **WSL2(Ubuntu) 안에서** | 터미널에서 |
 | 5 | 동작 확인 | 공통 | 공통 |
 | 6 | Powers·MCP 연결 (AWS 지식, 브라우저) | IDE와 CLI에 **각각** 등록 | 한 번 등록하면 IDE·CLI 공통 |
@@ -39,6 +39,25 @@ Kiro IDE 설치·로그인 절차에 **Kiro CLI** 설치·로그인을 추가한
 
 
 ## 3. Kiro IDE 설치·로그인
+
+### Windows 11: 설치하기 전에 Smart App Control 확인
+
+Windows 11에는 서명이 없는 프로그램을 막는 **스마트 앱 컨트롤(Smart App Control)** 이 있습니다. 이것이 켜져 있으면 **Kiro IDE가 열리지 않습니다**. Kiro IDE 안의 일부 파일에 서명이 없어서 Windows가 막기 때문입니다(Kiro IDE 1.7.61에서 확인). Windows 10에는 이 기능이 없습니다.
+
+1. 시작 메뉴에서 **Windows 보안**을 열고 **앱 및 브라우저 컨트롤** → **스마트 앱 컨트롤 설정**을 봅니다.
+2. **꺼짐**이면 아래 "설치"로 넘어갑니다.
+3. **켜짐**이면 아래 둘 중 하나를 고릅니다. 앱 하나만 골라 허용하는 방법은 없습니다(Microsoft 안내).
+
+| 선택 | 하는 일 | 알아 둘 것 |
+|---|---|---|
+| 스마트 앱 컨트롤을 끄고 Kiro IDE를 씁니다 | 같은 화면에서 **끄기** | 서명 없는 앱을 막아 주는 보호가 꺼집니다. 백신(Microsoft Defender)은 따로 동작하는 기능이라 그대로입니다. Microsoft는 최근 Windows 업데이트에서는 다시 켤 수 있다고 안내하지만, PC 상태에 따라 초기화가 필요할 수 있습니다 |
+| 켠 채로 둡니다 | Kiro IDE는 설치하지 않고 **Kiro CLI**(4단계, Ubuntu 창)와 브라우저 JupyterLab으로 실습합니다 | Kiro IDE 화면이 필요한 실습은 강사 화면으로 함께 봅니다. 강사에게 미리 알려 주세요 |
+
+- 켜짐도 꺼짐도 아니면(평가) 그대로 설치해 봅니다. 나중에 아래 알림이 뜨면 그때 위 표에서 고릅니다.
+- 이미 Kiro를 실행했다가 **"스마트 앱 컨트롤이 이 앱의 일부를 차단했습니다"** 알림이 떴다면 이 경우입니다. 알림이 사라졌으면 Windows 보안 → 바이러스 및 위협 방지 → 보호 기록에서 다시 볼 수 있습니다.
+- **다른 수업 도구는 막히지 않습니다.** Docker Desktop과 Windows Terminal은 서명이 있고, Python·uv·Ollama·Node.js·Kiro CLI는 Ubuntu(WSL) 안에서 도는 프로그램이라 대상이 아닙니다.
+- Ubuntu 창에서 `uv run check.py`를 돌리면 3단계에 지금 상태(켜짐·꺼짐)가 나옵니다.
+- Microsoft 설명: https://support.microsoft.com/ko-kr/topic/what-is-smart-app-control-285ea03d-fa88-4d56-882e-6698afdb7003
 
 ### 설치
 
@@ -298,6 +317,7 @@ Kiro는 질문·작업마다 **크레딧**을 씁니다. 크레딧이 떨어지�
 | 비밀번호 설정 메일이 안 옴 | 스팸함 확인 → 그래도 없으면 강사에게 등록 이메일 확인 요청 |
 | 메일 링크가 Time Over | 1시간이 지난 것. 강사(데이톤)에게 재등록 메일 요청 |
 | 포털 로그인 시 비밀번호가 틀림 | 강사에게 비밀번호 초기화 요청 |
+| (Windows 11) Kiro IDE가 열리지 않고 **"스마트 앱 컨트롤이 이 앱의 일부를 차단했습니다"** 알림이 뜸 | 3단계의 "Windows 11: 설치하기 전에 Smart App Control 확인". 끄거나, 켠 채로 Kiro CLI와 브라우저 JupyterLab으로 실습 |
 | IDE 로그인 중 **Local Host 오류** | 될 때까지 다시 시도. Kiro를 껐다 켜고 다시 로그인, 브라우저를 **시크릿 창**이나 다른 브라우저로 바꿔 보기 |
 | IDE에 Start URL 칸이 예시 주소로 채워져 있음 | 지우고 `<과정 Start URL — 강사가 슬랙으로 안내>` 입력 |
 | `kiro-cli: command not found` | 터미널 다시 열기 → 그래도 안 되면 4-2의 경로 추가 |

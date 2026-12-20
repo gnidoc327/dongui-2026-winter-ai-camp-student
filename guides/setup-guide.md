@@ -20,6 +20,7 @@
 
 - 충전기를 꼭 챙기세요. 저장 공간은 **20GB 이상** 비워 두세요.
 - **macOS는 Apple 칩(M1 이후) + macOS 14(Sonoma) 이상**이어야 합니다. 실습 패키지(torch)와 Ollama가 그 이상만 지원합니다. Intel 칩 맥이거나 macOS를 올릴 수 없으면 **수업 전에 강사에게 알려 주세요**.
+- **Windows 11은 스마트 앱 컨트롤(Smart App Control)을 확인**하세요. 켜져 있으면 수업에서 쓰는 Kiro IDE가 열리지 않습니다. 확인하는 곳과 선택지는 [Kiro 가이드 3단계](kiro-setup-guide.md#windows-11-설치하기-전에-smart-app-control-확인)에 있습니다. Docker 같은 다른 도구는 막히지 않습니다.
 - 내 노트북 메모리 확인
   - Windows: `설정 → 시스템 → 정보 → 설치된 RAM`
   - macOS:  ` → 이 Mac에 관하여 → 메모리`

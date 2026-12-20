@@ -37,7 +37,7 @@ uv run jupyter lab
 
 | 언제까지 | 할 일 | 크기·시간 |
 |---|---|---|
-| 1일차(12/28) | 충전기, 저장 공간 20GB 비우기. **Windows는 WSL2(Ubuntu-24.04) 설치까지 집에서 해 오기** ([세팅 가이드 1단계](../guides/setup-guide.md)). 여유가 되면 Ollama 설치(가이드 4-1)와 `ollama pull bge-m3`(1.2GB, 누구나 필요)까지. 노트북 메모리가 16GB 이상이면 `ollama pull gemma3:4b`(3.3GB)도 미리. 그보다 작으면 대화 모델은 수업 때 내 사양에 맞는 것을 고릅니다. 강의실에서 모두가 한꺼번에 받으면 오래 걸립니다 | 재부팅 포함 30분, 모델 1.2~4.5GB |
+| 1일차(12/28) | 충전기, 저장 공간 20GB 비우기. **Windows는 WSL2(Ubuntu-24.04) 설치까지 집에서 해 오기** ([세팅 가이드 1단계](../guides/setup-guide.md)). Windows 11은 스마트 앱 컨트롤이 켜져 있는지도 확인([Kiro 가이드 3단계](../guides/kiro-setup-guide.md#windows-11-설치하기-전에-smart-app-control-확인). 켜져 있으면 Kiro IDE가 열리지 않습니다). 여유가 되면 Ollama 설치(가이드 4-1)와 `ollama pull bge-m3`(1.2GB, 누구나 필요)까지. 노트북 메모리가 16GB 이상이면 `ollama pull gemma3:4b`(3.3GB)도 미리. 그보다 작으면 대화 모델은 수업 때 내 사양에 맞는 것을 고릅니다. 강의실에서 모두가 한꺼번에 받으면 오래 걸립니다 | 재부팅 포함 30분, 모델 1.2~4.5GB |
 | 2일차(12/29) | `.env`에 Gemini 또는 Upstage API 키 넣기 (가이드 4-2) | 5분 |
 | 3일차(12/30) | Docker Desktop 실행, `bash setup.sh` 한 번 더(모델 `bge-m3` 확인), `cd day3 && docker compose up -d` | 이미지 약 1GB |
 | 4일차(1/4) | 연휴 동안: ① GitHub 가입 후 `brew install gh && gh auth login` ② Vercel 가입(GitHub 계정으로) ③ `git pull` 뒤 [`day4/README.md`](day4/README.md) 1절 "로컬에서 띄우기"를 집에서 한 번 해 보기 ④ AWS 로그인 방법은 슬랙 안내를 따르기 | 30분, 처음엔 1GB 안팎 내려받기 |
