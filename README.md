@@ -16,6 +16,8 @@ bash setup.sh      # Python·pip 확인 → 패키지 → 데이터 → Ollama �
 Windows는 **Ubuntu(WSL2) 창**, macOS는 **터미널**에서 실행합니다. 처음엔 5~30분, 다음부터는 몇 초입니다.
 WSL2가 뭔지, 멈췄을 때 어떻게 하는지는 [세팅 가이드](guides/setup-guide.md)에 있습니다.
 
+수업이 끝나면 `bash cleanup.sh`로 켜 둔 것을 끕니다. 무엇을 언제 끄고 지우는지는 [정리 가이드](guides/cleanup-guide.md)에 있습니다.
+
 수업 중에 자료가 바뀌면 `git pull`로 받습니다. `Your local changes ... would be overwritten`으로 멈추면 `git stash` → `git pull` → `git stash pop` 순서로 합니다.
 
 ## 구성
@@ -23,7 +25,7 @@ WSL2가 뭔지, 멈췄을 때 어떻게 하는지는 [세팅 가이드](guides/s
 | 폴더 | 내용 |
 |---|---|
 | [`labs/`](labs/) | 실습 노트북(일자별), 예제 프로젝트, 4일차 서비스 템플릿, 점검 스크립트 |
-| [`guides/`](guides/) | 세팅·터미널·Kiro 가이드, 프로젝트 안내·주제 10선, 선택 과제([이미지](guides/optional-vision.md), [증류 심화](guides/distill-advanced.md)) |
+| [`guides/`](guides/) | 세팅·터미널·Kiro 가이드, [정리 가이드(끄기와 지우기)](guides/cleanup-guide.md), 프로젝트 안내·주제 10선, 선택 과제([이미지](guides/optional-vision.md), [증류 심화](guides/distill-advanced.md)) |
 | [`slides/`](slides/) | 일자별 강의 슬라이드 (파일을 내려받아 브라우저로 열기, ← → 이동, F 전체화면) |
 
 ## 일정

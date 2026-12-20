@@ -28,6 +28,7 @@ uv run jupyter lab
 ```
 
 - 셀을 고르고 **Shift + Enter**로 실행합니다. 끝낼 때는 터미널에서 `Ctrl + C` 두 번.
+- 수업이 끝나면 `bash cleanup.sh`로 Docker 컨테이너를 끕니다(지우는 것 없음). 무엇을 언제 끄고 지우는지는 [정리 가이드](../guides/cleanup-guide.md)에 있습니다.
 - Kiro IDE로 열어도 됩니다(커널은 `.venv` 선택). [세팅 가이드 '실습 노트북 여는 법'](../guides/setup-guide.md#실습-노트북-여는-법)
 - Python 파일은 항상 **`uv run ...`** 으로 실행합니다. `python3 파일.py`는 컴퓨터에 원래 있던 오래된 Python을 씁니다.
 

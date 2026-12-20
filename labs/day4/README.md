@@ -363,7 +363,7 @@ npm run check -- https://my-energy-service.vercel.app --llm    # LLM 까지
 - **키 이름 앞에 `NEXT_PUBLIC_`을 붙이지 않습니다.** 그 이름이 붙은 값은 브라우저로 내려가 누구나 볼 수 있습니다. 화면 코드(`components/`)에 키 글자를 직접 적는 것도 마찬가지입니다. Kiro가 "화면에서 키가 안 읽힌다"며 이렇게 고치려 하면 받아들이지 않습니다.
 - **챗봇에 DB를 붙일 때는 정해진 조회 함수만** 부르게 합니다(`src/lib/power.ts`처럼). LLM이 SQL을 직접 만들어 실행하게 하면, 채팅창에 "표를 지워"라고 쓰는 것만으로 DB가 지워질 수 있습니다(Vercel이 넣어 준 `DATABASE_URL`은 지우기까지 되는 계정입니다).
 - 배포한 주소는 누구나 열 수 있습니다. **원본 데이터는 올리지 말고 집계 결과만** 보여 줍니다.
-- AWS 자원은 **1/15 발표가 끝난 뒤에** 지웁니다: `bash day4/lambda/cleanup_aws.sh` (내 이름이 붙은 것만 지움). 오늘 지우면 내 Vercel 사이트의 예측이 멈춥니다. 공용 자원은 강사가 과정이 끝나면 지웁니다.
+- AWS 자원은 **1/15 발표가 끝난 뒤에** 지웁니다: `bash day4/lambda/cleanup_aws.sh` (내 이름이 붙은 것만 지움). 오늘 지우면 내 Vercel 사이트의 예측이 멈춥니다. 공용 자원은 강사가 과정이 끝나면 지웁니다. 키 삭제, Vercel 사이트와 DB까지 포함한 전체 순서는 [정리 가이드](../../guides/cleanup-guide.md) 2절에 있습니다.
 
 ## 4. 개인 미니 프로젝트: Kiro로 바꾸기
 
@@ -384,6 +384,18 @@ npm run check -- https://my-energy-service.vercel.app --llm    # LLM 까지
 Specs를 처음 써 본다면 [`specs-example/`](specs-example/)의 예시(드롭다운 추가)를 Kiro 프로젝트의 `.kiro/specs/` 에 복사해 보고 시작하세요.
 
 끝나면 [`../day5/mini_share.md`](../day5/mini_share.md)의 틀을 채워 **수업이 끝나기 전에** 슬랙 `#미니프로젝트` 채널에 올립니다. 내일(5일차) 1교시에 **올린 순서대로** 한 사람씩 보여 줍니다.
+
+## 5. 수업이 끝나면: 끄기
+
+```bash
+cd ~/dongui-2026-winter-ai-camp-student/labs
+bash cleanup.sh        # 3·4일차 Docker 컨테이너를 끄고, 아직 켜져 있는 것을 알려 줍니다. 지우는 것은 없습니다
+```
+
+- `docker compose down`만 하면 Floci가 따로 띄운 컨테이너(`floci-aws-ecr-registry`)가 남습니다. `cleanup.sh`는 그것까지 끕니다.
+- **DB에 넣은 데이터는 지워지지 않습니다.** 컨테이너를 꺼도 볼륨에 남아 있어서 다음에 `docker compose up -d`로 켜면 그대로입니다. Floci(가짜 AWS)에 올린 함수는 다시 켤 때 `bash day4/lambda/deploy_floci.sh`를 한 번 더 실행합니다.
+- `npm run dev`는 그 창에서 `Ctrl + C`, Docker Desktop은 고래 아이콘 → Quit Docker Desktop.
+- 오늘 올린 AWS 예측 서버와 Vercel 사이트는 **지우지 않습니다**(팀 프로젝트와 1/15 발표에 씁니다). 무엇을 언제 지우는지는 [정리 가이드](../../guides/cleanup-guide.md)에 있습니다.
 
 ## 문제 해결
 

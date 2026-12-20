@@ -144,3 +144,11 @@ uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
 - 주제 한 문장: "○○가 △△ 할 때 □□ 문제를 푼다"
 - 어느 길로 갈지(배포 / Gradio)와 팀 비공개 저장소
 - Kiro Specs 요구사항 초안
+
+## 발표가 끝난 뒤
+
+발표 전에는 아무것도 지우지 않습니다. 발표가 끝나면 [정리 가이드](cleanup-guide.md) 2절 순서대로 합니다.
+
+- **꼭**: AWS 예측 서버 지우기(`bash day4/lambda/cleanup_aws.sh`), Gemini·Upstage 키 삭제, 받은 실제 데이터 삭제
+- **고르기**: Vercel 사이트와 DB를 남길지 지울지 (실제 데이터로 배포했다면 DB는 지웁니다)
+- **원하면**: 내 노트북의 Docker 데이터(`bash cleanup.sh --delete`), 모델, 실습 폴더

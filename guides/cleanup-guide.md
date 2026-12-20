@@ -1,0 +1,265 @@
+# 정리 가이드: 끄기와 지우기
+
+실습을 하고 나면 세 군데에 무언가 남습니다. 이 가이드는 그것을 **언제, 무엇을, 어떻게** 끄고 지우는지 정리한 것입니다.
+
+| 어디에 | 무엇이 남나 | 그냥 두면 |
+|---|---|---|
+| 내 노트북 (켜져 있는 것) | JupyterLab, Docker 컨테이너와 Docker Desktop, 메모리에 올라온 LLM | 노트북이 느려지고 배터리가 빨리 닳습니다 |
+| 인터넷 | AWS의 내 예측 서버, Vercel 사이트와 DB, GitHub 저장소, API 키 | 누구나 열 수 있는 주소와, 여러 곳에 붙여 넣은 키가 계속 살아 있습니다 |
+| 내 노트북 (디스크) | LLM 모델 파일, Docker 이미지와 볼륨, 실습 환경 | 10GB 넘는 공간을 계속 차지합니다 |
+
+| 언제 | 할 일 | 어디를 보나 |
+|---|---|---|
+| 수업이 끝날 때마다 | **끄기** (지우는 것 없음) | [1절](#1-수업이-끝날-때마다-끄기) |
+| 발표(1/15)가 끝난 뒤 | 인터넷에 올린 것 정리, 키 폐기 | [2절](#2-발표115가-끝난-뒤-인터넷에-올린-것) |
+| 과정이 끝난 뒤, 원하는 만큼 | 노트북에서 지우기, 바꾼 설정 되돌리기 | [3절](#3-과정이-끝난-뒤-노트북에서-지우기), [4절](#4-바꾼-설정-되돌리기) |
+
+> **발표(1/15) 전에는 2절과 3절을 하지 않습니다.** 팀 프로젝트가 4일차에 올린 예측 서버와 DB를 계속 씁니다.
+
+---
+
+## 1. 수업이 끝날 때마다: 끄기
+
+Windows는 **Ubuntu 창**, macOS는 **터미널**에서 실행합니다.
+
+```bash
+cd ~/dongui-2026-winter-ai-camp-student/labs
+bash cleanup.sh
+```
+
+`cleanup.sh`가 하는 일은 두 가지이고, **지우는 것은 없습니다.**
+
+- 3·4일차 Docker 컨테이너를 끕니다. DB에 넣은 데이터는 그대로 남아서, 다음에 `docker compose up -d`로 켜면 이어서 쓸 수 있습니다.
+- Ollama가 메모리에 올려 둔 모델을 내립니다(그냥 둬도 마지막으로 쓴 지 5분쯤 뒤에 저절로 내려갑니다).
+
+끝나면 **"아직 켜져 있는 것"** 을 알려 줍니다. 이것들은 저장하지 않은 작업이 있을 수 있어서 직접 끕니다.
+
+| 켜져 있는 것 | 끄는 법 |
+|---|---|
+| JupyterLab | 노트북을 저장하고(`Ctrl/Cmd + S`), JupyterLab을 켠 창에서 `Ctrl + C`를 두 번 |
+| `npm run dev`(4일차 서비스), Gradio 앱, 예제 | 그것을 켠 창에서 `Ctrl + C` |
+| Docker Desktop | 고래 아이콘(Windows는 작업 표시줄 오른쪽 아래, macOS는 메뉴 막대) → **Quit Docker Desktop** |
+| Kiro IDE | 창을 닫습니다 |
+| (macOS) Ollama | 그대로 둬도 됩니다. 끄려면 메뉴 막대의 Ollama 아이콘 → Quit Ollama |
+
+**Windows만**: Ubuntu 창을 닫아도 WSL은 한동안 메모리를 잡고 있습니다. 바로 돌려받으려면 Docker Desktop을 종료한 뒤 **PowerShell**에서 아래를 실행합니다. 열려 있는 Ubuntu 창이 모두 닫히니, 하던 일을 저장한 뒤에 합니다.
+
+```powershell
+wsl --shutdown
+```
+
+지금 무엇이 켜져 있는지만 보고 싶으면 `bash cleanup.sh --status` 를 씁니다(아무것도 끄지 않습니다).
+
+---
+
+## 2. 발표(1/15)가 끝난 뒤: 인터넷에 올린 것
+
+위에서부터 차례로 합니다. ①과 ③은 꼭 합니다.
+
+### ① AWS 예측 서버 (꼭)
+
+```bash
+cd ~/dongui-2026-winter-ai-camp-student/labs
+bash day4/lambda/cleanup_aws.sh
+```
+
+- **내 이름이 붙은 것만** 지웁니다(내 함수, 내 이미지 저장소, 공용 버킷 안의 내 폴더). 여럿이 같이 쓰는 것은 강사가 지웁니다.
+- 지우고 나면 내 Vercel 사이트의 **예측 칸이 멈춥니다.**
+- 이어서 노트북에 남은 AWS 로그인을 지웁니다. 로그인한 방법에 따라 다릅니다.
+
+| 로그인한 방법 | 지우는 명령 |
+|---|---|
+| `aws sso login` | `aws sso logout` |
+| `aws configure`로 키를 넣음 | `rm ~/.aws/credentials` (이 파일에 과정 계정 키만 있을 때. 다른 AWS 계정도 쓰고 있다면 강사에게 물어보세요) |
+
+### ② Vercel 사이트와 DB (남길지 지울지 고르기)
+
+배포한 주소(`...vercel.app`)는 누구나 열 수 있습니다.
+
+| 고르기 | 하는 일 | 알아 둘 것 |
+|---|---|---|
+| 남겨 둡니다 (포트폴리오) | 할 일 없음 | 그래프는 계속 보입니다. 예측 칸(①에서 지움)과 챗봇(③에서 키 폐기)은 멈춥니다 |
+| 지웁니다 | 아래 순서대로 | 지운 DB는 Neon이 7일 동안 보관했다가 없앱니다 |
+
+지울 때는 **DB를 먼저, 프로젝트를 나중에** 지웁니다. 프로젝트를 지울 때 함께 지워지는 것은 배포·주소·환경변수·설정이고, DB는 Storage에서 따로 지워야 합니다.
+
+1. **DB**: https://vercel.com 에서 **Storage** → 내 DB(예: `energy-db`) → **Settings** → **Delete Database** → 화면에서 시키는 이름을 입력하고 확인.
+2. **프로젝트**: 내 프로젝트 → **Settings** → **General** 맨 아래 **Delete Project** → **Delete** → 프로젝트 이름을 입력하고 **Continue**.
+
+- 수업에서는 무료 플랜(Vercel Hobby, Neon Free)을 썼습니다. 카드를 등록하지 않았다면 남겨 둬도 요금이 청구될 수단이 없습니다.
+- **과정에서 받은 실제 데이터로 배포했다면 DB는 꼭 지웁니다.**
+- 버튼 이름과 위치는 Vercel이 화면을 바꾸면 조금 다를 수 있습니다.
+
+### ③ API 키 (꼭)
+
+과정에서 쓴 Gemini·Upstage 키는 `.env`, `.env.local`, Vercel 환경변수 등 여러 곳에 붙여 넣었습니다. 과정이 끝나면 **발급한 곳에서 키를 삭제**합니다. 키를 삭제하면 어디에 남아 있든 더는 쓸 수 없습니다.
+
+| 키 | 삭제하는 곳 |
+|---|---|
+| Gemini | https://aistudio.google.com/apikey → 그 키 줄 오른쪽 끝의 **⋮** 메뉴에서 삭제 |
+| Upstage | https://console.upstage.ai/api-keys → 그 키를 삭제 |
+
+계속 공부하려고 키를 남겨 둘 거라면, 새 키를 발급해 내 노트북의 `.env`에만 넣고 과정 중에 쓰던 키는 삭제합니다.
+
+### ④ 과정에서 받은 실제 데이터
+
+실제 수집 데이터(`labs/data/power_daton/`)는 교육용으로 받은 것입니다([프로젝트 안내](project-guide.md)의 "데이터를 밖으로 내보낼 때의 규칙"). 발표가 끝나면 지웁니다.
+
+```bash
+rm -rf ~/dongui-2026-winter-ai-camp-student/labs/data/power_daton
+```
+
+다른 곳에 복사해 둔 것(내려받기 폴더, 클라우드 드라이브, 메신저로 주고받은 파일)도 함께 지웁니다.
+
+### ⑤ GitHub 저장소와 로그인 (선택)
+
+- `my-energy-service` 저장소는 **비공개**라 그대로 둬도 됩니다. 지우려면 저장소 화면의 **Settings** → **General** 맨 아래 **Danger Zone** → **Delete this repository**.
+- Vercel에 준 GitHub 권한을 거두려면 GitHub 오른쪽 위 프로필 → **Settings** → **Applications** → **Installed GitHub Apps** → Vercel 옆 **Configure** → **Uninstall**.
+- 노트북의 GitHub 로그인을 지우려면 `gh auth logout`.
+
+### ⑥ Kiro 로그아웃 (선택)
+
+과정용 계정입니다. 노트북을 다른 사람과 같이 쓰거나 Kiro를 지울 거라면 로그아웃합니다.
+
+| | 로그아웃 |
+|---|---|
+| Kiro IDE | `Ctrl/Cmd + Shift + P` → **Kiro: Sign Out** |
+| Kiro CLI | `kiro-cli logout` |
+
+---
+
+## 3. 과정이 끝난 뒤: 노트북에서 지우기
+
+전부 선택입니다. 계속 공부할 거라면 그대로 둬도 됩니다. 디스크가 모자랄 때는 큰 것부터 지웁니다.
+
+| 무엇 | 크기 (점검 기기에서 잰 값) | 지우는 법 | 다시 필요하면 |
+|---|---|---|---|
+| Ollama 모델 (`gemma3:4b`, `bge-m3`) | 약 4.5GB | `ollama rm gemma3:4b bge-m3` | `bash setup.sh` |
+| Docker 이미지·볼륨·빌드 캐시 | 약 4GB | `bash cleanup.sh --delete` | 3·4일차 절차를 다시 |
+| 실습 환경 (`labs/.venv`) | 1.8GB | 실습 폴더를 지울 때 같이 | `bash setup.sh` |
+| Python 패키지 캐시 (uv) | 1.7GB | `uv cache clean` | 자동으로 다시 받음 |
+| 4일차 서비스의 `node_modules` | 폴더마다 0.5GB | 그 폴더를 삭제 | `npm install` |
+
+지금 얼마나 차지하는지 직접 보려면:
+
+```bash
+ollama list                                   # 받아 둔 모델과 크기
+docker system df                              # Docker 이미지·볼륨·캐시 (Docker Desktop이 켜져 있어야 함)
+du -sh ~/dongui-2026-winter-ai-camp-student   # 실습 폴더 전체
+```
+
+### 3-1. Docker 데이터: 끄기만 해서는 지워지지 않습니다
+
+Docker가 만드는 것은 세 가지입니다.
+
+| 이름 | 무엇인가 | `docker compose down`(끄기)을 하면 |
+|---|---|---|
+| 컨테이너 | 실행 중인 프로그램 (DB, 가짜 AWS) | **지워집니다** |
+| 볼륨 | 그 프로그램이 데이터를 넣어 두는 보관함 (DB에 넣은 전력 데이터, 벡터) | **남습니다** |
+| 이미지 | 프로그램 설치 파일 | **남습니다** |
+
+그래서 `docker compose down`이나 `bash cleanup.sh`로 끈 뒤에도 볼륨과 이미지가 디스크에 남아 있습니다. 매일 끌 때는 이것이 맞습니다(다음 날 데이터가 그대로 있어야 하니까요). 과정이 끝나고 **지울 때는 아래 명령**을 씁니다.
+
+```bash
+cd ~/dongui-2026-winter-ai-camp-student/labs
+bash cleanup.sh --delete
+```
+
+- 무엇을 지울지 먼저 보여 주고 `지울까요? [y/N]` 하고 묻습니다. `y`를 눌러야 지웁니다.
+- 지우는 것: **수업에서 만든** 볼륨(`day3_pgdata`, `day4_pgdata`, `floci-aws-ecr-registry-data`)과 이미지(`pgvector`, `floci`, `registry`, `power-predict`, Lambda 바탕 이미지, `hello-world`), 쓰는 곳이 없는 이름 없는 볼륨, 이미지를 만들 때 생긴 캐시.
+- 지우지 않는 것: 수업과 상관없는 내 Docker 이미지와 이름 있는 볼륨, 실습 폴더, 인터넷에 올린 것.
+- 끝에 `수업용 Docker 컨테이너·볼륨·이미지를 모두 지웠습니다`가 나오면 된 것입니다. 직접 확인하려면 `docker volume ls` 와 `docker images` 를 봅니다.
+
+> **Windows**: 지운 뒤에도 탐색기에 보이는 디스크 여유 공간은 바로 늘지 않습니다(Docker Desktop의 디스크 파일 크기가 그대로였습니다). Docker Desktop을 계속 쓸 거라면 그 공간은 다음에 받는 이미지가 다시 씁니다. 공간을 돌려받으려면 Docker Desktop을 제거합니다(3-4).
+
+### 3-2. Ollama 모델
+
+```bash
+ollama list                      # 받아 둔 모델 보기
+ollama rm gemma3:4b bge-m3       # 지우기 (gemma3:1b 를 받았다면 그것도)
+```
+
+### 3-3. 실습 폴더와 Python 환경
+
+내가 만든 파일(미니 프로젝트, 노트북에 적은 메모)이 있으면 먼저 다른 곳에 옮깁니다. 폴더를 지우면 그 안의 `.env`(API 키)도 함께 없어집니다.
+
+```bash
+rm -rf ~/dongui-2026-winter-ai-camp-student    # 실습 폴더 (.venv 포함)
+rm -rf ~/my-energy-service                     # 4일차에 복사한 서비스 폴더 (GitHub에 올라가 있습니다)
+uv cache clean                                 # 내려받아 둔 패키지 캐시
+```
+
+### 3-4. 프로그램까지 지우기
+
+| 프로그램 | 지우는 법 | 알아 둘 것 |
+|---|---|---|
+| Docker Desktop | Windows: 설정 → 앱 → 설치된 앱 → Docker Desktop → 제거. macOS: Docker Desktop 창의 **Troubleshoot** → **Uninstall** 뒤 앱을 휴지통으로 | 안에 있던 컨테이너·이미지·볼륨이 **모두** 지워집니다 |
+| Kiro IDE | Windows: 설정 → 앱 → 설치된 앱 → Kiro → 제거. macOS: 응용 프로그램 폴더에서 휴지통으로 | |
+| (macOS) Ollama | 응용 프로그램 폴더에서 휴지통으로, 모델까지 지우려면 `rm -rf ~/.ollama` | |
+| (Windows) Ollama, uv, Node.js, AWS CLI, Kiro CLI | 아래 "수업용 Ubuntu를 통째로 지우기"로 한 번에 | Ubuntu 안에 설치된 것들입니다 |
+
+**Windows: 수업용 Ubuntu를 통째로 지우기**
+
+수업용으로 Ubuntu-24.04를 **새로 만든 경우에만** 합니다. 전부터 쓰던 Ubuntu에서 실습했다면 하지 않습니다(내 다른 파일도 지워집니다).
+
+```powershell
+wsl -l -v                          # 이름 확인
+wsl --unregister Ubuntu-24.04      # 그 Ubuntu 안의 모든 것을 지움. 되돌릴 수 없습니다
+```
+
+| 함께 지워지는 것 | 지워지지 않는 것 |
+|---|---|
+| 실습 폴더와 `.venv`, `~/my-energy-service`, `.env`의 키 | Docker Desktop과 그 안의 이미지·볼륨 (**먼저** `bash cleanup.sh --delete`) |
+| Ollama와 모델, uv, Node.js, AWS CLI, Kiro CLI, `gh` | Kiro IDE (Windows 프로그램) |
+| Ubuntu 안에 만든 내 파일 전부 | Windows 쪽에 저장한 파일, `.wslconfig` |
+
+순서는 ① 필요한 파일을 Windows 쪽으로 옮기기 → ② `bash cleanup.sh --delete` → ③ `wsl --unregister` 입니다.
+
+---
+
+## 4. 바꾼 설정 되돌리기
+
+실습하려고 바꾼 설정입니다. 해당하는 것만 봅니다.
+
+| 바꾼 것 | 언제 바꿨나 | 되돌리는 법 |
+|---|---|---|
+| (Windows 11) **스마트 앱 컨트롤 끔** | 1일차, Kiro IDE를 쓰려고 | Windows 보안 → 앱 및 브라우저 컨트롤 → 스마트 앱 컨트롤 설정 → **켬**. 다시 켜면 Kiro IDE는 열리지 않습니다. Kiro를 계속 쓸 거라면 끈 채로 둡니다 |
+| Kiro의 **Restricted Mode 끔** | 1일차, 노트북을 Kiro로 열려고 | Kiro 설정(`Ctrl/Cmd + ,`)에서 `workspace trust` 검색 → **Security › Workspace › Trust: Enabled** 다시 체크 |
+| (Windows) Kiro 터미널 기본값을 Ubuntu로 | 1일차 | 그대로 둬도 됩니다. Ubuntu를 지웠다면 `Ctrl + Shift + P` → Terminal: Select Default Profile → PowerShell |
+| (Windows) `.wslconfig`로 메모리 늘림 | 1일차, 8GB 노트북만 | 탐색기 주소창에 `%UserProfile%` → `.wslconfig` 파일 삭제 → PowerShell에서 `wsl --shutdown` |
+| (Windows) WSL 기본 배포판을 Ubuntu-24.04로 | 1일차, 전부터 WSL을 쓰던 사람만 | PowerShell에서 `wsl --set-default 원래_쓰던_이름` |
+| Kiro에 MCP 서버 등록 | 1일차 | Kiro를 계속 쓰면 그대로. 빼려면 `kiro-cli mcp remove --name playwright --scope global` (`aws-knowledge`도 같은 식으로) |
+
+- 스마트 앱 컨트롤 화면에서 **켬**을 고를 수 없으면(회색) Windows 업데이트를 한 뒤 다시 봅니다. 그래도 안 되면 강사에게 알려 주세요.
+
+---
+
+## 5. 다 했는지 확인
+
+**수업이 끝날 때마다**
+
+- [ ] `bash cleanup.sh --status` 의 "아직 켜져 있는 것"이 `없습니다`로 나옴 (Docker Desktop을 종료했다면 Docker 줄은 "꺼져 있어 볼 수 없습니다")
+
+**발표(1/15)가 끝난 뒤**
+
+- [ ] `bash day4/lambda/cleanup_aws.sh` 실행, AWS 로그인 지움
+- [ ] Vercel 사이트와 DB를 남길지 지울지 정하고, 지운다면 DB → 프로젝트 순서로 지움
+- [ ] Gemini·Upstage 키 삭제
+- [ ] 받은 실제 데이터 삭제
+
+**과정이 끝난 뒤 (선택)**
+
+- [ ] `bash cleanup.sh --delete` 가 "모두 지웠습니다"로 끝남
+- [ ] 모델·실습 폴더·프로그램 중 지우기로 한 것을 지움
+- [ ] 4절에서 해당하는 설정을 되돌림
+
+## 지웠는데 다시 하고 싶으면
+
+| 지운 것 | 다시 하는 법 |
+|---|---|
+| Docker 데이터 | Docker Desktop을 켜고, 3일차는 `cd day3 && docker compose up -d` 뒤 3-2 노트북부터 다시 실행. 4일차는 [`labs/day4/README.md`](../labs/day4/README.md) 1절을 처음부터 |
+| 모델, 실습 환경 | `bash setup.sh` |
+| 실습 폴더 | [세팅 가이드](setup-guide.md) 2단계부터 |
+| 수업용 Ubuntu | [세팅 가이드](setup-guide.md) 1단계부터 |
+| AWS 예측 서버 | 과정 계정이 열려 있는 동안만 `labs/day4/README.md` 2-1 |
+

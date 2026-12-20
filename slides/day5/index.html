@@ -586,6 +586,23 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 </section>
 
 <section class="slide">
+  <h2>발표(1/15)가 끝난 뒤: 정리</h2>
+  <table class="tbl wide" style="margin-top:22px; font-size:17px">
+    <thead><tr><th>무엇</th><th>어떻게</th><th>안 하면</th></tr></thead>
+    <tbody>
+      <tr><td>AWS 예측 서버</td><td><code>bash day4/lambda/cleanup_aws.sh</code></td><td>같이 쓰는 계정에 내 것이 남습니다</td></tr>
+      <tr><td>API 키 (Gemini·Upstage)</td><td>발급한 곳에서 키를 삭제</td><td>붙여 넣은 키가 계속 살아 있습니다</td></tr>
+      <tr><td>Vercel 사이트와 DB</td><td>남길지 지울지 고르기 (지울 때는 DB 먼저)</td><td>누구나 여는 주소가 남습니다</td></tr>
+      <tr><td>받은 실제 데이터</td><td><code>labs/data/power_daton/</code>과 복사본 삭제</td><td>교육용으로 받은 데이터가 남습니다</td></tr>
+      <tr><td>노트북의 Docker 데이터</td><td><code>bash cleanup.sh --delete</code></td><td>끄기만 하면 볼륨·이미지 약 4GB가 남습니다</td></tr>
+      <tr><td>스마트 앱 컨트롤 (Windows 11)</td><td>Kiro IDE를 더 안 쓰면 다시 <b>켬</b></td><td>보호가 꺼진 채로 남습니다</td></tr>
+    </tbody>
+  </table>
+  <div class="punch" style="margin-top:18px; font-size:18px"><strong>발표 전에는 지우지 않습니다.</strong> 위 두 줄은 꼭 합니다. 순서와 명령은 정리 가이드(<code>guides/cleanup-guide.md</code>).</div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
   <h2>5일 동안 만든 것</h2>
   <div class="cols3" style="margin-top:40px">
     <div><h3>데이터 → 예측 → 판단</h3><p>전력 데이터를 다루고, 예측하고, 이상을 찾고, LLM으로 리포트를 썼습니다.</p></div>
@@ -602,6 +619,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <li>실습: labs/day5/5_02_mes_erp.ipynb</li>
     <li>예제 프로젝트: labs/examples/ (01~06)</li>
     <li>프로젝트 안내: guides/project-guide.md, project-topics.md</li>
+    <li>끄기와 지우기: guides/cleanup-guide.md</li>
     <li>증류 심화(선택): guides/distill-advanced.md</li>
     <li>생산량 데이터는 수업용 가상 데이터. 실제 MES·ERP 데이터는 데이톤 제공 시 교체</li>
     <li>수치는 수업용 데이터로 강사 맥에서 측정</li>
