@@ -110,17 +110,19 @@ def forecast_usage(day: str, equipment: str = "") -> dict:
 # ───────────────────────── 도구: 설비 진단가 ─────────────────────────
 def find_anomalies(day: str, equipment: str = "", threshold: float = 3.0) -> list:
     """그날 평소(같은 요일·시각)보다 크게 벗어난 시간을 설비별로. 전력(z-점수)과 역률 하락을 함께 본다. equipment를 주면 그 설비만."""
+    # 역률 하락은 전력이 평소의 절반 이상일 때만 센다. 설비가 쉬거나 가볍게 돌 때는 역률이 원래 낮아서,
+    # 이 조건이 없으면 쉬는 날과 들쑥날쑥한 설비(분쇄기)가 거의 매일 경보에 오른다.
     d = _day(day).copy()
     if equipment:
         _check_equipment(equipment)
         d = d[d.equipment == equipment]
     threshold = min(float(threshold), 4.0)   # 같은 요일·시각 표본이 20개 남짓이라 z가 4.7을 넘기 어려움 → 너무 크면 늘 "이상 없음"
     d["z"] = (d.active_kw - d.normal_kw) / d.spread_kw
-    d["pf_drop"] = d.normal_pf - d.power_factor
+    d["pf_drop"] = (d.normal_pf - d.power_factor).where(d.active_kw > 0.5 * d.normal_kw)   # 쉬는 시간의 역률은 보지 않음
     flag = (d.z.abs() > threshold) | (d.pf_drop > 10)
     out = (d[flag].groupby("equipment")
            .agg(시간수=("hour", "count"), 최대z=("z", lambda s: round(s.abs().max(), 1)),
-                최대역률하락=("pf_drop", lambda s: round(s.max(), 1)))
+                최대역률하락=("pf_drop", lambda s: round(s.max(), 1) if s.notna().any() else 0.0))
            .reset_index())
     return out.to_dict("records")
 
@@ -211,20 +213,35 @@ class Agent:
 규칙: 숫자는 '지금까지 얻은 결과'에 있는 것만 씁니다. 없는 숫자는 지어내지 말고 도구로 확인하세요.""",
                 provider=self.provider)
             if isinstance(decision, dict) and "answer" in decision:
-                if not any("tool" in x for x in self.log):  # 도구 없이 답하면 숫자를 지어내기 쉬움 → 한 번은 도구를 쓰게 함
-                    self.log.append({"알림": "아직 도구를 하나도 쓰지 않았습니다. 먼저 도구로 사실을 확인하세요."})
+                if not self._checked():  # 도구로 확인한 결과 없이 답하면 숫자를 지어내기 쉬움 → 돌려보냄
+                    self.log.append({"알림": "아직 도구로 확인한 결과가 없습니다. 먼저 도구를 불러 사실을 확인하세요."})
                     continue
                 return str(decision["answer"])
             name = decision.get("tool") if isinstance(decision, dict) else None
-            args = decision.get("args", {}) if isinstance(decision, dict) else {}
+            args = decision.get("args") if isinstance(decision, dict) else None
+            if not isinstance(name, str) or name not in self.tools:  # 형식을 어겼거나 없는 도구 이름 → 쓸 수 있는 이름을 알려 주고 다시 고르게 한다
+                if verbose:
+                    print(f"  [{self.name}] ⚠️ {step + 1}단계: 도구 이름을 읽지 못해 다시 시킴 ({name!r})")
+                self.log.append({"알림": f"도구 이름이 없거나 틀렸습니다. {list(self.tools)} 중에서 골라 "
+                                       '{"tool": "도구이름", "args": {...}} 형식으로 답하세요.'})
+                continue
+            if not isinstance(args, dict):
+                args = {}
             if verbose:
                 print(f"  [{self.name}] 🔧 {step + 1}단계: {name}({args})")
             try:
                 out = self.tools[name](**args)
-            except Exception as e:  # 이름·인자를 틀리면 오류를 알려 주고 다시 고르게 한다
+            except Exception as e:  # 인자를 틀리면 오류를 알려 주고 다시 고르게 한다
                 out = f"오류: {e}"
             self.log.append({"tool": name, "args": args, "result": out})
+        if not self._checked():  # 도구로 확인한 것이 없으면 지어낸 답 대신 이유를 그대로 알린다
+            errors = [x["result"] for x in self.log if "tool" in x]
+            return f"도구로 확인하지 못했습니다. ({errors[-1] if errors else 'LLM이 도구를 부르지 않았습니다'})"
         return "단계 제한 안에 답을 만들지 못했습니다. 얻은 결과: " + json.dumps(self.log, ensure_ascii=False, default=str)[:600]
+
+    def _checked(self) -> bool:
+        """도구를 불러 결과를 실제로 받은 적이 있는가 (오류로 끝난 호출은 세지 않는다)."""
+        return any("tool" in x and not str(x["result"]).startswith("오류") for x in self.log)
 
 
 def make_specialists(provider: str | None = None) -> dict[str, Agent]:

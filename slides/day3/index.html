@@ -449,7 +449,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px">
     <div class="steps" style="gap:16px">
       <div><div class="n">1</div><div><b>피처는 어제와 같게</b><span>시각, 요일, 어제·지난주 같은 시각 등</span></div></div>
-      <div><div class="n">2</div><div><b>작은 신경망</b><span>층 몇 개, CPU로 1~2초 학습</span></div></div>
+      <div><div class="n">2</div><div><b>작은 신경망</b><span>층 두 개, CPU로 몇 초 학습</span></div></div>
       <div><div class="n">3</div><div><b>같은 4월로 평가</b><span>공정한 비교</span></div></div>
       <div><div class="n">4</div><div><b>두 모델 평균</b><span>서로 다른 실수를 상쇄</span></div></div>
     </div>
@@ -457,11 +457,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
       <h3 style="font-size:21px; color:var(--ink)">4월 평균 오차 MAE (kW)</h3>
       <div class="bars sm" style="margin-top:16px">
         <div class="bar"><div class="when">지난주 같은 시각</div><div class="track"><div class="fill" style="width:300px; background:var(--rule)"></div><div class="val">6.18</div></div></div>
-        <div class="bar"><div class="when">트리 모델 (2일차)</div><div class="track"><div class="fill" style="width:262px; background:var(--rule)"></div><div class="val">5.4</div></div></div>
-        <div class="bar"><div class="when">신경망</div><div class="track"><div class="fill" style="width:258px"></div><div class="val">5.33</div></div></div>
-        <div class="bar"><div class="when">두 모델 평균</div><div class="track"><div class="fill" style="width:249px"></div><div class="val">5.14</div></div></div>
+        <div class="bar"><div class="when">트리 모델 (2일차)</div><div class="track"><div class="fill" style="width:262px; background:var(--rule)"></div><div class="val">5.40</div></div></div>
+        <div class="bar"><div class="when">신경망</div><div class="track"><div class="fill" style="width:262px"></div><div class="val">5.41</div></div></div>
+        <div class="bar"><div class="when">두 모델 평균</div><div class="track"><div class="fill" style="width:250px"></div><div class="val">5.16</div></div></div>
       </div>
-      <p class="mini" style="margin-top:14px">수업용 데이터, 강사 맥(CPU)에서 측정. 실행마다 조금씩 달라질 수 있음.</p>
+      <p class="mini" style="margin-top:14px">수업용 데이터, Windows 점검 기기(CPU)에서 측정. 신경망 값은 컴퓨터마다 조금 다릅니다(5.3~5.4).</p>
       <div class="punch" style="margin-top:16px; font-size:17.5px">딥러닝이 늘 이기는 건 아닙니다. <strong>표 데이터는 트리와 비슷</strong>하고, 둘을 합치면 더 좋아집니다.</div>
     </div>
   </div>
@@ -513,7 +513,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <tbody>
       <tr><td>이미지 임베딩 모델 (CLIP류)</td><td>그림을 바로 숫자로</td><td>사진끼리 찾기는 잘함. 한국어로 공장 그래프 찾기는 약함 (더 해 보기)</td></tr>
       <tr><td><b>A. LLM 설명문</b></td><td>그림 → 이미지를 읽는 LLM이 설명문 → 글 임베딩</td><td>gemma3:4b <b>1/5</b>. 역률 그래프를 "목표 달성률"로 읽음</td></tr>
-      <tr><td><b>B. 코드가 특징 계산</b></td><td>데이터 → 추세·쉬는 날·빈 값을 계산해 문장 → 글 임베딩</td><td><b>5/5</b></td></tr>
+      <tr><td><b>B. 코드가 특징 계산</b></td><td>데이터 → 추세·쉬는 날·빈 값을 계산해 문장 → 글 임베딩</td><td><b>5/5</b> (기준값을 이 그래프 6장에 맞춰 정함)</td></tr>
     </tbody>
   </table>
   <div class="punch" style="margin-top:18px; font-size:18px">그림만 있으면 A(큰 모델로), <strong>데이터가 있으면 특징은 코드가 계산</strong>하고 LLM은 문장만. 숫자는 코드가.</div>
@@ -579,26 +579,26 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 </section>
 
 <section class="slide">
-  <h2>예측도 도구로: 예측이 크게 빗나간 날 = 평소와 다른 날</h2>
+  <h2>예측도 도구로: 잘 맞는 대상, 안 맞는 대상</h2>
   <div class="split">
     <div class="later">
       <h3>사용량 분석가의 새 도구</h3>
       <ul class="plain">
-        <li><code>forecast_usage(day, equipment)</code><span>그날 이전 4주 같은 요일·시각 평균으로 예측 (미래 데이터 안 씀)</span></li>
-        <li>공장 전체 3/12<span>예측 2,050 / 실제 2,135 kWh · 오차 -4%</span></li>
-        <li>분쇄기(1) 3/12<span>예측 144 / 실제 259 kWh · 오차 <b>-45%</b></span></li>
+        <li><code>forecast_usage(day, equipment)</code><span>그날 이전 4주 같은 요일·시각 평균 (2-4의 단순 규칙을 넓힌 것, 미래 데이터 안 씀)</span></li>
+        <li>공장 전체 3/12<span>예측 2,050 / 실제 2,135 kWh · 오차 -4% → 평범한 날</span></li>
+        <li>분쇄기(1) 3/12<span>예측 144 / 실제 259 kWh · 오차 <b>-45%</b>. 그런데 평소에도 20% 남짓 빗나감</span></li>
       </ul>
     </div>
     <div class="now">
       <h3>팀 안에서 이어지는 일</h3>
       <ul class="plain">
         <li>사용량 분석가<span>예측과 실제의 차이를 숫자로</span></li>
-        <li>설비 진단가<span>그날 이상 구간과 마모 추세 (2일차 이상탐지)</span></li>
+        <li>설비 진단가<span>들쑥날쑥한 설비는 z-점수와 마모 추세로 확인 (2일차 이상탐지)</span></li>
         <li>문서 담당<span>베어링 점검·교체 절차 (오전 RAG 검색)</span></li>
       </ul>
     </div>
   </div>
-  <div class="punch" style="margin-top:20px">에이전트의 도구 = <strong>예측(2-4) · 이상탐지(2-5) · 검색(3-3)</strong>. 이미 만든 것을 도구로 묶으면 팀이 됩니다.</div>
+  <div class="punch" style="margin-top:20px">에이전트의 도구 = <strong>예측 · 이상탐지(2-5) · 검색(3-3)</strong>. 예측 오차만으로 부족한 설비는 진단가가 이어받습니다.</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -626,15 +626,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <div class="steps" style="gap:16px">
       <div><div class="n">1</div><div><b>질문 모으기</b><span>템플릿으로 다양한 질문 234개 생성</span></div></div>
       <div><div class="n">2</div><div><b>스승이 답 달기</b><span>LLM 지휘자가 "누구에게 맡길지" 판단 (미리 만들어 둠)</span></div></div>
-      <div><div class="n">3</div><div><b>제자 학습</b><span>임베딩 + 작은 분류기 (CPU로 수 초)</span></div></div>
-      <div><div class="n">4</div><div><b>비교</b><span>스승과 같은 판단 비율, 속도, 크기</span></div></div>
+      <div><div class="n">3</div><div><b>제자 학습</b><span>임베딩 모델(bge-m3)은 그대로 쓰고, 그 위의 작은 분류기만 새로 학습 (CPU로 수 초)</span></div></div>
+      <div><div class="n">4</div><div><b>비교</b><span>스승과 같은 판단 비율, 속도</span></div></div>
     </div>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">제자가 얻는 것</h3>
       <ul class="plain" style="gap:12px; margin-top:16px">
-        <li style="font-size:19px"><strong>속도</strong><span>판단 0.69초 → 0.018초</span></li>
-        <li style="font-size:19px"><strong>크기</strong><span>분류기 숫자 3,075개</span></li>
-        <li style="font-size:19px"><strong>비용</strong><span>LLM 호출 없이 판단</span></li>
+        <li style="font-size:19px"><strong>속도</strong><span>판단 0.69초 → 0.018초 (글을 써 내려가지 않고 한 번 읽고 끝)</span></li>
+        <li style="font-size:19px"><strong>새로 배운 것</strong><span>분류기 숫자 3,075개. 임베딩 모델(약 5.7억 개)은 그대로 씀</span></li>
+        <li style="font-size:19px"><strong>비용</strong><span>LLM 호출 없이 임베딩 한 번으로 판단</span></li>
       </ul>
     </div>
   </div>
@@ -645,21 +645,21 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <h2>제자는 스승을 얼마나 따라 하나 <span style="font-size:26px; color:var(--muted); font-weight:500">노트북 3-6</span></h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px">
     <div class="steps" style="gap:16px">
-      <div><div class="n">1</div><div><b>본 유형</b><span>학습 때 본 질문 틀</span></div></div>
-      <div><div class="n">2</div><div><b>처음 보는 유형</b><span>다른 말투·질문 틀</span></div></div>
-      <div><div class="n">3</div><div><b>임베딩 제자</b><span>뜻으로 배워 처음 보는 말투에 훨씬 강함(37% → 67%)</span></div></div>
+      <div><div class="n">1</div><div><b>본 유형</b><span>학습 때 본 질문 틀. 두 제자가 비슷</span></div></div>
+      <div><div class="n">2</div><div><b>처음 보는 유형</b><span>학습 때 못 본 질문 틀 5개</span></div></div>
+      <div><div class="n">3</div><div><b>임베딩 제자</b><span>뜻으로 배워 처음 보는 유형에 강함 (TF-IDF 37% → 임베딩 66%)</span></div></div>
       <div><div class="n">4</div><div><b>더 잘하려면</b><span>질문을 더 다양하게, 또는 LoRA(모델 일부만 가볍게 추가 학습, 심화)</span></div></div>
     </div>
     <div>
-      <h3 style="font-size:21px; color:var(--ink)">스승과 같은 판단을 한 비율 (%)</h3>
+      <h3 style="font-size:21px; color:var(--ink)">스승과 같은 판단을 한 비율 (%, 다섯 번 평균)</h3>
       <div class="bars sm" style="margin-top:16px">
-        <div class="bar"><div class="when">학습 전 (본 유형)</div><div class="track"><div class="fill" style="width:148px; background:var(--rule)"></div><div class="val">43</div></div></div>
-        <div class="bar"><div class="when">TF-IDF 제자 (본 유형)</div><div class="track"><div class="fill" style="width:300px"></div><div class="val">87</div></div></div>
-        <div class="bar"><div class="when">임베딩 제자 (본 유형)</div><div class="track"><div class="fill" style="width:293px"></div><div class="val">85</div></div></div>
-        <div class="bar"><div class="when">TF-IDF 제자 (처음 보는 유형)</div><div class="track"><div class="fill" style="width:127px"></div><div class="val">37</div></div></div>
-        <div class="bar"><div class="when">임베딩 제자 (처음 보는 유형)</div><div class="track"><div class="fill" style="width:231px"></div><div class="val">67</div></div></div>
+        <div class="bar"><div class="when">학습 전 (두 유형 모두)</div><div class="track"><div class="fill" style="width:142px; background:var(--rule)"></div><div class="val">37</div></div></div>
+        <div class="bar"><div class="when">TF-IDF 제자 (본 유형)</div><div class="track"><div class="fill" style="width:300px"></div><div class="val">78</div></div></div>
+        <div class="bar"><div class="when">임베딩 제자 (본 유형)</div><div class="track"><div class="fill" style="width:300px"></div><div class="val">78</div></div></div>
+        <div class="bar"><div class="when">TF-IDF 제자 (처음 보는 유형)</div><div class="track"><div class="fill" style="width:142px"></div><div class="val">37</div></div></div>
+        <div class="bar"><div class="when">임베딩 제자 (처음 보는 유형)</div><div class="track"><div class="fill" style="width:253px"></div><div class="val">66</div></div></div>
       </div>
-      <p class="mini" style="margin-top:14px">수업용 질문 234개, 스승은 강사 맥 gemma3:4b. 실행마다 달라질 수 있음.</p>
+      <p class="mini" style="margin-top:14px">수업용 질문 234개, 스승 gemma3:4b. 나누는 방법을 바꿔 다섯 번 돌린 평균(본 유형은 66~87%로 흔들림).</p>
       <div class="punch" style="margin-top:16px; font-size:17.5px">본 유형은 잘 따라 하지만 <strong>처음 보는 말투에는 아직 약합니다.</strong> 학습 자료의 다양성이 제자의 실력을 정합니다.</div>
     </div>
   </div>
@@ -671,9 +671,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <div class="cols3" style="margin-top:34px">
     <div><h3>Google Colab · Kaggle</h3><p>무료 GPU로 0.5B~1B급 작은 LLM을 LoRA로 학습합니다. 가장 쉬운 방법.</p></div>
     <div><h3>AWS EC2 GPU</h3><p>시간당 약 1달러 안팎. 실제 회사 방식. 끝나면 반드시 인스턴스를 꺼야 합니다.</p></div>
-    <div><h3>순서는 같다</h3><p>학습 자료 옮기기 → 모델 고르기 → LoRA → 정답률·속도 비교 → 환경 끄기</p></div>
+    <div><h3>순서는 같다</h3><p>학습 자료 옮기기 → 모델 고르기 → LoRA → 스승과 같은 판단 비율·속도 비교 → 환경 끄기</p></div>
   </div>
-  <div class="punch">원본 공장 데이터는 올리지 않고, <strong>스승이 만든 학습 자료(질문 → 정답)</strong>만 옮깁니다.</div>
+  <div class="punch">원본 공장 데이터는 올리지 않고, <strong>스승이 만든 학습 자료(질문 → 스승의 판단)</strong>만 옮깁니다.</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -682,9 +682,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <div class="cols3" style="margin-top:40px">
     <div><h3>임베딩으로 찾고, RAG로 답한다</h3><p>뜻으로 찾은 문서를 함께 주면 LLM이 근거를 대며 답합니다. 없으면 없다고.</p></div>
     <div><h3>에이전트는 팀으로</h3><p>지휘자가 나누고 전문가가 도구로 답합니다. 숫자는 도구 결과만.</p></div>
-    <div><h3>반복되는 판단은 증류로</h3><p>큰 모델의 판단을 작은 모델이 약 40배 빠르게 따라 합니다.</p></div>
+    <div><h3>반복되는 판단은 증류로</h3><p>큰 모델의 판단을 임베딩 + 작은 분류기가 수십 배 빠르게 따라 합니다.</p></div>
   </div>
-  <div class="aws" style="margin-top:36px"><b>연휴 동안 (선택)</b><span>환경을 못 끝낸 사람은 슬랙으로 연락 주세요. 4일차에는 오늘까지 만든 것을 인터넷 서비스로 배포합니다. Vercel·GitHub 계정을 미리 만들어 두면 좋습니다.</span></div>
+  <div class="aws" style="margin-top:36px"><b>연휴 동안</b><span>① GitHub 가입, <code>brew install gh &amp;&amp; gh auth login</code> ② Vercel 가입(GitHub 계정으로) ③ <code>git pull</code> 뒤 day4/README.md 1절 "로컬에서 띄우기"를 집에서 한 번(처음엔 1GB 안팎 내려받음) ④ AWS 로그인 방법은 슬랙으로 안내. 환경을 못 끝낸 사람은 슬랙으로 연락 주세요.</span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -696,8 +696,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <li>RAG 문서: labs/data/docs (수업용 가상 문서)</li>
     <li>pgvector<br><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener">github.com/pgvector/pgvector</a></li>
     <li>BGE-M3 (Ollama)<br><a href="https://ollama.com/library/bge-m3" target="_blank" rel="noopener">ollama.com/library/bge-m3</a></li>
-    <li>증류 심화: guides/distill-advanced.md</li>
-    <li>수치는 수업용 데이터로 강사 맥(M1 Max, CPU)·gemma3:4b에서 측정</li>
+    <li>증류 심화: guides/distill-advanced.md · 선택 과제(두부·다이캐스팅 이미지): guides/optional-vision.md</li>
+    <li>수치는 수업용 데이터로 강사 맥(M1 Max)·gemma3:4b에서 측정. LLM과 임베딩은 Ollama가 맥의 GPU로 실행한 시간이라, GPU가 없는 노트북에서는 더 느립니다</li>
   </ul>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
@@ -705,7 +705,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 </div>
 
 <div id="notepane" hidden></div>
-<div id="help">← → 이동 · N 발표자 노트(새 창) · F 전체화면</div>
+<div id="help">← → 이동 · F 전체화면</div>
 
 <script>
 (() => {

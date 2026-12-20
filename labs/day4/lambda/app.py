@@ -55,10 +55,16 @@ def handler(event, context):
             event = json.loads(event["body"] or "{}")
         except json.JSONDecodeError:
             return _response(400, {"error": "본문이 JSON 이 아닙니다"})
-    rows = event.get("instances") or [event]
+    # 잘못된 입력은 오류(502)로 죽지 않고 400 으로 이유를 알려 준다
+    rows = (event.get("instances") or [event]) if isinstance(event, dict) else None
+    if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
+        return _response(400, {"error": "본문은 JSON 객체(또는 instances 목록)여야 합니다", "features": FEATURES})
     missing = [f for f in FEATURES if any(f not in r for r in rows)]
     if missing:
         return _response(400, {"error": f"필요한 값이 없습니다: {missing}", "features": FEATURES})
-    X = pd.DataFrame(rows)[FEATURES].astype(float)
+    try:
+        X = pd.DataFrame(rows)[FEATURES].astype(float)
+    except (TypeError, ValueError):
+        return _response(400, {"error": "값은 모두 숫자여야 합니다", "features": FEATURES})
     preds = [round(float(p), 2) for p in MODEL.predict(X)]
     return _response(200, {"predictions": preds, "unit": "kW", "model": INFO})

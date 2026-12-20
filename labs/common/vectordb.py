@@ -50,7 +50,12 @@ def insert_chunks(conn, chunks: list[dict], vectors: np.ndarray) -> None:
 
 
 def search(conn, query_vector: np.ndarray, k: int = 3) -> list[dict]:
-    """코사인 거리(<=>)가 가까운 순서로 k개. score는 유사도(1 - 거리)."""
+    """코사인 거리(<=>)가 가까운 순서로 k개. score는 유사도(1 - 거리).
+
+    이 표에는 인덱스가 없어 모든 행과 거리를 계산한다(정확한 검색). 수업 문서(수십 조각)에는 이게 가장 빠르고 정확하다.
+    조각이 수만 개를 넘어 느려지면 인덱스를 만든다:
+        CREATE INDEX ON doc_chunks USING hnsw (embedding vector_cosine_ops);
+    """
     rows = conn.execute(
         f"""SELECT source, title, text, 1 - (embedding <=> %s) AS score
             FROM {TABLE} ORDER BY embedding <=> %s LIMIT %s""",

@@ -11,7 +11,7 @@
 ## 실행
 
 ```bash
-cd ~/dongui-2026-winter-ai-camp-labs/labs
+cd ~/dongui-2026-winter-ai-camp-student/labs
 uv run python examples/02_forecast/app.py
 ```
 

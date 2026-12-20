@@ -498,7 +498,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <div class="later">
       <h3>Windows 10·11</h3>
       <ul class="plain">
-        <li>PowerShell(관리자)에서 <code>wsl --install Ubuntu-24.04</code><span>재부팅 → Ubuntu 사용자 이름·비밀번호. <strong>비밀번호 = sudo 비밀번호, 꼭 적어 두기!</strong></span></li>
+        <li>PowerShell(관리자): <code>wsl --install Ubuntu-24.04</code><span>재부팅 → Ubuntu 사용자 이름·비밀번호. <strong>비밀번호 = sudo 비밀번호, 꼭 적어 두기!</strong></span></li>
         <li>이후 모든 명령은 Ubuntu 창에서<span>PowerShell 아님</span></li>
         <li>Kiro IDE는 Windows에, Kiro CLI는 WSL에<span>폰트도 Windows에 설치</span></li>
       </ul>
@@ -508,11 +508,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
       <ul class="plain">
         <li>터미널 앱<span>기본 셸이 이미 zsh</span></li>
         <li><code>xcode-select --install</code><span>git 설치</span></li>
-        <li>Homebrew로 나머지 설치<span>Apple 칩/Intel 칩 경로만 다름</span></li>
+        <li>Homebrew·zsh 설정<span>Windows(Ubuntu 창)와 같은 순서</span></li>
       </ul>
     </div>
   </div>
-  <div class="punch" style="margin-top:20px">순서: <strong>터미널 설정(zsh·Oh My Zsh·Homebrew) → uv → Kiro → Ollama·API 키·Docker → 데이터</strong>. Oh My Zsh가 설정 파일을 새로 만들기 때문에 이 순서를 지킵니다.</div>
+  <div class="punch" style="margin-top:20px">순서: <strong>터미널 설정(zsh·Oh My Zsh·Homebrew) → setup.sh(uv·패키지·데이터) → Kiro → Ollama·API 키·Docker·MCP</strong>. Oh My Zsh가 설정 파일을 새로 만들기 때문에 이 순서를 지킵니다.</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
@@ -523,9 +523,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <tbody>
       <tr><td>uv</td><td>Python과 실습 패키지를 한 번에 설치·실행</td><td><code>uv --version</code></td></tr>
       <tr><td>Kiro IDE·CLI</td><td>AI와 함께 코드를 쓰는 편집기 / 터미널 도구</td><td><code>kiro-cli whoami</code></td></tr>
-      <tr><td>Ollama</td><td>노트북 안에서 도는 작은 LLM (gemma3:4b)</td><td><code>ollama run gemma3:4b</code></td></tr>
-      <tr><td>Gemini·Upstage API 키</td><td>클라우드 LLM (한국어·이미지, 무료 등급)</td><td><code>uv run python -m common.llm</code></td></tr>
+      <tr><td>Ollama</td><td>노트북 안에서 도는 작은 LLM (보통 gemma3:4b, 사양에 따라 1b)</td><td><code>uv run python -m common.hardware --test</code></td></tr>
+      <tr><td>Gemini·Upstage API 키</td><td>클라우드 LLM (한국어·이미지, 무료 등급)</td><td><code>uv run python -m common.llm --provider gemini</code></td></tr>
       <tr><td>Docker</td><td>프로그램을 통째로 묶어 어디서나 실행</td><td><code>docker run --rm hello-world</code></td></tr>
+      <tr><td>Node.js · AWS CLI</td><td>Kiro MCP 실행 / 4일차 AWS 배포</td><td><code>node --version</code> · <code>aws --version</code></td></tr>
       <tr><td>실습 데이터</td><td>공장 전력 5개월치를 직접 생성 (20초, setup.sh가 이미 함)</td><td><code>ls data/power</code></td></tr>
     </tbody>
   </table>
@@ -536,22 +537,22 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <h2>실습 준비는 한 줄: <code>bash setup.sh</code></h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
-      <div><div class="n">1</div><div><b>저장소 받기</b><span><code>git clone .../dongui-2026-winter-ai-camp-labs.git</code></span></div></div>
+      <div><div class="n">1</div><div><b>저장소 받기</b><span><code>git clone .../dongui-2026-winter-ai-camp-student.git</code></span></div></div>
       <div><div class="n">2</div><div><b><code>cd</code> 저장소<code>/labs</code> → <code>bash setup.sh</code></b><span>Windows는 Ubuntu 창, macOS는 터미널</span></div></div>
       <div><div class="n">3</div><div><b>7단계를 알아서</b><span>컴퓨터 확인 → Python·pip 확인 → uv → 패키지(Python 3.12) → 데이터 → Ollama 모델 → 점검</span></div></div>
       <div><div class="n">4</div><div><b>멈추면 ❌ 메시지와 <code>setup.log</code></b><span>여러 번 실행해도 됩니다. 된 단계는 건너뜀</span></div></div>
     </div>
     <pre class="code" style="font-size:14px"><span class="c">[1/7] 컴퓨터 확인</span>
    ✅ Windows WSL2 (Ubuntu 24.04 LTS)
-<span class="c">[2/7] Python·pip 확인</span>
-      python3 3.12.3 — 그대로 둡니다
-<span class="c">[4/7] 실습 패키지 설치 (Python 3.12)</span>
-   ✅ 실습용 Python 3.12 (labs/.venv)
-   ✅ 실습용 pip, 핵심 패키지 14개
+<span class="c">[2/7] Python·pip 확인 (컴퓨터에 원래 있는 것)</span>
+   ✅ python3 3.12.3 (/usr/bin/python3)
+<span class="c">[4/7] 실습 패키지 설치 (Python 3.12, 처음 한 번 3~10분)</span>
+   ✅ 실습용 Python 3.12.x (labs/.venv)
+   ✅ 핵심 패키지 14개 불러오기 확인
 <span class="c">[6/7] Ollama(로컬 LLM) 모델</span>
-   ⚠️ Ollama가 없습니다 → 4교시에 설치 후 다시 실행
-<span class="c">   (다시 실행하면) ✅ gemma3:4b 받음  ✅ bge-m3 받음</span>
-<span class="k">✅ 실습 Python 환경 준비 끝</span></pre>
+   ⚠️ Ollama가 없습니다. … 설치한 뒤 bash setup.sh 를 다시
+<span class="c">   (4교시에 다시 실행하면) ✅ gemma3:4b 받음  ✅ bge-m3 받음</span>
+<span class="k">✅ 실습 Python 환경 준비 끝</span> (주의 N개)</pre>
   </div>
   <div class="punch" style="margin-top:20px; font-size:18px">Python을 따로 설치하지 않습니다. 실습용 Python 3.12와 패키지는 <strong><code>labs/.venv</code> 안에만</strong> 들어갑니다.</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
@@ -561,7 +562,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <h2>점검은 명령 하나로: <code>uv run check.py</code></h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
-      <div><div class="n">1</div><div><b>실습 폴더에서 실행</b><span><code>cd ~/dongui-2026-winter-ai-camp-labs/labs</code></span></div></div>
+      <div><div class="n">1</div><div><b>실습 폴더에서 실행</b><span><code>cd ~/dongui-2026-winter-ai-camp-student/labs</code></span></div></div>
       <div><div class="n">2</div><div><b>단계별 OK·주의·실패</b><span>실패 줄 아래 → 안내대로 고치고 다시 실행</span></div></div>
       <div><div class="n">3</div><div><b>요약 줄을 현황판에</b><span>막힌 학생을 강사가 바로 찾아갑니다</span></div></div>
     </div>
@@ -593,7 +594,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 <section class="slide">
   <h2>Kiro: AI와 함께 코드를 쓰는 도구</h2>
   <div class="cols3" style="margin-top:34px">
-    <div><h3>IDE와 CLI</h3><p>편집기(IDE)에서 채팅하거나, 터미널에서 <code>kiro-cli</code>로 시킵니다. 같은 계정, 같은 설정을 씁니다.</p></div>
+    <div><h3>IDE와 CLI</h3><p>편집기(IDE)에서 채팅하거나, 터미널에서 <code>kiro-cli</code>로 시킵니다. 같은 계정으로 로그인합니다. Windows는 IDE(Windows)와 CLI(Ubuntu)에 MCP를 각각 연결합니다.</p></div>
     <div><h3>Steering · Hooks</h3><p>프로젝트 규칙을 파일로 적어 두면 매번 따르고(Steering), 저장할 때 테스트 같은 일을 자동으로 돌립니다(Hooks).</p></div>
     <div><h3>Specs · Powers(MCP)</h3><p>요구사항 → 설계 → 작업 순서로 기능을 만들고(Specs), AWS·브라우저 같은 외부 도구를 연결합니다(Powers).</p></div>
   </div>
@@ -660,17 +661,17 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
       <div><div class="n">1</div><div><b>첫날 1분 데이터로 학습</b><span>PM-3 프레스, 1,440개 시점</span></div></div>
       <div><div class="n">2</div><div><b>다음 날로 평가</b><span>처음 보는 데이터</span></div></div>
       <div><div class="n">3</div><div><b>트리를 점점 깊게</b><span>학습 오차 2.26 → 0.00 kW</span></div></div>
-      <div><div class="n">4</div><div><b>평가 오차는?</b><span>2.33 → 2.73 kW, 오히려 나빠짐</span></div></div>
+      <div><div class="n">4</div><div><b>평가 오차는?</b><span>2.33 → 2.53 kW (중간 깊이 8에서 2.73). 오히려 나빠짐</span></div></div>
     </div>
     <div>
-      <h3 style="font-size:21px; color:var(--ink)">결정 트리 깊이별 평가 오차 (kW, 작을수록 좋음)</h3>
+      <h3 style="font-size:21px; color:var(--ink)">오차(kW, 작을수록 좋음) · 회색 학습, 파랑 평가</h3>
       <div class="bars sm" style="margin-top:16px">
-        <div class="bar"><div class="when">깊이 1</div><div class="track"><div class="fill" style="width:256px"></div><div class="val">2.33</div></div></div>
-        <div class="bar"><div class="when">깊이 5</div><div class="track"><div class="fill" style="width:289px"></div><div class="val">2.63</div></div></div>
-        <div class="bar"><div class="when">깊이 8</div><div class="track"><div class="fill" style="width:300px"></div><div class="val">2.73</div></div></div>
-        <div class="bar"><div class="when">제한 없음</div><div class="track"><div class="fill" style="width:278px"></div><div class="val">2.53</div></div></div>
+        <div class="bar"><div class="when">깊이 1 · 학습</div><div class="track"><div class="fill" style="width:267px; background:var(--rule)"></div><div class="val">2.26</div></div></div>
+        <div class="bar"><div class="when">깊이 1 · 평가</div><div class="track"><div class="fill" style="width:276px"></div><div class="val">2.33</div></div></div>
+        <div class="bar"><div class="when">제한 없음 · 학습</div><div class="track"><div class="fill" style="width:6px; background:var(--rule)"></div><div class="val">0.00</div></div></div>
+        <div class="bar"><div class="when">제한 없음 · 평가</div><div class="track"><div class="fill" style="width:300px"></div><div class="val">2.53</div></div></div>
       </div>
-      <p class="mini" style="margin-top:14px">수업용 데이터 PM-3, 1분 단위, 강사 맥(M1 Max)에서 측정. 실행: labs/day1/1_06_ml_basics.ipynb</p>
+      <p class="mini" style="margin-top:14px">수업용 데이터 PM-3, 1분 단위 (맥·Windows에서 같은 값). 실행: labs/day1/1_06_ml_basics.ipynb</p>
       <div class="punch" style="margin-top:16px; font-size:17.5px">학습 오차 0은 <strong>잡음까지 외웠다는 뜻</strong>입니다. 평가 데이터로 확인해야 진짜 실력을 압니다.</div>
     </div>
   </div>
@@ -684,7 +685,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <div><h3>머신러닝 = 데이터에서 배우기</h3><p>지도 학습은 정답으로, 비지도 학습은 데이터의 모양으로 배웁니다.</p></div>
     <div><h3>평가는 처음 보는 데이터로</h3><p>학습 오차가 작아도 평가 오차가 크면 과적합입니다.</p></div>
   </div>
-  <div class="aws" style="margin-top:36px"><b>내일까지</b><span>check.py가 모두 OK인지 확인하세요. 실패가 남아 있으면 슬랙에 화면을 올려 주세요. 자율 미션(1-5)을 해 보면 내일이 수월합니다.</span></div>
+  <div class="aws" style="margin-top:36px"><b>내일까지</b><span><code>uv run check.py</code>에 [실패]가 없는지 확인하세요(5단계의 [주의]는 정상입니다). 실패가 남아 있으면 슬랙에 화면을 올려 주세요. 자율 미션(1-5)을 해 보면 내일이 수월합니다.</span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
@@ -704,7 +705,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 </div>
 
 <div id="notepane" hidden></div>
-<div id="help">← → 이동 · N 발표자 노트(새 창) · F 전체화면</div>
+<div id="help">← → 이동 · F 전체화면</div>
 
 <script>
 (() => {

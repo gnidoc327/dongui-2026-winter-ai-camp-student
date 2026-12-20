@@ -24,7 +24,6 @@ matplotlib.use("Agg")  # 화면 없는 서버에서도 그림을 그리게
 from common.data import load_power  # noqa: E402
 
 SOURCES = {"수업용 데이터": "sim", "데이톤 실제 데이터": "daton"}
-DEFAULT_SOURCE = "데이톤 실제 데이터" if os.environ.get("POWER_SOURCE") == "daton" else "수업용 데이터"
 
 
 def available_sources() -> list[str]:
@@ -37,6 +36,19 @@ def available_sources() -> list[str]:
         except FileNotFoundError:
             pass
     return out or ["수업용 데이터"]
+
+
+def _default_source() -> str:
+    """POWER_SOURCE=daton 이면 데이톤 데이터를 기본으로. 받아 둔 데이터가 없으면 수업용으로 되돌린다."""
+    if os.environ.get("POWER_SOURCE") != "daton":
+        return "수업용 데이터"
+    if "데이톤 실제 데이터" in available_sources():
+        return "데이톤 실제 데이터"
+    print("[안내] POWER_SOURCE=daton 이지만 labs/data/power_daton/ 에 데이터가 없어 수업용 데이터로 엽니다.")
+    return "수업용 데이터"
+
+
+DEFAULT_SOURCE = _default_source()
 
 
 def power(label: str, freq: str = "1h", **kwargs):

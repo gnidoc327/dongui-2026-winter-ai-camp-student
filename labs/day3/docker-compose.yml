@@ -18,7 +18,7 @@ services:
       retries: 20
 
   floci:
-    image: floci/floci:latest
+    image: floci/floci:2.7.0   # 수업 자료를 점검한 버전으로 고정 (4일차와 같은 버전)
     ports:
       - "4566:4566"
     environment:

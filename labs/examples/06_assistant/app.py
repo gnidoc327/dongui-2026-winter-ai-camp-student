@@ -134,7 +134,38 @@ def write_answer(message: str, notes: list) -> str:
                 temperature=0.0, max_tokens=400).strip()
 
 
-HAS_DATE = re.compile(r"\d{4}-\d{2}|\d{1,2}\s*월")
+# 질문에 날짜가 있는지: 2025-03-12, 2025.3.12, 3/12, 3월, 12일
+# ("7일간"·"7일 동안"·"1일 평균" 같은 기간 표현과 "0.9/1.0" 같은 숫자는 날짜로 보지 않는다)
+HAS_DATE = re.compile(r"\d{4}[-./]\d{1,2}|(?<![\d.])\d{1,2}/\d{1,2}(?![\d.])|\d{1,2}\s*월"
+                      r"|\d{1,2}\s*일(?!\s*(?:간|동안|치|평균|마다))")
+HAS_YEAR = re.compile(r"(?<!\d)\d{4}(?!\d)")
+
+
+def fix_date(value: str, key: str, question: str) -> str:
+    """도구에 넣을 날짜를 YYYY-MM-DD(달은 YYYY-MM)로 맞춘다.
+
+    질문에 연도가 없는데("3/12", "3월") 모델이 엉뚱한 연도를 붙였으면 데이터 기간 안의 같은 월·일로 바꾼다.
+    질문에 연도가 있으면 그 연도는 건드리지 않는다(기간 밖이면 도구가 "데이터가 없다"고 알려 준다).
+    """
+    fmt, lo, hi = ("%Y-%m-%d", FIRST, LAST) if key == "day" else ("%Y-%m", FIRST[:7], LAST[:7])
+    text = re.sub(r"[./]", "-", str(value).strip())
+    if re.fullmatch(r"\d{1,2}-\d{1,2}" if key == "day" else r"\d{1,2}", text):   # 연도 없이 "3/12", "3"
+        text = f"{FIRST[:4]}-{text}"
+    try:
+        t = pd.Timestamp(text)
+    except (ValueError, TypeError):
+        return value
+    cur = t.strftime(fmt)
+    if lo <= cur <= hi or HAS_YEAR.search(question):
+        return cur
+    for year in sorted({int(FIRST[:4]), int(LAST[:4])}):
+        try:
+            cand = t.replace(year=year).strftime(fmt)
+        except ValueError:  # 2월 29일
+            continue
+        if lo <= cand <= hi:
+            return cand
+    return cur
 
 
 def answer(message: str, history: list, max_steps: int = 5):
@@ -162,6 +193,10 @@ def answer(message: str, history: list, max_steps: int = 5):
             log.append("✅ 답 작성")
             return decision["answer"], "\n".join(log)
         name, args = decision.get("tool"), decision.get("args", {}) or {}
+        for key in ("day", "month"):   # 날짜 형식을 맞추고, "3/12"에 2024년을 붙이는 식의 실수는 데이터 기간에 맞춘다
+            if isinstance(args.get(key), str) and args[key] != (fixed := fix_date(args[key], key, message)):
+                log.append(f"⚠️ {key} {args[key]} → {fixed} (형식·연도를 맞춤)")
+                args[key] = fixed
         if any(n.get("tool") == name and n.get("args") == args for n in notes):
             # 작은 모델은 답을 쓰지 않고 같은 도구를 되풀이할 때가 많다 → 고르기를 끝내고 답만 쓰게 한다
             log.append(f"⚠️ 같은 도구({name})를 또 불러서, 지금까지 결과로 답을 쓰게 함")

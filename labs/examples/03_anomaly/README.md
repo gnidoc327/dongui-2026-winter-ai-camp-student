@@ -5,11 +5,12 @@
 ## 무엇을 하나
 
 설비를 고르면 같은 요일·같은 시각의 평소 값과 비교해 전력이나 역률이 크게 벗어난 시간을 경보로 표시합니다. 수업용 데이터는 미리 넣어 둔 정답 이상 구간(빨간 띠)과 비교할 수 있습니다.
+공휴일은 일요일처럼 놓고 비교합니다. 평일과 비교하면 "평일인데 전기를 안 썼다"며 쉬는 날이 전부 경보로 뜹니다(`app.py`의 `HOLIDAYS`를 지우고 3호기·PM-3를 돌려 보면 설 연휴가 경보 맨 위에 올라옵니다).
 
 ## 실행
 
 ```bash
-cd ~/dongui-2026-winter-ai-camp-labs/labs
+cd ~/dongui-2026-winter-ai-camp-student/labs
 uv run python examples/03_anomaly/app.py
 ```
 

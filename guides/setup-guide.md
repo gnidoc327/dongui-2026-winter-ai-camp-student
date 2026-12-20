@@ -11,6 +11,8 @@
 | 4단계 | LLM: Ollama(로컬)와 모델 받기, Upstage·Gemini API 키 발급 | 25~40분 (인터넷 속도에 따라) |
 | 5단계 | AWS CLI, Docker, 실습 데이터 | 20~30분 |
 
+교시 안에 못 끝난 단계는 붙잡고 있지 말고 **5교시(환경 점검)** 에 이어서 합니다. Windows는 **1단계의 WSL2 설치(재부팅 포함)까지 집에서 해 오면** 수업이 훨씬 수월합니다. 모델 내려받기(4단계, 약 4.5GB)가 느리면 건너뛰고 쉬는 시간이나 집에서 받아도 됩니다.
+
 > **Windows 사용자**: 2단계부터는 **모든 명령을 Ubuntu(WSL) 창에서** 실행합니다. PowerShell·명령 프롬프트가 아닙니다.
 > 명령 앞의 `$`는 입력하지 않습니다. 회색 상자 안의 명령을 그대로 복사해 붙여 넣으세요.
 
@@ -51,7 +53,7 @@
 ```
 
 - 가상 머신처럼 리눅스가 따로 돌지만 **켜는 데 몇 초**면 되고, 메모리를 필요한 만큼만 씁니다.
-- 시작 메뉴의 **Ubuntu**를 누르면 리눅스 터미널이 열립니다. 이 창이 macOS의 "터미널"과 같은 역할입니다.
+- 시작 메뉴의 **Ubuntu 24.04**(수업용)를 누르면 리눅스 터미널이 열립니다. 이 창이 macOS의 "터미널"과 같은 역할입니다.
 - **Windows 브라우저에서 `localhost` 주소로 WSL 안의 프로그램(JupyterLab, Gradio)을 열 수 있습니다.**
 - 파일은 서로 볼 수 있습니다. Windows 탐색기 주소창에 `\\wsl$`를 치면 Ubuntu 폴더가 보이고, Ubuntu에서는 `/mnt/c/`가 Windows의 C 드라이브입니다. 단, **실습 폴더는 Ubuntu 쪽(`~`)에 둡니다.** `/mnt/c/` 안에서 실습하면 매우 느립니다.
 - "WSL1"은 예전 방식입니다. Docker 등이 안 되니 반드시 **2**인지 확인합니다(아래 6번).
@@ -221,8 +223,8 @@ git 이름·이메일만 등록하고(아래 3번), 실습 저장소를 받아 `
 
 ```bash
 cd ~
-git clone https://github.com/gnidoc327/dongui-2026-winter-ai-camp-labs.git
-cd dongui-2026-winter-ai-camp-labs/labs
+git clone https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student.git
+cd dongui-2026-winter-ai-camp-student/labs
 bash setup.sh
 ```
 
@@ -248,14 +250,14 @@ bash setup.sh
 ![setup.sh가 끝난 화면. 3단계(Kiro)가 [실패], API 키가 [주의]인 것은 아직 안 한 단계라서 정상. 마지막 ✅ 줄이 나오면 성공](img/setup-02-end.jpg)
 
 - 멈추면 화면의 `❌` 메시지와 같은 폴더의 **`setup.log`** 파일을 강사에게 보여 주세요.
-- Ollama가 없다면 setup.sh가 설치 방법을 알려 줍니다(4-1 참고). 설치 후 `bash setup.sh`를 다시 실행하면 모델을 받습니다.
+- Ollama가 없다면 setup.sh가 설치 방법을 알려 줍니다(4-1 참고). 설치 후 `bash setup.sh`를 다시 실행하면 모델을 받습니다. 다시 실행할 때 JupyterLab이 이미 켜져 있으면 **새로 띄우지 않고 쓰던 주소를 알려 줍니다**(브라우저에서 쓰던 창을 그대로 쓰면 됩니다).
 
 **setup.sh가 멈출 때**
 
 | 메시지 | 해결 |
 |---|---|
-| `Git Bash(또는 MSYS)에서 실행했습니다` | 시작 메뉴에서 **Ubuntu**를 열고 그 창에서 실행 |
-| `WSL 1에서 실행 중입니다` | PowerShell(관리자)에서 `wsl --set-version Ubuntu 2` |
+| `Git Bash(또는 MSYS)에서 실행했습니다` | 수업용 **Ubuntu-24.04** 창(Windows Terminal 탭 옆 `∨`, 또는 시작 메뉴의 Ubuntu 24.04)을 열고 그 창에서 실행 |
+| `WSL 1에서 실행 중입니다` | PowerShell(관리자)에서 `wsl --set-version Ubuntu-24.04 2` (이름이 다르면 `wsl -l -v`로 확인해 그 이름으로) |
 | `Windows 드라이브(/mnt/c/...) 안에서 실행했습니다` | `cd ~` 후 저장소를 다시 받기 (화면 안내 그대로) |
 | `'curl'(또는 git) 명령이 없습니다` | Ubuntu: `sudo apt update && sudo apt install -y curl git` / macOS: `xcode-select --install` |
 | `uv 설치에 실패했습니다`, `패키지 설치(uv sync)에 실패했습니다` | 인터넷(학교 Wi-Fi 로그인 등) 확인 후 다시 실행. 받은 것은 이어서 받습니다 |
@@ -304,8 +306,8 @@ git config --global user.email "내이메일@example.com"
 
 ```bash
 cd ~
-git clone https://github.com/gnidoc327/dongui-2026-winter-ai-camp-labs.git
-cd dongui-2026-winter-ai-camp-labs/labs
+git clone https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student.git
+cd dongui-2026-winter-ai-camp-student/labs
 ```
 
 > **Windows**: 반드시 WSL 홈(`~`)에 받으세요. `/mnt/c/...`(Windows 드라이브)에 받으면 매우 느립니다.
@@ -335,9 +337,9 @@ uv run check.py --quick
 - **IDE**: Windows·macOS용 설치 파일로 설치 (Windows도 IDE는 Windows에 설치)
 - **CLI**: Windows는 **Ubuntu 창에서**, macOS는 터미널에서 설치
 - 둘 다 **Your Organization → IAM Identity Center**로 로그인
-- 이어서 가이드 6단계로 **Node.js 설치와 MCP 연결**(`aws-knowledge`, `playwright`)까지 합니다
+- **Node.js 설치와 MCP 연결**(Kiro 가이드 6단계: `aws-knowledge`, `playwright`)은 **4교시에** 합니다(4단계 Ollama·API 키, 5단계 Docker와 함께). 3교시에는 로그인까지 합니다
 
-확인:
+확인(`node`와 `mcp list` 두 줄은 4교시에 MCP를 연결한 뒤):
 
 ```bash
 kiro-cli whoami
@@ -366,7 +368,7 @@ kiro-cli mcp list         # aws-knowledge, playwright가 보이면 OK
 내 노트북 사양을 몰라도 됩니다. **실습 폴더에서 아래 한 줄**이면 사양을 읽어 모델을 추천해 줍니다(`setup.sh`도 같은 것을 자동으로 실행해 추천 모델을 받습니다).
 
 ```bash
-cd ~/dongui-2026-winter-ai-camp-labs/labs
+cd ~/dongui-2026-winter-ai-camp-student/labs
 uv run python -m common.hardware --test
 ```
 
@@ -412,6 +414,8 @@ ollama pull bge-m3
 
 #### 확인
 
+`gemma3:4b` 자리에는 **위에서 추천받은 모델 이름**을 씁니다(`gemma3:1b`를 추천받았다면 `ollama run gemma3:1b ...`). 추천과 다른 모델 이름을 그대로 치면 그 모델(4b는 3.3GB)을 새로 받습니다. 모델 이름을 몰라도 되는 확인은 `uv run python -m common.hardware --test`입니다.
+
 ```bash
 ollama run gemma3:4b "공장 전력 데이터를 분석할 때 먼저 볼 것을 한 문장으로 알려 줘"
 ```
@@ -448,7 +452,7 @@ ollama run gemma3:4b "공장 전력 데이터를 분석할 때 먼저 볼 것을
 2. 실습 폴더에서 설정 파일을 만듭니다.
 
 ```bash
-cd ~/dongui-2026-winter-ai-camp-labs/labs
+cd ~/dongui-2026-winter-ai-camp-student/labs
 cp -n .env.example .env     # setup.sh를 했다면 이미 있어서 아무 일도 안 일어납니다(덮어쓰지 않음)
 ```
 
@@ -535,9 +539,10 @@ docker run --rm hello-world      # "Hello from Docker!" 가 나오면 성공
 ### 실습 데이터
 
 수업용 전력 데이터는 내려받지 않고 **직접 만듭니다**(약 20초). 누가 만들어도 똑같은 데이터가 나옵니다.
+**`setup.sh`를 돌렸다면 이미 만들어져 있어 건너뜁니다**(`ls data/power`로 확인). 지웠거나 다시 만들 때만 아래를 실행합니다.
 
 ```bash
-cd ~/dongui-2026-winter-ai-camp-labs/labs
+cd ~/dongui-2026-winter-ai-camp-student/labs
 uv run python tools/generate_power.py
 ```
 
@@ -563,7 +568,7 @@ uv run python tools/generate_power.py
 ### 방법 1. 브라우저 (JupyterLab)
 
 ```bash
-cd ~/dongui-2026-winter-ai-camp-labs/labs
+cd ~/dongui-2026-winter-ai-camp-student/labs
 uv run jupyter lab
 ```
 
@@ -602,7 +607,7 @@ kiro --install-extension ms-toolsai.jupyter
 | 목록에 `.venv`가 없음 | 터미널에서 `uv sync --inexact` 후 Reload Window. 그래도 없으면 `Python: Select Interpreter` → Enter interpreter path → `labs/.venv/bin/python` |
 
 > **Windows**: Kiro IDE는 Windows에, 실습 폴더는 WSL(Ubuntu) 안에 있습니다.
-> - Kiro IDE에서 File → Open Folder → 주소창에 `\\wsl.localhost\Ubuntu-24.04\home\내이름\dongui-2026-winter-ai-camp-labs\labs` 를 넣어 엽니다(`내이름`은 Ubuntu 사용자 이름. Ubuntu 창에서 `explorer.exe .`를 치면 지금 폴더가 탐색기로 열려 주소를 복사할 수 있습니다).
+> - Kiro IDE에서 File → Open Folder → 주소창에 `\\wsl.localhost\Ubuntu-24.04\home\내이름\dongui-2026-winter-ai-camp-student\labs` 를 넣어 엽니다(`내이름`은 Ubuntu 사용자 이름. Ubuntu 창에서 `explorer.exe .`를 치면 지금 폴더가 탐색기로 열려 주소를 복사할 수 있습니다).
 > - 이렇게 열면 **파일 보기·고치기, Kiro 채팅, Steering, Specs**는 그대로 됩니다.
 > - **노트북 실행**은 Kiro가 WSL 안의 `.venv`를 잡지 못할 수 있어 **방법 1(브라우저)** 을 씁니다.
 > - Hook이 실행하는 명령(예: `uv run ...`)은 Windows 쪽에서 돌아 `uv`를 찾지 못할 수 있습니다. 2일차 Hook 실습이 안 되면 강사 화면으로 함께 봅니다.
@@ -610,7 +615,7 @@ kiro --install-extension ms-toolsai.jupyter
 ## 마지막 점검
 
 ```bash
-cd ~/dongui-2026-winter-ai-camp-labs/labs
+cd ~/dongui-2026-winter-ai-camp-student/labs
 uv run check.py
 ```
 
@@ -625,7 +630,9 @@ my-laptop · wsl2 · 1단계 OK | 2단계 OK | 3단계 OK | 4단계 OK | 5단계
 
 ## 다 끝났다면 — 자율 실습
 
-1. **Ollama와 대화하기**: 터미널에서 `ollama run gemma3:4b`로 대화해 보고, 같은 질문을 Python에서 보내 보기(`labs/day1/` 예제)
-2. **Kiro에게 코드 시키기**: Kiro에게 "전력 샘플 데이터의 설비별 평균 사용량을 그래프로 그려줘"라고 요청하고 결과를 고쳐 달라고 해 보기
-3. **둘을 연결하기**: 2에서 구한 숫자를 Ollama에 넣어 한 문단 요약을 받아 화면에 띄우기
+노트북 **`day1/1_05_missions.ipynb`** 를 엽니다(JupyterLab 왼쪽 파일 목록에서 `day1` → `1_05_missions.ipynb`. 여는 법은 위 "실습 노트북 여는 법"). 미션 세 개가 들어 있고, 셀을 위에서부터 실행하면 됩니다.
+
+1. **미션 A. LLM과 대화하기**: 같은 질문을 로컬 모델(Ollama)과 클라우드 모델(Gemini·Upstage)에 보내 답과 걸린 시간을 비교하기. 키가 없는 쪽은 안내 문구만 나오고 넘어갑니다
+2. **미션 B. Kiro에게 그래프 코드 시키기**: 노트북에 적힌 문장을 Kiro 채팅창에 붙여 넣어 설비별 평균 전력 막대그래프 코드를 받고, 새 셀에서 실행하기
+3. **미션 C. 숫자 → LLM 요약 → 웹 화면**: 설비를 고르면 한 주 사용량을 집계하고 LLM이 요약해 주는 화면(Gradio)을 띄우기
 4. 옆 사람이 막혀 있으면 도와주세요. 가장 빠른 도움이 됩니다.

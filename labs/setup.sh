@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 실습 준비를 한 번에 합니다 (macOS 터미널 / Windows는 Ubuntu(WSL2) 창).
 #
-#   cd ~/dongui-2026-winter-ai-camp-labs/labs
+#   cd ~/dongui-2026-winter-ai-camp-student/labs
 #   bash setup.sh
 #
 # 하는 일: 컴퓨터 확인 → Python·pip 확인 → uv 준비 → 실습 패키지 설치(Python 3.12)
@@ -87,7 +87,7 @@ case "$(uname -s)" in
         ok "Windows WSL2 ($(. /etc/os-release 2>/dev/null; echo "${PRETTY_NAME:-Linux}"))"
       else
         die "WSL 1에서 실행 중입니다. 이 과정은 WSL 2가 필요합니다." \
-            "Windows PowerShell(관리자)에서:  wsl --set-version Ubuntu 2" \
+            "Windows PowerShell(관리자)에서:  wsl --set-version Ubuntu-24.04 2   (이름이 다르면 wsl -l -v 로 확인)" \
             "끝나면 Ubuntu 창을 다시 열고 bash setup.sh"
       fi
     else
@@ -97,7 +97,7 @@ case "$(uname -s)" in
     ;;
   MINGW*|MSYS*|CYGWIN*)
     die "Git Bash(또는 MSYS)에서 실행했습니다." \
-        "Windows는 시작 메뉴에서 'Ubuntu'를 열고 그 창에서 실행합니다 (가이드 1단계 WSL2)."
+        "Windows는 시작 메뉴에서 'Ubuntu 24.04'(수업용 Ubuntu)를 열고 그 창에서 실행합니다 (가이드 1단계 WSL2)."
     ;;
   *)
     die "지원하지 않는 운영체제입니다: $(uname -s)"
@@ -109,8 +109,8 @@ if [ "${OS}" = wsl ]; then
     /mnt/*)
       die "Windows 드라이브(/mnt/c/...) 안에서 실행했습니다." \
           "여기서는 설치가 매우 느리고 권한 오류가 납니다. WSL 홈에 다시 받아 주세요:" \
-          "  cd ~ && git clone https://github.com/gnidoc327/dongui-2026-winter-ai-camp-labs.git" \
-          "  cd ~/dongui-2026-winter-ai-camp-labs/labs && bash setup.sh"
+          "  cd ~ && git clone https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student.git" \
+          "  cd ~/dongui-2026-winter-ai-camp-student/labs && bash setup.sh"
       ;;
   esac
   UBU="$(. /etc/os-release 2>/dev/null; echo "${VERSION_ID:-0}")"
@@ -375,6 +375,15 @@ say "   다음에 노트북을 열 때:  cd $(pwd) && uv run jupyter lab"
 say "   (Kiro IDE로 열려면 가이드의 '실습 노트북 여는 법 → 방법 2')"
 
 if [ -n "${NO_LAUNCH:-}" ] || [ ! -t 0 ]; then exit 0; fi
+
+# 이미 켜 둔 JupyterLab이 있으면 하나 더 띄우지 않는다 (setup.sh를 다시 돌리면 주소가 둘이 되어 헷갈림)
+RUNNING="$("${UV}" run jupyter server list 2>/dev/null | grep -m1 -o 'http[^ ]*' || true)"
+if [ -n "${RUNNING}" ]; then
+  say ""
+  say "JupyterLab이 이미 켜져 있어 새로 띄우지 않습니다. 브라우저에서 쓰던 창을 그대로 쓰세요."
+  say "   주소: ${RUNNING}"
+  exit 0
+fi
 
 STEP="JupyterLab 실행"
 say ""

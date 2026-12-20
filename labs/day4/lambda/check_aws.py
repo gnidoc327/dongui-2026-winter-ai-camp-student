@@ -1,6 +1,6 @@
 """예측 Lambda 가 제대로 배포됐는지 단계별로 검사한다. 어디가 안 됐는지와 고치는 법을 같이 보여 준다.
 
-  cd ~/dongui-2026-winter-ai-camp-labs/labs
+  cd ~/dongui-2026-winter-ai-camp-student/labs
   uv run python day4/lambda/check_aws.py               로컬 Floci 검사
   TARGET=aws uv run python day4/lambda/check_aws.py    실제 AWS 검사 (deploy_aws.sh 가 마지막에 자동으로 돌림)
 
@@ -16,7 +16,7 @@ from pathlib import Path
 
 import boto3
 from botocore.config import Config
-from botocore.exceptions import ClientError, EndpointConnectionError
+from botocore.exceptions import BotoCoreError, ClientError, EndpointConnectionError
 
 HERE = Path(__file__).resolve().parent
 TARGET = os.environ.get("TARGET", "floci").lower()
@@ -170,6 +170,9 @@ except ClientError as e:
     hint = ("동시 실행 한도 초과. 잠시 뒤 다시, 계속이면 강사에게(Lambda 동시 실행 한도 증설)"
             if c == "TooManyRequestsException" else f"{REDEPLOY} 다시")
     report("fail", "6 직접 호출", f"{c}: {str(e)[:150]}", hint)
+except BotoCoreError as e:   # 응답이 90초 안에 안 오거나 연결이 끊긴 경우 (오류 글 대신 안내를 보여 준다)
+    report("fail", "6 직접 호출", f"응답 없음: {type(e).__name__}",
+           "1~2분 뒤 다시 (함수가 처음 켜지는 중일 수 있음). 계속이면 인터넷 연결을 확인하고 강사에게")
 
 # 7~9. 함수 URL (Vercel 이 부르는 주소)
 url = ""

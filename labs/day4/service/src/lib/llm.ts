@@ -1,5 +1,7 @@
 // LLM 고르기: 환경변수 LLM_PROVIDER 로 gemini(기본) | upstage | ollama. 챗봇(/api/chat)과 검사(/api/check)가 같이 쓴다.
 // 키는 서버에서만 읽는다. 화면(브라우저) 코드에는 절대 넣지 않는다.
+// 아래 한 줄 덕분에, 이 파일을 화면 코드("use client")에서 불러오면 빌드가 실패한다(키가 브라우저로 새는 것을 막음).
+import "server-only";
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { createOpenAI } from "@ai-sdk/openai";
 

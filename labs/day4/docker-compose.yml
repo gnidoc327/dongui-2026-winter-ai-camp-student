@@ -20,7 +20,7 @@ services:
       retries: 20
 
   floci:
-    image: floci/floci:latest        # 로컬 AWS 에뮬레이터 (S3, Lambda, ECR ...)
+    image: floci/floci:2.7.0         # 로컬 AWS 에뮬레이터 (S3, Lambda, ECR ...). 수업 자료를 점검한 버전으로 고정
     container_name: floci
     user: root
     ports:

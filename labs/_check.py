@@ -142,7 +142,8 @@ def detect_os() -> str:
     except OSError:
         ver = ""
     if "microsoft" in ver:
-        return "wsl2" if "wsl2" in ver else "wsl1"
+        # setup.sh와 같은 기준: 커널을 업데이트하지 않은 WSL2는 이름에 "WSL2"가 없고 "microsoft-standard"만 있다
+        return "wsl2" if ("wsl2" in ver or "microsoft-standard" in ver) else "wsl1"
     return "linux"
 
 
@@ -189,10 +190,10 @@ def check_cp1(rep: Report) -> tuple[str, float | None]:
 
     if kind == "windows":
         rep.item(FAIL, "운영체제", "Windows에서 직접 실행했습니다",
-                 "시작 메뉴에서 Ubuntu(WSL)를 열고 그 안에서 실행하세요 (가이드 1단계)")
+                 "시작 메뉴에서 Ubuntu 24.04(수업용 Ubuntu)를 열고 그 안에서 실행하세요 (가이드 1단계)")
     elif kind == "wsl1":
         rep.item(FAIL, "운영체제", "WSL 1입니다",
-                 "PowerShell에서 `wsl --set-version Ubuntu 2` 실행 (가이드 1단계)")
+                 "PowerShell(관리자)에서 `wsl --set-version Ubuntu-24.04 2` 실행 (이름이 다르면 `wsl -l -v`로 확인, 가이드 1단계)")
     elif kind == "wsl2":
         rel = os_release()
         name = rel.get("PRETTY_NAME", "Linux")

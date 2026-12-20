@@ -7,7 +7,7 @@ Windows와 macOS가 **같은 순서, 거의 같은 명령**으로 진행됩니�
 
 | 순서 | 내용 | 걸리는 시간 |
 |---|---|---|
-| 0 | 준비: 터미널 앱, 기본 도구 | 5~10분 |
+| 0 | 준비: 터미널 앱, 기본 도구 | Windows 5~10분, macOS 10~30분(개발 도구를 처음 받을 때) |
 | 1 | zsh | 1~3분 |
 | 2 | Oh My Zsh | 2분 |
 | 3 | Homebrew | 5~15분 |
@@ -37,6 +37,7 @@ sudo apt update && sudo apt install -y git curl unzip zstd build-essential procp
 ```
 
 **macOS (터미널)** — git을 설치합니다. 창이 뜨면 **설치**를 누르고, "이미 설치되어 있다"고 나오면 넘어갑니다.
+처음이면 Apple 개발 도구(1GB 이상)를 내려받아 **10~30분** 걸립니다. 끝날 때까지 기다린 뒤 다음으로 넘어가고(3번 Homebrew도 이 도구가 필요합니다), 집에서 미리 해 오면 좋습니다.
 
 ```bash
 xcode-select --install

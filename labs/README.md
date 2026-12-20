@@ -6,11 +6,12 @@
 ## 빠른 시작: 그대로 복사해 붙여 넣기
 
 Windows는 **Ubuntu(WSL2) 창**, macOS는 **터미널**에서 실행합니다. 회색 상자를 통째로 복사해 붙여 넣고 Enter.
+처음이라면 [세팅 가이드](../guides/setup-guide.md) 1단계(Windows는 WSL2 설치, 공통 [터미널 설정](../guides/terminal-guide.md))를 먼저 끝내고 실행합니다. 순서를 바꾸면 나중에 터미널 설정이 `uv` 경로를 지웁니다.
 
 ```bash
 cd ~
-git clone https://github.com/gnidoc327/dongui-2026-winter-ai-camp-labs.git
-cd dongui-2026-winter-ai-camp-labs/labs
+git clone https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student.git
+cd dongui-2026-winter-ai-camp-student/labs
 bash setup.sh
 ```
 
@@ -22,7 +23,7 @@ bash setup.sh
 다음에 노트북을 다시 열 때:
 
 ```bash
-cd ~/dongui-2026-winter-ai-camp-labs/labs
+cd ~/dongui-2026-winter-ai-camp-student/labs
 uv run jupyter lab
 ```
 
@@ -36,10 +37,10 @@ uv run jupyter lab
 
 | 언제까지 | 할 일 | 크기·시간 |
 |---|---|---|
-| 1일차(12/28) | 충전기, 저장 공간 20GB 비우기. Windows는 가능하면 WSL2 설치까지 미리 ([세팅 가이드 1단계](../guides/setup-guide.md)) | 재부팅 포함 30분 |
+| 1일차(12/28) | 충전기, 저장 공간 20GB 비우기. **Windows는 WSL2(Ubuntu-24.04) 설치까지 집에서 해 오기** ([세팅 가이드 1단계](../guides/setup-guide.md)). 여유가 되면 Ollama 설치(가이드 4-1)와 `ollama pull bge-m3`(1.2GB, 누구나 필요)까지. 노트북 메모리가 16GB 이상이면 `ollama pull gemma3:4b`(3.3GB)도 미리. 그보다 작으면 대화 모델은 수업 때 내 사양에 맞는 것을 고릅니다. 강의실에서 모두가 한꺼번에 받으면 오래 걸립니다 | 재부팅 포함 30분, 모델 1.2~4.5GB |
 | 2일차(12/29) | `.env`에 Gemini 또는 Upstage API 키 넣기 (가이드 4-2) | 5분 |
 | 3일차(12/30) | Docker Desktop 실행, `bash setup.sh` 한 번 더(모델 `bge-m3` 확인), `cd day3 && docker compose up -d` | 이미지 약 1GB |
-| 4일차(1/4) | GitHub 가입, `brew install gh && gh auth login`, Vercel 가입(GitHub로) | 10분 |
+| 4일차(1/4) | 연휴 동안: ① GitHub 가입 후 `brew install gh && gh auth login` ② Vercel 가입(GitHub 계정으로) ③ `git pull` 뒤 [`day4/README.md`](day4/README.md) 1절 "로컬에서 띄우기"를 집에서 한 번 해 보기 ④ AWS 로그인 방법은 슬랙 안내를 따르기 | 30분, 처음엔 1GB 안팎 내려받기 |
 | 5일차(1/5) | 팀에서 해 보고 싶은 주제 생각해 오기 ([주제 10선](../guides/project-topics.md)) | |
 
 ## 실제로 돌려 본 결과 (강사 맥 M1, 로컬 `gemma3:4b`)
@@ -51,10 +52,10 @@ uv run jupyter lab
 | 1-6 | 깊이 제한 없는 트리: 학습 오차 0.00, 평가 오차 2.5kW 이상 (과적합) |
 | 2-4 | 평균 오차(MAE): 평균값 41.85 / 지난주 같은 시각 6.18 / 트리 5.40kW |
 | 2-5 | IsolationForest가 고장 정지·역률 저하를 잡고, 순간 과부하는 1시간 데이터로는 못 잡음 |
-| 3-1 | 신경망 MAE 약 5.3, 트리와 평균 내면 약 5.1kW |
+| 3-1 | 신경망 MAE 5.3~5.4(컴퓨터마다 조금 다름. 트리 5.40과 비슷), 둘을 평균 내면 5.1~5.2kW |
 | 3-2 | 그래프 검색 맞힌 개수: A(로컬 LLM 설명문) 1/5, B(코드가 계산한 특징) 5/5 |
 | 3-3 | RAG 없이는 없는 날짜를 지어내고, RAG로는 "86% → 68%, 진상 콘덴서 이상"과 근거 번호 |
-| 3-6 | 스승과 같은 판단: 학습 전 43% → 임베딩 제자 85%(처음 보는 말투 67%), 판단 시간 0.7초 → 0.02초 |
+| 3-6 | 스승과 같은 판단(첫 표): 학습 전 43% → 임베딩 제자 85%(처음 보는 유형 67%). 나누는 방법을 바꿔 다섯 번 평균 내면 본 유형 78%, 처음 보는 유형 66%. 판단 시간은 0.3~0.7초 → 약 0.02초(컴퓨터마다 다름) |
 | 5-2 | 3월 개당 전기원가: 브래킷 38.7 / 커버 50.2 / 하우징 63.2원 |
 
 LLM 답 문장은 실행할 때마다, 그리고 모델(Gemini·Upstage·Ollama)마다 조금씩 다릅니다. 숫자는 코드가 계산하므로 같아야 합니다.
@@ -91,7 +92,7 @@ LLM 답 문장은 실행할 때마다, 그리고 모델(Gemini·Upstage·Ollama)
 |---|---|
 | `setup.sh` | 실습 준비 한 번에 (여러 번 실행해도 됨, 기록은 `setup.log`) |
 | `check.py` | 개발환경 점검 `uv run check.py` — 맨 아래 요약 줄을 현황판에 |
-| `common/` | 노트북이 같이 쓰는 함수: 데이터 읽기, 요금 계산, LLM, 임베딩, 벡터 DB, 에이전트, 증류 |
+| `common/` | 노트북이 같이 쓰는 함수: 데이터 읽기, 요금 계산, LLM, 임베딩, 벡터 DB, 에이전트, 증류, 내 사양에 맞는 로컬 모델 고르기(`hardware`) |
 | `tools/` | 수업용 데이터 생성기, 예측 점검(Hook용) |
 | `data/` | 수업용 데이터(생성), RAG 문서, 증류 학습 자료. 프로젝트 데이터는 `data/power_daton/`에 |
 | `.env` | LLM 설정과 API 키 (git에 올라가지 않음. 절대 공유하지 않기) |
@@ -113,4 +114,5 @@ LLM 답 문장은 실행할 때마다, 그리고 모델(Gemini·Upstage·Ollama)
 | `connection refused` (3일차) | `day3` 폴더에서 `docker compose up -d` (Docker Desktop이 켜져 있어야 함) |
 | 그래프 한글이 네모(□)로 나옴 | 셀 맨 위의 `import koreanize_matplotlib`을 먼저 실행 |
 | 폴더를 옮긴 뒤 이상함 | `rm -rf .venv` 후 `bash setup.sh` |
+| `git pull`이 `Your local changes ... would be overwritten`으로 멈춤 | 내가 실행해 저장한 노트북과 새 자료가 겹쳤습니다. `git stash` → `git pull` → `git stash pop`. 마지막에 `CONFLICT`가 나오면 강사에게 |
 | WSL에서 브라우저가 안 열림 | 터미널의 `http://localhost:8888/lab?token=...` 주소를 Windows 브라우저에 붙여 넣기 |

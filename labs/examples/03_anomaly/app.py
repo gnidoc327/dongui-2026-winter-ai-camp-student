@@ -18,11 +18,15 @@ import pandas as pd  # noqa: E402
 from common.data import load_anomalies  # noqa: E402
 
 EQUIPMENT = ["분쇄기(1)", "3호기", "호이스트", "L-1전등", "4호기", "PM-3", "6호기", "2호기"]
+# 공휴일은 일요일처럼 본다. 안 그러면 "평일인데 전기를 안 썼다"며 쉬는 날이 전부 경보로 뜬다
+HOLIDAYS = pd.to_datetime(["2024-12-25", "2025-01-01", "2025-01-27", "2025-01-28", "2025-01-29",
+                           "2025-01-30", "2025-03-01", "2025-03-03"])
 
 
 def detect(source: str, equipment: str, threshold: float):
     h = _shared.power(source, equipment=equipment).dropna(subset=["active_kw"]).copy()
     h["dow"], h["hour"] = h.ts.dt.day_of_week, h.ts.dt.hour
+    h.loc[h.ts.dt.normalize().isin(HOLIDAYS), "dow"] = 6
     for col in ("active_kw", "power_factor"):
         g = h.groupby(["dow", "hour"])[col]
         h[f"{col}_z"] = (h[col] - g.transform("median")) / g.transform("std").clip(lower=0.3)

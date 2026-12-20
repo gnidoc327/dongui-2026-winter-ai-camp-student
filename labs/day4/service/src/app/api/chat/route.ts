@@ -4,11 +4,26 @@ import { streamText, convertToModelMessages, createUIMessageStreamResponse, toUI
 import { pickModel } from "@/lib/llm";
 import { getUsage } from "@/lib/power";
 
+// 배포한 주소는 누구나 부를 수 있다. 요청 한 번에 LLM으로 보내는 대화의 크기를 정해 둔다.
+// (호출 횟수 제한은 아니다. 계속 부르는 것까지 막으려면 로그인이나 횟수 제한이 따로 필요하다)
+const MAX_MESSAGES = 20;
+const MAX_CHARS = 8000;
+
 export async function POST(request: Request) {
   const picked = pickModel();
   if ("error" in picked) return Response.json({ error: picked.error }, { status: 500 });
 
-  const { messages }: { messages: UIMessage[] } = await request.json();
+  const body = (await request.json().catch(() => null)) as { messages?: unknown } | null;
+  // 화면이 보내는 것은 사용자와 도우미의 말뿐이다. 그 밖의 역할(system)과 모양이 다른 값은 버린다. 밖에서 지시문을 바꿔치기하지 못하게.
+  const messages = (Array.isArray(body?.messages) ? (body.messages as UIMessage[]) : [])
+    .filter((m) => m && typeof m === "object" && (m.role === "user" || m.role === "assistant"))
+    .slice(-MAX_MESSAGES);
+  // 대화가 길어지면 오래된 말부터 뺀다. 마지막 질문은 남기고, 맨 앞은 사용자의 말이 되게 한다.
+  while (messages.length > 1 && (JSON.stringify(messages).length > MAX_CHARS || messages[0].role !== "user")) messages.shift();
+  if (messages.length === 0) return Response.json({ error: "질문이 없습니다." }, { status: 400 });
+  if (JSON.stringify(messages).length > MAX_CHARS) {
+    return Response.json({ error: "질문이 너무 깁니다. 짧게 나눠 물어보세요." }, { status: 400 });
+  }
   // 원본 데이터 대신 집계한 숫자만 LLM에 준다
   let week;
   try {

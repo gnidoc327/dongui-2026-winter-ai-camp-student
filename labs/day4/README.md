@@ -8,10 +8,10 @@ React나 FastAPI를 배우는 시간이 아닙니다. **이미 돌아가는 서�
 |---|---|
 | git / GitHub | 파일의 바뀐 기록을 남기는 도구 / 그 기록을 인터넷에 올려 두는 곳. Vercel이 여기서 코드를 가져갑니다 |
 | 배포 | 내 노트북에서 돌던 것을 인터넷 주소로 누구나 열 수 있게 올리는 것 |
-| 서버리스 | 서버 컴퓨터를 직접 켜 두지 않고, 요청이 올 때만 잠깐 실행되고 쓴 만큼만 내는 방식 |
+| 서버리스 | 서버 컴퓨터를 직접 켜 두지 않고, 요청이 올 때만 잠깐 실행되고 쓴 만큼만 내는 방식. 한동안 안 부르면 첫 요청은 몇 초 걸립니다(콜드 스타트). 고장이 아닙니다 |
 | 환경변수 | 코드 밖에 두는 설정 값(키, 주소). 로컬은 `.env.local`, 배포는 Vercel 화면에 넣습니다 |
 | fetch | 화면이 API 주소로 데이터를 달라고 요청하는 것 |
-| Docker 이미지 | 프로그램과 필요한 것 전부를 한 덩어리로 묶은 것. 어디서나 똑같이 돕니다 |
+| Docker 이미지 | 프로그램과 필요한 것 전부를 한 덩어리로 묶은 것. 어디서나 똑같이 돕니다(CPU 종류만 맞추면 됩니다: 애플 칩·AWS Graviton은 arm64, 인텔·AMD는 x86) |
 | ECR / Lambda / 함수 URL | AWS의 이미지 보관소 / 요청이 오면 이미지를 실행하는 서버리스 서비스 / 그 함수를 부르는 인터넷 주소 |
 | 에뮬레이터 (Floci) | 진짜 AWS 대신 내 노트북에서 AWS처럼 대답해 주는 프로그램 |
 | Redeploy | 환경변수를 바꾼 뒤 Vercel에서 다시 배포하는 버튼 |
@@ -55,9 +55,11 @@ Neon은 쓰지 않을 때 자동으로 멈추고 요청이 오면 켜지는 **�
 ## 1. 로컬에서 띄우기 (약 10분)
 
 준비: 1일차 세팅(Docker Desktop, Node.js, uv)이 끝나 있어야 합니다. 아래를 위에서부터 그대로 실행합니다.
+처음 실행은 내려받는 것이 많습니다(Lambda 기본 이미지와 Python 패키지, `npm install`을 합쳐 1GB 안팎). **연휴에 집에서 한 번 돌려 두면** 수업 때는 몇 초면 됩니다.
 
 ```bash
-cd ~/dongui-2026-winter-ai-camp-labs/labs
+cd ~/dongui-2026-winter-ai-camp-student/labs
+git pull                                    # 바뀐 자료 받기 (오류가 나면 맨 아래 '문제 해결')
 (cd day3 && docker compose down)            # 3일차 것을 끄기 (Floci 포트 4566이 겹침)
 (cd day4 && docker compose up -d --wait)    # PostgreSQL + Floci 실행 (준비될 때까지 기다림)
 uv run python day4/db/load_to_postgres.py   # DB에 넣기 (약 4초)
@@ -70,7 +72,7 @@ cp .env.example .env.local                  # 설정 파일 만들기
 npm install
 npm run dev                                 # http://localhost:3000
 # 터미널을 하나 더 열어서:
-#   cd ~/dongui-2026-winter-ai-camp-labs/labs/day4/service && npm run check    # 설정·DB·예측·LLM 계층별 검사
+#   cd ~/dongui-2026-winter-ai-camp-student/labs/day4/service && npm run check    # 설정·DB·예측·LLM 계층별 검사
 ```
 
 > **Gemini 키 이름 주의**: 노트북(`labs/.env`)에서는 `GEMINI_API_KEY`, 이 서비스(`.env.local`, Vercel)에서는 **`GOOGLE_GENERATIVE_AI_API_KEY`** 입니다. 값은 같은 키를 넣습니다.
@@ -91,7 +93,7 @@ npm run dev                                 # http://localhost:3000
 그래서 모델을 다시 학습했을 때 **이미지를 새로 만들지 않고 S3에 올리기만 하면** 예측 서버가 바뀝니다.
 
 ```bash
-cd ~/dongui-2026-winter-ai-camp-labs/labs
+cd ~/dongui-2026-winter-ai-camp-student/labs
 MAX_ITER=50 bash day4/lambda/update_model.sh    # 일부러 덜 배운 모델 → 4월 오차 5.60 → 약 7.03kW
 bash day4/lambda/update_model.sh                # 원래 설정으로 되돌리기
 ```
@@ -134,10 +136,11 @@ bash day4/lambda/update_model.sh                # 원래 설정으로 되돌리�
 
 먼저 AWS 로그인. 강사가 알려 준 방법으로 합니다(`aws configure` 또는 `aws sso login`). 키는 채팅·슬랙에 붙여 넣지 않습니다.
 SSO로 로그인할 때 `aws configure sso`에서 프로필 이름을 물으면 **`default`** 로 넣습니다(다른 이름으로 만들었다면 터미널마다 `export AWS_PROFILE=그이름`).
+Windows(Ubuntu 창)에서 브라우저가 저절로 열리지 않으면 `aws sso login --use-device-code`로 하고, 화면에 나온 주소와 코드를 Windows 브라우저에 넣습니다.
 
 ```bash
 aws sts get-caller-identity               # 계정 번호가 나오면 로그인 된 것
-cd ~/dongui-2026-winter-ai-camp-labs/labs
+cd ~/dongui-2026-winter-ai-camp-student/labs
 STUDENT=s07 bash day4/lambda/deploy_aws.sh   # s07 자리에 내 이름. 다음부터는 STUDENT= 생략 가능
 ```
 
@@ -146,6 +149,7 @@ STUDENT=s07 bash day4/lambda/deploy_aws.sh   # s07 자리에 내 이름. 다음�
 - `app.py`를 고쳐서 내 이미지를 쓰고 싶으면 `BUILD=1 bash day4/lambda/deploy_aws.sh` (처음 3~5분. 내 이름의 저장소에 올라감).
 - 모델만 다시 학습해서 바꾸려면 `TARGET=aws bash day4/lambda/update_model.sh` (이미지는 그대로, 약 1분).
 - Kiro에게 "power-predict-s07 Lambda 함수의 상태와 함수 URL 을 aws 명령으로 확인해 줘"처럼 시킬 수 있습니다(Kiro가 터미널에서 `aws lambda ...`를 실행. 1일차에 연결한 aws-knowledge MCP는 AWS 문서 검색용).
+  Windows에서 Kiro IDE의 터미널이 PowerShell로 열리면 `aws`·`npm`·`uv` 명령을 못 찾습니다(이 도구들은 Ubuntu 안에 있습니다). 그때는 Ubuntu 창의 Kiro CLI(`kiro-cli`)에게 시키거나 Ubuntu 창에서 직접 실행합니다.
 
 ### 2-2. AWS 검사
 
@@ -189,11 +193,11 @@ PREDICT_URL=https://….lambda-url.ap-northeast-2.on.aws/     ← 이 줄을 복
 Vercel에 올리기 전에, 1절에서 띄운 내 노트북 서비스가 **AWS 예측 서버**를 부르게 바꿔서 확인합니다.
 
 ```bash
-cd ~/dongui-2026-winter-ai-camp-labs/labs/day4/service
+cd ~/dongui-2026-winter-ai-camp-student/labs/day4/service
 #   .env.local 의 PREDICT_URL 을 2-2 에서 복사한 AWS 주소로 바꾸기 (Floci 주소는 지우기)
 #   1절의 npm run dev 가 켜져 있으면 그대로 둡니다(.env.local 을 저장하면 자동 반영). 꺼져 있으면 npm run dev
 #   다른 터미널에서:
-cd ~/dongui-2026-winter-ai-camp-labs/labs/day4/service && npm run check    # 계층별 검사
+cd ~/dongui-2026-winter-ai-camp-student/labs/day4/service && npm run check    # 계층별 검사
 ```
 
 브라우저로 http://localhost:3000/check 를 열어도 같은 검사를 봅니다. **LLM까지 검사** 버튼은 LLM을 실제로 한 번 부릅니다.
@@ -212,7 +216,7 @@ cd ~/dongui-2026-winter-ai-camp-labs/labs/day4/service && npm run check    # 계
 
 `service` 폴더를 **내 프로젝트 폴더로 복사해** 나만의 비공개 저장소로 올립니다. 이후 미니 프로젝트도 이 폴더에서 합니다.
 
-처음 한 번, GitHub 계정(https://github.com 무료 가입)과 터미널 로그인이 필요합니다.
+처음 한 번, GitHub 계정(https://github.com 무료 가입)과 터미널 로그인이 필요합니다. 연휴에 미리 해 뒀다면 건너뜁니다(`gh auth status`로 확인).
 
 ```bash
 brew install gh          # GitHub 명령 도구 (macOS·WSL 모두 Homebrew로)
@@ -220,7 +224,7 @@ gh auth login            # GitHub.com → HTTPS → Login with a web browser →
 ```
 
 ```bash
-cp -r ~/dongui-2026-winter-ai-camp-labs/labs/day4/service ~/my-energy-service
+cp -r ~/dongui-2026-winter-ai-camp-student/labs/day4/service ~/my-energy-service
 cd ~/my-energy-service
 git init && git add . && git commit -m "첫 배포"
 gh repo create my-energy-service --private --source=. --push
@@ -265,7 +269,7 @@ gh repo create my-energy-service --private --source=. --push
 ![DB 화면의 연결 주소](img/vercel-07-neon-env.jpg)
 
 ```bash
-cd ~/dongui-2026-winter-ai-camp-labs/labs
+cd ~/dongui-2026-winter-ai-camp-student/labs
 uv run python day4/db/load_to_postgres.py --ask    # 복사한 주소를 붙여 넣고 Enter (화면에 안 보임)
 ```
 
@@ -277,7 +281,10 @@ uv run python day4/db/load_to_postgres.py --ask    # 복사한 주소를 붙여 
 
 ![Neon이 넣은 환경변수](img/vercel-08-env-list.jpg)
 
-**Add Environment Variable**로 아래를 넣습니다.
+**Add Environment Variable**로 아래를 넣습니다. 수업에서는 두 번에 나눠 넣습니다.
+
+- **4교시**: `PREDICT_URL` 한 줄 → Redeploy → 2-7 검사. 이때는 설정 1-1·1-2, 데이터 2-1·2-2, 모델 3-1·3-2, 전체 4-1이 ✅이고 **LLM 칸(1-3 ❌, 5-1 ⏭️)만** 남는 것이 정상입니다. 1-1이나 2-x가 ❌면 DB 연결(2-5)부터 다시 봅니다.
+- **5교시**: `LLM_PROVIDER`와 LLM 키 → Redeploy → `--llm`까지 검사하면 전부 ✅.
 
 | 이름 | 값 | Type |
 |---|---|---|
@@ -310,7 +317,8 @@ npm run check -- https://my-energy-service.vercel.app --llm    # LLM 까지
 
 맨 위의 `[검사 대상]`이 `Vercel`인지 확인합니다. ❌가 나오면 처음 나온 것부터 고칩니다.
 
-아래는 AWS 예측 서버를 아직 연결하지 않은 상태의 결과입니다. 설정·DB·LLM은 ✅, `PREDICT_URL`이 없어 예측 쪽만 ❌/⏭️입니다. 2-2의 AWS 주소를 넣고 Redeploy하면 전부 ✅가 됩니다.
+아래는 강사가 AWS 예측 서버를 연결하기 전에 찍은 결과입니다. 설정·DB·LLM은 ✅, `PREDICT_URL`이 없어 예측 쪽만 ❌/⏭️입니다. 2-2의 AWS 주소를 넣고 Redeploy하면 전부 ✅가 됩니다.
+수업 순서대로 하면 4교시 끝에는 반대로 **예측은 ✅, LLM 칸만 ❌/⏭️** 입니다. 5교시에 LLM 키를 넣으면 전부 ✅가 됩니다.
 
 ![/check 결과 (예측 서버 연결 전)](img/vercel-13-check.jpg)
 
@@ -331,7 +339,7 @@ npm run check -- https://my-energy-service.vercel.app --llm    # LLM 까지
 - Aside는 **내 계정으로** 움직입니다. 환경변수 값 보기, 삭제, 결제, 권한 변경은 시키지 않습니다. 이메일 인증 코드·GitHub 권한 허용·비밀번호는 사람이 직접 합니다(강사 시험 때도 이 단계는 사람이 했습니다).
 - 화면 캡처를 자료에 쓸 때는 계정 이름·이메일·다른 프로젝트 이름이 찍히지 않게 가립니다.
 
-> 템플릿 챗봇은 **4/7~4/13 설비별 합계만** 알고, 모르는 건 "모른다"고 답하게 만들었습니다(지어내지 않게). "4월 9일 사용량"처럼 범위 밖을 물으면 모른다고 합니다. 일별 데이터도 알게 하는 것이 미니 프로젝트 과제 예시입니다.
+> 템플릿 챗봇은 **4/7~4/13 설비별 합계만** 알고, 모르는 건 "모른다"고 답하게 만들었습니다(지어내지 않게). "4월 9일 사용량"처럼 범위 밖을 물으면 모른다고 합니다. 일별 데이터도 알게 하는 것이 미니 프로젝트 과제 예시입니다(조회 함수를 하나 더 만들어 그 결과를 instructions에 넣는 방식으로. LLM이 SQL을 직접 쓰게 하지는 않습니다. 3절 참고).
 >
 > ![범위 밖(4월 9일)을 물으면 모른다고 답하는 화면](img/vercel-15-chat-out-of-range.jpg)
 
@@ -351,9 +359,11 @@ npm run check -- https://my-energy-service.vercel.app --llm    # LLM 까지
 ## 3. 키 관리 규칙
 
 - 키는 **`.env.local`(로컬)과 Vercel 환경변수(배포)** 에만 둡니다. 코드, 노트북, 슬랙, GitHub 에 붙여 넣지 않습니다.
-- 키는 **API 계층(서버)** 에서만 읽습니다(`src/app/api/chat/route.ts`). 화면 코드(`components/`)에 넣으면 누구나 브라우저에서 볼 수 있습니다.
+- 키는 **API 계층(서버)** 에서만 읽습니다(`src/lib/llm.ts`. `/api/chat`이 불러 씁니다).
+- **키 이름 앞에 `NEXT_PUBLIC_`을 붙이지 않습니다.** 그 이름이 붙은 값은 브라우저로 내려가 누구나 볼 수 있습니다. 화면 코드(`components/`)에 키 글자를 직접 적는 것도 마찬가지입니다. Kiro가 "화면에서 키가 안 읽힌다"며 이렇게 고치려 하면 받아들이지 않습니다.
+- **챗봇에 DB를 붙일 때는 정해진 조회 함수만** 부르게 합니다(`src/lib/power.ts`처럼). LLM이 SQL을 직접 만들어 실행하게 하면, 채팅창에 "표를 지워"라고 쓰는 것만으로 DB가 지워질 수 있습니다(Vercel이 넣어 준 `DATABASE_URL`은 지우기까지 되는 계정입니다).
 - 배포한 주소는 누구나 열 수 있습니다. **원본 데이터는 올리지 말고 집계 결과만** 보여 줍니다.
-- 다 쓴 AWS 자원은 지웁니다: `bash day4/lambda/cleanup_aws.sh` (내 이름이 붙은 것만 지움). 공용 자원은 강사가 과정이 끝나면 지웁니다.
+- AWS 자원은 **1/15 발표가 끝난 뒤에** 지웁니다: `bash day4/lambda/cleanup_aws.sh` (내 이름이 붙은 것만 지움). 오늘 지우면 내 Vercel 사이트의 예측이 멈춥니다. 공용 자원은 강사가 과정이 끝나면 지웁니다.
 
 ## 4. 개인 미니 프로젝트: Kiro로 바꾸기
 
@@ -362,16 +372,18 @@ npm run check -- https://my-energy-service.vercel.app --llm    # LLM 까지
 | 바꾸고 싶은 것 | Kiro에게 |
 |---|---|
 | 그래프 | "공장 전체 대신 설비를 골라 볼 수 있게 드롭다운을 추가해 줘" |
-| 새 API | "/api/cost 를 만들어 시간대별 요금(경부하·중간·최대부하)을 계산해 줘. 단가는 ~/dongui-2026-winter-ai-camp-labs/labs/common/tariff.py 와 같게" |
-| 예측 | "예측 화면에서 하루 24시간을 한 번에 예측해 그래프로 보여 줘" |
+| 새 API | "/api/cost 를 만들어 시간대별 요금(경부하·중간·최대부하)을 계산해 줘. 단가는 ~/dongui-2026-winter-ai-camp-student/labs/common/tariff.py 와 같게" |
+| 예측 | "예측 화면에서 하루 24시간을 한 번에 예측해 그래프로 보여 줘. 예측 서버는 24번 따로 부르지 말고 `instances`에 24개를 담아 한 번만 불러 줘" |
 | 챗봇 | "챗봇이 역률이 낮은 설비를 물으면 표의 숫자로 답하게 instructions 를 고쳐 줘" |
 | 디자인 | "카드 색과 글자 크기를 공장 관제 화면처럼 바꿔 줘" |
+
+> 예측 서버(Lambda)는 계정 전체가 같이 쓰는 **동시 실행 한도**가 있습니다. 한 화면이 예측을 24번 동시에 부르면 다른 사람의 예측까지 `429`로 막힙니다. 여러 건은 꼭 `{"instances": [...]}` 한 번으로 보냅니다(`lambda/app.py`가 이미 받습니다).
 
 바꾼 뒤 `npm run build` 가 통과하는지 확인하고 GitHub 에 올리면(`git add . && git commit -m "바꾼 내용" && git push`) Vercel 이 자동으로 다시 배포합니다. 배포가 끝나면 `npm run check -- https://내-주소.vercel.app` 로 다시 검사합니다.
 
 Specs를 처음 써 본다면 [`specs-example/`](specs-example/)의 예시(드롭다운 추가)를 Kiro 프로젝트의 `.kiro/specs/` 에 복사해 보고 시작하세요.
 
-끝나면 [`../day5/mini_share.md`](../day5/mini_share.md)의 틀을 채워 슬랙에 올립니다. 내일(5일차) 1교시에 한 사람씩 3분 동안 보여 줍니다.
+끝나면 [`../day5/mini_share.md`](../day5/mini_share.md)의 틀을 채워 **수업이 끝나기 전에** 슬랙 `#미니프로젝트` 채널에 올립니다. 내일(5일차) 1교시에 **올린 순서대로** 한 사람씩 보여 줍니다.
 
 ## 문제 해결
 
@@ -384,6 +396,8 @@ Specs를 처음 써 본다면 [`specs-example/`](specs-example/)의 예시(드�
 | `deploy_aws.sh` 가 "내 이름이 없습니다" | `STUDENT=s07 bash day4/lambda/deploy_aws.sh` (강사가 정해 준 이름) |
 | 챗봇 "API_KEY 가 없습니다" | `.env.local` 에 키 넣기, 또는 `LLM_PROVIDER=ollama` (로컬만) |
 | `docker compose up -d`에서 `port is already allocated` | 3일차 것이 켜져 있습니다. labs 폴더에서 `(cd day3 && docker compose down)` 후 다시. 그래도 `5432`가 겹치면 내 노트북에 설치된 Postgres를 끄기(macOS `brew services stop postgresql`) |
+| `git pull`이 `Your local changes ... would be overwritten`으로 멈춤 | 내가 고친 파일과 새 자료가 겹쳤습니다. `git stash` → `git pull` → `git stash pop` 순서로. 마지막에 `CONFLICT`가 나오면 강사에게 |
+| 배포한 사이트의 첫 예측이 몇 초 걸림 | 한동안 안 부른 Lambda가 다시 켜지는 중입니다(콜드 스타트). 한 번 더 누르면 빠릅니다 |
 | `git push`에서 아이디·비밀번호를 물음 | `gh auth login`을 먼저 하고 다시 (GitHub 비밀번호로는 push가 안 됩니다) |
 | 예측 아래 "모델: image" | Lambda가 S3에서 모델을 못 받아 이미지 안의 모델을 쓰는 중(예측은 됨). Floci는 `bash day4/lambda/deploy_floci.sh`, AWS는 `TARGET=aws uv run python day4/lambda/check_aws.py`의 4·5번 확인 후 `bash day4/lambda/deploy_aws.sh` |
 | 다시 배포했는데 예전 코드로 돎 | 배포 스크립트가 매번 새 이미지 태그를 쓰는지 확인 (`... :20261212-...`) |

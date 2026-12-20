@@ -457,6 +457,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
       <div><div class="n">1</div><div><b>규칙 파일 위치</b><span><code>.kiro/steering/*.md</code> (이 프로젝트), <code>~/.kiro/steering/</code> (내 모든 프로젝트)</span></div></div>
       <div><div class="n">2</div><div><b>적용 방식</b><span><code>always</code> 항상 · <code>fileMatch</code> 특정 파일 작업 때 · <code>manual</code> #이름으로 부를 때</span></div></div>
       <div><div class="n">3</div><div><b>기본 규칙은 이미 있음</b><span><code>labs/.kiro/steering/course.md</code>: 한국어, uv run, 데이터 위치, 원본은 LLM에 보내지 않기</span></div></div>
+      <div><div class="n">4</div><div><b>파일을 짚어서 시키기</b><span>채팅창에 <code>#File</code> common/data.py, <code>#Folder</code> data/docs. 노트북을 열어 둔 채로</span></div></div>
     </div>
     <pre class="code" style="font-size:14px"><span class="c"># .kiro/steering/plot-style.md 를 만들어 보기</span>
 ---
@@ -489,7 +490,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
       <tr><td>최대부하</td><td>204.6원</td><td>156.0원</td><td>09~12, 16~19시</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px">⚠️ 수업용 예시 단가입니다(산업용(을) 고압A 선택Ⅱ 정리 자료 기준). 실제 청구서와 다를 수 있으며 <code>labs/common/tariff.py</code>에서 바꿉니다.</p>
+  <p class="mini" style="margin-top:14px">⚠️ 수업용 예시 단가입니다(산업용(을) 고압A 선택Ⅱ 정리 자료 기준). 실제 청구서와 다를 수 있으며 <code>labs/common/tariff.py</code>에서 바꿉니다. 실습은 <b>전력량요금만</b> 계산합니다(기본요금·역률 조정·부가세 제외). 봄 시간대는 최대부하 11~12·13~18시, 중간부하 08~11·12~13·18~22시.</p>
   <div class="punch" style="margin-top:18px; font-size:18px">비싼 시간대(최대부하)의 사용을 경부하로 옮기면 <strong>같은 생산량으로 요금을 줄일 수 있습니다.</strong></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
@@ -499,7 +500,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
   <div class="cols3" style="margin-top:34px">
     <div><h3>설비별 순위</h3><p>6호기·PM-3가 가장 많이 씁니다. 3교대 설비와 2교대 설비의 차이.</p></div>
     <div><h3>요일 × 시간 히트맵</h3><p>설비마다 근무 형태가 그대로 보입니다. 조명, 분전반, 성형기를 비교해 보세요.</p></div>
-    <div><h3>월 요금·탄소</h3><p>수업용 단가로 월 640만~880만 원. 겨울 단가가 비싸 12~2월이 높습니다.</p></div>
+    <div><h3>월 요금·탄소</h3><p>수업용 단가로 월 640만~880만 원(전력량요금만, 기본요금 제외). 겨울 단가가 비싸 12~2월이 높습니다.</p></div>
   </div>
   <div class="punch">역률이 낮으면 요금에 할증이 붙습니다. <strong>3호기의 2월 역률</strong>을 눈여겨보세요. 5교시 이상탐지에서 다시 나옵니다.</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
@@ -579,14 +580,14 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
       <div><div class="n">1</div><div><b>평균값으로 찍기</b><span>가장 단순한 기준</span></div></div>
       <div><div class="n">2</div><div><b>지난주 같은 시각</b><span>주기만 이용한 규칙</span></div></div>
       <div><div class="n">3</div><div><b>트리 모델</b><span>피처 6개로 학습</span></div></div>
-      <div><div class="n">4</div><div><b>오차가 큰 시각</b><span>출근·퇴근처럼 가동이 바뀌는 때</span></div></div>
+      <div><div class="n">4</div><div><b>오차가 큰 시각</b><span>가동을 시작하는 8시와 낮 시간(9~17시)</span></div></div>
     </div>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">4월 평균 오차 MAE (kW, 작을수록 좋음)</h3>
       <div class="bars sm" style="margin-top:16px">
         <div class="bar"><div class="when">평균값으로 찍기</div><div class="track"><div class="fill" style="width:300px; background:var(--rule)"></div><div class="val">41.85</div></div></div>
         <div class="bar"><div class="when">지난주 같은 시각</div><div class="track"><div class="fill" style="width:44px; background:var(--rule)"></div><div class="val">6.18</div></div></div>
-        <div class="bar"><div class="when">트리 모델</div><div class="track"><div class="fill" style="width:38px"></div><div class="val">5.4</div></div></div>
+        <div class="bar"><div class="when">트리 모델</div><div class="track"><div class="fill" style="width:38px"></div><div class="val">5.40</div></div></div>
       </div>
       <p class="mini" style="margin-top:14px">수업용 데이터, 강사 맥에서 측정. 4월 요금 추정 655만 원 vs 실제 646만 원(수업용 단가).</p>
       <div class="punch" style="margin-top:16px; font-size:17.5px">'지난주 같은 시각'이 이미 강력합니다. 모델은 <strong>그 위에 얼마나 더하는지</strong>로 평가합니다.</div>
@@ -627,7 +628,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 
 <section class="slide">
   <h2>두 방법으로 찾고, 정답표로 채점하기 <span style="font-size:26px; color:var(--muted); font-weight:500">노트북 2-5</span></h2>
-  <table class="tbl wide" style="margin-top:22px; font-size:18px">
+  <table class="tbl wide" style="margin-top:22px; font-size:17px">
     <thead><tr><th>숨겨 둔 이상</th><th>z-점수 (전력만)</th><th>IsolationForest (여러 값)</th></tr></thead>
     <tbody>
       <tr><td>베어링 마모 (분쇄기1)</td><td>1/1</td><td>1/1</td></tr>
@@ -635,10 +636,11 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
       <tr><td>역률 저하 (3호기)</td><td>0/1</td><td>1/1</td></tr>
       <tr><td>소등 누락, 전원 미차단</td><td>2/2</td><td>2/2</td></tr>
       <tr><td>순간 과부하 (3분)</td><td>0/12</td><td>0/12</td></tr>
-      <tr><td>정밀도 (표시한 것 중 진짜)</td><td>20.5%</td><td>23.2%</td></tr>
+      <tr><td>재현율 (시간 단위)</td><td>27.1%</td><td>16.9%</td></tr>
+      <tr><td>정밀도 (시간 단위)</td><td>20.5%</td><td>23.2%</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px">수업용 데이터 1시간 단위, 강사 맥에서 2-5 노트북 실행 결과(기준 THRESHOLD=3, CONTAMINATION=0.01). 센서 끊김은 결측치라 따로 다룹니다.</p>
+  <p class="mini" style="margin-top:14px">2-5 노트북 실행 결과(1시간 단위, THRESHOLD=3, CONTAMINATION=0.01). 위 다섯 줄은 <b>찾은 구간 / 전체 구간</b>(한 시간이라도 표시하면 찾은 것), 재현율은 정답 시간 중 표시한 비율, 정밀도는 표시한 시간 중 진짜인 비율입니다.</p>
   <div class="punch" style="margin-top:18px; font-size:18px">이상탐지는 <strong>놓치지 않기(재현율)와 헛경보 줄이기(정밀도)의 줄다리기</strong>입니다. 현장에서는 "하루에 경보 몇 개까지 볼 수 있나"로 기준을 정합니다.</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
@@ -646,7 +648,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 <section class="slide divider">
   <div class="part">6교시</div>
   <h2>LLM 리포트 자동화</h2>
-  <p class="lede">오늘 만든 사용량·요금, 예측, 이상탐지를 모아 매일 아침 받는 리포트를 LLM이 쓰게 합니다. 내일 배울 에이전트의 기초입니다.</p>
+  <p class="lede">오늘 다룬 사용량·요금, 예측, 이상탐지를 모아 매일 아침 받는 리포트를 LLM이 쓰게 합니다. 내일 배울 에이전트의 기초입니다.</p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
 
@@ -697,7 +699,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 </div>
 
 <div id="notepane" hidden></div>
-<div id="help">← → 이동 · N 발표자 노트(새 창) · F 전체화면</div>
+<div id="help">← → 이동 · F 전체화면</div>
 
 <script>
 (() => {

@@ -15,3 +15,14 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## 이 템플릿의 규칙 (공장 에너지 대시보드)
+
+Kiro 같은 AI 도구가 이 폴더의 코드를 고칠 때 지킬 것입니다.
+
+- 설명과 주석은 한국어로 씁니다.
+- API 키와 DB 주소는 서버 코드(`src/lib/`, `src/app/api/`)에서만 `process.env`로 읽습니다. 환경변수 이름에 `NEXT_PUBLIC_`을 붙이지 않고, `src/app/components/`나 `"use client"` 파일에 키를 넣지 않습니다.
+- LLM이 SQL을 만들거나 실행하게 하지 않습니다. DB는 `src/lib/power.ts`처럼 자리표시자(`$1`)를 쓰는 정해진 조회 함수로만 읽습니다.
+- 예측을 여러 건 할 때는 예측 서버를 여러 번 부르지 않고 `{"instances": [...]}` 한 번으로 보냅니다(AWS 계정을 같이 써서 동시 실행 한도가 있습니다).
+- 원본 데이터는 화면과 API로 내보내지 않고 집계 결과만 보여 줍니다.
+- 고친 뒤 `npm run lint`와 `npm run build`가 통과하는지 확인합니다.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 실제 AWS 에 내 예측 Lambda 를 배포하고, 끝나면 바로 검사(check_aws.py)까지 한다.
-#   cd ~/dongui-2026-winter-ai-camp-labs/labs
+#   cd ~/dongui-2026-winter-ai-camp-student/labs
 #   STUDENT=s07 bash day4/lambda/deploy_aws.sh      (처음 한 번. 다음부터는 STUDENT 생략 가능)
 #
 # 한 계정을 같이 쓰므로 내 자원에는 이름(s07)이 붙는다. 남의 함수·파일은 건드리지 않는다.
@@ -116,4 +116,4 @@ cd ../..
 TARGET=aws STUDENT=$STUDENT REGION=$REGION uv run python day4/lambda/check_aws.py
 echo
 echo "모델만 바꾸려면: TARGET=aws bash day4/lambda/update_model.sh"
-echo "다 쓰고 나면 지우기: bash day4/lambda/cleanup_aws.sh"
+echo "지우기는 1/15 발표가 끝난 뒤에: bash day4/lambda/cleanup_aws.sh  (지금 지우면 내 Vercel 사이트의 예측이 멈춥니다)"
