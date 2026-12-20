@@ -8,7 +8,7 @@ Kiro IDE 설치·로그인 절차에 **Kiro CLI** 설치·로그인을 추가한
 | 항목 | 값 | 비고 |
 |---|---|---|
 | Start URL | `<과정 Start URL — 강사가 슬랙으로 안내>` | 수업 전에 강사가 슬랙으로 안내 |
-| Region | `us-east-1` | |
+| Region | `us-east-1` | Kiro IDE 로그인에서는 비워 두어도 됩니다 |
 | 사용자 이름 | 각자 신청한 **이메일 주소** | |
 
 ## 전체 순서
@@ -50,7 +50,7 @@ Windows 11에는 서명이 없는 프로그램을 막는 **스마트 앱 컨트�
 
 | 선택 | 하는 일 | 알아 둘 것 |
 |---|---|---|
-| 스마트 앱 컨트롤을 끄고 Kiro IDE를 씁니다 | 같은 화면에서 **끄기** | 서명 없는 앱을 막아 주는 보호가 꺼집니다. 백신(Microsoft Defender)은 따로 동작하는 기능이라 그대로입니다. Microsoft는 최근 Windows 업데이트에서는 다시 켤 수 있다고 안내하지만, PC 상태에 따라 초기화가 필요할 수 있습니다 |
+| 스마트 앱 컨트롤을 끄고 Kiro IDE를 씁니다 | 같은 화면에서 **끄기**. 끄고 나면 재부팅 없이 바로 Kiro IDE가 열립니다 | 서명 없는 앱을 막아 주는 보호가 꺼집니다. 백신(Microsoft Defender)은 따로 동작하는 기능이라 그대로입니다. Microsoft는 최근 Windows 업데이트에서는 다시 켤 수 있다고 안내하지만, PC 상태에 따라 초기화가 필요할 수 있습니다 |
 | 켠 채로 둡니다 | Kiro IDE는 설치하지 않고 **Kiro CLI**(4단계, Ubuntu 창)와 브라우저 JupyterLab으로 실습합니다 | Kiro IDE 화면이 필요한 실습은 강사 화면으로 함께 봅니다. 강사에게 미리 알려 주세요 |
 
 - 켜짐도 꺼짐도 아니면(평가) 그대로 설치해 봅니다. 나중에 아래 알림이 뜨면 그때 위 표에서 고릅니다.
@@ -70,13 +70,20 @@ Windows 11에는 서명이 없는 프로그램을 막는 **스마트 앱 컨트�
 
 ### 로그인
 
-1. 첫 화면에서 **Sign in**을 누릅니다.
-2. 로그인 방법 중 **Your organization**을 고릅니다.
-3. 이메일 입력 화면 아래의 **Sign in via IAM Identity Center instead**를 누릅니다.
-4. 다음 값을 넣고 **Continue**:
-   - Start URL: `<과정 Start URL — 강사가 슬랙으로 안내>` (칸에 예시 주소가 들어 있으면 지우고 이 값으로)
-   - Region: `us-east-1`
-5. 브라우저가 열리면 2단계 계정으로 로그인하고, **"Kiro IDE이(가) 데이터에 액세스하도록 허용하시겠습니까?"** 에서 **액세스 허용**을 누릅니다.
+1. 첫 화면에서 **Sign in**을 누릅니다. 기본 브라우저에 Kiro 로그인 화면이 열립니다(안 열리면 Kiro 창에 나온 `https://app.kiro.dev/signin...` 링크를 누릅니다).
+
+   ![Kiro IDE를 처음 실행한 화면. 가운데 Sign in 단추를 누릅니다](img/kiro-02-signin.jpg)
+
+2. 브라우저의 "Choose a way to sign in/sign up"에서 맨 아래 **Your organization**을 누릅니다(Google·GitHub·Builder ID가 아닙니다).
+
+   ![브라우저에 열린 Kiro 로그인 화면. 맨 아래 Your organization을 누릅니다](img/kiro-03-choose.jpg)
+
+3. "Sign in with your organization" 화면의 **Work email or start URL** 칸에 Start URL(`<과정 Start URL — 강사가 슬랙으로 안내>`)을 넣고 **Continue**를 누릅니다. 리전은 그 아래 **Select AWS region - optional**을 펼쳐 `us-east-1`을 넣거나 비워 둡니다.
+
+   ![Sign in with your organization 화면. 칸에 Start URL을 넣고 Continue](img/kiro-04-organization.jpg)
+
+4. AWS **로그인** 화면이 나오면 **사용자 이름**에 등록한 이메일을 넣고 **다음**, 이어서 2단계에서 정한 비밀번호를 넣습니다.
+5. **"Kiro IDE이(가) 데이터에 액세스하도록 허용하시겠습니까?"** 에서 **액세스 허용**을 누릅니다.
 6. Kiro로 돌아와 로그인·구독 확인이 되면 끝입니다.
 
 ## 4. Kiro CLI 설치·로그인
@@ -319,7 +326,7 @@ Kiro는 질문·작업마다 **크레딧**을 씁니다. 크레딧이 떨어지�
 | 포털 로그인 시 비밀번호가 틀림 | 강사에게 비밀번호 초기화 요청 |
 | (Windows 11) Kiro IDE가 열리지 않고 **"스마트 앱 컨트롤이 이 앱의 일부를 차단했습니다"** 알림이 뜸 | 3단계의 "Windows 11: 설치하기 전에 Smart App Control 확인". 끄거나, 켠 채로 Kiro CLI와 브라우저 JupyterLab으로 실습 |
 | IDE 로그인 중 **Local Host 오류** | 될 때까지 다시 시도. Kiro를 껐다 켜고 다시 로그인, 브라우저를 **시크릿 창**이나 다른 브라우저로 바꿔 보기 |
-| IDE에 Start URL 칸이 예시 주소로 채워져 있음 | 지우고 `<과정 Start URL — 강사가 슬랙으로 안내>` 입력 |
+| 로그인 화면에 "Sign in via IAM Identity Center" 같은 예전 안내와 다른 화면이 나옴 | Kiro 버전에 따라 화면이 다릅니다. **Your organization**을 고르고 Start URL(`<과정 Start URL — 강사가 슬랙으로 안내>`)을 넣는 것은 같습니다 |
 | `kiro-cli: command not found` | 터미널 다시 열기 → 그래도 안 되면 4-2의 경로 추가 |
 | WSL에서 설치 중 glibc 관련 오류 | Ubuntu 20.04일 가능성. `lsb_release -d` 결과를 강사에게 보여주기 |
 | CLI 로그인 때 브라우저가 안 열림 | 화면의 URL·코드를 직접 브라우저에 입력, 또는 `kiro-cli login --use-device-flow` |
