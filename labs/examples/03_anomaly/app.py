@@ -1,4 +1,4 @@
-"""예제 3. 설비 이상 감지 알리미
+"""예제 3. 설비 이상탐지 알리미
 
 설비를 고르면 "같은 요일·같은 시각의 평소 값"과 비교해 크게 벗어난 시간을 찾아 경보 목록을 만든다.
 수업용 데이터라면 미리 넣어 둔 정답 이상 구간(빨간 띠)과 비교해 볼 수 있다.
@@ -43,7 +43,7 @@ def detect(source: str, equipment: str, threshold: float):
             for x in ax:
                 x.axvspan(a.start, a.end, color="red", alpha=0.2)
         note = "빨간 띠 = 미리 넣어 둔 정답 이상 구간. " + (", ".join(sorted(set(truth.type))) or "이 설비에는 없음")
-    ax[0].legend(); ax[0].set_title(f"{equipment}: 이상 감지 (기준 {threshold}배)")
+    ax[0].legend(); ax[0].set_title(f"{equipment}: 이상탐지 (기준 {threshold}배)")
     fig.tight_layout()
 
     alarms = h[h.경보]
@@ -54,8 +54,8 @@ def detect(source: str, equipment: str, threshold: float):
     return summary, fig, days
 
 
-with gr.Blocks(title="설비 이상 감지 알리미") as demo:
-    gr.Markdown("# 🚨 설비 이상 감지 알리미\n평소(같은 요일·같은 시각)보다 크게 벗어난 시간을 찾습니다. 전력과 역률을 함께 봅니다.")
+with gr.Blocks(title="설비 이상탐지 알리미") as demo:
+    gr.Markdown("# 🚨 설비 이상탐지 알리미\n평소(같은 요일·같은 시각)보다 크게 벗어난 시간을 찾습니다. 전력과 역률을 함께 봅니다.")
     with gr.Row():
         source = gr.Dropdown(_shared.available_sources(), value=_shared.DEFAULT_SOURCE, label="데이터")
         equipment = gr.Dropdown(EQUIPMENT, value="분쇄기(1)", label="설비")

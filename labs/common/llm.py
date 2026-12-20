@@ -147,7 +147,7 @@ def chat(prompt: str, *, images: list[str | Path] | None = None, system: str | N
     """질문 하나(+이미지 여러 장)를 보내고 답 문자열을 돌려준다."""
     p = get_provider(provider)
     if images and p.name not in IMAGE_PROVIDERS:
-        raise LLMConfigError(f"이미지 입력은 {', '.join(sorted(IMAGE_PROVIDERS))}로 실습합니다. --provider gemini 처럼 바꿔 주세요.")
+        raise LLMConfigError(f"이미지 입력은 {', '.join(sorted(IMAGE_PROVIDERS))}로 실습합니다. 노트북에서는 provider=\"gemini\", 터미널에서는 --provider gemini 처럼 바꿔 주세요.")
     client, default_model = get_client(provider)
     messages = []
     if system:

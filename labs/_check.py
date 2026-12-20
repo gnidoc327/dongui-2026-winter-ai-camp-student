@@ -261,7 +261,7 @@ def check_cp1(rep: Report) -> tuple[str, float | None]:
             detail += f" (노트북 전체 {host_ram:.0f}GB 중 WSL 몫)"
         base = host_ram or ram
         if base < 7.5:
-            rep.item(WARN, "메모리", detail, "메모리가 작습니다. 작은 모델(1B)을 쓰고 브라우저 탭을 줄이세요")
+            rep.item(WARN, "메모리", detail, "메모리가 작습니다. 작은 모델(gemma3:1b)을 쓰고 브라우저 탭을 줄이세요")
         else:
             rep.item(OK, "메모리", detail)
 

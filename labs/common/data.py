@@ -23,7 +23,7 @@ def _path(source: str, name: str) -> Path:
     p = SOURCES[source] / name
     if not p.is_file():
         hint = ("labs 폴더에서 `uv run python tools/generate_power.py` 를 실행하세요."
-                if source == "sim" else "데이톤 데이터를 받아 labs/data/power_daton/ 에 두세요.")
+                if source == "sim" else "실제 수집 데이터(데이톤 데이터)를 받아 labs/data/power_daton/ 에 두세요.")
         raise FileNotFoundError(f"{p} 가 없습니다. {hint}")
     return p
 

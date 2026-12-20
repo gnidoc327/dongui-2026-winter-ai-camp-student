@@ -148,7 +148,7 @@ FREE_GB=$(( $(df -Pk . | awk 'NR==2 {print $4}') / 1024 / 1024 ))
 if [ "${FREE_GB}" -lt 5 ]; then
   die "저장 공간이 ${FREE_GB}GB 남았습니다. 최소 5GB(권장 20GB)를 비운 뒤 다시 실행하세요."
 elif [ "${FREE_GB}" -lt 20 ]; then
-  warn "저장 공간 ${FREE_GB}GB. 패키지(약 2GB)와 모델(약 5GB)에 20GB 이상을 권장합니다"
+  warn "저장 공간 ${FREE_GB}GB. 패키지(약 2GB)와 모델(약 4.5GB)에 20GB 이상을 권장합니다"
 else
   ok "저장 공간 ${FREE_GB}GB 남음"
 fi

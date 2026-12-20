@@ -419,7 +419,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 <section class="slide divider">
   <div class="part">1교시</div>
   <h2>딥러닝 시계열 예측</h2>
-  <p class="lede">신경망은 숫자를 받아 곱하고 더하고 꺾는 일을 여러 층 반복합니다. 틀린 만큼 조금씩 고치며(경사하강) 배웁니다.</p>
+  <p class="lede">어제는 첫날 본 흐름(데이터 → 예측 → 판단 → 행동)에서 데이터부터 판단까지 한 번 갔습니다. 오늘은 같은 길을 한 단계 깊게 갑니다. 1교시에는 어제의 예측을 신경망으로 다시 풀어 트리 모델과 견줍니다. 2교시부터 쓰는 임베딩 모델과 LLM도 모두 신경망이라, 가장 작은 신경망으로 원리를 먼저 봅니다.<br>실습 노트북: 3-1</p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -427,20 +427,21 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <h2>신경망이 배우는 방식</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
-      <div><div class="n">1</div><div><b>뉴런</b><span>입력에 가중치를 곱해 더하고, 꺾어서(활성화) 다음 층으로 넘김</span></div></div>
-      <div><div class="n">2</div><div><b>손실</b><span>예측이 정답과 얼마나 다른가 (예: 평균 오차)</span></div></div>
-      <div><div class="n">3</div><div><b>경사하강</b><span>손실이 줄어드는 방향으로 가중치를 조금씩 움직임</span></div></div>
+      <div><div class="n">1</div><div><b>뉴런</b><span>입력마다 가중치(얼마나 크게 반영할지 정하는 숫자)를 곱해 더하고, 꺾어서(활성화) 다음 층으로 넘김</span></div></div>
+      <div><div class="n">2</div><div><b>손실</b><span>예측이 정답과 얼마나 다른가 (예: 평균 오차). 작을수록 좋음</span></div></div>
+      <div><div class="n">3</div><div><b>경사하강</b><span>손실이 줄어드는 쪽으로 가중치를 조금씩 고침</span></div></div>
       <div><div class="n">4</div><div><b>반복 (에포크)</b><span>데이터를 여러 번 보며 1~3을 반복</span></div></div>
     </div>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">트리 모델과 비교하면</h3>
       <ul class="plain" style="gap:12px; margin-top:16px">
-        <li style="font-size:19px"><strong>트리</strong><span>규칙을 나눠 외움. 표 데이터에 강하고 빠름</span></li>
+        <li style="font-size:19px"><strong>트리</strong><span>규칙을 나눠 외움. 표 데이터(피처를 사람이 만든 데이터)에 강하고 빠름</span></li>
         <li style="font-size:19px"><strong>신경망</strong><span>곱하고 더하는 층을 쌓음. 이미지·글·긴 시계열에 강함</span></li>
         <li style="font-size:19px"><strong>오늘 데이터</strong><span>표 형태라 둘이 비슷 → 합치면 더 좋음</span></li>
       </ul>
     </div>
   </div>
+  <div class="punch" style="margin-top:22px; font-size:18px">신경망은 숫자를 받아 곱하고 더하고 꺾는 일을 여러 층 반복합니다. <strong>"배운다"는 것은 틀린 만큼 가중치를 조금씩 고치는 일</strong>입니다.</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -449,19 +450,19 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px">
     <div class="steps" style="gap:16px">
       <div><div class="n">1</div><div><b>피처는 어제와 같게</b><span>시각, 요일, 어제·지난주 같은 시각 등</span></div></div>
-      <div><div class="n">2</div><div><b>작은 신경망</b><span>층 두 개, CPU로 몇 초 학습</span></div></div>
+      <div><div class="n">2</div><div><b>작은 신경망</b><span>층 두 개, 고칠 숫자(파라미터) 3,009개. <code>gemma3:4b</code>는 약 39억 개. CPU로 몇 초 학습</span></div></div>
       <div><div class="n">3</div><div><b>같은 4월로 평가</b><span>공정한 비교</span></div></div>
       <div><div class="n">4</div><div><b>두 모델 평균</b><span>서로 다른 실수를 상쇄</span></div></div>
     </div>
     <div>
-      <h3 style="font-size:21px; color:var(--ink)">4월 평균 오차 MAE (kW)</h3>
+      <h3 style="font-size:21px; color:var(--ink)">4월 평균 오차 MAE (kW, 작을수록 좋음)</h3>
       <div class="bars sm" style="margin-top:16px">
         <div class="bar"><div class="when">지난주 같은 시각</div><div class="track"><div class="fill" style="width:300px; background:var(--rule)"></div><div class="val">6.18</div></div></div>
         <div class="bar"><div class="when">트리 모델 (2일차)</div><div class="track"><div class="fill" style="width:262px; background:var(--rule)"></div><div class="val">5.40</div></div></div>
         <div class="bar"><div class="when">신경망</div><div class="track"><div class="fill" style="width:262px"></div><div class="val">5.41</div></div></div>
         <div class="bar"><div class="when">두 모델 평균</div><div class="track"><div class="fill" style="width:250px"></div><div class="val">5.16</div></div></div>
       </div>
-      <p class="mini" style="margin-top:14px">수업용 데이터, Windows 점검 기기(CPU)에서 측정. 신경망 값은 컴퓨터마다 조금 다릅니다(5.3~5.4).</p>
+      <p class="mini" style="margin-top:14px">4월 공장 전체 전력은 평균 약 70kW라, 5.4kW는 그 8%쯤 틀린다는 뜻입니다. 수업용 데이터, Windows 점검 기기(CPU)에서 측정. 신경망 값은 컴퓨터마다 조금 다릅니다(5.3~5.4).</p>
       <div class="punch" style="margin-top:16px; font-size:17.5px">딥러닝이 늘 이기는 건 아닙니다. <strong>표 데이터는 트리와 비슷</strong>하고, 둘을 합치면 더 좋아집니다.</div>
     </div>
   </div>
@@ -471,18 +472,29 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 <section class="slide divider">
   <div class="part">2교시</div>
   <h2>임베딩과 벡터 검색</h2>
-  <p class="lede">글의 뜻을 숫자 목록(벡터)으로 바꾸면, 단어가 달라도 뜻이 비슷한 글을 찾을 수 있습니다.</p>
+  <p class="lede">신경망이 진짜 힘을 내는 곳은 표가 아니라 글과 이미지입니다. 어제 LLM은 넣어 준 것만 안다고 했습니다. 공장 문서를 넣어 주려면 먼저 질문에 맞는 문서를 찾아야 합니다. 컴퓨터는 숫자만 견줄 수 있어서, 글의 뜻을 숫자 여러 개(벡터)로 바꿉니다. 그러면 단어가 달라도 뜻이 비슷한 글을 찾을 수 있습니다.<br>실습 노트북: 3-2</p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
   <h2>임베딩: 뜻을 숫자로</h2>
-  <div class="cols3" style="margin-top:34px">
-    <div><h3>뜻이 가까우면 숫자도 가깝다</h3><p>"요금이 비싼 시간"과 "최대부하 단가"는 같은 단어가 없어도 가깝습니다.</p></div>
-    <div><h3>키워드 검색과 다르다</h3><p>키워드 검색은 글자가 같아야 찾습니다. 임베딩은 표현이 달라도 찾습니다.</p></div>
-    <div><h3>한국어 모델이 중요</h3><p>bge-m3(Ollama)는 한국어를 지원하는 임베딩 모델입니다. 노트북에서 무료로 돕니다.</p></div>
+  <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
+    <div class="steps" style="gap:16px">
+      <div><div class="n">1</div><div><b>벡터</b><span>숫자 여러 개를 순서대로 늘어놓은 것. 예: [0.12, -0.50, 0.33, …]</span></div></div>
+      <div><div class="n">2</div><div><b>임베딩 (embedding)</b><span>글을 뜻이 담긴 벡터로 바꾸는 일, 또는 그렇게 나온 벡터. 뜻이 비슷하면 숫자도 가까움</span></div></div>
+      <div><div class="n">3</div><div><b>임베딩 모델</b><span>답을 쓰지 않고 글을 벡터로만 바꾸는 모델. <code>bge-m3</code>(한국어 지원)는 글 하나를 숫자 1,024개로 바꿈</span></div></div>
+      <div><div class="n">4</div><div><b>글을 쓰는 LLM과 다른 모델</b><span>LLM(gemma3)은 토큰(글 조각, 2일차)을 하나씩 써 내고, 임베딩 모델은 숫자만 한 번에 냄</span></div></div>
+    </div>
+    <div>
+      <h3 style="font-size:21px; color:var(--ink)">유사도: 두 벡터가 얼마나 같은 쪽을 가리키는지</h3>
+      <ul class="plain" style="gap:12px; margin-top:16px">
+        <li style="font-size:19px"><strong>0.66</strong><span>"요금이 가장 비싼 시간은 언제인가요?" ↔ "최대부하 시간대 단가". 같은 단어가 없어도 가까움</span></li>
+        <li style="font-size:19px"><strong>0.45</strong><span>같은 질문 ↔ "점심 메뉴 추천해 줘". 상관없는 문장도 0.4 안팎은 나옴</span></li>
+        <li style="font-size:19px"><strong>읽는 법</strong><span>1에 가까울수록 비슷(같은 글이면 1). 숫자 크기보다 후보 가운데 몇 등인지를 봄</span></li>
+      </ul>
+    </div>
   </div>
-  <div class="punch">임베딩은 <strong>찾기</strong>를 잘하는 것이지, 답을 쓰지는 않습니다. 답은 다음 교시의 RAG에서 LLM이 씁니다.</div>
+  <div class="punch" style="margin-top:22px; font-size:18px">키워드 검색은 글자가 같아야 찾고, 임베딩은 <strong>표현이 달라도 뜻으로</strong> 찾습니다. 찾기만 하고, 답은 다음 교시의 RAG에서 LLM이 씁니다.</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -491,18 +503,19 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <div class="pipe" style="margin-top:20px">
     <div class="lab">구조</div>
     <div><b>문서</b>요금 규정, 설비 매뉴얼, 절감 가이드, 역률 지침</div>
-    <div><b>S3</b>원본 파일 보관 (수업: Floci 로컬 S3)</div>
+    <div><b>S3</b>AWS의 파일 보관 창고. 원본 파일을 둠</div>
     <div><b>조각내기 + 임베딩</b>문서 4개 → 27조각, 0.7초</div>
-    <div><b>PostgreSQL + pgvector</b>벡터 저장, 가까운 순 검색</div>
+    <div><b>PostgreSQL + pgvector</b>DB에 벡터 저장과 가까운 순 검색을 더한 것</div>
   </div>
   <table class="tbl compact" style="margin-top:24px; font-size:17px">
     <thead><tr><th>무엇</th><th>수업(로컬)</th><th>배포</th></tr></thead>
     <tbody>
-      <tr><td>원본 파일</td><td>S3 (Floci)</td><td>S3</td></tr>
-      <tr><td>벡터</td><td>Docker PostgreSQL + pgvector (5433번)</td><td>Neon (pgvector 지원)</td></tr>
+      <tr><td>원본 파일</td><td>Floci (내 컴퓨터에서 S3를 흉내 내는 프로그램)</td><td>S3</td></tr>
+      <tr><td>벡터</td><td>Docker PostgreSQL + pgvector (5433번)</td><td>Neon (4일차 서비스의 DB, pgvector 지원)</td></tr>
       <tr><td>임베딩 모델</td><td>Ollama bge-m3</td><td>API 임베딩으로 교체 가능</td></tr>
     </tbody>
   </table>
+  <p class="mini" style="margin-top:14px">DB는 자료를 보관하고 꺼내 주는 프로그램, 조각(청크)은 문서를 한 이야기씩 자른 덩어리입니다(2일차의 토큰과 다른 것).<br>'배포' 칸은 4일차에 하는 일이 아닙니다. 4일차 템플릿에는 문서 검색이 없고, 팀 프로젝트에서 붙일 때 이 칸을 봅니다.</p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -511,7 +524,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <table class="tbl wide" style="margin-top:22px; font-size:18px">
     <thead><tr><th>방법</th><th>어떻게</th><th>결과 (그래프 6장, 질문 5개)</th></tr></thead>
     <tbody>
-      <tr><td>이미지 임베딩 모델 (CLIP류)</td><td>그림을 바로 숫자로</td><td>사진끼리 찾기는 잘함. 한국어로 공장 그래프 찾기는 약함 (더 해 보기)</td></tr>
+      <tr><td>이미지 임베딩 모델 (CLIP류)</td><td>그림을 바로 벡터로. 그림과 글을 서로 견주게 학습한 모델</td><td>사진끼리 찾기는 잘함. 한국어로 공장 그래프 찾기는 약함 (더 해 보기)</td></tr>
       <tr><td><b>A. LLM 설명문</b></td><td>그림 → 이미지를 읽는 LLM이 설명문 → 글 임베딩</td><td>gemma3:4b <b>1/5</b>. 역률 그래프를 "목표 달성률"로 읽음</td></tr>
       <tr><td><b>B. 코드가 특징 계산</b></td><td>데이터 → 추세·쉬는 날·빈 값을 계산해 문장 → 글 임베딩</td><td><b>5/5</b> (기준값을 이 그래프 6장에 맞춰 정함)</td></tr>
     </tbody>
@@ -523,7 +536,27 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 <section class="slide divider">
   <div class="part">3교시</div>
   <h2>RAG: 찾아서 보여 주고 답하게</h2>
-  <p class="lede">LLM은 우리 공장 문서를 모릅니다. 질문과 관련된 문서 조각을 찾아 함께 주면, 문서에 근거해서 답합니다.</p>
+  <p class="lede">LLM은 우리 공장 문서를 모릅니다. RAG(Retrieval-Augmented Generation, 검색 증강 생성)는 질문과 비슷한 문서 조각을 찾아서 LLM에게 같이 보여 주고 답하게 하는 방법입니다. 어제는 함께 넣어 줄 참고 자료(컨텍스트)를 사람이 골랐고, 오늘은 2교시의 검색이 골라 줍니다.<br>실습 노트북: 3-3</p>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2>RAG 세 단계와 틀렸을 때 볼 곳</h2>
+  <div class="pipe" style="margin-top:20px">
+    <div class="lab">RAG</div>
+    <div><b>질문</b>"3호기 역률 문제의 원인은?"</div>
+    <div><b>① 찾기</b>질문과 가까운 조각 3개를 가져옴 (2교시의 검색)</div>
+    <div><b>② 보여 주기</b>찾은 조각을 질문에 붙여 프롬프트 하나로</div>
+    <div><b>③ 답하기</b>LLM이 그 자료만 보고 답함. 끝에 근거 번호</div>
+  </div>
+  <table class="tbl compact" style="margin-top:24px; font-size:17px">
+    <thead><tr><th>찾은 조각에 정답이</th><th>틀린 단계</th><th>고칠 것</th></tr></thead>
+    <tbody>
+      <tr><td>없다</td><td>① 찾기</td><td>조각 크기(<code>CHUNK_CHARS</code>), 가져올 개수(<code>TOP_K</code>), 질문 표현</td></tr>
+      <tr><td>있는데 답이 틀렸다</td><td>③ 답하기</td><td>지시문(프롬프트), 더 큰 모델</td></tr>
+    </tbody>
+  </table>
+  <div class="punch" style="margin-top:18px; font-size:18px">답이 이상하면 답을 고치기 전에 <strong>찾은 조각부터</strong> 봅니다. RAG의 품질은 대부분 찾기 단계에서 정해집니다.</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -543,7 +576,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
       <ul class="plain">
         <li>문서 조각을 찾아 함께 전달</li>
         <li>문서대로 답함<span>"86% → 68%, 진상 콘덴서 이상"</span></li>
-        <li>근거 번호 표시<span>자료에 없는 질문엔 "자료에 없습니다"</span></li>
+        <li>근거 번호 표시<span>그 조각을 열어 사람이 확인 (맞다는 보증은 아님)</span></li>
+        <li>자료에 없는 질문<span>"자료에 없습니다"라고 답함</span></li>
       </ul>
     </div>
   </div>
@@ -552,29 +586,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 </section>
 
 <section class="slide divider">
-  <div class="part">4·5교시</div>
-  <h2>멀티에이전트</h2>
-  <p class="lede">에이전트 = LLM + 도구 + 반복. 한 에이전트에 모든 일을 맡기지 않고, 전문가 여럿과 지휘자로 나눕니다.</p>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
-</section>
-
-<section class="slide">
-  <h2>공장 에너지 분석 팀</h2>
-  <div class="pipe" style="margin-top:20px">
-    <div class="lab">팀</div>
-    <div><b>질문</b>"분쇄기(1)가 이상한 것 같아. 조치까지 알려 줘"</div>
-    <div><b>지휘자</b>누구에게 맡길지 고름 (라우팅)</div>
-    <div><b>전문가들</b>사용량 분석가 · 설비 진단가 · 문서 담당</div>
-    <div><b>팀 리포트</b>결과를 모아 원인과 조치를 정리</div>
-  </div>
-  <table class="tbl compact" style="margin-top:24px; font-size:17px">
-    <thead><tr><th>전문가</th><th>쓰는 도구</th><th>답하는 것</th></tr></thead>
-    <tbody>
-      <tr><td>사용량 분석가</td><td>사용량·요금·<b>예측</b> 도구</td><td>어느 설비가 언제 얼마나, 예측과 얼마나 다른지</td></tr>
-      <tr><td>설비 진단가</td><td>이상탐지·추세 도구 (2일차 방법)</td><td>평소와 다른 점, 마모 추세</td></tr>
-      <tr><td>문서 담당</td><td>RAG 검색 도구 (오전 실습)</td><td>매뉴얼의 점검·조치 방법</td></tr>
-    </tbody>
-  </table>
+  <div class="part">4교시</div>
+  <h2>멀티에이전트 1: 전문가 에이전트</h2>
+  <p class="lede">RAG는 문서에 적힌 것만 답합니다. "3월 12일에 분쇄기(1)이 전기를 얼마나 썼나"의 답은 문서가 아니라 데이터에 있습니다. 에이전트는 검색·조회 같은 도구를 스스로 골라 여러 단계로 일을 끝내는 LLM 프로그램입니다(LLM + 도구 + 반복). 어제 노트북 2-6의 도구 호출을 여러 번 되풀이하는 것입니다.<br>오후 세 시간: 에이전트 한 명(3-4) → 세 명을 지휘자가 이끄는 팀으로(3-5) → 팀의 한 자리를 작은 모델로(3-6)<br>실습 노트북: 3-4</p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -584,21 +598,48 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <div class="later">
       <h3>사용량 분석가의 새 도구</h3>
       <ul class="plain">
-        <li><code>forecast_usage(day, equipment)</code><span>그날 이전 4주 같은 요일·시각 평균 (2-4의 단순 규칙을 넓힌 것, 미래 데이터 안 씀)</span></li>
+        <li><code>forecast_usage(day, equipment)</code><span>그날 이전 4주 같은 요일·시각 평균 (노트북 2-4의 단순 규칙을 넓힌 것, 미래 데이터 안 씀)</span></li>
         <li>공장 전체 3/12<span>예측 2,050 / 실제 2,135 kWh · 오차 -4% → 평범한 날</span></li>
         <li>분쇄기(1) 3/12<span>예측 144 / 실제 259 kWh · 오차 <b>-45%</b>. 그런데 평소에도 20% 남짓 빗나감</span></li>
       </ul>
     </div>
     <div class="now">
-      <h3>팀 안에서 이어지는 일</h3>
+      <h3>세 전문가가 이어받는 일</h3>
       <ul class="plain">
         <li>사용량 분석가<span>예측과 실제의 차이를 숫자로</span></li>
         <li>설비 진단가<span>들쑥날쑥한 설비는 z-점수와 마모 추세로 확인 (2일차 이상탐지)</span></li>
-        <li>문서 담당<span>베어링 점검·교체 절차 (오전 RAG 검색)</span></li>
+        <li>문서 담당<span>베어링 점검·교체 절차 (3교시 RAG 검색)</span></li>
       </ul>
     </div>
   </div>
-  <div class="punch" style="margin-top:20px">에이전트의 도구 = <strong>예측 · 이상탐지(2-5) · 검색(3-3)</strong>. 예측 오차만으로 부족한 설비는 진단가가 이어받습니다.</div>
+  <div class="punch" style="margin-top:20px">에이전트의 도구 = <strong>예측 · 이상탐지(노트북 2-5) · 검색(노트북 3-3)</strong>. 예측 오차만으로 부족한 설비는 진단가가 이어받습니다.</div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide divider">
+  <div class="part">5교시</div>
+  <h2>멀티에이전트 2: 지휘자와 전문가 팀</h2>
+  <p class="lede">4교시에 만든 전문가 세 명을 지휘자(orchestrator)가 이끄는 하나의 팀으로 묶습니다. 질문마다 세 명 모두에게 물으면 필요 없는 전문가까지 일해 시간이 더 듭니다. 그래서 지휘자가 질문을 보고 필요한 전문가만 골라 보내고, 답을 모아 리포트를 씁니다.<br>실습 노트북: 3-5</p>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2>공장 에너지 분석 팀</h2>
+  <div class="pipe" style="margin-top:20px">
+    <div class="lab">팀</div>
+    <div><b>질문</b>"분쇄기(1)가 이상한 것 같아. 조치까지 알려 줘"</div>
+    <div><b>지휘자 ① 고르기</b>누구에게 보낼지 고름 (라우팅)</div>
+    <div><b>전문가들</b>사용량 분석가 · 설비 진단가 · 문서 담당</div>
+    <div><b>지휘자 ② 리포트</b>전문가 답을 모아 원인과 조치를 정리</div>
+  </div>
+  <table class="tbl compact" style="margin-top:24px; font-size:17px">
+    <thead><tr><th>전문가</th><th>쓰는 도구</th><th>답하는 것</th></tr></thead>
+    <tbody>
+      <tr><td>사용량 분석가</td><td>사용량·요금·<b>예측</b> 도구</td><td>어느 설비가 언제 얼마나, 예측과 얼마나 다른지</td></tr>
+      <tr><td>설비 진단가</td><td>이상탐지·추세 도구 (2일차 방법)</td><td>평소와 다른 점, 마모 추세</td></tr>
+      <tr><td>문서 담당</td><td>RAG 검색 도구 (3교시 실습)</td><td>매뉴얼의 점검·조치 방법</td></tr>
+    </tbody>
+  </table>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -608,7 +649,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <li><b>숫자를 지어낸다</b><span>도구를 안 부르고 그럴듯한 숫자를 말했습니다. 처음엔 반드시 도구를 쓰고, 숫자는 도구 결과에 있는 것만 쓰도록 코드로 막았습니다.</span></li>
     <li><b>라우팅을 틀린다</b><span>"역률 90% 미만이면 요금이 어떻게 돼?"를 문서 담당에게 보내지 않았습니다.</span></li>
     <li><b>해석이 과하다</b><span>z-점수 0.6(평소 범위)을 "심각한 이상"이라고 했습니다.</span></li>
-    <li class="key"><b>그래서</b><span>숫자는 코드가, 판단 근거는 도구 결과로. 중요한 판단은 큰 모델(Gemini)로, 반복되는 판단은 다음 교시의 증류로.</span></li>
+    <li class="key"><b>그래서</b><span>숫자는 코드가, 판단 근거는 도구 결과로. 틀리면 안 되는 판단은 더 큰 모델(Gemini)에게, 보기 중 하나를 고르는 단순한 판단(지휘자의 고르기)은 다음 교시에 작은 모델에게 맡깁니다.</span></li>
   </ul>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
@@ -616,7 +657,29 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 <section class="slide divider">
   <div class="part">6교시</div>
   <h2>증류: 큰 모델의 판단을 작은 모델에</h2>
-  <p class="lede">지휘자가 매번 LLM으로 '누구에게 맡길지' 고르면 느리고 비쌉니다. 큰 모델(스승)의 판단을 모아 작은 모델(제자)에게 가르칩니다.</p>
+  <p class="lede">5교시의 지휘자는 질문마다 LLM을 불러 '누구에게 보낼지'를 골랐습니다. 이 고르기는 답이 보기 중 하나인 단순한 판단입니다. 이런 판단은 LLM(스승)의 답을 모아 훨씬 작은 모델(제자)에게 가르칠 수 있습니다. 이 방법이 증류(distillation)입니다.<br>실습 노트북: 3-6</p>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2>왜 하필 지휘자의 "고르기"를 증류하나</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
+    <div class="steps" style="gap:16px">
+      <div><div class="n">1</div><div><b>답이 보기 중 하나다</b><span>전문가 세 명 중 누구에게 보낼지만 정함. 나올 수 있는 답이 7가지뿐이라 아주 작은 모델도 배움</span></div></div>
+      <div><div class="n">2</div><div><b>정답표를 스승이 만들어 준다</b><span>질문 234개에 스승(LLM)이 약 2.5분 만에 답을 달았음. 사람이 하나하나 적지 않음</span></div></div>
+      <div><div class="n">3</div><div><b>모든 질문이 거치는 자리다</b><span>어떤 질문이든 꼭 한 번 거침. 고르기 한 번 0.69초 → 0.018초</span></div></div>
+      <div><div class="n">4</div><div><b>전문가의 일과 리포트 쓰기는 그대로 둔다</b><span>도구를 고르고 글을 써야 해서, 보기 중에 고르기만 하는 분류기로는 대신할 수 없음</span></div></div>
+    </div>
+    <div>
+      <h3 style="font-size:21px; color:var(--ink)">솔직하게: 팀 전체는 빨라지지 않는다</h3>
+      <ul class="plain" style="gap:12px; margin-top:16px">
+        <li style="font-size:19px"><strong>팀 전체 20~40초</strong><span>그중 지휘자의 고르기는 0.69초(강사 컴퓨터에서 잰 값). 나머지는 전문가의 조사와 리포트 쓰기에 들어감</span></li>
+        <li style="font-size:19px"><strong>그래도 배우는 것</strong><span>LLM이 하던 일에서 단순한 판단 하나를 떼어 작은 모델에 맡기는 방법</span></li>
+        <li style="font-size:19px"><strong>어디에 쓰나</strong><span>문의 분류·불량 유형 분류처럼 같은 판단을 수천 번 되풀이하는 일</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="punch" style="margin-top:22px; font-size:18px">증류는 팀에서 가장 느린 곳이 아니라, <strong>답이 보기 중 하나인 한 자리</strong>를 작은 모델로 바꾸는 일입니다.</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -624,9 +687,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <h2>증류의 네 단계</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
-      <div><div class="n">1</div><div><b>질문 모으기</b><span>템플릿으로 다양한 질문 234개 생성</span></div></div>
-      <div><div class="n">2</div><div><b>스승이 답 달기</b><span>LLM 지휘자가 "누구에게 맡길지" 판단 (미리 만들어 둠)</span></div></div>
-      <div><div class="n">3</div><div><b>제자 학습</b><span>임베딩 모델(bge-m3)은 그대로 쓰고, 그 위의 작은 분류기만 새로 학습 (CPU로 수 초)</span></div></div>
+      <div><div class="n">1</div><div><b>질문 모으기</b><span>템플릿(질문 틀)으로 다양한 질문 234개 생성</span></div></div>
+      <div><div class="n">2</div><div><b>스승이 답 달기</b><span>LLM 지휘자(gemma3:4b)가 "누구에게 보낼지" 판단 (미리 만들어 둠)</span></div></div>
+      <div><div class="n">3</div><div><b>제자 학습</b><span>임베딩 모델(bge-m3)은 그대로 쓰고, 그 위의 작은 분류기(보기 중 하나를 고르는 모델)만 새로 학습. CPU로 수 초</span></div></div>
       <div><div class="n">4</div><div><b>비교</b><span>스승과 같은 판단 비율, 속도</span></div></div>
     </div>
     <div>
@@ -635,6 +698,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
         <li style="font-size:19px"><strong>속도</strong><span>판단 0.69초 → 0.018초 (글을 써 내려가지 않고 한 번 읽고 끝)</span></li>
         <li style="font-size:19px"><strong>새로 배운 것</strong><span>분류기 숫자 3,075개. 임베딩 모델(약 5.7억 개)은 그대로 씀</span></li>
         <li style="font-size:19px"><strong>비용</strong><span>LLM 호출 없이 임베딩 한 번으로 판단</span></li>
+        <li style="font-size:19px"><strong>스승의 크기</strong><span>gemma3:4b(약 39억 개). Gemini보다 작지만 제자보다 훨씬 큼. 실제 일에서는 더 큰 모델을 스승으로</span></li>
       </ul>
     </div>
   </div>
@@ -645,10 +709,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <h2>제자는 스승을 얼마나 따라 하나 <span style="font-size:26px; color:var(--muted); font-weight:500">노트북 3-6</span></h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px">
     <div class="steps" style="gap:16px">
-      <div><div class="n">1</div><div><b>본 유형</b><span>학습 때 본 질문 틀. 두 제자가 비슷</span></div></div>
-      <div><div class="n">2</div><div><b>처음 보는 유형</b><span>학습 때 못 본 질문 틀 5개</span></div></div>
+      <div><div class="n">1</div><div><b>학습 전</b><span>아무것도 안 배우고 가장 흔한 답 하나만 되풀이한 점수. 이보다 높아야 배운 것</span></div></div>
+      <div><div class="n">2</div><div><b>TF-IDF 제자</b><span>글자 조각이 얼마나 나오는지(글자 모양)만 보는 비교 상대. 뜻은 모름</span></div></div>
       <div><div class="n">3</div><div><b>임베딩 제자</b><span>뜻으로 배워 처음 보는 유형에 강함 (TF-IDF 37% → 임베딩 66%)</span></div></div>
-      <div><div class="n">4</div><div><b>더 잘하려면</b><span>질문을 더 다양하게, 또는 LoRA(모델 일부만 가볍게 추가 학습, 심화)</span></div></div>
+      <div><div class="n">4</div><div><b>본 유형 / 처음 보는 유형</b><span>학습 때 본 질문 틀 / 못 본 질문 틀 5개. 실제 사용자는 틀대로 묻지 않아 따로 잼</span></div></div>
+      <div><div class="n">5</div><div><b>더 잘하려면</b><span>질문을 더 다양하게, 또는 LoRA(모델 일부만 가볍게 추가 학습, 심화)</span></div></div>
     </div>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">스승과 같은 판단을 한 비율 (%, 다섯 번 평균)</h3>
@@ -659,7 +724,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
         <div class="bar"><div class="when">TF-IDF 제자 (처음 보는 유형)</div><div class="track"><div class="fill" style="width:142px"></div><div class="val">37</div></div></div>
         <div class="bar"><div class="when">임베딩 제자 (처음 보는 유형)</div><div class="track"><div class="fill" style="width:253px"></div><div class="val">66</div></div></div>
       </div>
-      <p class="mini" style="margin-top:14px">수업용 질문 234개, 스승 gemma3:4b. 나누는 방법을 바꿔 다섯 번 돌린 평균(본 유형은 66~87%로 흔들림).</p>
+      <p class="mini" style="margin-top:14px">질문 234개, 스승 gemma3:4b. 전문가 묶음이 완전히 같아야 같은 판단. 나누는 방법을 바꿔 다섯 번 돌린 평균(본 유형은 66~87%로 흔들림).</p>
       <div class="punch" style="margin-top:16px; font-size:17.5px">본 유형은 잘 따라 하지만 <strong>처음 보는 말투에는 아직 약합니다.</strong> 학습 자료의 다양성이 제자의 실력을 정합니다.</div>
     </div>
   </div>
@@ -669,7 +734,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 <section class="slide">
   <h2>더 하고 싶다면: 작은 LLM을 직접 증류 (선택)</h2>
   <div class="cols3" style="margin-top:34px">
-    <div><h3>Google Colab · Kaggle</h3><p>무료 GPU로 0.5B~1B급 작은 LLM을 LoRA로 학습합니다. 가장 쉬운 방법.</p></div>
+    <div><h3>Google Colab · Kaggle</h3><p>무료 GPU로 0.5B~1B급(파라미터 5억~10억 개, B = 10억) 작은 LLM을 LoRA로 학습합니다. 가장 쉬운 방법.</p></div>
     <div><h3>AWS EC2 GPU</h3><p>시간당 약 1달러 안팎. 실제 회사 방식. 끝나면 반드시 인스턴스를 꺼야 합니다.</p></div>
     <div><h3>순서는 같다</h3><p>학습 자료 옮기기 → 모델 고르기 → LoRA → 스승과 같은 판단 비율·속도 비교 → 환경 끄기</p></div>
   </div>
@@ -681,10 +746,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <h2>오늘 기억할 세 가지</h2>
   <div class="cols3" style="margin-top:40px">
     <div><h3>임베딩으로 찾고, RAG로 답한다</h3><p>뜻으로 찾은 문서를 함께 주면 LLM이 근거를 대며 답합니다. 없으면 없다고.</p></div>
-    <div><h3>에이전트는 팀으로</h3><p>지휘자가 나누고 전문가가 도구로 답합니다. 숫자는 도구 결과만.</p></div>
-    <div><h3>반복되는 판단은 증류로</h3><p>큰 모델의 판단을 임베딩 + 작은 분류기가 수십 배 빠르게 따라 합니다.</p></div>
+    <div><h3>에이전트는 팀으로</h3><p>지휘자가 전문가를 고르고, 전문가가 도구로 답합니다. 숫자는 도구 결과만.</p></div>
+    <div><h3>단순한 판단은 증류로</h3><p>보기 중 하나를 고르는 판단(지휘자의 고르기)은 작은 모델에 옮길 수 있습니다. 그 한 번은 수십 배 빨라지지만 팀 전체 시간은 거의 그대로입니다.</p></div>
   </div>
-  <div class="aws" style="margin-top:36px"><b>연휴 동안</b><span>① GitHub 가입, <code>brew install gh &amp;&amp; gh auth login</code> ② Vercel 가입(GitHub 계정으로) ③ <code>git pull</code> 뒤 day4/README.md 1절 "로컬에서 띄우기"를 집에서 한 번(처음엔 1GB 안팎 내려받음) ④ AWS 로그인 방법은 슬랙으로 안내. 환경을 못 끝낸 사람은 슬랙으로 연락 주세요.</span></div>
+  <div class="aws" style="margin-top:36px"><b>연휴 동안</b><span>지금까지 만든 것은 내 노트북 안에서만 돕니다. 1/4(4일차)에는 2일차에 만든 데이터·예측 모델·LLM 답변을 남이 쓸 수 있게 서비스로 올립니다. 오늘의 RAG·에이전트·증류는 4일차 템플릿에는 없고, 팀 프로젝트에서 골라 붙입니다.<br>준비: ① GitHub 가입, <code>brew install gh &amp;&amp; gh auth login</code> ② Vercel 가입(GitHub 계정으로) ③ <code>git pull</code> 뒤 day4/README.md 1절 "로컬에서 띄우기"를 집에서 한 번(처음엔 1GB 안팎 내려받음) ④ AWS 로그인 방법은 슬랙으로 안내. 환경을 못 끝낸 사람은 슬랙으로 연락 주세요.</span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 

@@ -101,7 +101,7 @@ def forecast_usage(day: str, equipment: str = "") -> dict:
     pred = past.groupby(["date", "hour"]).energy_kwh.sum().groupby("hour").mean().sum()
     today = h[h.date == day]
     actual = today.energy_kwh.sum() if today.hour.nunique() >= 20 else 0   # 몇 시간만 있는 날(4/30)은 실제값 비교 안 함
-    out = {"예측_kwh": round(float(pred), 1), "방법": f"이전 {past.date.nunique()}주 같은 요일 평균"}
+    out = {"예측_kwh": round(float(pred), 1), "방법": f"이전 {past.date.nunique()}주 같은 요일·시각 평균"}
     if actual > 0:
         out.update(실제_kwh=round(float(actual), 1), 오차_퍼센트=round(float(pred / actual - 1) * 100, 1))
     return out
