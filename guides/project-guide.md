@@ -86,7 +86,7 @@ gh repo create 팀이름 --private --source=. --push
 이후는 [`labs/day4/README.md`](../labs/day4/README.md) 2-5 ~ 2-7(Vercel 가져오기, DB 만들기, 환경변수, 검사)과 같습니다.
 
 - **배포 담당을 한 명 정합니다.** Vercel 프로젝트와 DB는 그 사람 계정으로 만듭니다. 팀원은 GitHub 저장소의 Settings → Collaborators에서 초대합니다.
-- 팀원이 push한 뒤 Vercel 배포가 막히면(무료 플랜은 비공개 저장소에서 계정 주인의 커밋만 배포할 수 있습니다), 배포 담당이 `git pull` 뒤 `git commit --allow-empty -m "배포" && git push`를 하거나 Vercel 화면에서 Redeploy합니다.
+- **배포는 배포 담당의 커밋으로만 됩니다.** Vercel 무료(Hobby) 플랜은 비공개 저장소에서 계정 주인이 만든 커밋만 배포합니다(Vercel 문서: "The Hobby Plan does not support collaboration for private repositories"). 팀원이 올린 변경을 배포하려면 배포 담당이 받아서 자기 이름으로 커밋을 하나 더 올립니다: `git pull` → `git commit --allow-empty -m "배포"` → `git push`. 배포 담당 노트북의 `git config user.email`이 GitHub 계정 메일과 같아야 합니다.
 - DB 주소와 API 키는 슬랙에 붙여 넣지 않습니다. 배포 담당만 Vercel에 넣고, 팀원은 각자 내 노트북의 DB(`docker compose`)와 내 키로 개발합니다.
 - **실제 데이터로 배포할 때**: 템플릿의 `load_to_postgres.py`는 1시간 단위 값을 그대로 DB에 넣습니다. 실제 데이터는 그렇게 올리지 않습니다. 이 스크립트에서 **하루 단위로 묶은 표**를 만들어 넣고(Kiro에게 "데이톤 데이터를 설비·날짜별 합계로 묶어 daily 표로 넣어 줘"), 시간별 그래프처럼 1시간 값이 필요한 화면은 수업용 데이터로 만듭니다.
 - 예측 서버(Lambda)는 배포 담당이 4일차에 올린 것(`power-predict-내이름`)을 그대로 씁니다. **1/15 발표 전에는 지우지 않습니다.** 과정 AWS 계정을 쓸 수 있는 기간이 바뀌면 슬랙으로 알립니다.
