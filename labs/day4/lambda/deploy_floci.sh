@@ -48,6 +48,8 @@ echo "5) 함수 URL 만들기"
 aws lambda get-function-url-config --function-name $NAME >/dev/null 2>&1 || \
   aws lambda create-function-url-config --function-name $NAME --auth-type NONE >/dev/null
 URL=$(aws lambda get-function-url-config --function-name $NAME --query FunctionUrl --output text)
+# Floci 가 주는 <id>.lambda-url.<리전>.localhost 주소는 macOS 에서만 풀림 → 어디서나 되는 경로 방식으로
+URL=$(echo "$URL" | sed -E 's#^https?://([^./]+)\.lambda-url\.[^/]+\.localhost:([0-9]+)/?$#http://localhost:\2/lambda-url/\1/#')
 
 echo "6) 시험 호출 (model.source 가 s3:// 면 S3에서 모델을 받은 것)"
 aws lambda invoke --function-name $NAME --cli-binary-format raw-in-base64-out \

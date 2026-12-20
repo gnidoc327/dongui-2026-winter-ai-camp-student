@@ -8,6 +8,7 @@
 """
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -175,6 +176,10 @@ url = ""
 try:
     uc = lam.get_function_url_config(FunctionName=NAME)
     url = uc["FunctionUrl"]
+    # Floci 의 <id>.lambda-url.<리전>.localhost 주소는 macOS 에서만 풀림 → 같은 함수를 부르는 경로 방식으로
+    m = re.match(r"^https?://([^./]+)\.lambda-url\.[^/]+\.localhost:(\d+)/?$", url)
+    if m:
+        url = f"http://localhost:{m.group(2)}/lambda-url/{m.group(1)}/"
     report("ok" if uc.get("AuthType") == "NONE" else "fail", "7 함수 URL 설정", f"{url} · 인증 {uc.get('AuthType')}",
            "인증 방식이 NONE 이어야 Vercel 에서 부를 수 있음. " + REDEPLOY)
 except ClientError as e:

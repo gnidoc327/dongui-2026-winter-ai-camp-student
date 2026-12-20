@@ -340,6 +340,8 @@ fi
 
 if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
   ok "Docker 켜짐 (3·4일차에 씁니다)"
+elif command -v docker >/dev/null 2>&1 && docker info 2>&1 | grep -qi "permission denied"; then
+  warn "Docker 권한이 아직 없습니다 (docker.sock permission denied). Ubuntu 창을 모두 닫고 새로 열면 됩니다 (안 되면 PowerShell: wsl --shutdown)"
 else
   warn "Docker가 없거나 꺼져 있습니다. 3일차 전까지 Docker Desktop을 설치·실행하세요 (가이드 5단계)"
 fi

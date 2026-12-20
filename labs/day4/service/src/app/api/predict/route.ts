@@ -1,10 +1,11 @@
 // API 계층: GET /api/predict?ts=2025-04-09T14:00
 // DB에서 피처를 만들어 AWS Lambda(예측 모델)에 보내고, 실제값과 함께 돌려준다.
 import { getFeatures } from "@/lib/power";
+import { getPredictUrl } from "@/lib/predictUrl";
 
 export async function GET(request: Request) {
   const ts = new URL(request.url).searchParams.get("ts") ?? "2025-04-09T14:00";
-  const predictUrl = process.env.PREDICT_URL;
+  const predictUrl = getPredictUrl();
   if (!predictUrl) {
     return Response.json(
       { error: "PREDICT_URL 이 설정되지 않았습니다. Lambda 함수 URL 을 .env.local(로컬) 또는 Vercel 환경변수에 넣으세요." },

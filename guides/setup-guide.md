@@ -92,7 +92,7 @@ wsl -l -v
 |---|---|
 | `0x80370102` 오류, "가상 머신 플랫폼을 사용하도록 설정" 안내 | BIOS에서 **가상화(Intel VT-x / AMD SVM)** 를 켜야 합니다. 노트북 제조사마다 방법이 달라 강사와 함께 합니다 |
 | `wsl -l -v`의 VERSION이 1 | PowerShell(관리자)에서 `wsl --set-version Ubuntu 2` |
-| 예전에 설치한 Ubuntu가 20.04 | Kiro CLI가 동작하지 않습니다. `wsl --install -d Ubuntu-24.04`로 새로 설치한 뒤 `wsl --set-default Ubuntu-24.04`. 이후 이 가이드의 `Ubuntu`는 `Ubuntu-24.04`로 바꿔 읽습니다(시작 메뉴, Docker WSL Integration, `\\wsl.localhost\Ubuntu-24.04\...`). 이름은 `wsl -l -v`로 확인 |
+| 예전에 설치한 Ubuntu가 20.04 | Kiro CLI가 동작하지 않습니다. `wsl --install -d Ubuntu-24.04`로 새로 설치한 뒤 `wsl --set-default Ubuntu-24.04`. 이후 이 가이드의 `Ubuntu`는 `Ubuntu-24.04`로 바꿔 읽습니다(시작 메뉴, Docker WSL 연결, `\\wsl.localhost\Ubuntu-24.04\...`). 이름은 `wsl -l -v`로 확인 |
 | `wsl --install`이 도움말만 출력 | WSL이 이미 일부 설치된 상태. `wsl --install -d Ubuntu-24.04` |
 | 메모리 8GB 노트북에서 느림 | 아래 "WSL 메모리 늘리기" 참고 |
 | **sudo 비밀번호를 잊음** (`Sorry, try again`이 3번 나오고 멈춤) | 아래 [sudo 비밀번호를 잊었을 때](#sudo-비밀번호를-잊었을-때) |
@@ -460,7 +460,18 @@ Docker는 프로그램을 실행 환경째 묶어(이미지) 어디서나 똑같
 
 | Windows | macOS |
 |---|---|
-| https://www.docker.com/products/docker-desktop/ 에서 **Docker Desktop for Windows** 설치 → 설정 → Resources → **WSL Integration**에서 Ubuntu 켜기 | 같은 주소에서 **Docker Desktop for Mac**(Apple 칩 / Intel 칩 중 내 맥에 맞는 것) 설치 |
+| https://www.docker.com/products/docker-desktop/ 에서 **Docker Desktop for Windows** 설치 → 아래 **WSL 연결 켜기** | 같은 주소에서 **Docker Desktop for Mac**(Apple 칩 / Intel 칩 중 내 맥에 맞는 것) 설치. 따로 켤 것 없음 |
+
+**WSL 연결 켜기 (Windows만, 처음 한 번)** — 이걸 안 하면 Ubuntu 창에서 `docker` 명령이 안 보입니다. macOS는 할 일이 없습니다.
+
+1. Docker Desktop 오른쪽 위 **톱니바퀴(Settings)** → 오른쪽 목록에서 **WSL integration**
+2. **Enable integration with additional distros** 칸을 눌러 **Ubuntu**를 고릅니다(칸 안에 `UBUNTU`가 보이면 됨)
+   - Ubuntu를 `Ubuntu-24.04`로 설치했다면 그 이름을 고릅니다. `docker-desktop`은 고르지 않습니다
+   - 위의 *Enable integration with my default WSL distro* 스위치는 켜져 있든 꺼져 있든 괜찮습니다
+3. 아래 **Apply & Restart Engine** 클릭 (엔진이 다시 켜질 때까지 잠깐 기다림)
+4. 열려 있던 Ubuntu 창을 **모두 닫고 새로 열어** 아래 확인 명령을 칩니다. 창을 새로 열지 않으면 `permission denied` 오류가 납니다
+
+![Docker Desktop 설정 → WSL integration. Enable integration with additional distros에서 Ubuntu를 고르고 Apply & Restart Engine을 누릅니다](img/setup-10-docker-wsl.jpg)
 
 설치 후 Docker Desktop을 실행해 두고, Ubuntu 창(Windows) 또는 터미널(macOS)에서 확인합니다.
 
@@ -474,7 +485,8 @@ docker run --rm hello-world      # "Hello from Docker!" 가 나오면 성공
 | 증상 | 해결 |
 |---|---|
 | `Cannot connect to the Docker daemon` | Docker Desktop 앱이 켜져 있는지 확인 |
-| (Windows) Ubuntu에서 `docker` 명령을 못 찾음 | Docker Desktop 설정 → Resources → WSL Integration → Ubuntu 켜기 → Apply |
+| (Windows) `permission denied while trying to connect to the docker API at unix:///var/run/docker.sock` | WSL 연결을 켜기 **전에** 열어 둔 Ubuntu 창이라 권한이 아직 반영 안 됨. Ubuntu 창을 **모두 닫고 새로 열기**. 그래도 같으면 PowerShell에서 `wsl --shutdown` 후 Ubuntu 다시 열기 |
+| (Windows) Ubuntu에서 `docker` 명령을 못 찾음 | 위 **WSL 연결 켜기**에서 Ubuntu가 골라져 있는지 확인 → Apply → Ubuntu 창 새로 열기 |
 | 노트북이 많이 느려짐 | 실습하지 않을 때는 Docker Desktop을 종료 |
 
 ### 실습 데이터

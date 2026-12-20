@@ -33,5 +33,6 @@ aws lambda wait function-updated-v2 --function-name "$NAME"
 
 echo "4) 시험 호출 (trained_at 이 방금 시각이면 성공)"
 URL=$(aws lambda get-function-url-config --function-name "$NAME" --query FunctionUrl --output text)
+URL=$(echo "$URL" | sed -E 's#^https?://([^./]+)\.lambda-url\.[^/]+\.localhost:([0-9]+)/?$#http://localhost:\2/lambda-url/\1/#')   # Floci 주소는 경로 방식으로 (Windows·Linux 에서도 되게)
 curl -s -X POST "$URL" -H 'content-type: application/json' \
   -d '{"hour":14,"dow":2,"lag_24":104.47,"lag_168":129.58,"roll_24":85.35}'; echo

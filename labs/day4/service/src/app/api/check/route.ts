@@ -4,6 +4,7 @@ import { generateText } from "ai";
 import { pool } from "@/lib/db";
 import { getFeatures } from "@/lib/power";
 import { pickModel } from "@/lib/llm";
+import { getPredictUrl } from "@/lib/predictUrl";
 
 export const maxDuration = 60;
 
@@ -57,7 +58,7 @@ export async function GET(request: Request) {
     add({ id: "1-1", layer: "설정", title: "DATABASE_URL", status: "ok", detail: isLocalUrl(dbUrl) ? "있음 (로컬 DB)" : "있음 (인터넷 DB)" });
   }
 
-  const predictUrl = process.env.PREDICT_URL ?? "";
+  const predictUrl = getPredictUrl();
   if (!predictUrl) {
     add({ id: "1-2", layer: "설정", title: "PREDICT_URL", status: "fail", detail: "없음",
       hint: onVercel ? "Vercel Settings → Environment Variables 에 deploy_aws.sh 가 알려 준 주소를 넣고 Redeploy"
