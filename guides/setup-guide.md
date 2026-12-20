@@ -338,6 +338,7 @@ uv run check.py --quick
 - **IDE**: Windows·macOS용 설치 파일로 설치 (Windows도 IDE는 Windows에 설치)
 - **CLI**: Windows는 **Ubuntu 창에서**, macOS는 터미널에서 설치
 - 둘 다 **Your Organization → IAM Identity Center**로 로그인
+- **Windows**: IDE 로그인 뒤 가이드 3단계 끝의 **"Kiro가 Ubuntu(WSL2)를 쓰게 맞추기"**(실습 폴더 열기, 터미널 기본값을 Ubuntu로)까지 합니다. 안 하면 Kiro가 명령을 PowerShell에서 실행해 `uv`를 찾지 못합니다
 - **Node.js 설치와 MCP 연결**(Kiro 가이드 6단계: `aws-knowledge`, `playwright`)은 **4교시에** 합니다(4단계 Ollama·API 키, 5단계 Docker와 함께). 3교시에는 로그인까지 합니다
 
 확인(`node`와 `mcp list` 두 줄은 4교시에 MCP를 연결한 뒤):
@@ -618,8 +619,8 @@ kiro --install-extension ms-toolsai.jupyter
 >
 >   ![Select Kernel을 누르면 나오는 목록. Windows에서는 Existing Jupyter Server...를 고릅니다](img/setup-11-kiro-kernel.jpg)
 >
-> - **터미널**: Kiro에서 터미널을 열면 PowerShell이 열리고 빨간 오류(`activate.ps1 ... 디지털 서명되지 않았습니다`)가 나옵니다. 무시해도 됩니다. 터미널 오른쪽 위 `+` 옆의 `∨`를 눌러 **Ubuntu-24.04 (WSL)** 을 고르면 실습 폴더에서 Ubuntu 셸이 열리고 `uv`·`aws`·`npm`을 쓸 수 있습니다. 매번 고르기 번거로우면 같은 목록의 **Select Default Profile**에서 바꿉니다.
-> - Hook이 실행하는 명령(예: `uv run ...`)은 Windows 쪽에서 돌아 `uv`를 찾지 못할 수 있습니다. 2일차 Hook 실습이 안 되면 강사 화면으로 함께 봅니다.
+> - **터미널과 Kiro가 실행하는 명령**: [Kiro 가이드 3단계 'Windows: Kiro가 Ubuntu(WSL2)를 쓰게 맞추기'](kiro-setup-guide.md#windows-kiro가-ubuntuwsl2를-쓰게-맞추기)대로 터미널 기본값을 **Ubuntu-24.04 (WSL)** 로 바꿔 둡니다. 그래야 Kiro가 `uv`·`aws`·`npm`을 Ubuntu에서 실행합니다(안 바꾸면 PowerShell에서 실행해 못 찾습니다).
+> - **Hook**: Kiro는 Hook 명령을 터미널 기본값과 상관없이 Windows 쪽에서 실행합니다. 그래서 2일차에는 `forecast-check.json` 대신 **`forecast-check-windows.json`** 을 켭니다(Ubuntu로 넘겨 실행하는 명령이 들어 있습니다).
 
 ## 마지막 점검
 

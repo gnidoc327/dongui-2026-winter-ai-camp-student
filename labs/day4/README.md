@@ -149,7 +149,7 @@ STUDENT=s07 bash day4/lambda/deploy_aws.sh   # s07 자리에 내 이름. 다음�
 - `app.py`를 고쳐서 내 이미지를 쓰고 싶으면 `BUILD=1 bash day4/lambda/deploy_aws.sh` (처음 3~5분. 내 이름의 저장소에 올라감).
 - 모델만 다시 학습해서 바꾸려면 `TARGET=aws bash day4/lambda/update_model.sh` (이미지는 그대로, 약 1분).
 - Kiro에게 "power-predict-s07 Lambda 함수의 상태와 함수 URL 을 aws 명령으로 확인해 줘"처럼 시킬 수 있습니다(Kiro가 터미널에서 `aws lambda ...`를 실행. 1일차에 연결한 aws-knowledge MCP는 AWS 문서 검색용).
-  Windows에서 Kiro IDE의 터미널이 PowerShell로 열리면 `aws`·`npm`·`uv` 명령을 못 찾습니다(이 도구들은 Ubuntu 안에 있습니다). 터미널 패널 오른쪽 위 `+` 옆 `∨`에서 **Ubuntu-24.04 (WSL)** 을 고르면 그 터미널은 실습 폴더에서 열린 Ubuntu입니다. Kiro가 실행하는 명령도 Ubuntu에서 돌게 하려면 같은 목록의 **Select Default Profile**에서 Ubuntu-24.04 (WSL)로 바꿉니다. 그래도 안 되면 Ubuntu 창의 Kiro CLI(`kiro-cli`)에게 시키거나 Ubuntu 창에서 직접 실행합니다.
+  Windows는 1일차에 Kiro 터미널 기본값을 **Ubuntu-24.04 (WSL)** 로 맞춰 두었어야 Kiro가 `aws`·`npm`·`uv`를 Ubuntu에서 실행합니다([Kiro 가이드 3단계](../../guides/kiro-setup-guide.md#windows-kiro가-ubuntuwsl2를-쓰게-맞추기)). Kiro가 "`aws` 용어가 ... 인식되지 않습니다"라고 하면 그 설정이 빠진 것입니다(`Ctrl + Shift + P` → Terminal: Select Default Profile).
 
 ### 2-2. AWS 검사
 

@@ -25,6 +25,7 @@ labs/data/*
 !labs/data/distill/
 
 # 실습 중 생기는 파일
+labs/forecast_check.log
 labs/day*/*.png
 labs/day*/*.csv
 

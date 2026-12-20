@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "예측 품질 점검 (Windows)",
+      "description": "Windows용. Kiro가 예측 관련 파일을 저장하면 Ubuntu(WSL) 안에서 점검을 돌린다. Windows의 Kiro는 Hook 명령을 Windows 쪽에서 실행하므로 wsl.exe 로 넘겨 준다. 실습 폴더가 ~/dongui-2026-winter-ai-camp-student/labs 가 아니면 경로를 고친다",
+      "trigger": "PostFileSave",
+      "matcher": "(forecast|predict).*\\.(py|ipynb)$",
+      "action": {
+        "type": "command",
+        "command": "wsl.exe -e bash -c \"cd ~/dongui-2026-winter-ai-camp-student/labs && ~/.local/bin/uv run python tools/check_forecast.py --max 7\""
+      },
+      "timeout": 120,
+      "enabled": false
+    }
+  ]
+}

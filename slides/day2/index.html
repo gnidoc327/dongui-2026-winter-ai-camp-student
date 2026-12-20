@@ -600,9 +600,9 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
   <h2>Kiro Hooks: 저장할 때마다 품질 자동 점검</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
-      <div><div class="n">1</div><div><b>Hook 파일</b><span><code>.kiro/hooks/forecast-check.json</code> (지금은 꺼져 있음)</span></div></div>
+      <div><div class="n">1</div><div><b>Hook 파일</b><span><code>.kiro/hooks/forecast-check.json</code> (지금은 꺼져 있음). Windows는 <code>forecast-check-windows.json</code></span></div></div>
       <div><div class="n">2</div><div><b>무엇을</b><span>Kiro가 예측 파일을 저장하면 → 점검 스크립트 실행</span></div></div>
-      <div><div class="n">3</div><div><b>통과 기준</b><span>4월 MAE 7kW 이하. 넘으면 실패 내용이 Kiro에게 전달됨</span></div></div>
+      <div><div class="n">3</div><div><b>결과 보기</b><span>채팅에 '1 hook triggered'가 뜨고, 결과는 <code>forecast_check.log</code> 마지막 줄에 (기준: 4월 MAE 7kW 이하)</span></div></div>
     </div>
     <pre class="code" style="font-size:13px">{
   <span class="k">"version"</span>: "v1",

@@ -17,7 +17,7 @@ Kiro IDE 설치·로그인 절차에 **Kiro CLI** 설치·로그인을 추가한
 |---|---|---|---|
 | 1 | 계정 활성화 (비밀번호 설정) | 공통 | 공통 |
 | 2 | Access Portal 로그인 확인 | 공통 | 공통 |
-| 3 | Kiro IDE 설치·로그인 | Windows용 설치 파일 (Windows 11은 먼저 Smart App Control 확인) | macOS용 설치 파일 |
+| 3 | Kiro IDE 설치·로그인 | Windows용 설치 파일 (Windows 11은 먼저 Smart App Control 확인). 로그인 뒤 **Kiro가 Ubuntu(WSL2)를 쓰게 맞추기** | macOS용 설치 파일 |
 | 4 | Kiro CLI 설치·로그인 | **WSL2(Ubuntu) 안에서** | 터미널에서 |
 | 5 | 동작 확인 | 공통 | 공통 |
 | 6 | Powers·MCP 연결 (AWS 지식, 브라우저) | IDE와 CLI에 **각각** 등록 | 한 번 등록하면 IDE·CLI 공통 |
@@ -85,6 +85,26 @@ Windows 11에는 서명이 없는 프로그램을 막는 **스마트 앱 컨트�
 4. AWS **로그인** 화면이 나오면 **사용자 이름**에 등록한 이메일을 넣고 **다음**, 이어서 2단계에서 정한 비밀번호를 넣습니다.
 5. **"Kiro IDE이(가) 데이터에 액세스하도록 허용하시겠습니까?"** 에서 **액세스 허용**을 누릅니다.
 6. Kiro로 돌아와 로그인·구독 확인이 되면 끝입니다.
+
+### Windows: Kiro가 Ubuntu(WSL2)를 쓰게 맞추기
+
+Kiro IDE는 Windows 프로그램이고, 실습 도구(`uv`, Python, `aws`)는 Ubuntu(WSL2) 안에 있습니다. 그대로 두면 Kiro가 명령을 PowerShell에서 실행해서 `uv`를 찾지 못합니다. **1일차에 아래를 맞춰 둡니다.** macOS는 건너뜁니다.
+
+1. **실습 폴더 열기**: File → Open Folder → 주소창에 `\\wsl.localhost\Ubuntu-24.04\home\내이름\dongui-2026-winter-ai-camp-student\labs` 를 넣습니다. `내이름`은 Ubuntu 사용자 이름입니다. Ubuntu 창에서 실습 폴더로 가서 `explorer.exe .`를 치면 탐색기가 열려 주소를 복사할 수 있습니다.
+2. **터미널 기본값을 Ubuntu로**: `Ctrl + Shift + P` → `Terminal: Select Default Profile`을 입력해 고르고 → 목록에서 **Ubuntu-24.04 (WSL)** 을 고릅니다(수업용 Ubuntu를 다른 이름으로 만들었다면 그 이름).
+3. **확인**: `` Ctrl + ` `` 로 터미널을 엽니다. 아래처럼 실습 폴더 경로가 보이는 Ubuntu 프롬프트가 나오면 됩니다. `uv --version`을 쳐서 버전이 나오는지 봅니다.
+
+   ![맞춘 뒤 Kiro에서 연 터미널. 탭 이름이 wsl이고 실습 폴더에서 Ubuntu 프롬프트로 시작합니다](img/kiro-05-wsl-terminal.jpg)
+
+| | 맞추기 전 | 맞춘 뒤 |
+|---|---|---|
+| Kiro가 실행하는 명령 | PowerShell에서 실행 → `uv`·`aws`를 못 찾음 | Ubuntu(WSL2)에서 실행 |
+| 새로 여는 터미널 | PowerShell | Ubuntu(WSL2), 실습 폴더에서 시작 |
+
+- 이 설정은 한 번만 하면 Kiro로 여는 모든 폴더에 적용됩니다(4일차 서비스 폴더 포함).
+- **노트북 실행**은 Ubuntu에서 켠 JupyterLab에 연결합니다. [세팅 가이드 '방법 2. Kiro IDE'](setup-guide.md#방법-2-kiro-ide)의 Windows 안내를 봅니다.
+- **Hook**(2일차)은 이 설정과 상관없이 Windows 쪽에서 실행됩니다. 그래서 Windows용 Hook 파일(`labs/.kiro/hooks/forecast-check-windows.json`)을 따로 넣어 두었고, 2일차에 그 파일을 켭니다.
+- Ubuntu 창에서 `uv run check.py`를 돌리면 3단계의 **Kiro 터미널 기본값** 줄에 이 설정이 됐는지 나옵니다.
 
 ## 4. Kiro CLI 설치·로그인
 
@@ -325,6 +345,7 @@ Kiro는 질문·작업마다 **크레딧**을 씁니다. 크레딧이 떨어지�
 | 메일 링크가 Time Over | 1시간이 지난 것. 강사(데이톤)에게 재등록 메일 요청 |
 | 포털 로그인 시 비밀번호가 틀림 | 강사에게 비밀번호 초기화 요청 |
 | (Windows 11) Kiro IDE가 열리지 않고 **"스마트 앱 컨트롤이 이 앱의 일부를 차단했습니다"** 알림이 뜸 | 3단계의 "Windows 11: 설치하기 전에 Smart App Control 확인". 끄거나, 켠 채로 Kiro CLI와 브라우저 JupyterLab으로 실습 |
+| (Windows) Kiro에게 명령을 시키면 `'uv' 용어가 ... 인식되지 않습니다` | Kiro가 PowerShell에서 실행한 것입니다. 3단계의 "Windows: Kiro가 Ubuntu(WSL2)를 쓰게 맞추기" 2번(터미널 기본값) |
 | IDE 로그인 중 **Local Host 오류** | 될 때까지 다시 시도. Kiro를 껐다 켜고 다시 로그인, 브라우저를 **시크릿 창**이나 다른 브라우저로 바꿔 보기 |
 | 로그인 화면에 "Sign in via IAM Identity Center" 같은 예전 안내와 다른 화면이 나옴 | Kiro 버전에 따라 화면이 다릅니다. **Your organization**을 고르고 Start URL(`<과정 Start URL — 강사가 슬랙으로 안내>`)을 넣는 것은 같습니다 |
 | `kiro-cli: command not found` | 터미널 다시 열기 → 그래도 안 되면 4-2의 경로 추가 |

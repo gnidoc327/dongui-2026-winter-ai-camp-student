@@ -126,6 +126,21 @@ def smart_app_control() -> int | None:
     return None
 
 
+def kiro_windows_terminal() -> str | None:
+    """Windows Kiro IDE의 터미널 기본값(예: 'Ubuntu-24.04 (WSL)'). 설정 파일이 없으면 None, 값이 없으면 ''."""
+    for p in Path("/mnt/c/Users").glob("*/AppData/Roaming/Kiro/User/settings.json"):
+        try:
+            text = p.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        key = '"terminal.integrated.defaultProfile.windows"'
+        if key not in text:
+            return ""
+        rest = text.split(key, 1)[1].split(":", 1)[-1].strip()
+        return rest.split('"')[1] if rest.startswith('"') and rest.count('"') >= 2 else ""
+    return None
+
+
 def parse_version(text: str) -> tuple[int, ...] | None:
     """'0.8.4' 같은 문자열을 (0, 8, 4)로. 실패하면 None."""
     try:
@@ -374,6 +389,16 @@ def check_cp3(rep: Report, kind: str) -> None:
         rep.item(OK, "Windows 스마트 앱 컨트롤", "평가 상태 (나중에 차단 알림이 뜨면 kiro-setup-guide.md 3단계)")
     if found:
         rep.item(OK, "Kiro IDE", "설치됨 (로그인은 IDE 화면에서 직접 확인)")
+        if kind == "wsl2":   # Windows의 Kiro는 그대로 두면 명령을 PowerShell에서 실행해 uv를 못 찾는다
+            prof = kiro_windows_terminal()
+            if prof is None:
+                rep.item(WARN, "Kiro 터미널 기본값", "Kiro를 아직 한 번도 실행하지 않았습니다",
+                         "Kiro 실행·로그인 뒤 kiro-setup-guide.md 3단계 'Windows: Kiro가 Ubuntu(WSL2)를 쓰게 맞추기'")
+            elif "WSL" in prof.upper():
+                rep.item(OK, "Kiro 터미널 기본값", f"{prof} (Kiro가 Ubuntu에서 명령 실행)")
+            else:
+                rep.item(FAIL, "Kiro 터미널 기본값", f"{prof or 'PowerShell(기본값)'} — Kiro가 명령을 Windows 쪽에서 실행해 uv를 못 찾습니다",
+                         "Kiro에서 Ctrl+Shift+P → Terminal: Select Default Profile → Ubuntu-24.04 (WSL) (kiro-setup-guide.md 3단계)")
     else:
         rep.item(WARN, "Kiro IDE", "설치 위치를 찾지 못했습니다",
                  "설치했다면 무시하세요. 안 했다면 kiro-setup-guide.md 3단계")
