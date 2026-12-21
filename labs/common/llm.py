@@ -126,7 +126,47 @@ def get_client(provider: str | None = None):
         model = os.environ.get("LLM_MODEL", "").strip()   # 대신 ollama 로 왔으면 LLM_MODEL(다른 공급자 모델)은 쓰지 않음
     if p.name == "ollama" and not model:
         model = ollama_model()
-    return OpenAI(base_url=p.base_url, api_key=key, timeout=120), (model or p.default_model)
+    client = OpenAI(base_url=p.base_url, api_key=key, timeout=120)
+    if p.key_env:   # 클라우드: 무료 등급은 1분에 보낼 수 있는 횟수가 정해져 있다 (Gemini 무료 등급 15번, 2026-12 확인)
+        _wait_on_rate_limit(client, p.name)
+    return client, (model or p.default_model)
+
+
+def _retry_seconds(err) -> float | None:
+    """한도 오류(429)가 알려 준 기다릴 시간(초). 못 읽으면 20초. 1분 넘게 기다리라면 None(하루 한도 등, 기다려도 소용없음)."""
+    import re
+    m = re.search(r"retry in ([0-9.]+)\s*s", str(getattr(getattr(err, "response", None), "text", "")) + str(err))
+    wait = float(m.group(1)) + 1 if m else 20.0
+    return wait if wait <= 70 else None
+
+
+def _wait_on_rate_limit(client, name: str, tries: int = 4) -> None:
+    """client.chat.completions.create 가 분당 한도(429)에 걸리면 안내를 찍고 기다렸다가 다시 보내게 한다."""
+    from openai import APIConnectionError, InternalServerError, RateLimitError
+    # 라이브러리가 말없이 다시 보내는 기능은 끈다(안내 없이 멈춘 것처럼 보인다). 다시 보내기는 아래에서 직접 한다
+    create = client.with_options(max_retries=0).chat.completions.create
+
+    def patient_create(*args, **kwargs):
+        hiccups = 0
+        for n in range(tries + 1):
+            while True:
+                try:
+                    return create(*args, **kwargs)
+                except RateLimitError as e:
+                    wait = _retry_seconds(e)
+                    if n == tries or wait is None:
+                        raise
+                    print(f"[안내] {name} 무료 한도(1분에 보낼 수 있는 횟수)에 걸려 {wait:.0f}초 기다렸다가 이어서 합니다.",
+                          file=sys.stderr)
+                    time.sleep(wait)
+                    break
+                except (APIConnectionError, InternalServerError):   # 잠깐 끊김·서버 오류는 두 번까지 조용히 다시
+                    hiccups += 1
+                    if hiccups > 2:
+                        raise
+                    time.sleep(2)
+
+    client.chat.completions.create = patient_create
 
 
 DEFAULT_SYSTEM = "당신은 제조 현장 데이터를 돕는 조수입니다. 항상 한국어로 답하세요."

@@ -242,7 +242,7 @@ bash setup.sh
 | 3/7 uv | 없으면 설치(관리자 암호 필요 없음), 오래됐으면 업데이트 |
 | 4/7 실습 패키지 | Python 3.12와 패키지를 `labs/.venv`에만 설치. Python 버전·pip·핵심 패키지를 실제로 불러와 확인. 깨진 `.venv`는 새로 만듦 |
 | 5/7 실습 데이터 | 수업용 전력 데이터 생성, `.env` 파일 만들기 |
-| 6/7 Ollama | 꺼져 있으면 켜고, **내 사양(GPU·메모리)에 맞는 모델을 추천**해 받기(보통 `gemma3:4b`·`bge-m3`, 약 4.5GB), 실제로 답을 받아 GPU·CPU 중 어디서 도는지와 속도 표시. Docker 확인. 모델과 GPU가 무엇인지는 4단계에서 설명합니다 |
+| 6/7 Ollama와 로컬 모델 | Ollama가 꺼져 있으면 켜고, **내 사양(GPU·메모리)에 맞는 모델을 추천**해 받기(보통 `gemma3:4b`·`bge-m3`, 약 4.5GB), 실제로 답을 받아 GPU·CPU 중 어디서 도는지와 속도 표시. Docker 확인. 모델과 GPU가 무엇인지는 4단계에서 설명합니다 |
 | 7/7 점검 | `uv run check.py --quick` 결과 출력 → JupyterLab 실행 |
 
 - 처음엔 5~30분 걸립니다(대부분 모델 내려받기). 인터넷이 느리면 `SKIP_MODELS=1 bash setup.sh`로 모델을 건너뛰고 나중에 다시 실행합니다.
@@ -495,8 +495,8 @@ ollama run gemma3:4b "공장 전력 데이터를 분석할 때 먼저 볼 것을
 
 | 서비스 | 특징 | 키 발급 |
 |---|---|---|
-| **Upstage (Solar)** | 한국어 글을 잘함(이미지 실습은 Gemini 사용). 신규 가입 시 무료 크레딧 | https://console.upstage.ai/api-keys |
-| **Google Gemini** (기본) | 한국어 + **이미지** 이해. Google 계정으로 바로 발급, 무료 등급(하루 사용량 제한) | https://aistudio.google.com/apikey |
+| **Upstage (Solar)** | 한국어 글을 잘함(이미지 실습은 Gemini 사용). 신규 가입 시 무료 크레딧. 크레딧을 다 쓰면 키가 멈춥니다(`403` 오류). 그때는 Gemini를 씁니다 | https://console.upstage.ai/api-keys |
+| **Google Gemini** (기본) | 한국어 + **이미지** 이해. Google 계정으로 바로 발급. 무료 등급은 1분에 15번까지 보낼 수 있습니다(2026년 12월 기준). 넘으면 실습 코드가 잠깐 기다렸다가 이어서 합니다 | https://aistudio.google.com/apikey |
 
 1. 위 주소에서 각각 로그인 → **API 키 만들기** → 키를 복사합니다.
 

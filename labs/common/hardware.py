@@ -1,4 +1,4 @@
-"""내 컴퓨터 사양을 보고 로컬 LLM(Ollama) 모델을 추천합니다.
+"""내 컴퓨터 사양을 보고 Ollama로 돌릴 로컬 LLM 모델을 추천합니다.
 
     uv run python -m common.hardware                    # 내 사양 + 추천 모델
     uv run python -m common.hardware --test             # 실제로 답을 받아 보고 GPU 사용·속도 확인

@@ -525,7 +525,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <thead><tr><th>방법</th><th>어떻게</th><th>결과 (그래프 6장, 질문 5개)</th></tr></thead>
     <tbody>
       <tr><td>이미지 임베딩 모델 (CLIP류)</td><td>그림을 바로 벡터로. 그림과 글을 서로 견주게 학습한 모델</td><td>사진끼리 찾기는 잘함. 한국어로 공장 그래프 찾기는 약함 (더 해 보기)</td></tr>
-      <tr><td><b>A. LLM 설명문</b></td><td>그림 → 이미지를 읽는 LLM이 설명문 → 글 임베딩</td><td>gemma3:4b <b>1/5</b>. 역률 그래프를 "목표 달성률"로 읽음</td></tr>
+      <tr><td><b>A. LLM 설명문</b></td><td>그림 → 이미지를 읽는 LLM이 설명문 → 글 임베딩</td><td>로컬 gemma3:4b <b>1/5</b>(역률 그래프를 "목표 달성률"로 읽음), Gemini <b>2~3/5</b></td></tr>
       <tr><td><b>B. 코드가 특징 계산</b></td><td>데이터 → 추세·쉬는 날·빈 값을 계산해 문장 → 글 임베딩</td><td><b>5/5</b> (기준값을 이 그래프 6장에 맞춰 정함)</td></tr>
     </tbody>
   </table>
@@ -561,7 +561,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 </section>
 
 <section class="slide">
-  <h2>RAG 없이 vs RAG로 (실제 실행 결과)</h2>
+  <h2>RAG 없이 vs RAG로 (로컬 gemma3:4b 실행 결과)</h2>
   <div class="split">
     <div class="later">
       <h3>RAG 없이</h3>
@@ -644,7 +644,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 </section>
 
 <section class="slide">
-  <h2>작은 모델로 팀을 돌려 보며 겪은 일</h2>
+  <h2>작은 로컬 모델로 팀을 돌려 보며 겪은 일</h2>
   <ul class="events" style="margin-top:28px">
     <li><b>숫자를 지어낸다</b><span>도구를 안 부르고 그럴듯한 숫자를 말했습니다. 처음엔 반드시 도구를 쓰고, 숫자는 도구 결과에 있는 것만 쓰도록 코드로 막았습니다.</span></li>
     <li><b>고르기(라우팅)를 틀린다</b><span>"역률 90% 미만이면 요금이 어떻게 돼?"를 문서 담당에게 보내지 않았습니다.</span></li>
@@ -673,7 +673,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <div>
       <h3 style="font-size:21px; color:var(--ink)">솔직하게: 팀 전체는 빨라지지 않는다</h3>
       <ul class="plain" style="gap:12px; margin-top:16px">
-        <li style="font-size:19px"><strong>팀 전체 20~40초</strong><span>그중 지휘자의 고르기는 0.69초(강사 컴퓨터에서 잰 값). 나머지는 전문가의 조사와 리포트 쓰기에 들어감</span></li>
+        <li style="font-size:19px"><strong>팀 전체 20~40초</strong><span>그중 지휘자의 고르기는 0.69초(강사 컴퓨터, 로컬 모델로 잰 값). 나머지는 전문가의 조사와 리포트 쓰기에 들어감</span></li>
         <li style="font-size:19px"><strong>그래도 배우는 것</strong><span>LLM이 하던 일에서 단순한 판단 하나를 떼어 작은 모델에 맡기는 방법</span></li>
         <li style="font-size:19px"><strong>어디에 쓰나</strong><span>문의 분류·불량 유형 분류처럼 같은 판단을 수천 번 되풀이하는 일</span></li>
       </ul>
@@ -695,7 +695,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <div>
       <h3 style="font-size:21px; color:var(--ink)">제자를 숫자로 보면</h3>
       <ul class="plain" style="gap:12px; margin-top:16px">
-        <li style="font-size:19px"><strong>속도</strong><span>판단 0.69초 → 0.018초(강사 컴퓨터 기준). 글을 써 내려가지 않고 한 번 읽고 끝</span></li>
+        <li style="font-size:19px"><strong>속도</strong><span>판단 0.69초 → 0.018초(강사 컴퓨터, 로컬 모델 기준). 글을 써 내려가지 않고 한 번 읽고 끝</span></li>
         <li style="font-size:19px"><strong>새로 배운 것</strong><span>분류기 숫자 3,075개. 임베딩 모델(약 5.7억 개)은 그대로 씀</span></li>
         <li style="font-size:19px"><strong>한계</strong><span>스승만큼만 함. 스승이 틀리게 고른 질문은 제자도 틀림</span></li>
         <li style="font-size:19px"><strong>스승의 크기</strong><span>gemma3:4b(약 39억 개). Gemini보다 작지만 제자보다 훨씬 큼. 실제 일에서는 더 큰 모델을 스승으로</span></li>
@@ -724,7 +724,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
         <div class="bar"><div class="when">TF-IDF 제자 (처음 보는 유형)</div><div class="track"><div class="fill" style="width:142px"></div><div class="val">37</div></div></div>
         <div class="bar"><div class="when">임베딩 제자 (처음 보는 유형)</div><div class="track"><div class="fill" style="width:253px"></div><div class="val">66</div></div></div>
       </div>
-      <p class="mini" style="margin-top:14px">질문 234개, 스승 gemma3:4b. 전문가 묶음이 완전히 같아야 같은 판단. 나누는 방법을 바꿔 다섯 번 돌린 평균(본 유형은 66~87%로 흔들림).</p>
+      <p class="mini" style="margin-top:14px">질문 234개, 스승 로컬 gemma3:4b. 전문가 묶음이 완전히 같아야 같은 판단. 나누는 방법을 바꿔 다섯 번 돌린 평균(본 유형은 66~87%로 흔들림).</p>
       <div class="punch" style="margin-top:16px; font-size:17.5px">본 유형은 잘 따라 하지만 <strong>처음 보는 말투에는 아직 약합니다.</strong> 학습 자료의 다양성이 제자의 실력을 정합니다.</div>
     </div>
   </div>

@@ -294,7 +294,7 @@ else
 fi
 
 # ---------------------------------------------------------------------------
-step "6/7" "Ollama(로컬 LLM) 모델"
+step "6/7" "Ollama(모델을 돌려 주는 프로그램)와 로컬 모델"
 
 ollama_up() { curl -fsS -m 3 http://localhost:11434/api/version >/dev/null 2>&1; }
 # ollama 명령이 이 Ubuntu 에 없어도 서버(다른 WSL Ubuntu 에 설치된 것 등)가 켜져 있으면 HTTP API 로 쓴다
