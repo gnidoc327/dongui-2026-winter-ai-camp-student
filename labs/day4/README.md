@@ -185,7 +185,11 @@ gh repo create my-energy-service --private --source=. --push
 
 아래 화면은 강사가 실제로 배포하며 찍은 것입니다(계정 이름 등은 가림). 버튼 위치는 Vercel이 화면을 바꾸면 조금 달라질 수 있습니다. 강사의 노트북에서 따로 띄워 찍은 그림에는 그렇다고 적어 두었습니다.
 
-**① 가져오기(Import)**: https://vercel.com 에 GitHub 계정으로 로그인 → **Add New → Project** → 1-1절에서 만든 저장소 옆 **Import**.
+**① 가져오기(Import)**: https://vercel.com 에 GitHub 계정으로 로그인 → 오른쪽 위 **Create New → Project** → 1-1절에서 만든 저장소 옆 **Import**.
+
+![Vercel에서 새 프로젝트 만들기](img/vercel-19-create-new.jpg)
+
+▲ **네모 1**: 오른쪽 위의 **Create New**를 누릅니다. **네모 2**: 메뉴에서 **Project**를 누릅니다.
 
 ![Vercel 저장소 가져오기](img/vercel-01-import.jpg)
 
@@ -201,7 +205,7 @@ gh repo create my-energy-service --private --source=. --push
 
 ![프로젝트 설정](img/vercel-02-configure.jpg)
 
-▲ **네모 1**: **Root Directory**는 `./` 그대로 둡니다. **네모 2**: **Application Preset**이 **Next.js**인지 봅니다. 누를 **Deploy** 단추는 이 그림 아래쪽에 있어 보이지 않습니다.
+▲ **네모 1**: **Root Directory**는 `./` 그대로 둡니다. **네모 2**: **Application Preset**이 **Next.js**인지 봅니다. **네모 3**: **Environment Variables**는 접힌 채 그대로 둡니다. **네모 4**: **Deploy**를 누릅니다. (그림의 Project Name 끝에 붙은 `-htxy`는 강사가 같은 이름의 프로젝트를 이미 만들어 두어서 붙은 글자입니다)
 
 - 처음이면 **이메일 본인 확인**(6자리 코드)이나 **2FA(2단계 로그인) 안내** 창이 뜰 수 있습니다. 코드는 가입 메일에서 확인하고, 2FA 안내는 나중에 해도 됩니다(Remind Me).
 - 30초~1분이면 **Deployed to Production**. 아직 DB가 없어 미리보기에 "DB에 연결하지 못했습니다"가 보이는 게 정상입니다. 미리보기 그림의 한글이 네모로 깨지는 건 Vercel 미리보기 문제이고 실제 사이트는 정상입니다.
@@ -212,8 +216,12 @@ gh repo create my-energy-service --private --source=. --push
 
 ### 1-3. 내 주소 확인과 첫 검사
 
-**내 주소부터 확인합니다.** Vercel 프로젝트 화면 왼쪽의 **Domains**에 나온 주소(`….vercel.app`으로 끝남)를 복사합니다.
+**내 주소부터 확인합니다.** Vercel 프로젝트 화면 왼쪽의 **Domains**에 나온 주소(`….vercel.app`으로 끝남)를 복사합니다. 복사 단추가 없으니 마우스로 끌어 고른 뒤 복사합니다.
 수강생 모두가 프로젝트 이름을 `my-energy-service`로 만들었는데, `my-energy-service.vercel.app`이라는 주소는 한 사람만 가질 수 있습니다. 그래서 이 주소를 그대로 치면 **다른 사람의 사이트**가 열립니다. 내 주소에는 대개 이름 뒤에 다른 글자가 더 붙어 있습니다.
+
+![Domains에서 내 주소 보기](img/vercel-21-domains.jpg)
+
+▲ **네모 1**: 왼쪽 메뉴에서 **Domains**를 누릅니다. **네모 2**: 이것이 내 사이트 주소입니다.
 
 복사한 주소를 브라우저로 엽니다.
 
@@ -237,17 +245,25 @@ gh repo create my-energy-service --private --source=. --push
 
 ### 2-1. DB 만들고 프로젝트에 연결하기
 
-Vercel 프로젝트 화면에서 왼쪽 **Storage** → **Create Database** → **Neon** → Continue.
+Vercel 프로젝트 화면에서 왼쪽 **Storage** → **Create Storage** → **Neon** → Continue. 옆의 **Connect Database**는 다른 단추입니다.
+
+![Storage에서 새로 만들기](img/vercel-22-create-storage.jpg)
+
+▲ **네모 1**: 왼쪽 메뉴에서 **Storage**를 누릅니다. **네모 2**: **Create Storage**를 누릅니다. (강사가 DB를 이미 만든 뒤에 찍어서 목록에 `energy-db`가 있습니다. 처음에는 목록이 비어 있습니다)
 
 ![Storage에서 Neon 고르기](img/vercel-04-storage-neon.jpg)
 
 ▲ **네모 1**: 왼쪽 메뉴에서 **Storage**를 누릅니다. **네모 2**: **Browse Storage** 창에서 **Neon**을 고릅니다. **네모 3**: **Continue**를 누릅니다.
 
-- 약관 **Accept and Create** → 지역(Region)은 **Washington, D.C.(기본값) 그대로**(Vercel 서버가 있는 곳이라 가장 빠름) → **Managed Better Auth는 끔** → **Free** 플랜 → Continue → 이름(예: `energy-db`) → **Create**.
+- 약관 **Accept and Create** → 지역(Region)은 **Washington, D.C.(기본값) 그대로**(Vercel 서버가 있는 곳이라 가장 빠름) → **Managed Better Auth는 처음에 켜져 있으니 눌러서 끔** → **Free** 플랜 → Continue → **Resource Name**에 `energy-db` → **Create**.
 
 ![Neon 설정과 무료 플랜](img/vercel-05-neon-plan.jpg)
 
-▲ **네모 1**: **Region (required)** 칸은 **Washington, D.C., USA (East)** 그대로 둡니다. **네모 2**: **Managed Better Auth**는 그림처럼 꺼 둡니다. **네모 3**: **Free**를 고릅니다.
+▲ **네모 1**: **Region (required)** 칸은 **Washington, D.C., USA (East)** 그대로 둡니다. **네모 2**: **Managed Better Auth**는 처음에 켜져 있습니다. 눌러서 그림처럼 끕니다. **네모 3**: **Free**를 고릅니다.
+
+![DB 이름 넣고 만들기](img/vercel-23-neon-name.jpg)
+
+▲ **네모 1**: **Resource Name**에 저절로 붙은 이름을 지우고 `energy-db`를 적습니다. **네모 2**: **Create**를 누릅니다.
 
 - 다 만들면 **Connect a Project** 창이 나옵니다. Project가 내 프로젝트인지 보고, **Connection Name은 비운 채** **Connect**. (이름을 넣으면 변수 이름 앞에 붙어서 `DATABASE_URL`을 못 찾습니다)
 

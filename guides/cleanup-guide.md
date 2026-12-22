@@ -88,8 +88,29 @@ wsl --shutdown
 
 지울 때는 **DB를 먼저, 프로젝트를 나중에** 지웁니다. 프로젝트를 지울 때 함께 지워지는 것은 배포·주소·환경변수·설정이고, DB는 Storage에서 따로 지워야 합니다.
 
-1. **DB**: https://vercel.com 에서 **Storage** → 내 DB(예: `energy-db`) → **Settings** → **Delete Database** → 화면에서 시키는 이름을 입력하고 확인.
-2. **프로젝트**: 내 프로젝트 → **Settings** → **General** 맨 아래 **Delete Project** → **Delete** → 프로젝트 이름을 입력하고 **Continue**.
+1. **DB**: https://vercel.com 에서 **Storage** → 내 DB(예: `energy-db`) → **Settings** → **Delete Database** → DB 이름과 팀 이름을 적고 체크한 뒤 **Delete Database**.
+
+   ![Storage에서 지울 DB 고르기](img/cleanup-05-vercel-storage.jpg)
+
+   ▲ **네모 1**: 왼쪽 메뉴에서 **Storage**를 누릅니다. **네모 2**: 지울 DB(`energy-db`)를 누릅니다.
+
+   ![DB 설정의 삭제 단추](img/cleanup-06-db-delete.jpg)
+
+   ▲ **네모 1**: 왼쪽 메뉴에서 **Settings**를 누릅니다. **네모 2**: 맨 아래로 내려가 **Delete Database**를 누릅니다.
+
+   ![DB 삭제 확인 창](img/cleanup-07-db-delete-confirm.jpg)
+
+   ▲ **네모 1**: 따옴표 안의 DB 이름을 적습니다. **네모 2**: 따옴표 안의 팀 이름을 화면에 나온 그대로 적습니다(사람마다 다릅니다). **네모 3**: 되돌릴 수 없다는 확인에 체크합니다. **네모 4**: **Delete Database**를 누릅니다.
+
+2. **프로젝트**: 내 프로젝트 → **Settings** → **General** 맨 아래 **Delete Project** → 프로젝트 이름과 `delete my project`를 적고 **Delete Project**.
+
+   ![프로젝트 설정의 삭제 단추](img/cleanup-08-project-delete.jpg)
+
+   ▲ **네모 1**: 프로젝트 **Settings**의 **General**입니다. **네모 2**: 맨 아래로 내려가 **Delete Project**를 누릅니다. 바로 위의 **Pause Project**와 헷갈리지 않습니다.
+
+   ![프로젝트 삭제 확인 창](img/cleanup-09-project-delete-confirm.jpg)
+
+   ▲ **네모 1**: 따옴표 안의 내 프로젝트 이름을 적습니다. **네모 2**: `delete my project`를 그대로 적습니다. **네모 3**: **Delete Project**를 누릅니다. 되돌릴 수 없습니다.
 
 - 수업에서는 무료 플랜(Vercel Hobby, Neon Free)을 썼습니다. 카드를 등록하지 않았다면 남겨 둬도 요금이 청구될 수단이 없습니다.
 - 버튼 이름과 위치는 Vercel이 화면을 바꾸면 조금 다를 수 있습니다.
