@@ -167,7 +167,7 @@ ok "curl, git 있음 ($(git --version | awk '{print $3}'))"
 
 # ---------------------------------------------------------------------------
 step "2/7" "Python·pip 확인 (컴퓨터에 원래 있는 것)"
-# 실습은 uv가 받아 주는 Python ${PY_VERSION}만 씁니다. 여기서는 원래 있던 것을 확인만 하고 바꾸지 않습니다.
+# 실습은 Python ${PY_VERSION}만 씁니다(없으면 uv가 받음). 여기서는 원래 있던 것을 확인만 하고 바꾸지 않습니다.
 
 SYS_PY="$(command -v python3 2>/dev/null || true)"
 if [ -n "${SYS_PY}" ]; then

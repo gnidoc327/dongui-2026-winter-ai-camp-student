@@ -49,10 +49,10 @@ if [ -f "${MARK}" ] || { ! command -v ollama >/dev/null 2>&1 && ! up; }; then
       set -o pipefail
       if [ -n "${USB}" ] && [ "$(uname -m)" = x86_64 ]; then
         # 공식 설치 스크립트가 프로그램 파일만 USB 폴더에서 읽게 한다
-        sed "s#https://ollama.com/download#file://${USB// /%20}#g" "${USB}/install.sh"
-      else
-        curl -fsSL https://ollama.com/install.sh
-      fi | sh
+        sed "s#https://ollama.com/download#file://${USB// /%20}#g" "${USB}/install.sh" | sh && exit 0
+        echo "   USB 자료로 설치하지 못해 인터넷에서 받습니다 (dongui-usb 폴더가 덜 복사됐을 수 있습니다)."
+      fi
+      curl -fsSL https://ollama.com/install.sh | sh
     ); then
       echo "   ❌ 설치하지 못했습니다. 인터넷(학교 Wi-Fi 로그인)을 확인하고 bash download.sh 를 다시 치세요."; exit 1
     fi
@@ -78,7 +78,7 @@ from_usb() {  # 모델 파일을 Ollama 폴더로 복사. 못 하면 인터넷�
   [ "${tag}" = "$1" ] && tag=latest
   m="manifests/registry.ollama.ai/library/${name}"
   [ -n "${USB}" ] && [ -f "${USB}/models/$m/${tag}" ] || return 1
-  if [ -d /usr/share/ollama ]; then to=/usr/share/ollama/.ollama/models; as="sudo"; fi
+  if pgrep -u ollama -x ollama >/dev/null 2>&1; then to=/usr/share/ollama/.ollama/models; as="sudo"; fi
   echo "   $1 USB 자료에서 복사하는 중"
   $as mkdir -p "$to/blobs" "$to/$m" || return 1
   for f in $(grep -o 'sha256:[0-9a-f]*' "${USB}/models/$m/${tag}" | sort -u | tr : -); do

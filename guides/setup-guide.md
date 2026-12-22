@@ -82,8 +82,9 @@
 ### Windows 10·11 — WSL2 설치
 
 1. **Windows 버전 확인**: `Win + R` → `winver` 입력
-   - Windows 11: 그대로 진행
-   - Windows 10: **버전 2004 이상(빌드 19041 이상)** 이어야 합니다. 낮으면 Windows 업데이트부터 하세요. 최신(22H2)을 권장합니다.
+   - Windows 11: **23H2(빌드 22631) 이상**
+   - Windows 10: **22H2(빌드 19045)**
+   - 낮으면 Windows 업데이트부터 합니다. WSL은 더 낮아도 되지만 Docker Desktop이 이 버전부터 지원합니다([Docker 공식 문서](https://docs.docker.com/desktop/setup/install/windows-install/)).
 2. **Windows 업데이트**를 최신으로 해 둡니다(설정 → Windows 업데이트).
 3. 시작 메뉴에서 **PowerShell**을 찾아 **마우스 오른쪽 → 관리자 권한으로 실행**:
 
@@ -150,7 +151,7 @@ wsl --set-default Ubuntu-24.04
 
 | 증상 | 해결 |
 |---|---|
-| `0x80370102` 오류, "가상 머신 플랫폼을 사용하도록 설정" 안내 | BIOS(컴퓨터를 켤 때 여는 기본 설정 화면)에서 **가상화(Intel VT-x / AMD SVM)** 를 켜야 합니다. 가상화는 컴퓨터 안에서 다른 컴퓨터를 하나 더 돌리게 해 주는 CPU 기능이고, WSL2가 이것을 씁니다. 순서는 [BIOS에서 가상화 켜기](stuck-guide.md#bios에서-가상화-켜기-windows-0x80370102) |
+| `0x80370102` 오류, "가상 머신 플랫폼을 사용하도록 설정" 안내 | BIOS(컴퓨터를 켤 때 여는 기본 설정 화면)에서 **가상화(Intel VT-x / AMD SVM)** 를 켜고, [Windows 기능](#windows-기능-켜기-windows-1011-wsl2와-docker가-안-켜질-때)도 켜야 합니다. 가상화는 컴퓨터 안에서 다른 컴퓨터를 하나 더 돌리게 해 주는 CPU 기능이고, WSL2가 이것을 씁니다. 순서는 [BIOS에서 가상화 켜기](stuck-guide.md#bios에서-가상화-켜기-windows-0x80370102) |
 | `wsl -l -v`의 VERSION이 1 | PowerShell(관리자)에서 `wsl --set-version Ubuntu-24.04 2` |
 | `setup.sh`가 `Ubuntu 26.04 입니다`처럼 24.04가 아니라고 함 | 버전 없이 `wsl --install`로 설치한 것. 위 [이미 WSL을 쓰고 있다면](#이미-wsl을-쓰고-있다면-수업용-ubuntu-따로-만들기)대로 `Ubuntu-24.04`를 새로 만들어 씁니다 |
 | `wsl --install`이 도움말만 출력 | WSL이 오래된 버전. `wsl --update` 후 다시 `wsl --install Ubuntu-24.04` |
@@ -227,6 +228,46 @@ WSL은 노트북 메모리의 절반(약 4GB)을 씁니다. 이 크기에서는 
 1. JupyterLab 메뉴 **Kernel → Shut Down All Kernels...** 로 다 쓴 노트북의 커널을 끕니다. 지금 하던 노트북은 처음부터 다시 실행합니다.
 2. 안 쓰는 브라우저 탭과 프로그램을 닫습니다.
 3. 정확한 답과 그림 읽기는 Gemini 키로 합니다(4-2).
+
+### Windows 기능 켜기 (Windows 10·11, WSL2와 Docker가 안 켜질 때)
+
+보통은 `wsl --install`이 알아서 켭니다. **WSL이나 Docker Desktop이 가상화 오류로 안 켜질 때만** 합니다. Windows 10과 11이 같은 방법입니다.
+
+| Windows 기능 | 필요한가 | Home에 있나 |
+|---|---|---|
+| **가상 머신 플랫폼** (Virtual Machine Platform) | **꼭 필요** (WSL2와 Docker가 씀) | 있음 |
+| **Linux용 Windows 하위 시스템** (Windows Subsystem for Linux) | 함께 켜 둡니다. 새 WSL은 꺼져 있어도 되지만, 옛 WSL은 이것이 있어야 합니다 | 있음 |
+| **Hyper-V** | 수업에는 필요 없음. Docker를 WSL2로 쓰기 때문입니다 | **없음** (Pro·Enterprise·Education만). 목록에 없어도 정상입니다 |
+
+**방법 1. 화면에서 켜기**
+
+1. `Win + R` → `optionalfeatures` 입력 → Enter. **Windows 기능 켜기/끄기** 창이 열립니다.
+2. **가상 머신 플랫폼**과 **Linux용 Windows 하위 시스템**을 체크하고 **확인**을 누릅니다. 가상 머신 플랫폼은 목록을 아래로 내려야 보입니다.
+3. 노트북을 **다시 시작**합니다.
+
+![Windows 기능 켜기/끄기 창. Linux용 Windows 하위 시스템과, 아래로 내리면 나오는 가상 머신 플랫폼을 체크하고 확인을 누릅니다](img/setup-29-windows-features.jpg)
+
+▲ **네모 1**: **Linux용 Windows 하위 시스템**을 체크합니다. **네모 2**: 목록을 아래로 내려 **가상 머신 플랫폼**도 체크합니다(이 그림에는 아직 안 보입니다). **네모 3**: **확인**을 누릅니다. 위에 보이는 Hyper-V는 그대로 둡니다. Home에는 그 줄이 없습니다.
+
+**방법 2. 명령으로 켜기** — PowerShell을 **관리자 권한으로 실행**해 두 줄을 치고 다시 시작합니다.
+
+```powershell
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+```
+
+**켰는데도 안 되면** 차례로 봅니다.
+
+1. **작업 관리자**(`Ctrl + Shift + Esc`) → **성능** → **CPU**의 **가상화**가 `사용 안 함`이면 [BIOS에서 가상화 켜기](stuck-guide.md#bios에서-가상화-켜기-windows-0x80370102)를 합니다.
+2. `사용`인데도 안 되면 게임이나 안드로이드 에뮬레이터가 꺼 둔 것일 수 있습니다. PowerShell(관리자)에서 `bcdedit /set hypervisorlaunchtype auto`를 치고 다시 시작합니다.
+3. Avast 같은 백신을 쓰면 백신 설정에서 "하드웨어 지원 가상화"를 끕니다.
+
+Docker Desktop을 설치할 때 **Use WSL 2 instead of Hyper-V**(또는 **WSL 2**)를 고르는 화면이 나오면 WSL 2로 둡니다.
+
+**공식 자료**
+
+- Microsoft: [WSL 수동 설치(기능 켜는 명령)](https://learn.microsoft.com/ko-kr/windows/wsl/install-manual) · [WSL 문제 해결](https://learn.microsoft.com/ko-kr/windows/wsl/troubleshooting) · [Windows 10·11에서 가상화 켜기(BIOS)](https://support.microsoft.com/ko-kr/windows/enable-virtualization-on-windows-c5578302-6e43-4b4b-a449-8ced115f58e1) · [Hyper-V 켜기(Pro 이상, 수업에는 필요 없음)](https://learn.microsoft.com/ko-kr/windows-server/virtualization/hyper-v/get-started/install-hyper-v)
+- Docker(영어): [Windows 설치와 필요한 사양](https://docs.docker.com/desktop/setup/install/windows-install/) · [가상화 문제 해결](https://docs.docker.com/desktop/troubleshoot-and-support/troubleshoot/topics/)
 
 ### macOS — 터미널 준비
 
@@ -314,7 +355,7 @@ bash setup.sh
 | | 위치 | 바뀌는 것 |
 |---|---|---|
 | 컴퓨터에 원래 있는 Python (macOS 3.9, Ubuntu 3.10·3.12 등) | `/usr/bin/python3` | 그대로 둡니다 |
-| 실습용 Python 3.12 | uv가 관리 (`~/.local/share/uv`) | 새로 받습니다. 관리자 암호 필요 없음 |
+| 실습용 Python 3.12 | macOS는 uv가 관리 (`~/.local/share/uv`), Ubuntu 24.04는 원래 있는 3.12를 함께 씀 | 3.12가 없을 때만 새로 받습니다. 관리자 암호 필요 없음 |
 | 실습 패키지, 실습용 pip | `labs/.venv/` | 여기에만 설치합니다 |
 
 - 터미널에서 `python3 --version`을 치면 실습 뒤에도 원래 버전이 나옵니다. 정상입니다.
@@ -437,7 +478,7 @@ bash download.sh
 
 | Windows (Ubuntu 창) | macOS |
 |---|---|
-| `sudo apt install -y zstd && curl -fsSL https://ollama.com/install.sh \| sh` | https://ollama.com/download 에서 **Download manually**를 눌러 앱(.dmg)을 받아 설치하고 실행 |
+| `sudo apt install -y zstd && curl -fsSL https://ollama.com/install.sh \| sh && rm -f ~/.ollama-installing` | https://ollama.com/download 에서 **Download manually**를 눌러 앱(.dmg)을 받아 설치하고 실행 |
 
 ![Ollama 다운로드 화면(macOS). 앱은 회색 명령 상자 아래 Download manually에서 받습니다](img/setup-03-ollama-download.jpg)
 
@@ -823,6 +864,7 @@ docker run --rm hello-world      # "Hello from Docker!" 가 나오면 성공
 | 증상 | 해결 |
 |---|---|
 | `Cannot connect to the Docker daemon` | Docker Desktop 앱이 켜져 있는지 확인 |
+| (Windows) Docker Desktop이 안 켜지고 `Virtualization support not detected`, `Unexpected WSL error`, `HCS_E_HYPERV_NOT_INSTALLED` | [Windows 기능 켜기](#windows-기능-켜기-windows-1011-wsl2와-docker가-안-켜질-때) |
 | (Windows) `permission denied while trying to connect to the docker API at unix:///var/run/docker.sock` | WSL 연결을 켜기 **전에** 열어 둔 Ubuntu 창이라 권한이 아직 반영 안 됨. Ubuntu 창을 **모두 닫고 새로 열기**. 그래도 같으면 PowerShell에서 `wsl --shutdown` 후 Ubuntu 다시 열기 |
 | (Windows) 잘 되던 `docker`가 갑자기 `command not found`, 또는 Ubuntu 창을 열 때 `compinit: no such file or directory: .../vendor-completions/_docker` 경고 | Docker Desktop과 Ubuntu의 연결이 끊긴 것. Docker Desktop을 **완전히 종료**(작업 표시줄 오른쪽 고래 아이콘 → Quit)하고 다시 실행 → Ubuntu 창을 새로 열기. 그래도 같으면 PowerShell에서 `wsl --shutdown` 후 Docker Desktop 실행 → Ubuntu 열기 |
 | (Windows) `explorer.exe .`·`powershell.exe` 등이 `MZ: not found` 또는 `Exec format error`로 안 됨 | WSL이 Windows 프로그램을 실행하는 설정이 풀린 것. PowerShell에서 `wsl --shutdown` 후 Ubuntu 다시 열기 |

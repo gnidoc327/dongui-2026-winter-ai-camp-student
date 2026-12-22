@@ -49,16 +49,16 @@
 
 ## BIOS에서 가상화 켜기 (Windows, `0x80370102`)
 
-가상화는 컴퓨터 안에서 다른 컴퓨터를 하나 더 돌리는 CPU 기능입니다. WSL2와 Docker가 씁니다. 먼저 **작업 관리자**(`Ctrl + Shift + Esc`) → **성능** → **CPU**에서 오른쪽 아래 **가상화**를 봅니다. `사용`이면 BIOS는 그대로 두고, PowerShell(관리자)에서 `wsl --install --no-distribution`을 치고 다시 시작합니다. `사용 안 함`이면 아래를 합니다.
+가상화는 컴퓨터 안에서 다른 컴퓨터를 하나 더 돌리는 CPU 기능입니다. WSL2와 Docker가 씁니다. 먼저 **작업 관리자**(`Ctrl + Shift + Esc`) → **성능** → **CPU**에서 오른쪽 아래 **가상화**를 봅니다. `사용`이면 BIOS는 그대로 두고 [Windows 기능 켜기](setup-guide.md#windows-기능-켜기-windows-1011-wsl2와-docker가-안-켜질-때)를 합니다. `사용 안 함`이면 아래를 합니다.
 
 1. 하던 일을 저장하고 충전기를 꽂습니다. 이 안내는 **휴대폰으로 열어 둡니다**(노트북이 꺼집니다).
 2. **BitLocker 복구 키를 확인합니다.** BIOS를 바꾼 뒤 Windows가 복구 키를 물을 수 있습니다. 휴대폰으로 https://account.microsoft.com/devices/recoverykey 에 로그인해 내 키가 보이는지 봅니다. 물어보지 않으면 쓸 일이 없습니다.
-3. **설정 → 시스템 → 복구 → 고급 시작 옵션의 지금 다시 시작**을 누릅니다.
+3. **설정 → 시스템 → 복구**(Windows 10은 **설정 → 업데이트 및 보안 → 복구**)에서 고급 시작 옵션의 **지금 다시 시작**을 누릅니다.
 4. 파란 화면에서 **문제 해결 → 고급 옵션 → UEFI 펌웨어 설정 → 다시 시작**을 누릅니다.
 5. BIOS 화면에서 `Virtualization`이 들어간 항목을 찾아 **Enabled**로 바꿉니다. 메뉴는 대개 **Advanced**, **Configuration**, **Security**, **CPU** 가운데 있습니다. 이름은 Intel은 `Intel Virtualization Technology`나 `VT-x`, AMD는 `SVM Mode`입니다. 다른 항목은 건드리지 않습니다.
 6. **F10**(Save and Exit)으로 저장하고 나옵니다. Windows가 켜지면 하던 명령을 다시 칩니다.
 
-항목을 못 찾으면 휴대폰으로 `노트북 모델 이름 + 가상화 켜기`를 찾습니다. 학교나 회사 노트북이라 BIOS에 비밀번호가 걸려 있으면 아래 '브라우저에서 실습하기'로 갑니다.
+노트북 회사별 공식 순서: [ASUS](https://www.asus.com/support/FAQ/1043181) · [Dell](https://www.dell.com/support/kbdoc/000195978/) · [HP](https://support.hp.com/us-en/document/ish_5637142-5637191-16) · [Lenovo](https://support.lenovo.com/solutions/ht500006) · [Acer](https://community.acer.com/kb/articles/14750) ([Microsoft 안내](https://support.microsoft.com/ko-kr/windows/enable-virtualization-on-windows-c5578302-6e43-4b4b-a449-8ced115f58e1)에 모아 둔 것). 거기에도 없으면 휴대폰으로 `노트북 모델 이름 + 가상화 켜기`를 찾습니다. 학교나 회사 노트북이라 BIOS에 비밀번호가 걸려 있으면 아래 '브라우저에서 실습하기'로 갑니다.
 
 ## 브라우저에서 실습하기 (GitHub Codespaces)
 
