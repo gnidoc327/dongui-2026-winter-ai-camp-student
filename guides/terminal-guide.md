@@ -76,6 +76,7 @@ bash download.sh
    - Windows: 설정 → 시스템 → 전원에서 절전 모드로 전환을 **안 함**으로
    - macOS: 터미널 탭을 하나 더 열어 `caffeinate`를 쳐 둡니다(끄려면 `Ctrl + C`)
 4. 끊겼으면 같은 명령을 다시 칩니다. 받던 데서 이어집니다.
+5. **너무 느리면** 강사가 USB를 나눠 줍니다. `Ctrl + C`로 멈추고, USB의 `dongui-usb` 폴더를 통째로 내 **다운로드** 폴더에 복사한 뒤 `bash download.sh`를 다시 칩니다. 인터넷 대신 복사한 폴더에서 가져옵니다. Docker Desktop 설치 파일도 그 폴더에 있습니다. `✅ 복사함`이 두 줄 나오면 `dongui-usb` 폴더는 Docker까지 설치한 뒤 지워도 됩니다.
 
 `⏳ Docker 이미지`와 `⏳ 화면 패키지`가 남는 것은 정상입니다. Docker와 Node.js를 설치한 뒤 5교시에 한 번 더 실행합니다.
 

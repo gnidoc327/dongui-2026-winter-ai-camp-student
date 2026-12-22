@@ -6,6 +6,7 @@
 #
 # 1일차 2교시에 한 번: Ollama 설치 → 로컬 모델(약 4.5GB). 받는 동안 새 탭에서 다른 설치를 이어서 합니다.
 # 1일차 5교시에 한 번 더: Docker 이미지와 화면 패키지 (Docker, Node.js를 설치한 뒤).
+# 강사가 USB를 나눠 주면: dongui-usb 폴더를 내 '다운로드' 폴더에 복사한 뒤 같은 명령을 칩니다. 인터넷 대신 거기서 가져옵니다.
 # 여러 번 실행해도 됩니다. 받은 것은 건너뛰고, 끊긴 것은 이어서 받습니다.
 
 if [ -z "${BASH_VERSION:-}" ]; then exec bash "$0" "$@"; fi
@@ -17,11 +18,21 @@ ok()   { echo "   ✅ $*"; }
 todo() { echo "   ⏳ $*"; LEFT=$((LEFT + 1)); }
 up()   { curl -fsS -m 3 http://localhost:11434/api/version >/dev/null 2>&1; }
 
+# USB에서 복사한 폴더 찾기
+USB=""
+for d in /mnt/c/Users/*/Downloads/dongui-usb "${HOME}/Downloads/dongui-usb" /mnt/[d-z]/dongui-usb /Volumes/*/dongui-usb; do
+  [ -d "$d/models/blobs" ] && { USB="$d"; echo "USB 자료를 씁니다: $d"; echo; break; }
+done
+
 echo "[1/3] Ollama (모델을 돌려 주는 프로그램)"
 if ! command -v ollama >/dev/null 2>&1 && ! up; then
   if [ "$(uname)" = Darwin ]; then
     if [ -d /Applications/Ollama.app ]; then
       open -a Ollama; sleep 8
+    elif [ -n "${USB}" ]; then
+      open "${USB}/Ollama.dmg"
+      echo "   열린 창에서 Ollama를 Applications로 끌어다 놓고, 한 번 실행한 뒤 이 명령을 다시 치세요."
+      exit 1
     else
       open https://ollama.com/download
       echo "   열린 페이지에서 Download manually 를 눌러 Ollama 앱을 설치하고 한 번 실행한 뒤, 이 명령을 다시 치세요."
@@ -30,7 +41,12 @@ if ! command -v ollama >/dev/null 2>&1 && ! up; then
   else
     echo "   설치합니다. [sudo] password 가 나오면 Ubuntu 비밀번호를 칩니다(화면에 안 보이는 것이 정상)."
     command -v zstd >/dev/null 2>&1 || { sudo apt-get update -q && sudo apt-get install -y -q zstd; }
-    curl -fsSL https://ollama.com/install.sh | sh || { echo "   ❌ 설치하지 못했습니다. 인터넷을 확인하고 다시 실행하세요."; exit 1; }
+    if [ -n "${USB}" ] && [ "$(uname -m)" = x86_64 ]; then
+      # 공식 설치 스크립트가 프로그램 파일만 USB 폴더에서 읽게 한다
+      sed "s#https://ollama.com/download#file://${USB// /%20}#g" "${USB}/install.sh"
+    else
+      curl -fsSL https://ollama.com/install.sh
+    fi | sh || { echo "   ❌ 설치하지 못했습니다. 인터넷을 확인하고 다시 실행하세요."; exit 1; }
   fi
 fi
 if ! up; then
@@ -41,11 +57,28 @@ up || { echo "   ❌ Ollama가 켜지지 않습니다. 새 탭에서 'ollama ser
 ok "켜짐"
 
 echo "[2/3] 로컬 모델"
+has() { curl -fsS -m 5 http://localhost:11434/api/tags | grep -q -e "\"name\":\"$1\"" -e "\"name\":\"$1:latest\""; }
+from_usb() {  # 모델 파일을 Ollama 폴더로 복사. 못 하면 인터넷으로 받는다
+  local to="${HOME}/.ollama/models" as="" name="${1%%:*}" tag="${1#*:}" m f
+  [ "${tag}" = "$1" ] && tag=latest
+  m="manifests/registry.ollama.ai/library/${name}"
+  [ -n "${USB}" ] && [ -f "${USB}/models/$m/${tag}" ] || return 1
+  if [ -d /usr/share/ollama ]; then to=/usr/share/ollama/.ollama/models; as="sudo"; fi
+  echo "   $1 USB 자료에서 복사하는 중"
+  $as mkdir -p "$to/blobs" "$to/$m" || return 1
+  for f in $(grep -o 'sha256:[0-9a-f]*' "${USB}/models/$m/${tag}" | sort -u | tr : -); do
+    # 이름이 내용의 지문이라, 크기가 같은 파일이 이미 있으면 건너뛴다
+    [ "$($as wc -c < "${USB}/models/blobs/$f")" = "$($as cat "$to/blobs/$f" 2>/dev/null | wc -c)" ] || $as cp "${USB}/models/blobs/$f" "$to/blobs/$f" || return 1
+  done
+  $as cp "${USB}/models/$m/${tag}" "$to/$m/${tag}" || return 1
+  if [ -n "$as" ]; then sudo chown -R ollama:ollama /usr/share/ollama/.ollama; fi
+  has "$1"
+}
 # 내 사양에 맞는 대화 모델 (common/hardware.py). 읽지 못하면 수업 기본 모델
 CHAT="$(python3 -m common.hardware --model 2>/dev/null)"
 for m in "${CHAT:-gemma3:4b}" bge-m3; do
-  if curl -fsS -m 5 http://localhost:11434/api/tags | grep -q -e "\"name\":\"$m\"" -e "\"name\":\"$m:latest\""; then
-    ok "$m 있음"
+  if has "$m"; then ok "$m 있음"
+  elif from_usb "$m"; then ok "$m 복사함"
   else
     echo "   $m 받는 중. 이 창은 그대로 두고, 새 탭에서 다음 설치를 이어서 하세요. 노트북 덮개를 닫거나 절전이 되면 멈춥니다."
     if command -v ollama >/dev/null 2>&1; then ollama pull "$m"
