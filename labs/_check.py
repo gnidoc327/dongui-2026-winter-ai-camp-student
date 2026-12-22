@@ -515,7 +515,7 @@ def check_cp4(rep: Report, ram_gb: float | None, quick: bool, kind: str = "") ->
 
     if tags is None:
         rep.item(FAIL, "Ollama 서버", "응답 없음",
-                 "새 터미널에서 `ollama serve` 실행 후 다시 점검 (macOS는 Ollama 앱 실행)")
+                 "터미널에서 `sudo systemctl start ollama` 실행 후 다시 점검 (macOS는 Ollama 앱 실행)")
         return
     rep.item(OK, "Ollama 서버", OLLAMA_URL)
 

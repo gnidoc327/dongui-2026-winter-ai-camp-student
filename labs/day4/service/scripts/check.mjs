@@ -24,6 +24,11 @@ if (res.status === 401 || res.status === 403) {
   process.exit(1);
 }
 if (res.status === 404) {
+  if (base.includes("localhost")) {
+    console.log(`❌ ${base} 에 다른 프로그램이 켜져 있습니다`);
+    console.log("     → npm run dev 를 켠 창의 'Local:' 줄에 나온 주소로 검사: npm run check -- http://localhost:3001");
+    process.exit(1);
+  }
   console.log("❌ HTTP 404: /api/check 가 없습니다 → 주소가 내 것인지(Domains), 최신 코드를 GitHub 에 올렸는지(git push), Vercel 배포가 끝났는지 확인");
   process.exit(1);
 }

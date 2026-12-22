@@ -3,7 +3,7 @@
 // Floci 함수 URL(http://<id>.lambda-url.<리전>.localhost:4566/)은 macOS 에서만 주소가 풀리고
 // Windows(WSL)·Linux 에서는 ENOTFOUND 가 난다. 같은 함수를 부르는 경로 방식(http://localhost:4566/lambda-url/<id>/)으로 바꿔 쓴다.
 export function getPredictUrl(): string {
-  const raw = (process.env.PREDICT_URL ?? "").trim();
+  const raw = (process.env.PREDICT_URL ?? "").trim().replace(/^PREDICT_URL=/, ""); // 줄째로 붙여 넣어 이름이 두 번 들어가도 되게
   const m = raw.match(/^https?:\/\/([^./]+)\.lambda-url\.[^./]+\.localhost(:\d+)?\/?$/);
   return m ? `http://localhost${m[2] ?? ":4566"}/lambda-url/${m[1]}/` : raw;
 }

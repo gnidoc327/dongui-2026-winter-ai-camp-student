@@ -25,7 +25,9 @@ for d in /mnt/c/Users/*/Downloads/dongui-usb "${HOME}/Downloads/dongui-usb" /mnt
 done
 
 echo "[1/3] Ollama (모델을 돌려 주는 프로그램)"
-if ! command -v ollama >/dev/null 2>&1 && ! up; then
+# 설치하다 끊기면(Ctrl+C, 인터넷) 명령만 생기고 속은 비어 있다. 표시 파일이 남아 있으면 처음부터 다시 설치한다
+MARK="${HOME}/.ollama-installing"
+if [ -f "${MARK}" ] || { ! command -v ollama >/dev/null 2>&1 && ! up; }; then
   if [ "$(uname)" = Darwin ]; then
     if [ -d /Applications/Ollama.app ]; then
       open -a Ollama; sleep 8
@@ -40,24 +42,33 @@ if ! command -v ollama >/dev/null 2>&1 && ! up; then
     fi
   else
     echo "   설치합니다. [sudo] password 가 나오면 Ubuntu 비밀번호를 칩니다(화면에 안 보이는 것이 정상)."
+    touch "${MARK}"
+    pkill -u "$(id -u)" -x ollama 2>/dev/null   # 반쪽 설치로 켜 둔 것이 있으면 끈다
     command -v zstd >/dev/null 2>&1 || { sudo apt-get update -q && sudo apt-get install -y -q zstd; }
-    if [ -n "${USB}" ] && [ "$(uname -m)" = x86_64 ]; then
-      # 공식 설치 스크립트가 프로그램 파일만 USB 폴더에서 읽게 한다
-      sed "s#https://ollama.com/download#file://${USB// /%20}#g" "${USB}/install.sh"
-    else
-      curl -fsSL https://ollama.com/install.sh
-    fi | sh || { echo "   ❌ 설치하지 못했습니다. 인터넷을 확인하고 다시 실행하세요."; exit 1; }
+    if ! (
+      set -o pipefail
+      if [ -n "${USB}" ] && [ "$(uname -m)" = x86_64 ]; then
+        # 공식 설치 스크립트가 프로그램 파일만 USB 폴더에서 읽게 한다
+        sed "s#https://ollama.com/download#file://${USB// /%20}#g" "${USB}/install.sh"
+      else
+        curl -fsSL https://ollama.com/install.sh
+      fi | sh
+    ); then
+      echo "   ❌ 설치하지 못했습니다. 인터넷(학교 Wi-Fi 로그인)을 확인하고 bash download.sh 를 다시 치세요."; exit 1
+    fi
+    rm -f "${MARK}"
   fi
 fi
 # 방금 설치했으면 Ollama가 스스로 켜지는 데 잠깐 걸린다. 기다리지 않고 하나 더 켜면 모델이 다른 폴더에 들어간다
 if [ -d /run/systemd/system ] && [ -f /etc/systemd/system/ollama.service ]; then
-  for _ in 1 2 3 4 5 6 7 8 9 10; do up && break; sleep 1; done
+  for _ in 1 2 3 4 5; do up && break; sleep 1; done
+  up || { echo "   Ollama를 켭니다. 비밀번호를 물으면 Ubuntu 비밀번호를 칩니다."; sudo systemctl start ollama; for _ in 1 2 3 4 5 6 7 8 9 10; do up && break; sleep 1; done; }
 fi
 if ! up; then
   if [ "$(uname)" = Darwin ]; then open -a Ollama 2>/dev/null; else nohup ollama serve >"${HOME}/.ollama-serve.log" 2>&1 & fi
   for _ in $(seq 1 20); do up && break; sleep 1; done
 fi
-up || { echo "   ❌ Ollama가 켜지지 않습니다. 새 탭에서 'ollama serve'(macOS는 Ollama 앱)를 실행한 뒤 다시 치세요."; exit 1; }
+up || { echo "   ❌ Ollama가 켜지지 않습니다. 새 탭에서 'sudo systemctl start ollama'(macOS는 Ollama 앱)를 실행한 뒤 다시 치세요."; exit 1; }
 ok "켜짐"
 
 echo "[2/3] 로컬 모델"

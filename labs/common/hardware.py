@@ -446,7 +446,7 @@ def print_test(model: str) -> None:
     print(f"\n== 실제로 답 받아 보기 ({model}) ==")
     names = installed_models()
     if names is None:
-        print("  Ollama 서버가 응답하지 않습니다 → 다른 창에서 `ollama serve` (macOS는 Ollama 앱 실행) 후 다시")
+        print("  Ollama 서버가 응답하지 않습니다 → 터미널에서 `sudo systemctl start ollama` (macOS는 Ollama 앱 실행) 후 다시")
         return
     if model not in names and f"{model}:latest" not in names:
         print(f"  {model}이(가) 아직 없습니다 → `ollama pull {model}` 또는 `uv run python -m common.hardware --use {model}`")

@@ -561,7 +561,7 @@ ollama run gemma3:4b "공장 전력 데이터를 분석할 때 먼저 볼 것을
 
 | 증상 | 해결 |
 |---|---|
-| `could not connect to ollama` (Windows) | Ubuntu 창을 하나 더 열어 `ollama serve`를 실행해 둔 채로 다시 시도 |
+| `could not connect to ollama` (Windows) | Ubuntu 창에서 `sudo systemctl start ollama`를 친 뒤 다시 시도. `System has not been booted with systemd`가 나오면 창을 하나 더 열어 `ollama serve`를 켜 둔다 |
 | `could not connect to ollama` (macOS) | Ollama 앱을 실행(메뉴 막대에 라마 아이콘) |
 | 답이 너무 느림 | `uv run python -m common.hardware --test`로 속도 확인 → `uv run python -m common.hardware --use gemma3:1b`. 브라우저 탭과 다른 프로그램도 닫기 |
 

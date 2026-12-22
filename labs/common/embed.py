@@ -41,7 +41,7 @@ def embed(texts: list[str] | str, batch: int = 32) -> np.ndarray:
         except urllib.error.HTTPError as e:
             raise EmbedError(f"임베딩 모델 '{EMBED_MODEL}'을 쓸 수 없습니다. 터미널에서 `ollama pull {EMBED_MODEL}` 실행 ({e})") from e
         except (urllib.error.URLError, OSError) as e:
-            raise EmbedError("Ollama에 연결할 수 없습니다. Ollama 앱(macOS)이나 `ollama serve`(WSL)를 켜 주세요.") from e
+            raise EmbedError("Ollama에 연결할 수 없습니다. Ollama 앱(macOS)이나 `sudo systemctl start ollama`(WSL)로 켜 주세요.") from e
     v = np.array(out, dtype=np.float32)
     return v / np.linalg.norm(v, axis=1, keepdims=True)
 

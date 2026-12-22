@@ -69,7 +69,7 @@ def why(err: Exception) -> str:
         return "no_credit"
     if "api_key_is_blocked" in text:
         return "blocked"
-    if code == 401 or "api key not valid" in text or "api_key_invalid" in text:
+    if code == 401 or "api_key_invalid" in text or (code == 400 and ("api key" in text or "auth key" in text)):
         return "wrong_key"
     if code == 429:
         if "usage_limit_exceeded" in text:

@@ -316,18 +316,24 @@ if ! command -v ollama >/dev/null 2>&1 && ! ollama_up; then
     warn "Ollama가 없습니다. 아래 명령으로 설치하고 모델까지 받으세요 (sudo 비밀번호 = Ubuntu 처음 열 때 정한 것)"
     info "bash download.sh"
   fi
+elif ! ollama_up && pgrep -f 'download\.sh' >/dev/null 2>&1; then
+  # 설치가 끝나기 전에 여기서 켜면 모델이 엉뚱한 폴더에 들어가 다음 날 안 보인다
+  info "다른 창의 download.sh 가 Ollama를 설치하고 있어 기다리지 않고 넘어갑니다"
+  "${VENV_PY}" -m common.hardware --apply 2>&1 | sed 's/^/   /' | tee -a "${LOG}"
 else
   if ! ollama_up; then
     info "Ollama가 꺼져 있어 켭니다"
     if [ "${OS}" = mac ]; then
       open -a Ollama 2>/dev/null || (nohup ollama serve >/dev/null 2>&1 &)
+    elif [ -d /run/systemd/system ] && [ -f /etc/systemd/system/ollama.service ]; then
+      sudo systemctl start ollama   # 설치 프로그램이 만든 서비스. 비밀번호를 물을 수 있다
     else
       nohup ollama serve > "${HOME}/.ollama-serve.log" 2>&1 &
     fi
     for _ in $(seq 1 20); do ollama_up && break; sleep 1; done
   fi
   if ! ollama_up; then
-    warn "Ollama를 켜지 못했습니다. 다른 창에서 'ollama serve'(macOS는 Ollama 앱 실행) 후 다시 실행하세요"
+    warn "Ollama를 켜지 못했습니다. 다른 창에서 'sudo systemctl start ollama'(macOS는 Ollama 앱 실행) 후 다시 실행하세요"
   else
     OLLAMA_VER="$(curl -fsS -m 3 http://localhost:11434/api/version 2>/dev/null | sed -E 's/.*"version":"([^"]*)".*/\1/')"
     ok "Ollama 켜짐 (${OLLAMA_VER:-?})"

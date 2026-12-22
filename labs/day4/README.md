@@ -888,6 +888,10 @@ Specs를 처음 써 본다면 [`specs-example/`](specs-example/)의 예시(드�
 | 챗봇 "API 키가 없습니다" | 챗봇 위의 칸에 내 키를 넣고 저장. 내 노트북에서는 `.env.local`에 `LLM_PROVIDER=ollama`를 적어도 됩니다 |
 | 챗봇 "키가 틀렸거나 지워진 키입니다" | **키 지우기**를 누르고 발급 화면에서 다시 복사해 넣기 |
 | `docker compose up -d`에서 `port is already allocated` | 3일차 것이 켜져 있습니다. labs 폴더에서 `(cd day3 && docker compose down)` 후 다시. 그래도 `5432`가 겹치면 내 노트북에 설치된 Postgres를 끄기(macOS `brew services stop postgresql`) |
+| `Port 3000 is in use` | 다른 창에서 켠 `npm run dev`를 `Ctrl + C`로 끄고 다시. 그대로 쓰려면 그 창의 `Local:` 줄에 나온 주소(예: http://localhost:3001)를 엽니다 |
+| `next: not found` | `cd ~/my-energy-service && npm install` 뒤에 다시 |
+| `ENOENT ... package.json` | 다른 폴더에서 친 것입니다. `cd ~/my-energy-service` 뒤에 다시 |
+| `Build error occurred`, `HTTP 500`, 또는 Vercel 배포가 **Error** | 코드가 깨진 것입니다(따옴표나 괄호를 지운 때가 많음). `npm run build`에 나온 `./src/lib/agent.ts:90:5`가 파일과 줄 번호입니다. 그 줄을 고치거나 오류를 Kiro에 붙여 고쳐 달라고 합니다. 안 되면 원본으로 되돌립니다: `cp ~/dongui-2026-winter-ai-camp-student/labs/day4/service/src/lib/agent.ts ~/my-energy-service/src/lib/agent.ts` (파일 이름은 오류에 나온 것으로. 그 파일에서 고친 것은 사라집니다) |
 | `git pull`이 `Your local changes ... would be overwritten`으로 멈춤 | 내가 고친 파일과 새 자료가 겹쳤습니다. `git stash`를 친 뒤 다시 `git pull` 합니다. 내가 고친 것은 따로 치워 둔 것이라 지워지지 않습니다. 꼭 되살려야 하면 `git stash pop`을 강사와 함께 합니다(노트북은 대개 새 자료와 부딪힙니다) |
 | 첫 예측이 몇 초 걸림 | 고장이 아닙니다. 가짜 AWS는 5분쯤 안 부르면 예측 서버(Lambda)를 꺼 두었다가, 다음 요청이 올 때 다시 켭니다(콜드 스타트). 한 번 더 누르면 빠릅니다 |
 | `git push`에서 아이디·비밀번호를 물음 | `gh auth login`을 먼저 하고 다시 (GitHub 비밀번호로는 push가 안 됩니다) |
