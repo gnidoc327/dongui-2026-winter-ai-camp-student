@@ -40,12 +40,14 @@ button:disabled { opacity: .5; }
 .examples { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .examples p { margin: 0; }
 .examples button { background: #eef3f8; color: var(--accent); border: 1px solid #cfdbe7; text-align: left; font-size: 14px; }
-.helplink { align-self: flex-start; background: none; color: var(--accent); padding: 0; margin-bottom: 10px; font-size: 13px; text-decoration: underline; }
+.helplinks { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 10px; }
+.helplink { background: none; color: var(--accent); padding: 0; font-size: 13px; text-decoration: underline; }
 .popup { border: none; border-radius: 12px; padding: 0; width: min(820px, calc(100vw - 32px)); max-height: 88vh; color: var(--ink); box-shadow: 0 12px 40px rgba(0,0,0,.25); }
 .popup::backdrop { background: rgba(0,0,0,.45); }
 .popupbody { padding: 20px; font-size: 14px; }
 .popuphead { display: flex; justify-content: space-between; align-items: center; }
 .popuphead h2 { margin: 0; }
+.popupbody ul { padding-left: 20px; line-height: 1.7; }
 .ranks { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 12px; }
 .ranks h3 { font-size: 15px; margin: 12px 0 4px; }
 .ranks p { margin: 0; min-height: 40px; }
