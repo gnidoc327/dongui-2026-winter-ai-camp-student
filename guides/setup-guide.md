@@ -40,7 +40,7 @@
 ## 시작 전 확인
 
 - 충전기를 꼭 챙기세요. 저장 공간은 **20GB 이상** 비워 두세요.
-- **macOS는 Apple 칩(M1 이후) + macOS 15(Sequoia) 이상**을 권합니다. macOS 14(Sonoma)도 실습 패키지와 Ollama는 되지만, Homebrew와 Docker Desktop의 지원이 끝나 설치가 막힐 수 있습니다. 14라면 `시스템 설정 → 일반 → 소프트웨어 업데이트`에서 올리고(1시간쯤 걸릴 수 있어 점심시간에 걸어 둡니다). Intel 칩 맥이거나 macOS를 올릴 수 없으면 **[브라우저에서 실습하기](stuck-guide.md#브라우저에서-실습하기-github-codespaces)로 합니다**.
+- **macOS는 Apple 칩(M1 이후) + macOS 15(Sequoia) 이상**을 권합니다. macOS 14(Sonoma)도 실습 패키지와 Ollama는 되지만, Homebrew와 Docker Desktop의 지원이 끝나 설치가 막힐 수 있습니다. 14라면 `시스템 설정 → 일반 → 소프트웨어 업데이트`에서 올립니다(1시간쯤 걸릴 수 있어 점심시간에 걸어 둡니다). Intel 칩 맥이거나 macOS를 올릴 수 없으면 **[브라우저에서 실습하기](stuck-guide.md#브라우저에서-실습하기-github-codespaces)로 합니다**.
 - **Windows 11은 스마트 앱 컨트롤(Smart App Control)을 확인**하세요. 켜져 있으면 수업에서 쓰는 Kiro IDE가 열리지 않습니다. 확인하는 곳과 선택지는 [Kiro 가이드 3단계](kiro-setup-guide.md#windows-11-설치하기-전에-smart-app-control-확인)에 있습니다. Docker 같은 다른 도구는 막히지 않습니다.
 - 내 노트북 메모리 확인
   - Windows: `설정 → 시스템 → 정보 → 설치된 RAM`

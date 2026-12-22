@@ -30,6 +30,7 @@ export default function UsagePanel({ period, range, onChange }: { period: Period
   const { start, end } = period;
   const [data, setData] = useState<(Usage & { of: string }) | null>(null);
   const asked = `${start}~${end}`;
+  const [before, setBefore] = useState(period); // 날짜 칸을 누를 때의 기간. "31"을 치는 중의 3일 때문에 다른 쪽 날짜가 끌려가지 않게
 
   useEffect(() => {
     let old = false; // 날짜를 빨리 바꾸면 먼저 부른 답이 늦게 올 수 있다. 늦은 답은 버린다
@@ -51,7 +52,7 @@ export default function UsagePanel({ period, range, onChange }: { period: Period
   const pick = (which: "start" | "end", day: string) => {
     if (!isDay(day)) return;
     const d = range && day < range.start ? range.start : range && day > range.end ? range.end : day;
-    onChange(which === "start" ? { start: d, end: d > end ? d : end } : { start: d < start ? d : start, end: d });
+    onChange(which === "start" ? { start: d, end: d > before.end ? d : before.end } : { start: d < before.start ? d : before.start, end: d });
   };
   const controls = (
     <div className="controls">
@@ -62,7 +63,7 @@ export default function UsagePanel({ period, range, onChange }: { period: Period
           ))}
         </div>
       )}
-      <div className="dates">
+      <div className="dates" onFocus={() => setBefore(period)}>
         <label>시작 <DayInput value={start} range={range} onPick={(day) => pick("start", day)} /></label>
         <label>끝 <DayInput value={end} range={range} onPick={(day) => pick("end", day)} /></label>
       </div>
@@ -75,7 +76,8 @@ export default function UsagePanel({ period, range, onChange }: { period: Period
 
   const total = data.byEquipment.reduce((s, e) => s + e.kwh, 0);
   const max = data.hourly.reduce((m, p) => (p.total_kw > m.total_kw ? p : m), { ts: "", total_kw: 0 });
-  const avg = data.hourly.reduce((s, p) => s + p.total_kw, 0) / Math.max(data.hourly.length, 1);
+  const measured = data.hourly.filter((p) => p.total_kw !== null); // 값이 없는 시간은 평균에서 뺀다
+  const avg = measured.reduce((s, p) => s + p.total_kw, 0) / Math.max(measured.length, 1);
   const low = data.byEquipment.filter((e) => e.power_factor < 80).length;
   const most = Math.max(...data.byEquipment.map((e) => e.kwh), 1);
   const one = { maximumFractionDigits: 1 };
