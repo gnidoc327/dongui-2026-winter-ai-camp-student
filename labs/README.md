@@ -108,11 +108,13 @@ LLM 답 문장은 실행할 때마다, 그리고 모델(Gemini·Upstage·Ollama)
 
 ## 안 될 때
 
+표에 없으면 [막혔을 때](../guides/stuck-guide.md)의 순서대로 합니다. AI에게 물어보는 글과, 안 되는 것 없이 수업을 계속하는 길이 있습니다.
+
 | 증상 | 해결 |
 |---|---|
 | `No such file or directory`, `Failed to spawn`, `No module named 'common'` | 다른 폴더에서 친 것입니다. `cd ~/dongui-2026-winter-ai-camp-student/labs`를 친 뒤 같은 명령을 다시 |
 | `NameError: name '...' is not defined` | 위쪽 셀을 아직 실행하지 않았습니다(커널을 다시 시작한 뒤에도 그렇습니다). 지금 셀을 고르고 메뉴 **Run → Run All Above Selected Cell**을 누른 뒤 다시 실행 |
-| `setup.sh`가 `❌`로 멈춤 | 메시지대로 고친 뒤 `bash setup.sh` 다시. 안 되면 화면과 `setup.log`를 강사에게 |
+| `setup.sh`가 `❌`로 멈춤 | 메시지대로 고친 뒤 `bash setup.sh` 다시. 안 되면 [막혔을 때](../guides/stuck-guide.md)의 순서대로 |
 | `SyntaxError`, `No module named ...`, `externally-managed-environment` | `python3`·`pip`로 실행한 것입니다. `uv run ...`으로 실행하거나 노트북은 `.venv` 커널로 |
 | `[안내] ... 로컬 ollama(...)로 대신 답합니다` | 오류가 아닙니다. `.env`에 키가 아직 없어 로컬 모델이 대신 답하는 중. 키를 넣으면(가이드 4-2) 사라집니다 |
 | 그 안내 뒤 `model "gemma3:4b" not found` | 로컬 모델을 아직 안 받았습니다. `bash download.sh` 다시(또는 `ollama pull gemma3:4b`) |
@@ -125,7 +127,7 @@ LLM 답 문장은 실행할 때마다, 그리고 모델(Gemini·Upstage·Ollama)
 | `connection refused` (3일차) | `day3` 폴더에서 `docker compose up -d` (Docker Desktop이 켜져 있어야 함) |
 | 그래프 한글이 네모(□)로 나옴 | 셀 맨 위의 `import koreanize_matplotlib`을 먼저 실행 |
 | 폴더를 옮긴 뒤 이상함 | `rm -rf .venv` 후 `bash setup.sh` |
-| `git pull`이 `Your local changes ... would be overwritten`으로 멈춤 | 내가 실행해 저장한 노트북과 새 자료가 겹쳤습니다. `git stash`를 친 뒤 다시 `git pull` 합니다. 내가 고친 것은 따로 치워 둔 것이라 지워지지 않습니다. 꼭 되살려야 하면 `git stash pop`을 강사와 함께 합니다(노트북은 대개 새 자료와 부딪힙니다) |
+| `git pull`이 `Your local changes ... would be overwritten`으로 멈춤 | 내가 실행해 저장한 노트북과 새 자료가 겹쳤습니다. `git stash`를 친 뒤 다시 `git pull` 합니다. 내가 고친 것은 따로 치워 둔 것이라 지워지지 않습니다. 예전에 고친 노트북을 다시 보려면 `git show stash@{0}:labs/day2/2_04_forecast.ipynb > ~/옛노트북.ipynb`처럼 따로 꺼냅니다(파일 이름은 내 것으로) |
 | WSL에서 브라우저가 안 열림 | 터미널의 `http://localhost:8888/lab?token=...` 주소를 Windows 브라우저에 붙여 넣기 |
 
 ![JupyterLab의 Kernel 메뉴를 연 화면. Restart Kernel…로 커널을 다시 시작합니다](img/kernel-restart.jpg)

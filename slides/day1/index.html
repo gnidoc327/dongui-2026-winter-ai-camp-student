@@ -731,11 +731,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 <section class="slide">
   <h2>설치하다 자주 막히는 곳</h2>
   <ul class="events" style="margin-top:28px">
-    <li><b>Windows 가상화가 꺼져 있음</b><span>wsl --install 중 0x80370102 오류. BIOS(컴퓨터를 켤 때 여는 기본 설정 화면)에서 가상화(VT-x/SVM)를 켜야 합니다. 노트북 제조사마다 달라 강사와 함께 합니다.</span></li>
+    <li><b>Windows 가상화가 꺼져 있음</b><span>wsl --install 중 0x80370102 오류. BIOS(컴퓨터를 켤 때 여는 기본 설정 화면)에서 가상화를 켭니다. 순서는 '막혔을 때' 가이드에 있습니다.</span></li>
     <li><b>Kiro IDE가 아예 안 열림 (Windows 11)</b><span>스마트 앱 컨트롤(서명 없는 앱을 막는 Windows 기능)이 켜져 있으면 Kiro IDE를 막습니다. 끄거나, 켠 채로 Kiro CLI와 브라우저 JupyterLab으로 실습합니다(Kiro 가이드 3단계).</span></li>
     <li><b>Kiro가 Restricted Mode로 열림</b><span>처음 여는 폴더는 제한 모드라 Python·Jupyter 확장이 꺼집니다. 설정에서 Workspace Trust를 끄고 창을 다시 불러옵니다.</span></li>
     <li><b>명령을 못 찾음 (command not found)</b><span>설치 직후 터미널을 닫았다 다시 열면 대부분 해결됩니다. 그래도 안 되면 ~/.zshrc의 경로 설정을 확인합니다.</span></li>
-    <li class="key"><b>막히면 손을 들고, 옆 사람과 화면을 같이 보세요</b><span>check.py 결과 화면을 캡처해 두면 원인을 바로 찾습니다. 5교시까지 못 끝내도 괜찮습니다.</span></li>
+    <li class="key"><b>막히면 <code>guides/stuck-guide.md</code>: 표에서 찾기 → AI에게 묻기 → 돌아가는 길</b><span>check.py 결과 화면을 캡처해 두면 원인을 바로 찾습니다. 5교시까지 못 끝내도 괜찮습니다.</span></li>
   </ul>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>

@@ -1,0 +1,92 @@
+# 막혔을 때: 혼자 푸는 순서
+
+수업은 한 단계에서 멈추지 않습니다. 아래 순서로 5분만 해 보고, 안 풀리면 **3번의 돌아가는 길로 수업을 계속합니다.** 안 된 설치는 쉬는 시간에 다시 합니다.
+
+## 1. 화면의 글을 표에서 찾기 (1분)
+
+오류가 길어도 **맨 아래 줄**과 `→`, `❌`가 붙은 줄만 봅니다. 그 줄에서 영어 몇 단어를 골라 `Ctrl + F`(macOS는 `Cmd + F`)로 찾습니다.
+
+| 어디서 막혔나 | 볼 표 |
+|---|---|
+| 실습 명령, 노트북 셀 | [labs/README.md의 "안 될 때"](../labs/README.md#안-될-때) |
+| Windows 설치, WSL, Ollama, API 키, Docker | [세팅 가이드](setup-guide.md)의 각 단계 끝에 있는 표 |
+| zsh, Homebrew | [터미널 가이드](terminal-guide.md) |
+| Kiro 설치·로그인·MCP | [Kiro 가이드의 "문제 해결"](kiro-setup-guide.md#문제-해결) |
+| 4일차 배포, 데이터베이스, 챗봇 | [4일차 README의 "문제 해결"](../labs/day4/README.md#문제-해결) |
+
+## 2. AI에게 물어보기 (3분)
+
+표에 없으면 Kiro 채팅이나 https://gemini.google.com 에 아래를 붙여 넣고 `[ ]`를 채웁니다.
+
+```
+나는 터미널을 처음 쓰는 학생이야. 아래에서 막혔어.
+- 컴퓨터: [Windows 11의 Ubuntu 24.04(WSL2) / macOS]
+- 하려던 것: [예: 3일차 Docker 켜기]
+- 친 명령: [명령]
+- 나온 글: [맨 아래 20줄쯤]
+까닭을 한 문장으로 말하고, 칠 명령을 한 번에 하나씩 알려 줘.
+파일을 지우는 명령이나 다시 설치하는 명령이면 무엇이 지워지는지 먼저 말해 줘.
+```
+
+- **붙여 넣기 전에 비밀을 지웁니다.** API 키, `postgresql://`로 시작하는 주소, 비밀번호, 이메일입니다.
+- `rm -rf`, `wsl --unregister`, `git reset --hard`, `docker ... -v`가 들어간 답은 **파일이나 데이터가 지워지는 명령**이라 그대로 치지 않습니다.
+- 답대로 했는데 다른 글이 나오면 그 글을 이어서 붙여 넣습니다. 두 번 해도 안 되면 3번으로 갑니다.
+
+## 3. 돌아가는 길: 안 되는 것 없이 수업 계속하기
+
+| 안 되는 것 | 이렇게 계속합니다 |
+|---|---|
+| WSL이 안 깔림, Intel 칩 맥, macOS를 올릴 수 없음, ARM 칩 Windows, 설치 권한이 없는 노트북 | 아래 [브라우저에서 실습하기](#브라우저에서-실습하기-github-codespaces) |
+| 저장 공간이나 메모리가 모자람 | `gemma3:1b`로 바꾸거나(`uv run python -m common.hardware --use gemma3:1b`) Gemini 키만 씁니다 |
+| 로컬 모델(Ollama)이 안 됨 | Gemini 키만 있으면 1·2일차 실습은 됩니다. 3일차 문서 찾기(임베딩)는 Ollama가 있어야 해서 옆 사람 화면으로 봅니다 |
+| Gemini 키를 못 만듦 | 로컬 모델이 대신 답합니다. `.env`에 `LLM_PROVIDER=ollama`를 적습니다 |
+| Kiro 로그인이 안 됨, 비밀번호 메일이 없음 | [Kiro 계정 문제](#kiro-계정-문제) 대로 글을 남기고, 노트북은 **브라우저 JupyterLab**으로 합니다. Kiro에게 시키는 실습은 https://gemini.google.com 에 같은 말을 붙여 넣어 코드를 받아 새 셀에 넣습니다 |
+| Kiro IDE만 안 열림 (스마트 앱 컨트롤) | Kiro CLI(Ubuntu 창에서 `kiro-cli`)와 브라우저 JupyterLab |
+| Docker가 안 됨 | 3일차 2교시는 노트북 3-2의 2절까지, 3교시(3-3)와 4일차 4교시는 옆 사람 화면으로 봅니다. 3일차 4~6교시와 4일차 2·3·5교시는 Docker 없이 됩니다(3일차 문서 담당의 답만 안 나옵니다) |
+| GitHub나 Vercel 가입이 안 됨 | 4일차는 옆 사람과 한 주소로 같이 합니다. 화면을 고치는 실습은 내 노트북에서 `npm run dev`로 합니다 |
+| 노트북의 숫자나 셀이 뒤엉킴 | 처음 파일로 되돌립니다. labs 폴더에서 `git checkout -- day2/2_04_forecast.ipynb`(파일 이름은 내 것으로). **그 노트북에서 고친 것은 사라집니다.** 남기려면 먼저 파일을 다른 이름으로 복사합니다 |
+| 실습 환경이 통째로 이상함 | labs 폴더에서 `rm -rf .venv` 뒤 `bash setup.sh`. `.venv`는 설치한 패키지 폴더라 지워도 노트북, `.env`, 데이터는 그대로입니다 |
+
+## BIOS에서 가상화 켜기 (Windows, `0x80370102`)
+
+가상화는 컴퓨터 안에서 다른 컴퓨터를 하나 더 돌리는 CPU 기능입니다. WSL2와 Docker가 씁니다. 먼저 **작업 관리자**(`Ctrl + Shift + Esc`) → **성능** → **CPU**에서 오른쪽 아래 **가상화**를 봅니다. `사용`이면 BIOS는 그대로 두고, PowerShell(관리자)에서 `wsl --install --no-distribution`을 치고 다시 시작합니다. `사용 안 함`이면 아래를 합니다.
+
+1. 하던 일을 저장하고 충전기를 꽂습니다. 이 안내는 **휴대폰으로 열어 둡니다**(노트북이 꺼집니다).
+2. **BitLocker 복구 키를 확인합니다.** BIOS를 바꾼 뒤 Windows가 복구 키를 물을 수 있습니다. 휴대폰으로 https://account.microsoft.com/devices/recoverykey 에 로그인해 내 키가 보이는지 봅니다. 물어보지 않으면 쓸 일이 없습니다.
+3. **설정 → 시스템 → 복구 → 고급 시작 옵션의 지금 다시 시작**을 누릅니다.
+4. 파란 화면에서 **문제 해결 → 고급 옵션 → UEFI 펌웨어 설정 → 다시 시작**을 누릅니다.
+5. BIOS 화면에서 `Virtualization`이 들어간 항목을 찾아 **Enabled**로 바꿉니다. 메뉴는 대개 **Advanced**, **Configuration**, **Security**, **CPU** 가운데 있습니다. 이름은 Intel은 `Intel Virtualization Technology`나 `VT-x`, AMD는 `SVM Mode`입니다. 다른 항목은 건드리지 않습니다.
+6. **F10**(Save and Exit)으로 저장하고 나옵니다. Windows가 켜지면 하던 명령을 다시 칩니다.
+
+항목을 못 찾으면 휴대폰으로 `노트북 모델 이름 + 가상화 켜기`를 찾습니다. 학교나 회사 노트북이라 BIOS에 비밀번호가 걸려 있으면 아래 '브라우저에서 실습하기'로 갑니다.
+
+## 브라우저에서 실습하기 (GitHub Codespaces)
+
+내 노트북에 아무것도 설치하지 않고, GitHub이 빌려 주는 리눅스 컴퓨터를 브라우저로 쓰는 방법입니다. GitHub 무료 계정은 한 달에 120코어시간(2코어로 60시간)과 저장 공간 15GB가 무료입니다(2026년 12월 기준). 카드를 등록하지 않으면 한도를 넘어도 요금이 나오지 않고 멈춥니다.
+
+1. https://github.com 에 가입하고 로그인합니다.
+2. https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student 에서 초록색 **Code → Codespaces → Create codespace on main**을 누릅니다. 몇 분 뒤 브라우저에 편집기와 터미널이 나옵니다.
+3. 아래쪽 터미널에 칩니다. 1~3분 걸립니다. 첫 줄은 수업 자료의 폴더 이름(`~/dongui-…`)을 그대로 쓸 수 있게 이어 주는 명령이고, 마지막 줄은 방금 설치한 `uv` 명령을 이 창에서 바로 쓰게 합니다.
+
+   ```bash
+   ln -sfn /workspaces/dongui-2026-winter-ai-camp-student ~/dongui-2026-winter-ai-camp-student
+   cd ~/dongui-2026-winter-ai-camp-student/labs
+   NO_LAUNCH=1 SKIP_MODELS=1 bash setup.sh
+   exec bash -l
+   ```
+
+4. 왼쪽 파일 목록에서 `labs/.env`를 열어 Gemini 키를 넣습니다. 빌린 컴퓨터에는 그래픽카드가 없어 로컬 모델 대신 Gemini를 씁니다.
+5. 노트북(`.ipynb`)을 열고 오른쪽 위 **Select Kernel → Python Environments → .venv**를 고릅니다. `.venv`가 안 보이면 브라우저를 새로고침합니다.
+6. **쉴 때는 멈춥니다.** https://github.com/codespaces 에서 내 것의 `…` → **Stop codespace**. 켜 두면 무료 시간이 줄어듭니다. 과정이 끝나면 같은 메뉴의 **Delete**로 지웁니다(안의 파일이 모두 지워집니다).
+
+3일차에 임베딩이 필요하면 `bash download.sh`로 Ollama와 모델을 받습니다. CPU로만 돌아 답이 느립니다.
+
+## Kiro 계정 문제
+
+Kiro 계정은 과정을 운영하는 데이톤에서 만들어 줍니다. 비밀번호 메일이 없거나, 링크가 만료됐거나, 비밀번호를 잊었거나, 월 크레딧이 1,000이 아니면 **과정 슬랙 채널**에 아래처럼 한 번만 남기고 수업을 계속합니다.
+
+```
+Kiro 계정 요청: 이름 / [메일이 안 옴 | 링크 만료 | 비밀번호 초기화 | 크레딧이 다름]
+```
+
+이메일 주소와 비밀번호는 채널에 적지 않습니다.

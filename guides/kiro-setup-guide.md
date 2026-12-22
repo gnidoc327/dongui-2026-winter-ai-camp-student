@@ -66,7 +66,7 @@ Windows 11에는 서명이 없는 프로그램을 막는 **스마트 앱 컨트�
 | 선택 | 하는 일 | 알아 둘 것 |
 |---|---|---|
 | 스마트 앱 컨트롤을 끄고 Kiro IDE를 씁니다 | 같은 화면에서 **끄기**. 끄고 나면 재부팅 없이 바로 Kiro IDE가 열립니다 | 서명 없는 앱을 막아 주는 보호가 꺼집니다. 백신(Microsoft Defender)은 따로 동작하는 기능이라 그대로입니다. Microsoft는 최근 Windows 업데이트에서는 다시 켤 수 있다고 안내하지만, PC 상태에 따라 초기화가 필요할 수 있습니다. 발표(1/15)가 끝난 뒤 다시 켜는 법은 [정리 가이드](cleanup-guide.md) 4절 |
-| 켠 채로 둡니다 | Kiro IDE는 설치하지 않고 **Kiro CLI**(4단계, Ubuntu 창)와 브라우저 JupyterLab으로 실습합니다 | Kiro IDE 화면이 필요한 실습은 강사 화면으로 함께 봅니다. 강사에게 미리 알려 주세요 |
+| 켠 채로 둡니다 | Kiro IDE는 설치하지 않고 **Kiro CLI**(4단계, Ubuntu 창)와 브라우저 JupyterLab으로 실습합니다 | Kiro IDE 화면이 필요한 실습은 강사 화면으로 함께 봅니다 |
 
 - 켜짐도 꺼짐도 아니면(평가) 그대로 설치해 봅니다. 나중에 아래 알림이 뜨면 그때 위 표에서 고릅니다.
 - 이미 Kiro를 실행했다가 **"스마트 앱 컨트롤이 이 앱의 일부를 차단했습니다"** 알림이 떴다면 이 경우입니다. 알림이 사라졌으면 Windows 보안 → 바이러스 및 위협 방지 → 보호 기록에서 다시 볼 수 있습니다.
@@ -378,9 +378,9 @@ Kiro는 질문·작업마다 **크레딧**을 씁니다. 크레딧이 떨어지�
 
 | 항목 | 이번 과정 계정 |
 |---|---|
-| 1인당 월 크레딧 | **1,000** (Kiro Pro). Kiro 창 맨 아래 상태 표시줄의 `Kiro Pro 12 / 1000` 같은 숫자가 쓴 양 / 한도입니다. 뒤 숫자가 1000이 아니면 강사에게 알려 주세요 |
+| 1인당 월 크레딧 | **1,000** (Kiro Pro). Kiro 창 맨 아래 상태 표시줄의 `Kiro Pro 12 / 1000` 같은 숫자가 쓴 양 / 한도입니다. 뒤 숫자가 1000이 아니면 [Kiro 계정 문제](stuck-guide.md#kiro-계정-문제)대로 글을 남깁니다 |
 | 초기화 날짜 | 매월 1일. 12월에 쓴 양은 1월 1일에 0으로 돌아갑니다. 남은 크레딧은 다음 달로 넘어가지 않습니다 |
-| 다 쓰면 | 다음 달 1일까지 Kiro가 멈춥니다. 쓴 양이 800을 넘으면 강사에게 알려 주세요 |
+| 다 쓰면 | 다음 달 1일까지 Kiro가 멈춥니다. 쓴 양이 800을 넘으면 비싼 모델 대신 **Auto**로 바꾸고, 코드 설명처럼 가벼운 질문은 https://gemini.google.com 에 합니다 |
 | 쓸 수 있는 모델 | (수업 때 안내) |
 
 ![Kiro IDE 창의 오른쪽 아래 상태 표시줄. Kiro Pro 0 / 1000처럼 쓴 양과 한도가 보입니다](img/kiro-09-credit.jpg)
@@ -410,18 +410,18 @@ Kiro는 질문·작업마다 **크레딧**을 씁니다. 크레딧이 떨어지�
 
 | 증상 | 해결 |
 |---|---|
-| 비밀번호 설정 메일이 안 옴 | 스팸함 확인 → 그래도 없으면 강사에게 등록 이메일 확인 요청 |
-| 메일 링크가 Time Over | 1시간이 지난 것. 강사(데이톤)에게 재등록 메일 요청 |
-| 포털 로그인 시 비밀번호가 틀림 | 강사에게 비밀번호 초기화 요청 |
+| 비밀번호 설정 메일이 안 옴 | 스팸함 확인 → 그래도 없으면 [Kiro 계정 문제](stuck-guide.md#kiro-계정-문제)대로 글을 남기고 수업을 계속 |
+| 메일 링크가 Time Over | 1시간이 지난 것. [Kiro 계정 문제](stuck-guide.md#kiro-계정-문제)대로 새 메일 요청 |
+| 포털 로그인 시 비밀번호가 틀림 | 로그인 화면의 **Forgot password** → 안 되면 [Kiro 계정 문제](stuck-guide.md#kiro-계정-문제) |
 | (Windows 11) Kiro IDE가 열리지 않고 **"스마트 앱 컨트롤이 이 앱의 일부를 차단했습니다"** 알림이 뜸 | 3단계의 "Windows 11: 설치하기 전에 Smart App Control 확인". 끄거나, 켠 채로 Kiro CLI와 브라우저 JupyterLab으로 실습 |
 | (Windows) Kiro에게 명령을 시키면 `'uv' 용어가 ... 인식되지 않습니다` | Kiro가 PowerShell에서 실행한 것입니다. 3단계의 "Windows: Kiro가 Ubuntu(WSL2)를 쓰게 맞추기" 2번(터미널 기본값) |
 | IDE 로그인 중 **Local Host 오류** | 될 때까지 다시 시도. Kiro를 껐다 켜고 다시 로그인, 브라우저를 **시크릿 창**이나 다른 브라우저로 바꿔 보기 |
 | 로그인 화면에 "Sign in via IAM Identity Center" 같은 예전 안내와 다른 화면이 나옴 | Kiro 버전에 따라 화면이 다릅니다. **Your organization**을 고르고 Start URL(`<과정 Start URL — 강사가 슬랙으로 안내>`)을 넣는 것은 같습니다 |
 | `kiro-cli: command not found` | 터미널 다시 열기 → 그래도 안 되면 4-2의 경로 추가 |
-| WSL에서 설치 중 glibc 관련 오류 | Ubuntu 20.04일 가능성. `lsb_release -d` 결과를 강사에게 보여주기 |
+| WSL에서 설치 중 glibc 관련 오류 | 옛 Ubuntu입니다. `lsb_release -d`가 24.04가 아니면 세팅 가이드의 [수업용 Ubuntu 따로 만들기](setup-guide.md#이미-wsl을-쓰고-있다면-수업용-ubuntu-따로-만들기) |
 | CLI 로그인 때 브라우저가 안 열림 | 화면의 URL·코드를 직접 브라우저에 입력, 또는 `kiro-cli login --use-device-flow` |
 | `Already logged in` 오류 | `kiro-cli logout` 후 다시 `kiro-cli login` |
-| 코드 방식 로그인이 거부됨 | 조직 설정으로 막혀 있을 수 있음 → 강사에게 알리기 |
+| 코드 방식 로그인이 거부됨 | 조직 설정으로 막혔을 수 있습니다. `kiro-cli login`을 코드 방식 없이 다시. 그래도 안 되면 Kiro IDE의 채팅으로 실습 |
 | `/mcp`에 playwright가 실패로 나옴 | `node --version`이 20 이상인지 확인(Windows는 IDE용·WSL용 각각), WSL은 6-2의 headless 등록과 브라우저 설치 |
 | Windows IDE에서 playwright만 실패 (`spawn npx ENOENT` 등) | 6-3 파일의 playwright를 `"command": "cmd", "args": ["/c", "npx", "@playwright/mcp@latest"]`로 바꾸고 저장 |
 | IDE에서 MCP 서버가 안 보임 | 설정에서 MCP 지원 켜기, 6-3 파일 저장 확인, Kiro 패널 Output → "Kiro - MCP Logs" 확인 |

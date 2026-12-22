@@ -129,7 +129,7 @@
 
 **붙일 때 알아 둘 것**
 
-- **Gradio 화면으로 시연하는 길(예제)에 붙입니다.** 3일차 것은 Python 코드(`labs/common/agents.py`)이고, 문서 검색에 쓰는 벡터 DB와 임베딩 모델(`bge-m3`)이 내 노트북 안(`localhost`)에서 돕니다. 배포한 사이트(Vercel)에서는 내 노트북이 보이지 않아 그대로는 쓸 수 없습니다(4일차에 본 `localhost`와 같은 이유입니다). 배포하는 길에서 꼭 쓰고 싶으면 먼저 강사와 상의합니다.
+- **Gradio 화면으로 시연하는 길(예제)에 붙입니다.** 3일차 것은 Python 코드(`labs/common/agents.py`)이고, 문서 검색에 쓰는 벡터 DB와 임베딩 모델(`bge-m3`)이 내 노트북 안(`localhost`)에서 돕니다. 배포한 사이트(Vercel)에서는 내 노트북이 보이지 않아 그대로는 쓸 수 없습니다(4일차에 본 `localhost`와 같은 이유입니다). 배포하는 길에서 꼭 쓰고 싶으면 `labs/data/docs`의 문서를 통째로 LLM에게 함께 보내는 방법을 씁니다(문서가 짧아서 됩니다).
 - **문서 검색 도구는 이미 있습니다.** `labs/common/agents.py`의 `search_docs`입니다(노트북 3-4·3-5에서 '문서 담당'이 쓰던 도구). 예제 06 `app.py`의 `TOOLS = …` 줄에 이 함수를 더하는 것이 출발점입니다(위에 `from common.agents import search_docs` 한 줄도 넣습니다). Kiro에게는 "examples/06_assistant/app.py의 TOOLS에 common/agents.py의 search_docs를 더해 줘"라고 시킵니다. 이것만으로 "최대부하 시간대는 몇 시부터 몇 시야?", "역률이 낮으면 어떻게 해야 해?"처럼 규정이나 방법을 묻는 질문에 문서를 찾아 답합니다(로컬 `gemma3:4b`로 확인). 숫자와 조치를 한꺼번에 물으면 작은 모델은 문서 도구를 빼먹을 때가 있습니다. 그런 질문까지 받으려면 지시문을 다듬습니다(예제 06은 Gemini를 권합니다).
 - **문서 검색을 쓰려면 3일차 벡터 DB가 켜져 있어야 합니다.** labs 폴더에서 `(cd day3 && docker compose up -d)`. 3일차에 넣은 문서 조각은 꺼도 남아 있습니다(`cleanup.sh --delete`로 지웠다면 노트북 3-3의 1절 '문서 넣기'를 다시 실행합니다). 4일차 것과는 동시에 켤 수 없습니다([정리 가이드](cleanup-guide.md) 1절 '다시 켤 때').
 - **전문가 팀**은 노트북 3-5 맨 위의 `team = A.Orchestrator(A.make_specialists())` 한 줄과, 같은 노트북 3절의 채팅 화면 코드(`gr.ChatInterface`)가 출발점입니다. 이 전문가들의 도구는 **수업용 데이터**를 읽습니다(예제 06은 `POWER_SOURCE=daton`으로 실제 데이터를 읽을 수 있어, 그대로 합치면 한 화면에 두 데이터가 섞입니다). 실제 데이터로 맞추려면 `labs/common/agents.py`의 `_hourly`에서 `load_power("1h")`를 `load_power("1h", source="daton")`으로 바꿉니다.

@@ -676,7 +676,7 @@ def main() -> int:
             banner = f"{_COLOR[FAIL]}\033[1m{banner}{_RESET}"
         print(f"\n  {banner}")
         print("  위에서 [실패] 줄 아래의 → 안내를 따라 고친 뒤 `uv run check.py`를 다시 실행하세요.")
-        print("  해결이 안 되면 이 화면 전체를 캡처해서 강사에게 보여주세요.")
+        print("  해결이 안 되면 '막혔을 때' 가이드대로 하세요: https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/stuck-guide.md")
         return 1
     print("  모든 필수 점검 통과! [주의] 항목은 안내를 읽고 필요하면 고치세요.")
     return 0

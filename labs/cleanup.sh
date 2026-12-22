@@ -167,7 +167,7 @@ delete_all() {
   docker builder prune -f >/dev/null 2>&1 || true          # 빌드 캐시
   left="$(containers)$(volumes)$(images)"
   if [ -z "$left" ]; then ok "수업용 Docker 컨테이너·볼륨·이미지를 모두 지웠습니다."
-  else warn "지우지 못한 것이 있습니다 (아래 목록). 이 화면을 강사에게 보여 주세요."; fi
+  else warn "지우지 못한 것이 있습니다 (아래 목록). Docker Desktop을 껐다 켠 뒤 다시 실행하세요."; fi
 }
 
 # ---------------------------------------------------------------------------

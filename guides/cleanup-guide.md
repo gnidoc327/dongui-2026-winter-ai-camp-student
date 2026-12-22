@@ -277,7 +277,7 @@ wsl --unregister Ubuntu-24.04      # 그 Ubuntu 안의 모든 것을 지움. 되
 | Kiro에 MCP 서버 등록 | 1일차 | Kiro를 계속 쓰면 그대로. 빼려면 `kiro-cli mcp remove --name playwright --scope global` (`aws-knowledge`도 같은 식으로) |
 | Ollama가 내 사이트를 받아 주게 함(`OLLAMA_ORIGINS`) | 4일차, 배포한 사이트에서 Ollama를 써 본 사람만 | Windows(Ubuntu 창): `sudo rm /etc/systemd/system/ollama.service.d/origins.conf` → `sudo systemctl daemon-reload` → `sudo systemctl restart ollama`. macOS: `launchctl unsetenv OLLAMA_ORIGINS` 뒤 Ollama를 껐다 켜기 |
 
-- 스마트 앱 컨트롤 화면에서 **켬**을 고를 수 없으면(회색) Windows 업데이트를 한 뒤 다시 봅니다. 그래도 안 되면 강사에게 알려 주세요.
+- 스마트 앱 컨트롤 화면에서 **켬**을 고를 수 없으면(회색) Windows 업데이트를 한 뒤 다시 봅니다. 그래도 회색이면 꺼 둔 채로 써도 됩니다. Windows 보안(백신)은 따로 켜져 있습니다.
 
 ---
 

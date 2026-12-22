@@ -124,7 +124,7 @@ brew install wget
 ```
 
 > 설치 끝에 화면에 나오는 **Next steps** 안내도 같은 내용입니다. 안내에 다른 경로가 나오면 그 경로를 따르세요.
-> Windows 노트북 중 ARM 칩(Snapdragon 등)은 Homebrew 지원이 불안정할 수 있습니다. 설치가 안 되면 강사에게 알려주세요.
+> Windows 노트북 중 ARM 칩(Snapdragon 등)은 Homebrew 지원이 불안정할 수 있습니다. 설치가 안 되면 Homebrew를 건너뛰고 `gh`는 https://github.com/cli/cli#installation 의 방법으로 설치합니다. 다른 설치도 막히면 [브라우저에서 실습하기](stuck-guide.md#브라우저에서-실습하기-github-codespaces)로 합니다.
 
 ## 4. 테마: powerlevel10k
 

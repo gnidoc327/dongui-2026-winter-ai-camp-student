@@ -7,7 +7,7 @@
 # 하는 일: 컴퓨터 확인 → Python·pip 확인 → uv 준비 → 실습 패키지 설치(Python 3.12)
 #          → 실습 데이터 → Ollama 모델 → 전체 점검 → JupyterLab 실행
 # 여러 번 실행해도 됩니다. 이미 된 단계는 건너뜁니다.
-# 문제가 생기면 화면 메시지와 같은 폴더의 setup.log 파일을 강사에게 보여 주세요.
+# 문제가 생기면 같은 폴더의 setup.log 를 보고 guides/stuck-guide.md 의 순서대로 풉니다.
 #
 # 옵션(환경 변수)
 #   NO_LAUNCH=1    마지막에 JupyterLab을 띄우지 않음
@@ -45,7 +45,7 @@ die() {
   shift
   for line in "$@"; do say "   ${line}"; done
   say ""
-  say "   위 메시지와 이 폴더의 setup.log 파일을 강사에게 보여 주세요."
+  say "   안 풀리면 '막혔을 때' 가이드대로 하세요: https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/stuck-guide.md"
   echo "=== 실패: ${STEP}" >> "${LOG}"
   exit 1
 }
@@ -73,10 +73,10 @@ case "$(uname -s)" in
     # 실습 패키지(torch)와 Ollama 앱은 Apple 칩 + macOS 14 이상용만 나온다. 그대로 가면 4/7에서 엉뚱한 "인터넷" 오류로 멈춤
     if [ "$(uname -m)" = "x86_64" ] && [ "$(sysctl -n sysctl.proc_translated 2>/dev/null || echo 0)" != "1" ]; then
       die "Intel 칩 맥입니다 (macOS ${MAC_VER}). 실습 패키지(torch)가 Intel 맥용으로 나오지 않아 설치할 수 없습니다." \
-          "강사에게 알려 주세요 (다른 실습 방법을 안내합니다)."
+          "'막혔을 때' 가이드의 '브라우저에서 실습하기'로 하세요: https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/stuck-guide.md"
     elif [ "${MAC_VER%%.*}" -lt 14 ] 2>/dev/null; then
       die "macOS ${MAC_VER} 입니다. 실습 패키지와 Ollama는 macOS 14(Sonoma) 이상이 필요합니다." \
-          "시스템 설정 → 일반 → 소프트웨어 업데이트로 올린 뒤 bash setup.sh 를 다시 실행하세요. 안 되면 강사에게."
+          "시스템 설정 → 일반 → 소프트웨어 업데이트로 올린 뒤 bash setup.sh 를 다시 실행하세요. 올릴 수 없으면 '브라우저에서 실습하기'로 하세요: https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/stuck-guide.md"
     fi
     ok "macOS ${MAC_VER} ($(uname -m))"
     ;;
