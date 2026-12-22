@@ -31,7 +31,7 @@
   --rule: #E1E5EB;
   --display: "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --code: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+  --code: "IBM Plex Mono", "SFMono-Regular", Menlo, "IBM Plex Sans KR", "Malgun Gothic", monospace;
   color-scheme: light;
 }
 html, body { height: 100%; }
@@ -298,6 +298,7 @@ ol.rank li.dim::before { content: "·"; }
 .steps > div { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; }
 .steps .n { font-family: var(--display); font-weight: 900; font-size: 30px; color: var(--hema); line-height: 1; }
 .steps b { display: block; font-size: 19px; }
+.steps span b { display: inline; font-size: inherit; }
 .steps span { display: block; font-size: 15.5px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
 .src { flex-basis: 100%; order: -1; font-size: 12px; line-height: 1.45; color: var(--muted); padding-top: 6px; border-top: 1px solid var(--rule); }
 .src a { color: var(--hema); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 2px; }
