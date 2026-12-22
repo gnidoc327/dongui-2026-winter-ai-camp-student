@@ -100,7 +100,7 @@ React나 FastAPI를 배우는 시간이 아닙니다. **이미 돌아가는 서�
 | 화면·API 호스팅 | Vercel | Next.js를 Docker로 직접 실행 | Amplify Hosting, Lambda + API Gateway |
 | DB (PostgreSQL) | Vercel DB (Neon 제공) | PostgreSQL 직접 설치, Neon·Supabase (오픈소스) | RDS for PostgreSQL, Aurora Serverless v2 |
 | 예측 모델 서버 | 가짜 AWS의 Lambda (Docker 이미지) | Docker 컨테이너 직접 실행 | Lambda, ECS·Fargate |
-| 파일 저장 (모델 파일) | 가짜 AWS의 S3 | MinIO 같은 S3 호환 저장소 (연습은 Floci) | S3 |
+| 파일 저장 (모델 파일) | 가짜 AWS의 S3 | SeaweedFS 같은 S3 호환 저장소 (연습은 Floci) | S3 |
 
 Neon은 쓰지 않을 때 자동으로 멈추고 요청이 오면 켜지는 **서버리스 PostgreSQL**입니다(오픈소스). Vercel 화면에서 만들면 Vercel 계정만으로 쓸 수 있습니다. AWS에서 가장 비슷한 것은 Aurora Serverless v2입니다.
 
