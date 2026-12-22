@@ -5,9 +5,9 @@ import Dashboard from "./components/Dashboard";
 export default function Home() {
   return (
     <main>
-      <header>
+      <header className="top">
         <h1>공장 에너지 대시보드</h1>
-        <p className="muted">동의대 동계 AI 교육 · 4일차 3계층 서비스 템플릿 · <Link href="/check">배포 검사</Link></p>
+        <Link href="/check">배포 검사</Link>
       </header>
       <Dashboard />
     </main>

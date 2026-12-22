@@ -9,6 +9,9 @@ type Result = {
   notice?: string;   // 오류가 아닌 안내. 배포한 사이트(Vercel)에서는 "예측 서버는 내 노트북에서만 동작합니다"가 온다
 };
 
+// 모델에 넣는 값(피처)의 이름을 사람이 읽는 말로
+const FEATURES: Record<string, string> = { hour: "시각", dow: "요일(월=0)", lag_24: "어제 같은 시각 kW", lag_168: "지난주 같은 시각 kW", roll_24: "직전 24시간 평균 kW" };
+
 export default function PredictPanel({ range }: { range: Period | null }) {
   const [ts, setTs] = useState("2025-04-09T14:00");
   const [result, setResult] = useState<Result | null>(null);
@@ -44,14 +47,18 @@ export default function PredictPanel({ range }: { range: Period | null }) {
       {result?.prediction_kw !== undefined && (
         <p className="big">
           예측 <b>{result.prediction_kw} kW</b>
-          {result.actual_kw != null && <> · 실제 <b>{result.actual_kw.toFixed(1)} kW</b></>}
+          {result.actual_kw != null && <>, 실제 <b>{result.actual_kw.toFixed(1)} kW</b></>}
         </p>
       )}
-      {result?.features && <p className="muted">입력: {JSON.stringify(result.features)}</p>}
+      {result?.features && (
+        <p className="muted">
+          모델에 넣은 값: {Object.entries(result.features).map(([k, v]) => `${FEATURES[k] ?? k} ${typeof v === "number" ? Number(v.toFixed(1)) : v}`).join(", ")}
+        </p>
+      )}
       {result?.model && (
         <p className="muted">
-          모델: {result.model.source ?? "image"} · 4월 오차(MAE) {result.model.test_mae_kw} kW
-          {result.model.trained_at && <> · 학습 {result.model.trained_at}</>}
+          모델: {result.model.source ?? "image"}, 4월 오차(MAE) {result.model.test_mae_kw} kW
+          {result.model.trained_at && <>, 학습 {result.model.trained_at}</>}
         </p>
       )}
     </section>

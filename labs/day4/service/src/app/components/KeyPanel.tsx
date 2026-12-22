@@ -36,8 +36,8 @@ export default function KeyPanel() {
     const canThink = provider === "gemini" || (provider === "ollama" && !!local?.thinking);
     return (
       <div className="keybox">
-        <span>{provider === "ollama" ? "💻 Ollama 사용 중 (키 없음)" : `🔑 ${NAMES[provider]} 키 사용 중 (끝 네 글자 ${saved.key.slice(-4)})`}</span>
-        <button type="button" onClick={() => saveKey(null)}>{provider === "ollama" ? "그만 쓰기" : "키 지우기"}</button>
+        <span className="using">{provider === "ollama" ? "💻 Ollama 사용 중 (키 없음)" : `🔑 ${NAMES[provider]} 키 사용 중 (끝 네 글자 ${saved.key.slice(-4)})`}</span>
+        <button type="button" className="quiet" onClick={() => saveKey(null)}>{provider === "ollama" ? "그만 쓰기" : "키 지우기"}</button>
         <div className="keyrow">
           <select value={saved.model} onChange={(e) => saveKey({ ...saved, model: e.target.value, effort: provider === "ollama" ? "" : saved.effort })} aria-label="모델 고르기">
             {(ids.includes(saved.model) ? ids : [saved.model, ...ids]).map((id) => <option key={id} value={id}>{id}</option>)}

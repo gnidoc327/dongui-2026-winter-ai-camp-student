@@ -1,7 +1,8 @@
 "use client";
-// 화면 계층: 공장 전체 시간별 전력 그래프 + 설비별 표 (/api/usage 사용)
+// 화면 계층: 기간 고르기 + 요약 숫자 + 부하 그래프 + 설비별 표 (/api/usage 사용)
 import { useEffect, useState } from "react";
-import { addDays, isDay, type Period } from "@/lib/dates";
+import { addDays, isDay, periodChoices, type Period } from "@/lib/dates";
+import LoadChart from "./LoadChart";
 
 type Usage = {
   hourly: { ts: string; total_kw: number }[];
@@ -11,7 +12,8 @@ type Usage = {
 
 export default function UsagePanel({ period, range, onChange }: { period: Period; range: Period | null; onChange: (p: Period) => void }) {
   const { start, end } = period;
-  const [data, setData] = useState<Usage | null>(null);
+  const [data, setData] = useState<(Usage & { of: string }) | null>(null);
+  const asked = `${start}~${end}`;
 
   useEffect(() => {
     let old = false; // 날짜를 빨리 바꾸면 먼저 부른 답이 늦게 올 수 있다. 늦은 답은 버린다
@@ -25,7 +27,7 @@ export default function UsagePanel({ period, range, onChange }: { period: Period
         }
       })
       .catch((e) => ({ hourly: [], byEquipment: [], error: `서버에 연결하지 못했습니다: ${String(e)}` }))
-      .then((d) => { if (!old) setData(d); });
+      .then((d) => { if (!old) setData({ ...d, of: `${start}~${end}` }); });
     return () => { old = true; };
   }, [start, end]);
 
@@ -35,45 +37,61 @@ export default function UsagePanel({ period, range, onChange }: { period: Period
     const d = range && day < range.start ? range.start : range && day > range.end ? range.end : day;
     onChange(which === "start" ? { start: d, end: d > end ? d : end } : { start: d < start ? d : start, end: d });
   };
-  const dateInputs = (
-    <>
-      <label>시작 <input type="date" required value={start} min={range?.start} max={range?.end} onChange={(e) => pick("start", e.target.value)} /></label>
-      <label>끝 <input type="date" required value={end} min={range?.start} max={range?.end} onChange={(e) => pick("end", e.target.value)} /></label>
-    </>
+  const controls = (
+    <div className="controls">
+      {range && (
+        <div className="choices" role="group" aria-label="기간 한 번에 고르기">
+          {periodChoices(range).map((c) => (
+            <button key={c.name} type="button" aria-pressed={c.period.start === start && c.period.end === end} title={`${c.period.start} ~ ${c.period.end}`} onClick={() => onChange(c.period)}>{c.name}</button>
+          ))}
+        </div>
+      )}
+      <div className="dates">
+        <label>시작 <input type="date" required value={start} min={range?.start} max={range?.end} onChange={(e) => pick("start", e.target.value)} /></label>
+        <label>끝 <input type="date" required value={end} min={range?.start} max={range?.end} onChange={(e) => pick("end", e.target.value)} /></label>
+      </div>
+    </div>
   );
-  if (!data) return <section className="card">불러오는 중...</section>;
-  // 오류여도 날짜 칸은 남겨 둔다 (날짜를 지웠다가 다시 고를 수 있게)
-  if (data.error) return <section className="card"><div className="row">{dateInputs}</div><p className="error">{data.error}</p></section>;
+  const note = range && <p className="muted">데이터는 {range.start}부터 {range.end}까지 있습니다. 1주·1개월 같은 기간은 데이터의 마지막 날부터 거꾸로 셉니다.</p>;
+  if (!data) return <section className="card">{controls}<div className="wait" role="status">불러오는 중…</div></section>;
+  // 오류여도 날짜 칸은 남겨 둔다 (다른 기간을 고를 수 있게)
+  if (data.error) return <section className="card">{controls}<p className="error">{data.error}</p></section>;
 
-  // 간단한 선 그래프 (SVG). 차트 라이브러리 없이 그린다.
-  const W = 720, H = 200;
-  const max = Math.max(...data.hourly.map((p) => p.total_kw), 1);
-  const points = data.hourly
-    .map((p, i) => `${(i / Math.max(data.hourly.length - 1, 1)) * W},${H - (p.total_kw / max) * H}`)
-    .join(" ");
-  const totalKwh = data.byEquipment.reduce((s, e) => s + e.kwh, 0);
+  const total = data.byEquipment.reduce((s, e) => s + e.kwh, 0);
+  const max = data.hourly.reduce((m, p) => (p.total_kw > m.total_kw ? p : m), { ts: "", total_kw: 0 });
+  const avg = data.hourly.reduce((s, p) => s + p.total_kw, 0) / Math.max(data.hourly.length, 1);
+  const low = data.byEquipment.filter((e) => e.power_factor < 80).length;
+  const most = Math.max(...data.byEquipment.map((e) => e.kwh), 1);
+  const one = { maximumFractionDigits: 1 };
 
   return (
-    <section className="card">
-      <h2>공장 전체 전력 (1시간 평균, kW)</h2>
-      <div className="row">
-        {dateInputs}
-        <span className="muted">총 사용량 {totalKwh.toLocaleString()} kWh · 최대 {max.toFixed(1)} kW{range && ` · 데이터 ${range.start} ~ ${range.end}`}</span>
+    // 기간을 바꾸면 새 값이 올 때까지 앞의 값을 흐리게 둔다. 화면이 깜빡이지 않게
+    <section className={data.of === asked ? "card" : "card stale"} aria-busy={data.of !== asked}>
+      {controls}
+      <dl className="figures">
+        <div><dt>총 사용량</dt><dd>{Math.round(total).toLocaleString()} <small>kWh</small></dd></div>
+        <div><dt>최대 전력</dt><dd>{max.total_kw.toLocaleString(undefined, one)} <small>kW{max.ts && `, ${Number(max.ts.slice(5, 7))}/${Number(max.ts.slice(8, 10))} ${Number(max.ts.slice(11, 13))}시`}</small></dd></div>
+        <div><dt>평균 전력</dt><dd>{avg.toLocaleString(undefined, one)} <small>kW</small></dd></div>
+        <div><dt>역률 80% 미만</dt><dd className={low ? "warn" : ""}>{low} <small>대</small></dd></div>
+      </dl>
+      <h2>{data.hourly.length > 31 * 24 ? "공장 전체 날짜별 사용량 (kWh)" : "공장 전체 전력 (1시간 평균, kW)"}</h2>
+      <LoadChart hourly={data.hourly} />
+      {note}
+      <h2>설비별 사용량</h2>
+      <div className="scroll">
+        <table className="equipment">
+          <thead><tr><th>설비</th><th>사용량(kWh)</th><th>평균(kW)</th><th>역률(%)</th></tr></thead>
+          <tbody>
+            {data.byEquipment.map((e) => (
+              <tr key={e.equipment}>
+                <td>{e.equipment}<span className="share" style={{ width: `${(e.kwh / most) * 100}%` }} /></td>
+                <td>{e.kwh.toLocaleString(undefined, { minimumFractionDigits: 1 })}</td><td>{e.avg_kw.toFixed(2)}</td>
+                <td className={e.power_factor < 80 ? "warn" : ""}>{e.power_factor.toFixed(1)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="chart" preserveAspectRatio="none">
-        <polyline points={points} fill="none" stroke="currentColor" strokeWidth="1.5" />
-      </svg>
-      <table>
-        <thead><tr><th>설비</th><th>사용량(kWh)</th><th>평균(kW)</th><th>역률(%)</th></tr></thead>
-        <tbody>
-          {data.byEquipment.map((e) => (
-            <tr key={e.equipment}>
-              <td>{e.equipment}</td><td>{e.kwh.toLocaleString()}</td><td>{e.avg_kw}</td>
-              <td className={e.power_factor < 80 ? "warn" : ""}>{e.power_factor}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
     </section>
   );
 }
