@@ -475,7 +475,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
       <tr><td>역률 (%)</td><td>일에 쓰인 전기의 비율</td><td>받아 온 전기 가운데 실제 일에 쓰인 비율. 100에 가까울수록 좋고, 요금 규정의 기준은 90%입니다</td></tr>
       <tr><td>부하</td><td>전기를 끌어 쓰는 정도</td><td>"부하가 크다"는 전기를 세게 쓰고 있다는 말입니다. 경부하·중간부하·최대부하는 요금표가 정한 시간대 구분입니다 (2교시)</td></tr>
       <tr><td>피크</td><td>가장 세게 쓴 순간의 kW</td><td>4교시의 "피크 관리"는 이 순간을 미리 알고 낮추는 일입니다</td></tr>
-      <tr><td>계약전력</td><td>한전과 약속한 최대 kW</td><td>기본요금은 이 크기에 따라 매달 냅니다 (실습 계산에서는 뺌)</td></tr>
+      <tr><td>계약전력</td><td>한전과 약속한 최대 kW</td><td>넘지 않기로 한 한도. 매달 내는 기본요금은 이 값이 아니라 실제 피크(15분 평균의 최고값)에 매깁니다 (실습 계산에서는 뺌)</td></tr>
     </tbody>
   </table>
   <div class="punch" style="margin-top:18px; font-size:18px"><strong>kW는 세기, kWh는 양</strong>입니다. 1kW로 1시간 쓰면 1kWh이고, 쓴 만큼 내는 요금(전력량요금)은 kWh에 붙습니다.</div>
