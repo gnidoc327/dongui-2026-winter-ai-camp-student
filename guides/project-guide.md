@@ -25,11 +25,45 @@
 
 | 데이터 | 위치 | 특징 |
 |---|---|---|
-| **실제 수집 데이터(데이톤 데이터). 프로젝트 기본** | `labs/data/power_daton/` | 실제 공장 계측 형식 그대로. 받는 방법은 1/5 OT에서 안내합니다 |
+| **실제 수집 데이터(데이톤 데이터). 프로젝트 기본** | `labs/data/power_daton/` | 실제 공장 계측 형식 그대로. 받는 방법은 아래 "실제 데이터 받기" |
 | 수업용 생성 데이터 | `labs/data/power/` | 교대 근무·주말·공휴일 패턴과 정답이 있는 이상 구간을 넣어 만든 데이터. 기능이 잘 되는지 확인하는 데 씁니다 |
 | 생산량 (MES 예시) | `labs/data/power/production_daily.csv` | 원가 정산 주제용. **수업용 전력 데이터에서 만든 값**이라 수업용 전력 데이터와 같이 씁니다 |
 
 두 전력 데이터는 열 이름과 형식이 같습니다. `load_power("1h", source="daton")`처럼 `source`만 바꾸면 됩니다.
+
+### 실제 데이터 받기
+
+실제 데이터는 이 저장소에 들어 있지 않습니다. 강사가 **슬랙 과정 채널**에 올린 구글 드라이브 링크에서 `power_daton.zip` 하나를 받아 실습 폴더에 풉니다. 5분이면 됩니다. 팀원도 각자 링크에서 받습니다.
+
+1. 슬랙 공지의 링크를 열어 `power_daton.zip`을 내려받습니다. 브라우저의 다운로드 폴더에 저장됩니다.
+2. 터미널(Windows는 Ubuntu 창)에서 실습 폴더로 가서 `data/` 아래에 풉니다. 둘째·셋째 줄은 **내 컴퓨터에 맞는 한 줄만** 실행합니다.
+
+   ```bash
+   cd ~/dongui-2026-winter-ai-camp-student/labs
+   uv run python -m zipfile -e ~/Downloads/power_daton.zip data/                 # macOS
+   uv run python -m zipfile -e /mnt/c/Users/*/Downloads/power_daton.zip data/    # Windows (Ubuntu 창)
+   ```
+
+3. 잘 들어갔는지 확인합니다.
+
+   ```bash
+   ls data/power_daton     # power_1h.parquet  power_1min.parquet  power_5s_sample.parquet 세 개
+   uv run check.py         # 5단계에 "[OK] 데이톤 실제 데이터 1시간 (선택)"
+   ```
+
+4. 예제 01을 켜고(`uv run python examples/01_dashboard/app.py`) **데이터** 칸을 "데이톤 실제 데이터"로 바꿔 봅니다. 수업용 데이터와 무엇이 다른지는 아래 "실제 데이터에서 먼저 알아 둘 것"에 있습니다.
+
+| 이렇게 나오면 | 이렇게 합니다 |
+|---|---|
+| `no matches found` 또는 `No such file` | 파일이 다른 곳에 받아졌거나 이름이 `power_daton (1).zip`처럼 바뀐 것입니다. `ls ~/Downloads/power_daton*`(Windows는 `ls /mnt/c/Users/*/Downloads/power_daton*`)로 찾아, 나온 경로를 따옴표로 감싸 2번 명령에 넣습니다 |
+| macOS에서 zip은 없고 `power_daton` 폴더만 있음 | Safari가 자동으로 푼 것입니다. `mv ~/Downloads/power_daton data/` |
+| 링크가 "액세스 권한 필요"로 열리지 않음 | 슬랙에 알려 주세요. 강사가 공유 설정을 고칩니다 |
+
+받은 뒤 지킬 것:
+
+- 링크와 파일을 과정 밖의 사람에게 넘기지 않습니다. 다른 드라이브·메신저·저장소에 다시 올리지 않습니다.
+- 내 노트북 밖으로 내보낼 때는 아래 "데이터를 밖으로 내보낼 때의 규칙"을 따릅니다.
+- 발표가 끝나면 지웁니다([정리 가이드](cleanup-guide.md) 2절 ④).
 
 ### 실제 데이터에서 먼저 알아 둘 것
 
@@ -121,7 +155,7 @@ uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
 ```
 
 - 팀원은 초대를 받은 뒤(아래 '팀이 함께 고칠 때') `gh repo clone 만든사람아이디/팀이름`으로 받고 `cd 팀이름/labs && NO_LAUNCH=1 bash setup.sh`. `만든사람아이디/`를 빼면 내 계정에서 찾다가 못 찾습니다.
-- 실제 데이터는 각자 `labs/data/power_daton/`에 둡니다. 이 폴더는 git에 올라가지 않습니다.
+- 실제 데이터는 각자 팀 폴더의 `labs/data/power_daton/`에 둡니다. 위 "실제 데이터 받기" 2번에서 `cd`할 폴더만 팀 폴더의 `labs`로 바꾸면 됩니다. 이 폴더는 git에 올라가지 않습니다.
 - Gradio의 공개 링크 기능(`share=True`)은 쓰지 않습니다. 내 노트북의 데이터가 인터넷으로 열립니다.
 - 쓰지 않는 일차 폴더(`day1` ~ `day5`)는 지워도 됩니다. `common/`, `examples/_shared.py`, `tools/`, `pyproject.toml`, `uv.lock`, `setup.sh`는 남겨 둡니다.
 

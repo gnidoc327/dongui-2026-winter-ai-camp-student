@@ -26,7 +26,7 @@ WSL2가 뭔지, 멈췄을 때 어떻게 하는지는 [세팅 가이드](guides/s
 |---|---|
 | [`labs/`](labs/) | 실습 노트북(일자별), 예제 프로젝트, 4일차 서비스 템플릿, 점검 스크립트 |
 | [`guides/`](guides/) | 세팅·터미널·Kiro 가이드, [정리 가이드(끄기와 지우기)](guides/cleanup-guide.md), 프로젝트 안내·주제 10선, 선택 과제([이미지](guides/optional-vision.md), [증류 심화](guides/distill-advanced.md)) |
-| [`slides/`](slides/) | 일자별 강의 슬라이드 (파일을 내려받아 브라우저로 열기, ← → 이동, F 전체화면) |
+| [`slides/`](slides/) | 일자별 강의 슬라이드. [브라우저에서 바로 보기](https://gnidoc327.github.io/dongui-2026-winter-ai-camp-student/slides/) (← → 이동, F 전체화면) |
 
 ## 일정
 
