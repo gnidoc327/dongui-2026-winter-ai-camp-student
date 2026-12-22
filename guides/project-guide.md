@@ -192,7 +192,7 @@ gh repo create 팀이름 --private --source=. --push
 내 노트북에서 띄워 보려면 설정 파일을 새 폴더로 복사합니다: `cp ~/my-energy-service/.env.local ~/team-service/`. 그 뒤는 4일차 README 3-2절과 같습니다(폴더 이름만 `~/team-service`).
 
 - **배포 담당을 한 명 정하고, 팀 저장소도 그 사람이 만듭니다.** 위의 `gh repo create`를 배포 담당의 노트북에서 실행합니다. Vercel은 저장소의 주인만 가져올 수 있어서, 다른 팀원이 만든 저장소는 초대를 받아도 배포 담당의 Vercel 목록에 나오지 않습니다. Vercel 프로젝트와 DB도 그 사람 계정으로 만듭니다. 팀원은 GitHub 저장소의 Settings → Collaborators에서 초대합니다(아래 '팀이 함께 고칠 때').
-- **배포는 배포 담당의 커밋으로만 됩니다.** Vercel 무료(Hobby) 플랜은 비공개 저장소에서 계정 주인이 만든 커밋만 배포합니다(Vercel 문서: "The Hobby Plan does not support collaboration for private repositories"). 팀원이 올린 변경을 배포하려면 배포 담당이 받아서 자기 이름으로 커밋을 하나 더 올립니다: `git pull` → `git commit --allow-empty -m "배포"`(바뀐 파일이 없어도 기록을 하나 남기는 명령) → `git push`. 배포 담당 노트북의 `git config user.email`이 GitHub 계정 메일과 같아야 합니다.
+- **배포는 배포 담당의 커밋으로만 됩니다.** Vercel 무료(Hobby) 플랜은 비공개 저장소에서 계정 주인이 만든 커밋만 배포합니다(Vercel 문서: "The Hobby Plan does not support collaboration for private repositories"). 팀원이 올린 변경을 배포하려면 배포 담당이 받아서 자기 이름으로 커밋을 하나 더 올립니다: `git pull --no-rebase --no-edit` → `git commit --allow-empty -m "배포"`(바뀐 파일이 없어도 기록을 하나 남기는 명령) → `git push`. 배포 담당 노트북의 `git config user.email`이 GitHub 계정 메일과 같아야 합니다.
 - DB 주소와 API 키는 슬랙에 붙여 넣지 않습니다. DB 주소는 배포 담당이 Neon을 연결하면 Vercel에 저절로 들어가고, LLM 키는 Vercel에 넣지 않습니다(쓰는 사람이 화면의 칸에 자기 키를 넣습니다). 팀원은 각자 내 노트북의 DB(`docker compose`)와 내 키로 개발합니다.
 - **실제 데이터로 배포할 때**: 템플릿의 `load_to_postgres.py`는 1시간 단위 값을 그대로 DB에 넣습니다. 실제 데이터는 그렇게 올리지 않습니다. 이 스크립트에서 **하루 단위로 묶은 표**를 만들어 넣고(Kiro에게 "데이톤 데이터를 설비·날짜별 합계로 묶어 daily 표로 넣어 줘"), 시간별 그래프와 요일×시간 그래프처럼 1시간 단위 값이 필요한 화면은 수업용 데이터로 만듭니다.
 - **배포한 사이트는 예측 서버를 부를 수 없습니다.** 예측 서버는 내 노트북 안(`localhost`)에 있어서, 인터넷에 있는 Vercel에서는 보이지 않습니다(4일차에 본 것과 같습니다). 그래서 템플릿의 '사용량 예측' 칸은 배포한 사이트에서 "예측 서버는 내 노트북에서만 동작합니다" 안내만 보여 줍니다. 예측을 배포한 화면에 보여 주려면 **내 노트북에서 미리 예측해 DB 표로 넣습니다**(아래 표의 '모델로 예측' 줄). 버튼을 눌러 그 자리에서 예측하는 모습은 발표 때 내 노트북에서 시연합니다.
@@ -218,7 +218,7 @@ cp ~/dongui-2026-winter-ai-camp-student/labs/day4/db/load_to_postgres.py ~/team-
 cp ~/dongui-2026-winter-ai-camp-student/labs/day4/db/schema.sql ~/team-service/prep/
 cd ~/team-service && git add prep && git commit -m "DB에 넣는 스크립트" && git push
 
-# 팀원: 팀 저장소를 받은 폴더에서 git pull 한 뒤, 내 실습 저장소의 같은 자리에 덮어쓰고 다시 넣기
+# 팀원: 팀 저장소를 받은 폴더에서 git pull --no-rebase --no-edit 한 뒤, 내 실습 저장소의 같은 자리에 덮어쓰고 다시 넣기
 cp prep/load_to_postgres.py prep/schema.sql ~/dongui-2026-winter-ai-camp-student/labs/day4/db/
 cd ~/dongui-2026-winter-ai-camp-student/labs && uv run python day4/db/load_to_postgres.py
 ```
@@ -276,7 +276,7 @@ uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
 
    ▲ **네모 1**: 팀원의 GitHub 아이디를 넣고, 나온 목록에서 그 사람을 고릅니다. **네모 2**: **Add to repository**를 누릅니다. 사람을 고르기 전에는 흐리게 보입니다.
 2. 팀원은 `gh repo clone 만든사람아이디/팀이름`으로 받습니다. 배포하는 길이면 받은 폴더에서 `cp .env.example .env.local`로 설정 파일을 만들어 내 값을 넣고(넣을 값은 4일차 README 3-2절) `npm install`을 합니다(`.env.local`과 `node_modules`는 저장소에 올라가지 않습니다).
-3. 고치기 전에 `git pull`로 팀원이 올린 것을 먼저 받습니다.
+3. 고치기 전에 `git pull --no-rebase --no-edit`로 팀원이 올린 것을 먼저 받습니다. 뒤의 두 낱말은 내가 커밋해 둔 것과 팀원 것을 합치라는 뜻입니다. 빼고 `git pull`만 치면 `Need to specify how to reconcile divergent branches`로 멈출 때가 있습니다. `Your local changes ... would be overwritten`이 나오면 내가 고치고 커밋하지 않은 것이 있는 것입니다. `git add . && git commit -m "바꾼 내용"`을 먼저 하고 다시 받습니다. `CONFLICT`가 나오면 아래 5번처럼 풉니다.
 4. 고친 뒤 `git add . && git commit -m "바꾼 내용" && git push`로 올립니다.
 5. `git push`가 `rejected`로 거절되면 그 사이에 팀원이 먼저 올린 것입니다. `git pull --no-rebase --no-edit`로 받아 합친 뒤 다시 `git push` 합니다. `CONFLICT`(충돌)가 나오면 같은 파일의 같은 곳을 둘이 고친 것입니다. 그 파일을 열면 `<<<<<<<`와 `>>>>>>>` 사이에 두 사람 것이 나란히 들어 있습니다. 어느 쪽을 남길지는 고친 두 사람이 정하고, Kiro에게 "충돌을 풀어 줘. 이 부분은 ○○ 것을 남겨 줘"라고 시킨 뒤 다시 커밋하고 올립니다. 어려우면 화면 캡처와 함께 슬랙에 올립니다. 더 보기: [병합 충돌 해결 (GitHub 문서)](https://docs.github.com/ko/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-using-the-command-line)
 6. 같은 파일을 동시에 고치지 않게, 역할별로 맡을 파일을 나눠 둡니다.
