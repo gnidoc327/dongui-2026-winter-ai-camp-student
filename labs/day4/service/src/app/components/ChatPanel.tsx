@@ -5,6 +5,7 @@ import { DefaultChatTransport, getToolName, isToolUIPart, type UIMessage } from 
 import { useEffect, useState } from "react";
 import type { Period } from "@/lib/dates";
 import { keyHeaders } from "@/lib/llmKey";
+import type { Times } from "@/lib/times";
 import KeyPanel from "./KeyPanel";
 import ModelHelp from "./ModelHelp";
 
@@ -23,29 +24,55 @@ function nowDoing(last?: UIMessage): string {
   return p.type === "text" ? "✍️ 쓰는 중…" : "🤔 생각하는 중…";
 }
 
+const seconds = (s?: number) => (s === undefined ? "" : `${s < 10 ? s.toFixed(1) : Math.round(s)}초`);
+
+/** 화면에 나타난 때부터 지난 시간. 0.1초마다 바뀐다 */
+function Clock() {
+  const [sec, setSec] = useState(0);
+  useEffect(() => {
+    const from = Date.now();
+    const timer = setInterval(() => setSec((Date.now() - from) / 1000), 100);
+    return () => clearInterval(timer);
+  }, []);
+  return <>{seconds(sec)}</>;
+}
+
 /** 도우미의 답: 도구를 부르기 전의 글은 '생각', 도구는 '단계', 마지막 글은 '답'으로 보여 준다 */
-function Answer({ parts }: { parts: UIMessage["parts"] }) {
+function Answer({ message }: { message: UIMessage }) {
+  const { parts } = message;
+  const times = (message.metadata as { times?: Times } | undefined)?.times;
+  // 서버는 글과 생각이 끝난 순서대로 초를 보낸다. 몇 번째 글인지 세어 짝을 맞춘다
+  const said = (i: number) => seconds(times?.said[parts.slice(0, i).filter((p) => p.type === "text" || p.type === "reasoning").length]);
   const lastTool = parts.findLastIndex((p) => isToolUIPart(p));
-  return parts.map((p, i) => {
-    if (p.type === "text") return i < lastTool ? <div key={i} className="step">💭 {p.text.trim()}</div> : <span key={i}>{p.text}</span>;
+  const steps = parts.map((p, i) => {
+    if (p.type === "text") return i < lastTool ? <div key={i} className="step">💭 {p.text.trim()} <Took>{said(i)}</Took></div> : <span key={i}>{p.text}</span>;
     // 모델이 생각한 내용의 요약 (노력치를 고르면 온다. Gemini 는 영어로 주기도 한다)
-    if (p.type === "reasoning") return p.text.trim() ? <details key={i} className="step"><summary>🧠 생각한 내용</summary><pre>{p.text.trim()}</pre></details> : null;
+    if (p.type === "reasoning") return p.text.trim() ? <details key={i} className="step"><summary>🧠 생각한 내용 <Took>{said(i)}</Took></summary><pre>{p.text.trim()}</pre></details> : null;
     if (!isToolUIPart(p)) return null;
     const { start, end } = (p.input ?? {}) as { start?: string; end?: string };
     const when = start ? ` (${start}${end && end !== start ? ` ~ ${end}` : ""})` : "";
+    const took = seconds(times?.tools[p.toolCallId]);
     const title = `${TOOL_NAMES[getToolName(p)] ?? getToolName(p)}${when}`;
-    if (p.state === "output-error") return <div key={i} className="step error">⚠️ {title}: {p.errorText}</div>;
+    if (p.state === "output-error") return <div key={i} className="step error">⚠️ {title}: {p.errorText} <Took>{took}</Took></div>;
     if (p.state !== "output-available") return <div key={i} className="step">🔧 {title}</div>;
     // 도구가 돌려준 표. 눌러서 펼치면 LLM 이 본 숫자를 그대로 볼 수 있다
     const { 읽은기간, 자료 = [] } = (p.output ?? {}) as { 읽은기간?: string; 자료?: object[] };
     return (
       <details key={i} className="step">
-        <summary>✅ {TOOL_NAMES[getToolName(p)] ?? getToolName(p)} ({읽은기간}) · {자료.length}줄</summary>
+        <summary>✅ {TOOL_NAMES[getToolName(p)] ?? getToolName(p)} ({읽은기간}) · {자료.length}줄 <Took>{took}</Took></summary>
         <pre>{자료.map((row) => Object.entries(row).map(([k, v]) => (typeof v === "number" ? `${k} ${v}` : v)).join(" · ")).join("\n")}</pre>
       </details>
     );
   });
+  return (
+    <>
+      {steps}
+      {times?.total !== undefined && <p className="total">⏱ 모두 {seconds(times.total)} (마지막 답 {seconds(times.said.at(-1))}, LLM {times.llm}번 부름, DB 읽기 {seconds(times.db)})</p>}
+    </>
+  );
 }
+
+const Took = ({ children }: { children: string }) => (children ? <span className="took">{children}</span> : null);
 
 // 눌러서 바로 물을 수 있는 예시. 내 주제에 맞게 바꿔 보세요.
 const EXAMPLES = [
@@ -74,6 +101,9 @@ export default function ChatPanel({ period }: { period: Period }) {
   const ask = (text: string) => { setTries(0); sendMessage({ text }, { body: { period } }); };
 
   const [tries, setTries] = useState(0);
+  // 답이 끝났다는 표시(전체 시간) 없이 멈춘 답. 연결이 끊긴 것이다
+  const last = messages.at(-1);
+  const cut = !busy && !error && last?.role === "assistant" && (last.metadata as { times?: Times } | undefined)?.times?.total === undefined;
   const waiting = !!error?.message.includes("(503)") && tries < AUTO_RETRY;
   useEffect(() => {
     if (!waiting) return;
@@ -100,14 +130,19 @@ export default function ChatPanel({ period }: { period: Period }) {
         )}
         {messages.map((m) => (
           <div key={m.id} className={m.role === "user" ? "msg user" : "msg ai"}>
-            {m.role === "user" ? m.parts.map((p, i) => (p.type === "text" ? <span key={i}>{p.text}</span> : null)) : <Answer parts={m.parts} />}
+            {m.role === "user" ? m.parts.map((p, i) => (p.type === "text" ? <span key={i}>{p.text}</span> : null)) : <Answer message={m} />}
           </div>
         ))}
-        {busy && <p className="step now">{nowDoing(messages.at(-1))}</p>}
+        {busy && (
+          <p className="step now">
+            {/* key 가 바뀌면 시계가 0부터 다시 간다: 단계마다 새로 재는 것 */}
+            {nowDoing(messages.at(-1))} <Clock key={`${messages.length}-${messages.at(-1)?.parts.length}-${nowDoing(messages.at(-1))}`} /> · 전체 <Clock />
+          </p>
+        )}
         {waiting && <p className="step now">⏳ LLM 서버가 붐빕니다(503). {RETRY_SECONDS}초 뒤 저절로 다시 묻습니다 ({tries + 1}/{AUTO_RETRY})</p>}
-        {error && !waiting && (
+        {((error && !waiting) || cut) && (
           <p className="error">
-            오류: {error.message} <button type="button" onClick={() => regenerate({ body: { period } })}>다시 묻기</button>
+            오류: {error?.message ?? "답이 중간에 끊겼습니다."} <button type="button" onClick={() => regenerate({ body: { period } })}>다시 묻기</button>
           </p>
         )}
       </div>
