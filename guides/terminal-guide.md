@@ -20,10 +20,15 @@ Windows와 macOS가 **같은 순서, 거의 같은 명령**으로 진행됩니�
 
 - **셸**(shell)은 그 창 안에서 명령을 받아 실행해 주는 프로그램입니다. bash와 zsh가 셸입니다. 이 과정은 zsh로 맞춥니다.
 - **프롬프트**는 명령을 기다리는 줄 맨 앞에 나오는 표시입니다(`➜  ~` 같은 것). 2일차에 배우는 LLM의 프롬프트와는 다른 말입니다.
+- **`sudo`** 는 "이 명령을 관리자 권한으로 실행하라"는 말입니다. 프로그램 설치는 컴퓨터를 바꾸는 일이라 비밀번호로 한 번 더 확인합니다.
+- **패키지 관리자**는 이름만 치면 프로그램을 내려받아 설치해 주는 도구입니다. 터미널에서 쓰는 앱스토어와 같습니다. Ubuntu에 처음부터 있는 것이 `apt`이고, 이 가이드에서 설치하는 것이 Homebrew(`brew`)입니다.
+- **`curl … 주소`** 로 시작하는 설치 명령은 인터넷에서 설치 스크립트(명령을 모아 둔 파일)를 받아 바로 실행합니다. 편하지만 받은 것을 그대로 실행하므로, 이 가이드나 공식 사이트에 적힌 것만 씁니다.
 
 왜 꾸미나요?
 
 5일 내내 명령을 칩니다. 지금 어느 폴더에 있는지 보이고(테마), 전에 친 명령을 추천받고(`zsh-autosuggestions`), 없는 명령이 빨갛게 보이면(`zsh-syntax-highlighting`) 오타로 막히는 일이 줄어듭니다. Oh My Zsh는 이런 테마와 플러그인을 쉽게 켜게 해 주는 도구이고, Homebrew는 프로그램을 한 줄로 설치하게 해 주는 도구입니다.
+
+2교시에는 **3번(Homebrew)까지** 되면 충분합니다(`brew --version`에 버전이 나오면 됨). 테마와 플러그인(4·5번)은 보기 좋고 편하게 꾸미는 것이라, 5교시나 집에서 해도 실습에 지장이 없습니다.
 
 ---
 
@@ -75,7 +80,7 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/too
 
 ## 3. Homebrew
 
-프로그램을 `brew install 이름` 한 줄로 설치하게 해 주는 패키지 관리자입니다. macOS뿐 아니라 **WSL(Linux)에서도 같은 명령**으로 씁니다.
+프로그램을 `brew install 이름` 한 줄로 설치하게 해 주는 패키지 관리자입니다. macOS뿐 아니라 **WSL(Linux)에서도 같은 명령**으로 씁니다. 오늘은 `autojump`를, 4일차 전에는 GitHub에 로그인하는 도구(`gh`)를 이것으로 설치합니다.
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -89,7 +94,7 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/too
 | macOS (M1 이후, Apple 칩) | `echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zshrc` |
 | macOS (Intel 칩) | `echo 'eval "$(/usr/local/bin/brew shellenv)"' >> ~/.zshrc` |
 
-적용하고 확인합니다.
+적용하고 확인합니다. `source ~/.zshrc`는 바뀐 설정 파일을 지금 창에서 다시 읽으라는 명령입니다. `brew install wget`은 설치가 되는지 보는 연습입니다(`wget`은 파일을 내려받는 작은 도구).
 
 ```bash
 source ~/.zshrc
@@ -160,7 +165,14 @@ git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:
 
 ### 5-2. 켜기
 
-`~/.zshrc`에서 `plugins=(git)` 줄을 찾아 아래처럼 바꿉니다. `zsh-syntax-highlighting`은 **맨 뒤에** 둡니다.
+`~/.zshrc`의 `plugins=(git)` 줄을 바꿉니다. 아래 명령이 대신 바꿔 줍니다.
+
+```bash
+sed -i.bak 's/^plugins=(git)$/plugins=(git autojump zsh-autosuggestions zsh-syntax-highlighting)/' ~/.zshrc
+grep '^plugins=' ~/.zshrc     # 네 가지 이름이 나오면 바뀐 것입니다
+```
+
+`plugins=(git)`이 그대로 나오거나 아무것도 안 나오면 파일을 열어 아래처럼 직접 고칩니다. `zsh-syntax-highlighting`은 **맨 뒤에** 둡니다.
 
 ```bash
 plugins=(
@@ -192,7 +204,7 @@ brew --version     # Homebrew 버전
 j --help           # autojump 도움말이 나오면 OK
 ```
 
-명령을 치는 동안 회색 추천 글자와 초록·빨간색 표시가 보이면 플러그인까지 완료입니다.
+명령을 치는 동안 회색 추천 글자와 초록·빨간색 표시가 보이면 플러그인까지 완료입니다. 슬라이드로 돌아옵니다. 다음은 [세팅 가이드 2단계](setup-guide.md#2단계-pythonuv과-실습-저장소)(3교시)입니다.
 
 ## 문제 해결
 

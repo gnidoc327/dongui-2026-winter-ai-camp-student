@@ -2,6 +2,8 @@
 
 React나 FastAPI를 배우는 시간이 아닙니다. **이미 돌아가는 서비스 템플릿**을 먼저 인터넷에 올리고, 여기에 데이터, 예측 모델, LLM을 차례로 붙입니다. 마지막에는 Kiro에게 시켜 내 주제로 바꿉니다.
 
+오늘은 노트북(`.ipynb`) 대신 **이 문서를 옆에 열어 두고** 따라갑니다. 교시마다 슬라이드로 먼저 설명을 듣고, 아래 표의 절을 한 뒤 슬라이드로 돌아옵니다. 4교시부터 Kiro로 다른 폴더를 여니, 이 문서는 [브라우저(GitHub)](https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md)에 따로 열어 두면 편합니다.
+
 | 교시 | 하는 일 | 이 문서 |
 |---|---|---|
 | 수업 전 | 가입과 내려받기 | [수업 전에 집에서 한 번](#수업-전에-집에서-한-번) |
@@ -18,14 +20,16 @@ React나 FastAPI를 배우는 시간이 아닙니다. **이미 돌아가는 서�
 | 말 | 뜻 |
 |---|---|
 | git / GitHub | 파일의 바뀐 기록을 남기는 도구 / 그 기록을 인터넷에 올려 두는 곳. Vercel이 여기서 코드를 가져갑니다 |
+| 저장소 / 커밋 / push | 파일과 바뀐 기록을 함께 담은 폴더 / 기록 하나를 남기는 것(작업 일지에 한 줄 적기) / 내 노트북의 기록을 GitHub로 보내는 것 |
+| 템플릿 | 미리 만들어 둔 완성품 틀. 복사해서 필요한 곳만 바꿉니다 |
 | 배포 | 내 노트북에서 돌던 것을 인터넷 주소로 누구나 열 수 있게 올리는 것 |
-| API | 프로그램끼리 주고받는 창구. 정해진 주소(`/api/usage`)로 요청하면 정해진 모양의 데이터를 돌려줍니다. 'API 키'는 Gemini처럼 남이 만든 API를 쓸 때 내는 열쇠입니다(우리 서비스의 API에는 키가 없습니다) |
+| API | 프로그램끼리 주고받는 창구. 정해진 주소(`/api/usage`)로 요청하면 정해진 모양의 데이터를 돌려줍니다. 'API 키'는 Gemini처럼 남이 만든 API를 쓸 때 내는 출입증입니다(우리 서비스의 API에는 키가 없습니다) |
 | DB (PostgreSQL) | 표 모양 데이터를 넣어 두고 필요한 줄만 골라 꺼내 주는 프로그램. PostgreSQL은 그 프로그램의 이름입니다(노트북 3-2에서 벡터를 넣어 둔 것과 같은 프로그램) |
 | Vercel | 화면과 API를 인터넷에 올려 주는 서비스. GitHub에 올린 코드를 가져가 자동으로 배포합니다 |
-| Next.js / npm | 화면과 API를 한 묶음으로 만드는 도구 / 그 도구와 부품(패키지)을 설치하고 실행하는 명령(Python의 `uv`와 같은 자리) |
+| Next.js / npm | 화면과 API를 한 묶음으로 만드는 도구 / 그 도구와 부품(패키지)을 설치하고 실행하는 명령(Python의 `uv`와 같은 자리). 이 템플릿의 코드는 웹 화면에 많이 쓰는 언어인 TypeScript로 적혀 있습니다 |
 | `localhost` | '지금 이 컴퓨터 자신'을 가리키는 주소. `http://localhost:3000`은 내 노트북에서만 열립니다. 인터넷에 있는 서버에서는 내 노트북이 보이지 않습니다. 주소 끝의 `:3000`은 포트입니다. 한 컴퓨터 안에서 프로그램마다 따로 쓰는 문 번호입니다(화면 3000, DB 5432, 가짜 AWS 4566). 두 프로그램이 같은 번호를 함께 쓸 수는 없습니다(Docker에서는 `port is already allocated` 오류가 납니다) |
 | 서버 | 요청을 받으면 답을 돌려주는 프로그램, 또는 그 프로그램이 켜져 있는 컴퓨터. '예측 서버'는 값을 보내면 예측 kW를 돌려주는 프로그램입니다. '키는 서버에만 둔다'는 사용자의 브라우저로 보내지 않는다는 뜻입니다 |
-| 서버리스 | 서버 컴퓨터를 직접 켜 두지 않고, 요청이 올 때만 잠깐 실행되고 쓴 만큼만 내는 방식. 한동안 안 부르면 첫 요청은 몇 초 걸립니다(콜드 스타트). 고장이 아닙니다 |
+| 서버리스 | 서버 컴퓨터를 직접 켜 두지 않고, 요청이 올 때만 잠깐 실행되고 쓴 만큼만 내는 방식. 손님이 올 때만 불이 켜지는 가게와 같습니다. 요청이 드문드문 오는 작은 서비스는 하루 종일 켜 둔 서버 값을 내지 않아도 되어 많이 씁니다. 대신 한동안 안 부르면 첫 요청은 몇 초 걸립니다(콜드 스타트). 고장이 아닙니다 |
 | 환경변수 | 코드 밖에 두는 설정 값(키, 주소). 로컬은 `.env.local`, 배포는 Vercel 화면에 넣습니다. 밖에 두는 이유는 둘입니다. ① 같은 코드가 내 노트북에서는 내 노트북의 DB 주소를, 배포한 곳에서는 인터넷에 있는 DB(Neon) 주소를 쓰도록 값만 갈아 끼우려고 ② 코드는 GitHub에 올라가지만 키는 올라가면 안 되어서 |
 | fetch | 화면이 API 주소로 데이터를 달라고 요청하는 것 |
 | Docker 이미지 / 컨테이너 | 프로그램과 그것이 도는 데 필요한 것을 통째로 담은 상자(그림이 아닙니다) / 그 상자를 켠 것. 이미지는 어디서나 똑같이 돕니다(CPU 종류만 맞추면 됩니다: 애플 칩은 arm64, 인텔·AMD는 x86) |
@@ -34,7 +38,9 @@ React나 FastAPI를 배우는 시간이 아닙니다. **이미 돌아가는 서�
 | S3 / 버킷 / 역할 | AWS의 파일 저장소 / 그 안에서 파일을 담는 가장 큰 통 / "이 함수는 이 버킷을 읽어도 된다" 같은 허가 묶음(3계층에서 말하는 '역할'과는 다른 말입니다) |
 | 에뮬레이터 (Floci) | 진짜 AWS 대신 내 노트북에서 AWS처럼 대답해 주는 프로그램(그래서 이 문서에서는 '가짜 AWS'라고 부릅니다). 노트북 3-2에서 S3 흉내로 쓴 그 프로그램입니다. 오늘은 S3에 더해 이미지 보관소(ECR)와 Lambda도 흉내 냅니다. AWS 계정도 로그인도 필요 없습니다 |
 | Redeploy | 환경변수를 바꾼 뒤 Vercel에서 다시 배포하는 버튼 |
-| HTTP 200 · 400 · 401·403 · 404 · 429 | 요청에 돌아오는 상태 숫자. 정상 / 보낸 내용이 잘못됨 / 허가가 없음 / 그런 주소가 없음 / 요청이 너무 많음 |
+| HTTP 200 · 400 · 401·403 · 404 · 429 · 500번대 | 요청에 돌아오는 상태 숫자. 정상 / 보낸 내용이 잘못됨 / 허가가 없음 / 그런 주소가 없음 / 요청이 너무 많음 / 서버 쪽에서 실패함 |
+
+더 보기: [API란 무엇인가요(AWS)](https://aws.amazon.com/ko/what-is/api/) · [Docker란 무엇입니까(AWS)](https://aws.amazon.com/ko/docker/) · [저장소와 커밋을 처음 해 보는 연습(GitHub 문서)](https://docs.github.com/ko/get-started/using-github/hello-world)
 
 **번호 읽는 법**: 번호가 네 가지 나옵니다. ① 이 문서의 `1` ~ `6`, `1-1` ~ `4-6`은 **이 문서의 절 번호**이고 "2-2절"처럼 적었습니다. ② 앞 날의 노트북은 "노트북 2-4"처럼 적었습니다. ③ 서비스 검사(`/check` 화면, `npm run check`)에 나오는 `1-1` ~ `5-1`은 **검사 번호**이고 "검사 3-2"처럼 적었습니다. ④ 예측 서버 검사(`check_aws.py`)는 `1` ~ `9`번으로 따로 셉니다. 거기의 `6-1 모델 출처`와 ③의 `3-2 모델 출처`는 같은 것(모델을 S3에서 읽었는지)을 봅니다.
 
@@ -64,6 +70,8 @@ React나 FastAPI를 배우는 시간이 아닙니다. **이미 돌아가는 서�
 - 예측 모델은 노트북 2-4에서 Python(scikit-learn)으로 만들었고, 화면·API는 TypeScript(Next.js)입니다. 그래서 모델은 Python이 도는 곳(Lambda)에 따로 두고, API가 주소(`PREDICT_URL`)로 부릅니다.
 - 키와 DB 주소는 API 계층에만 둡니다. 브라우저(화면 계층)에는 보내지 않습니다.
 
+식당으로 치면 화면은 홀, API는 주문을 받아 전하는 직원, 데이터·모델은 주방입니다. 손님은 주방에 직접 들어가지 않습니다. 회사의 웹 서비스도 오래전부터 이 모양을 많이 씁니다. 더 보기: [3계층 아키텍처란(IBM)](https://www.ibm.com/kr-ko/think/topics/three-tier-architecture)
+
 **"예측하기"를 누르면 세 계층을 차례로 거칩니다.** ① 화면이 `/api/predict`를 부릅니다. ② API가 DB에서 예측에 넣을 값(어제·지난주 같은 시각의 전력, 직전 24시간 평균)을 꺼냅니다. ③ 그 값을 예측 서버(Lambda)에 보내고, 돌아온 예측 kW를 실제 값과 함께 화면에 보여 줍니다. 뒤에 나오는 검사 4-1(전체)이 이 길을 그대로 따라가 봅니다.
 
 **무엇을 올리나**: 예측 모델은 노트북 2-4의 트리 모델에서 공휴일 피처만 뺀 것입니다(1시간 앞 예측). 그래서 4월 오차(MAE)가 노트북 2-4의 5.40kW가 아니라 5.60kW입니다. 4월 공장 전체 평균이 약 70kW이니 8%쯤 어긋나는 셈입니다. DB에는 노트북 2-1에서 본 1시간 단위 데이터 46,813행(설비 13대 × 약 3,600시간)을 넣습니다. 챗봇은 노트북 2-6처럼 집계한 숫자만 LLM에 줍니다.
@@ -85,6 +93,8 @@ React나 FastAPI를 배우는 시간이 아닙니다. **이미 돌아가는 서�
 
 ### 같은 역할, 다른 선택지
 
+오늘 실습에는 쓰지 않는 참고 표입니다. 이름을 외울 필요는 없습니다. 회사에서 이런 이름을 들으면 어느 칸의 일인지 찾아볼 때 씁니다.
+
 | 역할 | 이 템플릿 | 오픈소스로 직접 | AWS에서 |
 |---|---|---|---|
 | 화면·API 호스팅 | Vercel | Next.js를 Docker로 직접 실행 | Amplify Hosting, Lambda + API Gateway |
@@ -92,7 +102,7 @@ React나 FastAPI를 배우는 시간이 아닙니다. **이미 돌아가는 서�
 | 예측 모델 서버 | 가짜 AWS의 Lambda (Docker 이미지) | Docker 컨테이너 직접 실행 | Lambda, ECS·Fargate |
 | 파일 저장 (모델 파일) | 가짜 AWS의 S3 | MinIO 같은 S3 호환 저장소 (연습은 Floci) | S3 |
 
-Neon은 쓰지 않을 때 자동으로 멈추고 요청이 오면 켜지는 **서버리스 PostgreSQL**입니다(Apache-2.0 오픈소스). Vercel 화면에서 만들면 Vercel 계정만으로 쓸 수 있습니다. AWS에서 가장 비슷한 것은 Aurora Serverless v2입니다.
+Neon은 쓰지 않을 때 자동으로 멈추고 요청이 오면 켜지는 **서버리스 PostgreSQL**입니다(오픈소스). Vercel 화면에서 만들면 Vercel 계정만으로 쓸 수 있습니다. AWS에서 가장 비슷한 것은 Aurora Serverless v2입니다.
 
 ## 수업 전에 집에서 한 번
 
@@ -147,6 +157,8 @@ uv run python day4/lambda/check_aws.py      # 예측 서버 검사 → "예측 �
 bash cleanup.sh                             # 끄기
 ```
 
+줄 앞뒤의 괄호 `( )`는 그 폴더에 잠깐 들어가 실행하고 원래 폴더로 돌아온다는 표시입니다. `&&`는 앞의 명령이 잘 끝났을 때만 뒤의 것을 이어서 합니다. 괄호까지 그대로 복사합니다.
+
 `예측 서버 검사 통과`가 나왔고 `npm install`이 오류 없이 끝났으면 된 것입니다. 끝에 나오는 `PREDICT_URL=` 줄은 지금 쓰지 않습니다. `~/my-energy-service` 폴더는 수업 때 만드니 미리 만들지 않습니다. 화면은 아직 띄우지 않습니다. 끄면 가짜 AWS에 올린 것은 사라지지만, 내려받은 이미지와 DB에 넣은 데이터는 남습니다. 안 되는 단계가 있으면 화면 캡처와 함께 슬랙에 올려 주세요.
 
 ## 1. 첫 배포 (2교시)
@@ -176,6 +188,7 @@ git init && git add . && git commit -m "첫 배포"
 gh repo create my-energy-service --private --source=. --push
 ```
 
+- 뒤의 두 줄이 하는 일: `git init`은 이 폴더를 저장소로 만들고, `git add .`은 올릴 파일을 고르고, `git commit`은 기록 하나를 남깁니다. `gh repo create`는 GitHub에 비공개(`--private`) 저장소를 만들고 그 기록을 보냅니다(`--push`).
 - 집에서 `npm install`을 해 두었다면 받은 패키지(`node_modules`)까지 함께 복사됩니다. 그래서 4교시에 다시 받지 않습니다.
 - `~/my-energy-service` 폴더가 이미 있으면 `cp`를 또 하지 않습니다. 그 안에 `service` 폴더가 하나 더 생깁니다.
 - `.env.local`, `node_modules`는 올라가지 않습니다(`.gitignore`). **키가 GitHub에 올라가면 바로 폐기(발급한 곳에서 그 키를 삭제)하고 새로 발급**하세요. 삭제하는 곳은 [정리 가이드](../../guides/cleanup-guide.md) 2절 ②에 있습니다.
@@ -201,14 +214,21 @@ gh repo create my-energy-service --private --source=. --push
 
   ▲ **네모 1**: **Only select repositories**를 고릅니다. **네모 2**: **Select repositories**를 눌러 내 저장소를 고릅니다. **네모 3**: **Save**를 누릅니다. 바꾼 것이 없으면 Save가 흐리게 보입니다.
 
-**② 설정 확인 후 Deploy**: Framework(Application Preset)는 **Next.js**로 자동 인식됩니다. Root Directory는 그대로(`./`), 환경변수는 비운 채 **Deploy**.
+**② 설정 확인 후 Deploy**: Framework(Application Preset)는 **Next.js**로 자동 인식됩니다. Root Directory(코드가 든 폴더)는 그대로(`./`), 환경변수는 비운 채 **Deploy**.
 
 ![프로젝트 설정](img/vercel-02-configure.jpg)
 
 ▲ **네모 1**: **Root Directory**는 `./` 그대로 둡니다. **네모 2**: **Application Preset**이 **Next.js**인지 봅니다. **네모 3**: **Environment Variables**는 접힌 채 그대로 둡니다. **네모 4**: **Deploy**를 누릅니다. (그림의 Project Name 끝에 붙은 `-htxy`는 강사가 같은 이름의 프로젝트를 이미 만들어 두어서 붙은 글자입니다)
 
 - 처음이면 **이메일 본인 확인**(6자리 코드)이나 **2FA(2단계 로그인) 안내** 창이 뜰 수 있습니다. 코드는 가입 메일에서 확인하고, 2FA 안내는 나중에 해도 됩니다(Remind Me).
-- 30초~1분이면 **Deployed to Production**. 아직 DB가 없어 미리보기에 "DB에 연결하지 못했습니다"가 보이는 게 정상입니다. 미리보기 그림의 한글이 네모로 깨지는 건 Vercel 미리보기 문제이고 실제 사이트는 정상입니다.
+- 본인 확인을 마쳤는데 배포가 시작되지 않고 프로젝트 화면에 **No Production Deployment**가 나오면, 빈 커밋을 하나 올립니다. push하면 Vercel이 알아서 배포합니다.
+
+  ```bash
+  cd ~/my-energy-service
+  git commit --allow-empty -m "배포 다시 시키기" && git push
+  ```
+
+- 30초~1분이면 **Deployed to Production**(남들이 보는 실제 사이트로 올라갔다는 뜻). 아직 DB가 없어 미리보기에 "DB에 연결하지 못했습니다"가 보이는 게 정상입니다. 미리보기 그림의 한글이 네모로 깨지는 건 Vercel 미리보기 문제이고 실제 사이트는 정상입니다.
 
 ![첫 배포 완료](img/vercel-03-deployed.jpg)
 
@@ -245,17 +265,17 @@ gh repo create my-energy-service --private --source=. --push
 
 ### 2-1. DB 만들고 프로젝트에 연결하기
 
-Vercel 프로젝트 화면에서 왼쪽 **Storage** → **Create Storage** → **Neon** → Continue. 옆의 **Connect Database**는 다른 단추입니다.
+Vercel 프로젝트 화면에서 왼쪽 **Storage** → **Create Database** → **Neon** → Continue. 옆의 **Connect Database**는 다른 단추입니다.
 
 ![Storage에서 새로 만들기](img/vercel-22-create-storage.jpg)
 
-▲ **네모 1**: 왼쪽 메뉴에서 **Storage**를 누릅니다. **네모 2**: **Create Storage**를 누릅니다. (강사가 DB를 이미 만든 뒤에 찍어서 목록에 `energy-db`가 있습니다. 처음에는 목록이 비어 있습니다)
+▲ **네모 1**: 왼쪽 메뉴에서 **Storage**를 누릅니다. **네모 2**: **Create Database**를 누릅니다. (목록의 `energy-db`는 강사가 전에 만들어 둔 것이라 내 화면에는 없습니다)
 
 ![Storage에서 Neon 고르기](img/vercel-04-storage-neon.jpg)
 
 ▲ **네모 1**: 왼쪽 메뉴에서 **Storage**를 누릅니다. **네모 2**: **Browse Storage** 창에서 **Neon**을 고릅니다. **네모 3**: **Continue**를 누릅니다.
 
-- 약관 **Accept and Create** → 지역(Region)은 **Washington, D.C.(기본값) 그대로**(Vercel 서버가 있는 곳이라 가장 빠름) → **Managed Better Auth는 처음에 켜져 있으니 눌러서 끔** → **Free** 플랜 → Continue → **Resource Name**에 `energy-db` → **Create**.
+- 약관 **Accept and Create** → 지역(Region)은 **Washington, D.C.(기본값) 그대로**(Vercel 서버가 있는 곳이라 가장 빠름) → **Managed Better Auth는 처음에 켜져 있으니 눌러서 끔**(사이트에 회원 로그인을 붙이는 기능. 오늘은 쓰지 않음) → **Free** 플랜 → Continue → **Resource Name**에 `energy-db` → **Create**.
 
 ![Neon 설정과 무료 플랜](img/vercel-05-neon-plan.jpg)
 
@@ -269,11 +289,11 @@ Vercel 프로젝트 화면에서 왼쪽 **Storage** → **Create Storage** → *
 
 ![프로젝트에 연결](img/vercel-06-neon-connect.jpg)
 
-▲ **네모 1**: **Project**가 내 프로젝트인지 봅니다. **네모 2**: **Connection Name** 칸은 비워 둡니다(흐리게 보이는 `STORAGE`는 예시 글자입니다). **네모 3**: **Connect**를 누릅니다.
+▲ **네모 1**: **Project**가 내 프로젝트인지 봅니다. **네모 2**: **Connection Name** 칸은 비워 둡니다(흐리게 보이는 `STORAGE`는 예시 글자입니다). **네모 3**: **Connect**를 누릅니다. 나머지(Environments, 켜져 있는 Sensitive)는 그대로 둡니다. (그림의 프로젝트 이름은 강사가 시험한 것입니다)
 
 ### 2-2. Neon에 데이터 넣기
 
-연결되면 DB 화면이 나옵니다. **.env.local** 탭에서 **Show secret**을 누르고 `DATABASE_URL=` 뒤의 값(`postgresql://`로 시작)을 복사합니다.
+연결되면 DB 화면이 나옵니다. **.env.local** 탭에서 **Show secret**을 누르고 `DATABASE_URL=` 뒤의 값(`postgresql://`로 시작)을 복사합니다. **Show secret**을 누를 때 본인 확인 창이 다시 뜰 수 있습니다. 비밀번호가 든 값이라 한 번 더 묻는 것이니, 확인하고 이어 갑니다.
 
 ![DB 화면의 연결 주소](img/vercel-07-neon-env.jpg)
 
@@ -355,15 +375,15 @@ npm run check -- https://내-주소.vercel.app    # 내-주소 자리에 Domains
 | `npm run check`가 `401`/`403` | 미리보기 주소(`…-git-…vercel.app`)는 Vercel 로그인이 막음 | Production 주소(프로젝트 화면 왼쪽 **Domains**에 나온 주소)로 검사 |
 | `npm run check`가 `404` | 주소가 다른 사람의 사이트이거나, `/check`가 없는 예전 코드가 배포됨 | 먼저 주소가 내 것인지(**Domains**). 맞다면 `git push` 했는지, Vercel 배포가 끝났는지 |
 
-| 3-1 예측 서버 올리기 → 3-2 화면에서 예측 확인 → 3-3 모델 한 번 바꾸기(첫째 명령) → 3-4 배포한 사이트에서는 왜 안 되나 → 3-5 Kiro Powers(MCP)로 AWS 다루기 | 3-3 원래 모델로 되돌리기(둘째 명령), 3-5의 `aws` 명령을 손으로 해 보기 |
+## 3. 모델 연결 (4교시)
 
-이번에는 예측 모델입니다. 노트북 2-4에서 만든 트리 모델을 Docker 이미지로 묶어 예측 서버(Lambda)로 올리고, 화면의 "예측하기"가 그 서버를 부르게 합니다.
+이번에는 예측 모델입니다. 노트북 2-4의 트리 모델을 Docker 이미지로 묶어 예측 서버(Lambda)로 올리고, 화면의 "예측하기"가 그 서버를 부르게 합니다. 노트북에서 만든 모델을 옮기는 것이 아니라, `train.py`가 같은 방법으로 다시 학습해 파일(`model.joblib`)로 만듭니다.
 
 이 교시는 **내 노트북 안에서** 합니다. 예측 서버는 가짜 AWS(Floci)에 올립니다. 가짜 AWS는 내 노트북 안에서 AWS처럼 대답하는 프로그램이라 돈이 들지 않고, AWS 계정도 로그인도 필요 없습니다. 명령의 모양은 진짜 AWS와 같습니다.
 
 | 꼭 하는 것 | 시간이 남으면 |
 |---|---|
-| 3-1 예측 서버 올리기 → 3-2 화면에서 예측 확인 → 3-3 모델 한 번 바꾸기(첫째 명령) → 3-4 배포한 사이트에서는 왜 안 되나 | 3-3 원래 모델로 되돌리기(둘째 명령), 3-5 Kiro로 가짜 AWS 다뤄 보기 |
+| 3-1 예측 서버 올리기 → 3-2 화면에서 예측 확인 → 3-3 모델 한 번 바꾸기(첫째 명령) → 3-4 배포한 사이트에서는 왜 안 되나 → 3-5 Kiro Powers(MCP)로 AWS 다루기 | 3-3 원래 모델로 되돌리기(둘째 명령), 3-5의 `aws` 명령을 손으로 해 보기 |
 
 집에서 미리 돌리지 않았다면 3-1절의 `deploy_floci.sh`에서 처음 2 ~ 3분을 기다립니다. 걸어 두고 강사의 설명을 듣습니다.
 
@@ -394,7 +414,7 @@ bash day4/lambda/deploy_floci.sh            # 이미지 만들기 → 올리기 
 
 ▲ **빨간 네모**: `완료.`와 `PREDICT_URL=` 줄이 나오면 예측 서버가 올라간 것입니다.
 
-화면에 찍힌 1) ~ 6)이 예측 서버를 만드는 순서입니다. 이미지로 묶고(1), 이미지 보관소 ECR에 올리고(2), 모델 파일은 S3에 따로 올리고(3), 그 이미지로 Lambda 함수를 만들고(4), 부를 주소를 만들고(5), 한 번 불러 봅니다(6).
+화면에 찍힌 1) ~ 6)이 예측 서버를 만드는 순서입니다. 모델 파일이 아직 없으면 먼저 학습부터 하고, 그 모델과 코드를 이미지로 묶고(1), 이미지 보관소 ECR에 올리고(2), 모델 파일은 S3에 따로 올리고(3), 그 이미지로 Lambda 함수를 만들고(4), 부를 주소를 만들고(5), 한 번 불러 봅니다(6). 더 보기: [AWS Lambda란 무엇인가요(AWS 문서)](https://docs.aws.amazon.com/ko_kr/lambda/latest/dg/welcome.html)
 
 ```bash
 uv run python day4/lambda/check_aws.py      # 예측 서버 검사
@@ -493,7 +513,7 @@ cd ~/my-energy-service && npm run check
 ### 3-3. 모델만 바꾸기: S3 연동 (약 1분)
 
 예측 모델 파일(`model.joblib`)은 Docker 이미지 안에도 있지만, 배포 스크립트가 **S3에도 올려 두고** Lambda는 켜질 때 S3에서 받아 씁니다.
-그래서 모델을 다시 학습했을 때 **이미지를 새로 만들지 않고 S3에 올리기만 하면** 예측 서버가 바뀝니다.
+그래서 모델을 다시 학습했을 때 **이미지를 새로 만들지 않고 S3에 올리기만 하면** 예측 서버가 바뀝니다. 설비나 작업 방식이 바뀌면 새 데이터로 다시 학습해야 하니, 모델만 갈아 끼울 수 있으면 편합니다. S3는 인터넷에 있는 큰 파일 창고라고 보면 됩니다([Amazon S3란 무엇인가요](https://docs.aws.amazon.com/ko_kr/AmazonS3/latest/userguide/Welcome.html)).
 
 ```bash
 cd ~/dongui-2026-winter-ai-camp-student/labs
@@ -537,7 +557,9 @@ bash day4/lambda/update_model.sh                # 원래 설정으로 되돌리�
 
 ### 3-5. Kiro Powers(MCP)로 AWS 다루기 (약 5분, 가짜 AWS)
 
-Powers는 MCP 연결과 사용 요령을 한 묶음으로 만든 것입니다. MCP는 Kiro가 바깥 도구를 쓰게 꽂아 주는 연결입니다. 오늘은 1일차에 연결한 MCP 서버를 씁니다. Kiro 채팅에 아래 두 가지를 차례로 시킵니다.
+Powers는 MCP 연결과 사용 요령을 한 묶음으로 만든 것입니다. MCP는 Kiro가 바깥 도구를 쓰게 꽂아 주는 연결입니다. 충전 단자를 USB-C 하나로 맞춘 것처럼, AI와 도구를 잇는 방법을 하나로 정한 공개 규격입니다. 그래서 도구 쪽에서 한 번 만들어 두면 Kiro뿐 아니라 Claude, ChatGPT, VS Code에서도 쓸 수 있습니다. 더 보기: [MCP 소개(영어)](https://modelcontextprotocol.io/docs/getting-started/intro) · [Kiro Powers(영어)](https://kiro.dev/docs/powers/)
+
+오늘은 1일차에 연결한 MCP 서버를 씁니다. Kiro 채팅에 아래 두 가지를 차례로 시킵니다.
 
 1. **문서 찾기 (aws-knowledge MCP)**: "Lambda 함수 URL이 무엇인지 aws-knowledge로 찾아 설명해 줘"
 2. **일 시키기 (터미널 명령)**: "가짜 AWS(Floci, http://localhost:4566)에 있는 power-predict Lambda 함수의 상태와 S3 버킷 power-models 의 파일 목록을 aws 명령으로 확인해 줘. 키는 둘 다 test, 리전은 us-east-1 이야." Kiro가 터미널에서 `aws lambda ...`를 실행하려고 하면 명령을 읽어 보고 허락합니다. 함수 `power-predict`와 파일 `model.joblib`, `model_info.json`이 답에 나오면 된 것입니다.
@@ -564,7 +586,7 @@ aws s3 ls s3://power-models/models/                             # S3의 모델 �
 
 ▲ **네모 1**: 왼쪽 메뉴에서 **Environment Variables**를 누릅니다. **네모 2**: **Add Environment Variable**을 눌러 변수를 넣습니다.
 
-**Add Environment Variable**로 아래 표의 `LLM_PROVIDER`와 LLM 키를 하나씩 넣습니다.
+**Add Environment Variable**로 아래 표의 `LLM_PROVIDER`와 LLM 키를 하나씩 넣습니다. Type의 **Config**는 나중에 다시 볼 수 있는 보통 설정이고, **Secret**은 저장하면 다시 볼 수 없는 비밀 값입니다. 키는 꼭 Secret으로 넣습니다.
 
 | 이름 | 값 | Type |
 |---|---|---|
@@ -647,11 +669,12 @@ API 키는 비밀번호와 같습니다. 새면 남이 내 이름으로 LLM을 �
 - 키는 **`.env.local`(로컬)과 Vercel 환경변수(배포)** 에만 둡니다. 코드, 노트북, 슬랙, GitHub 에 붙여 넣지 않습니다.
 - 키는 **API 계층(서버)** 에서만 읽습니다(`src/lib/llm.ts`. `/api/chat`이 불러 씁니다).
 - **키 이름 앞에 `NEXT_PUBLIC_`을 붙이지 않습니다.** 그 이름이 붙은 값은 브라우저로 내려가 누구나 볼 수 있습니다. 화면 코드(`components/`)에 키 글자를 직접 적는 것도 마찬가지입니다. Kiro가 "화면에서 키가 안 읽힌다"며 이렇게 고치려 하면 받아들이지 않습니다.
-- **챗봇에 DB를 붙일 때는 정해진 조회 함수만** 부르게 합니다(`src/lib/power.ts`처럼). LLM이 SQL을 직접 만들어 실행하게 하면, 채팅창에 "표를 지워"라고 쓰는 것만으로 DB가 지워질 수 있습니다(Vercel이 넣어 준 `DATABASE_URL`은 지우기까지 되는 계정입니다).
+- **챗봇에 DB를 붙일 때는 정해진 조회 함수만** 부르게 합니다(`src/lib/power.ts`처럼). LLM이 SQL(DB에 일을 시키는 말, 노트북 3-2)을 직접 만들어 실행하게 하면, 채팅창에 "표를 지워"라고 쓰는 것만으로 DB가 지워질 수 있습니다(Vercel이 넣어 준 `DATABASE_URL`은 지우기까지 되는 계정입니다). 이렇게 입력 글로 LLM이 원래 지시를 벗어나게 하는 것을 **프롬프트 인젝션**이라고 합니다. 보안 단체 OWASP가 만든 LLM 위험 목록의 첫 번째 항목입니다([OWASP 설명, 영어](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)).
+- **챗봇도 주소를 아는 사람은 누구나 쓸 수 있고, 그만큼 내 키의 한도가 줄어듭니다.** 이 템플릿에는 로그인이나 횟수 제한이 없습니다. 주소를 아무 데나 퍼뜨리지 않습니다.
 
 키와 함께 지킬 것이 하나 더 있습니다. 배포한 주소는 누구나 열 수 있으니 **원본 데이터는 올리지 말고 집계 결과만** 보여 줍니다.
 
-### 4-6. Kiro에게 브라우저로 확인시키기 (playwright / Aside MCP)
+### 4-6. (시간이 남으면) Kiro에게 브라우저로 확인시키기 (playwright / Aside MCP)
 
 1일차에 연결한 **playwright MCP**로 배포한 사이트를 Kiro가 직접 열어 보게 할 수 있습니다. 로그인이 필요한 Vercel 대시보드까지 맡기려면 **Aside MCP**(선택, [Kiro 가이드 6-6](../../guides/kiro-setup-guide.md))를 씁니다.
 
@@ -669,6 +692,8 @@ API 키는 비밀번호와 같습니다. 새면 남이 내 이름으로 LLM을 �
 ## 5. 개인 미니 프로젝트 (6교시)
 
 템플릿을 내 주제로 바꿔 다시 배포합니다. 지금까지 쓴 **`~/my-energy-service`** 폴더를 Kiro로 열고 합니다. 4교시에 켠 `npm run dev`가 켜져 있으면 고친 것이 http://localhost:3000 에 바로 보입니다. 꺼져 있으면 `cd ~/my-energy-service && npm run dev`로 다시 켭니다.
+
+AI에게 "이거 만들어 줘"라고 바로 시키는 방식(바이브 코딩이라고도 합니다)은 빠르지만, 고칠 곳이 여러 파일이면 AI가 내 뜻과 다르게 짐작하기 쉽습니다. 그래서 무엇을 만들지 글로 먼저 정하고 그 글대로 시키는 **스펙 기반 개발**을 함께 씁니다. 공사 전에 도면을 그려 맞춰 보는 것과 같습니다. Kiro에서는 이 기능을 Specs라고 부릅니다([Kiro Specs 문서, 영어](https://kiro.dev/docs/specs/)).
 
 먼저 Kiro **Specs**로 무엇을 바꿀지 정하고(요구사항 → 설계 → 작업), 작업 목록대로 Kiro에게 시킵니다. 1교시에 적어 둔 요구사항 한 줄(`WHEN … THE SYSTEM SHALL …`)이 있으면 그 문장으로 시작합니다. Kiro 채팅을 **Spec** 모드로 바꾸고 그 문장을 넣으면 세 문서(요구사항, 설계, 작업 목록)가 차례로 만들어집니다.
 
@@ -702,7 +727,7 @@ Kiro가 두 번 되묻습니다. 둘 다 **Recommended**(추천)라고 표시된
 | 챗봇 | "챗봇이 역률이 낮은 설비를 물으면 표의 숫자로 답하게 instructions 를 고쳐 줘" |
 | 디자인 | "카드 색과 글자 크기를 공장 관제 화면처럼 바꿔 줘" |
 
-> 여러 건을 예측할 때는 꼭 `{"instances": [...]}` 한 번으로 보냅니다(`lambda/app.py`가 이미 받습니다). 예측 서버를 24번 동시에 부르면 가짜 AWS가 요청마다 예측 서버를 새로 켜려다 느려지고 대부분 실패(`502`)합니다. 점검한 노트북에서는 24번 동시 호출이 40초쯤 걸려 한두 건만 성공했고, 한 번에 담아 보내면 0.1초 안에 24건이 모두 돌아왔습니다.
+> 여러 건을 예측할 때는 꼭 `{"instances": [...]}` 한 번으로 보냅니다(`instances`는 예측할 것 여러 건을 한꺼번에 담는 칸입니다. `lambda/app.py`가 이미 받습니다). 예측 서버를 24번 동시에 부르면 가짜 AWS가 요청마다 예측 서버를 새로 켜려다 느려지고 대부분 실패(`502`)합니다. 점검한 노트북에서는 24번 동시 호출이 40초쯤 걸려 한두 건만 성공했고, 한 번에 담아 보내면 0.1초 안에 24건이 모두 돌아왔습니다.
 >
 > 예측을 바꾼 것은 **배포한 사이트에서는 볼 수 없습니다**(3-4절). 내 노트북의 http://localhost:3000 에서 확인하고, 그 화면을 캡처해 올립니다.
 

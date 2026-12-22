@@ -6,7 +6,7 @@
 |---|---|---|
 | 내 노트북 (켜져 있는 것) | JupyterLab, Docker 컨테이너와 Docker Desktop, 메모리에 올라온 LLM | 노트북이 느려지고 배터리가 빨리 닳습니다 |
 | 인터넷 | Vercel 사이트와 DB, GitHub 저장소, API 키 | 누구나 열 수 있는 주소와, 여러 곳에 붙여 넣은 키가 계속 살아 있습니다 |
-| 내 노트북 (디스크) | LLM 모델 파일, Docker 이미지와 볼륨, 실습 환경 | 10GB 넘는 공간을 계속 차지합니다 |
+| 내 노트북 (디스크) | LLM 모델 파일, Docker 이미지와 볼륨(뜻은 [3-1절](#3-1-docker-데이터-끄기만-해서는-지워지지-않습니다)), 실습 환경 | 10GB 넘는 공간을 계속 차지합니다 |
 
 | 언제 | 할 일 | 어디를 보나 |
 |---|---|---|
@@ -141,6 +141,8 @@ Gemini 키는 키 이름을 누르면 나오는 창에서도 지울 수 있습�
 
 실제 수집 데이터(`labs/data/power_daton/`)는 교육용으로 받은 것입니다([프로젝트 안내](project-guide.md)의 "데이터를 밖으로 내보낼 때의 규칙"). 발표가 끝나면 지웁니다.
 
+`rm -rf 폴더`는 묻지 않고 폴더를 통째로 지우는 명령입니다. 휴지통으로 가지 않아 되돌릴 수 없습니다. 아래 줄을 그대로 복사하고, 폴더 이름을 바꿔야 하면 Enter를 누르기 전에 한 번 더 읽습니다.
+
 ```bash
 rm -rf ~/dongui-2026-winter-ai-camp-student/labs/data/power_daton
 rm -rf ~/team-project/labs/data/power_daton     # 팀 프로젝트 폴더에도 풀어 두었다면. 폴더 이름은 내 것으로
@@ -206,7 +208,7 @@ cd ~/dongui-2026-winter-ai-camp-student/labs
 bash cleanup.sh --delete
 ```
 
-- 무엇을 지울지 먼저 보여 주고 `지울까요? [y/N]` 하고 묻습니다. `y`를 눌러야 지웁니다.
+- 무엇을 지울지 먼저 보여 주고 `지울까요? [y/N]` 하고 묻습니다. `y`를 치고 Enter를 눌러야 지웁니다. 그냥 Enter를 누르면 아무것도 지우지 않습니다.
 - 지우는 것: **수업에서 만든** 볼륨(`day3_pgdata`, `day4_pgdata`, `floci-aws-ecr-registry-data`)과 이미지(`pgvector`, `floci`, `registry`, `power-predict`, Lambda 바탕 이미지, `hello-world`), 쓰는 곳이 없는 이름 없는 볼륨, 이미지를 만들 때 생긴 캐시.
 - 지우지 않는 것: 수업과 상관없는 내 Docker 이미지와 이름 있는 볼륨, 실습 폴더, 인터넷에 올린 것.
 - 끝에 `수업용 Docker 컨테이너·볼륨·이미지를 모두 지웠습니다`가 나오면 된 것입니다. 직접 확인하려면 `docker volume ls` 와 `docker images` 를 봅니다.

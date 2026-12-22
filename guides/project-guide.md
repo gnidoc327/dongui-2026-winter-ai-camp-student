@@ -1,6 +1,6 @@
 # 팀 프로젝트 안내 (1/6 ~ 1/15)
 
-5일차(1/5) 6교시 프로젝트 OT 자료입니다.
+5일차(1/5) 5·6교시와 프로젝트 기간 내내 보는 자료입니다. 5교시 끝에 [시작하는 두 가지 길](#시작하는-두-가지-길)에서 하나를 골라 저장소를 만들고, 6교시에 [실제 데이터를 받고](#실제-데이터-받기) Specs를 시작합니다. 1/5에 어디까지 하면 되는지는 [1/5 끝날 때 팀이 가진 것](#15-끝날-때-팀이-가진-것)에 있습니다.
 
 ## 일정
 
@@ -13,6 +13,38 @@
 | 1/15 (금) | 발표회 (시간과 방식은 과정을 주관하는 데이톤이 알립니다) |
 
 허들은 슬랙 안에서 바로 여는 음성 통화입니다. 강사가 날짜와 시간을 슬랙으로 알립니다. 그 1시간을 팀 수로 나눠 팀마다 10분쯤 씁니다.
+
+### 권하는 순서
+
+꼭 이대로 하지 않아도 됩니다. **작게라도 도는 것을 먼저 만들고, 그다음에 키우는** 순서만 지킵니다.
+
+| 언제 | 할 일 | 이만큼 되면 다음으로 |
+|---|---|---|
+| 1/6 ~ 1/7 | 팀 저장소를 팀원 모두가 받기, 데이터 받기, 고른 예제나 템플릿을 고치지 않고 켜 보기 | 팀원 모두의 노트북에서 화면이 열림 |
+| 1/8 ~ 1/10 | 기본 틀 만들기([주제 10선](project-topics.md)의 '기본 틀'), 요구사항·설계 다듬기 | 버튼을 누르면 우리 주제의 결과가 나옴 |
+| 1/11 ~ 1/12 | '키워 볼 방향'에서 하나만 골라 더하기, 실제 데이터로 확인하기 | 예제와 무엇이 다른지 한 문장으로 말할 수 있음 |
+| 1/13 ~ 1/14 | 새 기능은 멈추고 README, 화면 캡처나 영상, 발표 자료 만들기 | 저장소를 새로 받은 팀원이 README만 보고 켤 수 있음 |
+
+### 막히면 돌아갈 곳
+
+프로젝트에서 새로 배워야 하는 것은 거의 없습니다. 5일 동안 한 것 가운데 어디였는지 찾아 그 자료를 다시 엽니다. 노트북은 실습 저장소의 `labs/day1` ~ `labs/day5`에 있습니다.
+
+| 하려는 것 | 돌아갈 곳 |
+|---|---|
+| 데이터 불러오기, 열 이름의 뜻 | 노트북 2-1 |
+| 설비별·시간대별 그래프, 전기요금·탄소 계산 | 노트북 2-2 |
+| 예측, 오차(MAE) 읽는 법 | 노트북 2-4 |
+| 이상탐지, 얼마나 맞혔는지 채점하기 | 노트북 2-5 |
+| LLM에게 묻기 / 정해진 모양(JSON)으로 답 받기, 도구 호출 | 노트북 2-3 / 2-6 |
+| 문서를 찾아 답하기(RAG), 에이전트 | 노트북 3-3, 3-4·3-5 |
+| 생산 기록과 잇기, 제품별 원가 | 노트북 5-2 |
+| 파이썬 함수를 화면으로 | 노트북 3-5의 3절, [예제 6개](../labs/examples/README.md)의 `app.py` |
+| Kiro 규칙(Steering) / 자동 점검(Hooks) / 스펙(Specs) | 노트북 2-1의 0절 / 2-4의 7절 / [4일차 README 5절](../labs/day4/README.md#5-개인-미니-프로젝트-6교시) |
+| GitHub에 올리기, 배포, DB | [4일차 README](../labs/day4/README.md) 1절·2절과 '문제 해결' 표 |
+| 껐던 DB·가짜 AWS·벡터 DB 다시 켜기 | [정리 가이드](cleanup-guide.md) 1절의 '다시 켤 때' |
+| LLM이 `429`로 멈춤, 키 넣기 | [세팅 가이드](setup-guide.md) 4-2의 ③·⑥ |
+
+그래도 풀리지 않으면 오류 메시지를 통째로 복사해 Kiro에게 "이 오류가 왜 나는지 쉬운 말로 알려 주고 고쳐 줘"라고 묻고, 30분 넘게 막히면 슬랙에 올립니다.
 
 ## 팀과 주제
 
@@ -112,10 +144,12 @@
 | 항목 | 기준 |
 |---|---|
 | 동작하는 화면 | 아래 **두 가지 길 중 하나**를 팀이 고릅니다. ① 4일차 템플릿으로 **배포한 서비스**(인터넷 주소) ② **Gradio 화면**을 내 노트북에서 띄워 발표 때 시연 |
-| 저장소 | 팀 **비공개** GitHub 저장소. 다른 사람이 따라 실행할 수 있는 README |
+| 저장소 | 팀 **비공개** GitHub 저장소. 다른 사람이 따라 실행할 수 있는 README(저장소 첫 화면에 보이는 설명 글. 쓰는 법은 표 아래) |
 | 실행 화면 캡처 또는 시연 영상 | 주 기능이 보이는 화면 캡처 몇 장(3~5장 정도)이나 짧은 시연 영상(1~2분). 저장소의 `screenshots/` 폴더에 넣고 README에서 보이게 합니다(쓰는 법은 표 아래) |
 | Kiro 활용 | Specs(요구사항·설계·작업 목록), Steering 규칙, Hooks 1개 이상 |
 | 발표 자료 | 아래 '발표 양식' 참고 |
+
+README는 저장소 맨 위 폴더의 `README.md` 파일입니다. Gradio 길은 실습 저장소의 README가 들어 있으니 팀 것으로 바꿔 씁니다. 다섯 가지만 있으면 됩니다. ① 누구의 어떤 문제를 푸는지 한 문장 ② 켜는 명령 ③ 쓴 데이터 ④ 화면 캡처 ⑤ 팀원과 맡은 일. Kiro에게 "이 폴더를 읽고 이 다섯 가지로 README 초안을 써 줘"라고 시킨 뒤, 적힌 명령을 직접 쳐서 맞는지 확인합니다. 더 보기: [README 정보 (GitHub 문서)](https://docs.github.com/ko/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
 
 README에 화면 캡처를 넣는 줄은 이렇게 씁니다. 괄호 안은 저장소에 올린 그림 파일의 위치입니다.
 
@@ -123,10 +157,12 @@ README에 화면 캡처를 넣는 줄은 이렇게 씁니다. 괄호 안은 저�
 ![대시보드](screenshots/01-dashboard.png)
 ```
 
-Kiro 활용의 Steering과 Hooks는 2일차에 `labs` 폴더에서 한 번씩 해 봤습니다. 팀 저장소에는 새로 만듭니다.
+Kiro 활용의 Specs는 4일차에, Steering과 Hooks는 2일차에 `labs` 폴더에서 한 번씩 해 봤습니다. 팀 저장소에는 새로 만듭니다.
 
-- **Steering(Kiro가 늘 따르는 규칙 파일)**: Kiro로 여는 팀 폴더의 `.kiro/steering/`에 팀 규칙 파일을 하나 만듭니다(Kiro 패널 Steering → **+**. 노트북 2-1의 0절). 데이터 위치, 화면 문구, 하지 말 것을 적습니다. Gradio 길은 수업 때처럼 팀 폴더의 `labs`를 Kiro로 엽니다. `labs/.kiro/steering/course.md`가 이미 있으니 그 옆에 팀 파일을 더합니다.
-- **Hooks(파일이 저장되면 자동으로 돌리는 점검)**: Gradio 길은 `labs/.kiro/hooks/forecast-check.json`을 본떠 만듭니다(노트북 2-4의 7절). 어떤 파일에 반응할지(`matcher`)와 돌릴 명령(`command`)을 팀 것으로 바꾸고 `"enabled": true`로 켭니다. 배포하는 길은 본뜰 파일이 없습니다. Kiro 패널 Agent Hooks의 **+ → Ask Kiro to create a hook**에서 무엇을 점검할지 말로 시켜 만듭니다.
+- **Specs(만들기 전에 적는 요구사항·설계·작업 목록)**: 팀 폴더를 Kiro로 열고, 채팅을 **Spec** 모드로 바꾼 뒤 주제 한 문장이나 요구사항 한 줄을 넣습니다(누르는 곳은 [4일차 README 5절](../labs/day4/README.md#5-개인-미니-프로젝트-6교시)의 그림). 파일 세 개가 그 폴더의 `.kiro/specs/`에 생기고, `git push`하면 팀원도 같은 것을 봅니다. 채팅으로만 이어서 시키면 앞에서 정한 것을 Kiro도 팀원도 놓치기 쉬워서, 먼저 글로 정해 둡니다. 이렇게 일하는 방식을 요즘 '스펙 기반 개발'이라고 부릅니다. 더 보기: [Kiro Specs 문서 (영어)](https://kiro.dev/docs/specs/)
+
+- **Steering(Kiro가 늘 따르는 규칙 파일)**: Kiro로 여는 팀 폴더의 `.kiro/steering/`에 팀 규칙 파일을 하나 만듭니다(Kiro 패널 **Agent Steering & Skills** → **+** → `Global`이 아닌 쪽. 노트북 2-1의 0절). 데이터 위치, 화면 문구, 하지 말 것을 적습니다. Gradio 길은 수업 때처럼 팀 폴더의 `labs`를 Kiro로 엽니다. `labs/.kiro/steering/course.md`가 이미 있으니 그 옆에 팀 파일을 더합니다.
+- **Hooks(파일이 저장되면 자동으로 돌리는 점검)**: Gradio 길은 `labs/.kiro/hooks/forecast-check.json`을 본떠 만듭니다(노트북 2-4의 7절). 어떤 파일에 반응할지(`matcher`)와 돌릴 명령(`command`)을 팀 것으로 바꾸고 `"enabled": true`로 켭니다. 무엇을 점검할지 떠오르지 않으면 "`app.py`를 저장하면 오류 없이 불러와지는지 확인"처럼 작은 것이면 됩니다. 배포하는 길은 본뜰 파일이 없습니다. Kiro 패널 Agent Hooks의 **+ → Ask Kiro to create a hook**에서 무엇을 점검할지 말로 시켜 만듭니다.
 - **Windows와 결과 보기**: Windows의 Kiro는 Hook 명령을 Ubuntu가 아니라 Windows 쪽에서 실행합니다. `forecast-check-windows.json`처럼 `wsl.exe`로 넘기고, 그 안의 폴더 경로를 팀 폴더로 고칩니다. Hook이 돌린 결과는 채팅에 `1 hook triggered`로만 보이니, 2일차의 `forecast_check.log`처럼 점검 결과를 파일로 남기게 하고 그 파일을 봅니다.
 
 내는 방법과 주의할 점:
@@ -156,7 +192,7 @@ gh repo create 팀이름 --private --source=. --push
 내 노트북에서 띄워 보려면 설정 파일을 새 폴더로 복사합니다: `cp ~/my-energy-service/.env.local ~/team-service/`. 그 뒤는 4일차 README 3-2절과 같습니다(폴더 이름만 `~/team-service`).
 
 - **배포 담당을 한 명 정합니다.** Vercel 프로젝트와 DB는 그 사람 계정으로 만듭니다. 팀원은 GitHub 저장소의 Settings → Collaborators에서 초대합니다(아래 '팀이 함께 고칠 때').
-- **배포는 배포 담당의 커밋으로만 됩니다.** Vercel 무료(Hobby) 플랜은 비공개 저장소에서 계정 주인이 만든 커밋만 배포합니다(Vercel 문서: "The Hobby Plan does not support collaboration for private repositories"). 팀원이 올린 변경을 배포하려면 배포 담당이 받아서 자기 이름으로 커밋을 하나 더 올립니다: `git pull` → `git commit --allow-empty -m "배포"` → `git push`. 배포 담당 노트북의 `git config user.email`이 GitHub 계정 메일과 같아야 합니다.
+- **배포는 배포 담당의 커밋으로만 됩니다.** Vercel 무료(Hobby) 플랜은 비공개 저장소에서 계정 주인이 만든 커밋만 배포합니다(Vercel 문서: "The Hobby Plan does not support collaboration for private repositories"). 팀원이 올린 변경을 배포하려면 배포 담당이 받아서 자기 이름으로 커밋을 하나 더 올립니다: `git pull` → `git commit --allow-empty -m "배포"`(바뀐 파일이 없어도 기록을 하나 남기는 명령) → `git push`. 배포 담당 노트북의 `git config user.email`이 GitHub 계정 메일과 같아야 합니다.
 - DB 주소와 API 키는 슬랙에 붙여 넣지 않습니다. 배포 담당만 Vercel에 넣고, 팀원은 각자 내 노트북의 DB(`docker compose`)와 내 키로 개발합니다.
 - **실제 데이터로 배포할 때**: 템플릿의 `load_to_postgres.py`는 1시간 단위 값을 그대로 DB에 넣습니다. 실제 데이터는 그렇게 올리지 않습니다. 이 스크립트에서 **하루 단위로 묶은 표**를 만들어 넣고(Kiro에게 "데이톤 데이터를 설비·날짜별 합계로 묶어 daily 표로 넣어 줘"), 시간별 그래프와 요일×시간 그래프처럼 1시간 단위 값이 필요한 화면은 수업용 데이터로 만듭니다.
 - **배포한 사이트는 예측 서버를 부를 수 없습니다.** 예측 서버는 내 노트북 안(`localhost`)에 있어서, 인터넷에 있는 Vercel에서는 보이지 않습니다(4일차에 본 것과 같습니다). 그래서 템플릿의 '사용량 예측' 칸은 배포한 사이트에서 "예측 서버는 내 노트북에서만 동작합니다" 안내만 보여 줍니다. 예측을 배포한 화면에 보여 주려면 **내 노트북에서 미리 예측해 DB 표로 넣습니다**(아래 표의 '모델로 예측' 줄). 버튼을 눌러 그 자리에서 예측하는 모습은 발표 때 내 노트북에서 시연합니다.
@@ -199,9 +235,9 @@ Kiro에게는 이렇게 시킵니다: "~/dongui-2026-winter-ai-camp-student/labs
 
 ```bash
 cd ~
-git clone https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student.git team-project
-cd team-project && rm -rf .git
-git init && git add . && git commit -m "시작"
+git clone https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student.git team-project   # team-project 폴더로 새로 받기
+cd team-project && rm -rf .git             # 수업 저장소의 기록을 떼어 내기 (꼭 team-project 안에서만)
+git init && git add . && git commit -m "시작"   # 우리 팀의 기록을 새로 시작
 gh repo create 팀이름 --private --source=. --push   # 팀이름은 영문·숫자·- 로 (예: team-a-energy)
 cd labs
 cp ~/dongui-2026-winter-ai-camp-student/labs/.env .env   # 내 API 키 옮기기 (새 폴더에는 키가 없습니다)
@@ -240,7 +276,7 @@ uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
 2. 팀원은 `gh repo clone 만든사람아이디/팀이름`으로 받습니다. 배포하는 길이면 받은 폴더에서 `cp .env.example .env.local`로 설정 파일을 만들어 내 값을 넣고(넣을 값은 4일차 README 3-2절) `npm install`을 합니다(`.env.local`과 `node_modules`는 저장소에 올라가지 않습니다).
 3. 고치기 전에 `git pull`로 팀원이 올린 것을 먼저 받습니다.
 4. 고친 뒤 `git add . && git commit -m "바꾼 내용" && git push`로 올립니다.
-5. `git push`가 `rejected`로 거절되면 그 사이에 팀원이 먼저 올린 것입니다. `git pull --no-rebase --no-edit`로 받아 합친 뒤 다시 `git push` 합니다. `CONFLICT`가 나오면 같은 파일의 같은 곳을 둘이 고친 것입니다. 화면 캡처와 함께 슬랙에 올리거나 Kiro에게 "충돌을 풀어 줘"라고 시킵니다.
+5. `git push`가 `rejected`로 거절되면 그 사이에 팀원이 먼저 올린 것입니다. `git pull --no-rebase --no-edit`로 받아 합친 뒤 다시 `git push` 합니다. `CONFLICT`(충돌)가 나오면 같은 파일의 같은 곳을 둘이 고친 것입니다. 그 파일을 열면 `<<<<<<<`와 `>>>>>>>` 사이에 두 사람 것이 나란히 들어 있습니다. 어느 쪽을 남길지는 고친 두 사람이 정하고, Kiro에게 "충돌을 풀어 줘. 이 부분은 ○○ 것을 남겨 줘"라고 시킨 뒤 다시 커밋하고 올립니다. 어려우면 화면 캡처와 함께 슬랙에 올립니다. 더 보기: [병합 충돌 해결 (GitHub 문서)](https://docs.github.com/ko/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-using-the-command-line)
 6. 같은 파일을 동시에 고치지 않게, 역할별로 맡을 파일을 나눠 둡니다.
 
 ## 발표 양식 (참고)
@@ -257,7 +293,7 @@ uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
 ## 일하는 방식
 
 - 매일 짧게라도 팀 슬랙에 진행 상황을 남깁니다(무엇을 했고, 막힌 것은 무엇인지).
-- 막히면 혼자 오래 붙잡지 말고 **화면 캡처와 함께** 슬랙에 질문합니다.
+- 막히면 위의 [막히면 돌아갈 곳](#막히면-돌아갈-곳)을 먼저 보고, 그래도 안 되면 혼자 오래 붙잡지 말고 **화면 캡처와 함께** 슬랙에 질문합니다.
 - Kiro 크레딧을 아낍니다: 파일을 짚어서(#File) 한 번에 구체적으로 시키고, 주제가 바뀌면 새 대화로.
 - API 키는 `.env`(또는 `.env.local`)와 Vercel 환경변수에만. **GitHub에 키가 올라가면 바로 키를 폐기(발급한 곳에서 삭제)하고 새로 발급**합니다.
 
@@ -266,7 +302,7 @@ uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
 - 팀 이름, 팀원 역할 (배포하는 길이면 배포 담당 한 명)
 - 주제 한 문장: "○○가 △△ 할 때 □□ 문제를 푼다". 예: "공장 관리자가 월말 정산을 할 때, 어느 제품이 전기를 많이 먹는지 모르는 문제를 푼다"
 - 어느 길로 갈지(배포 / Gradio)와 팀 비공개 저장소
-- Kiro Specs 요구사항 초안: 4일차에 쓴 EARS 형식(`WHEN 조건 THE SYSTEM SHALL 동작` 한 줄 틀)으로 3~5줄
+- Kiro Specs 요구사항 초안: 4일차에 쓴 EARS 형식(`WHEN 조건 THE SYSTEM SHALL 동작` 한 줄 틀)으로 3~5줄. 예: `WHEN 사용자가 월을 고르면 THE SYSTEM SHALL 제품별 개당 전기 원가를 표로 보여 준다`. 팀 폴더를 Kiro로 열고, 채팅을 **Spec**으로 바꾼 뒤 주제 한 문장을 넣어 시작합니다(4일차 README 5절과 같은 방법). 6교시에는 `requirements.md`가 생기는 데까지면 됩니다
 
 ## 발표가 끝난 뒤
 

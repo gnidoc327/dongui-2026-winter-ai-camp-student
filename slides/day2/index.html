@@ -453,11 +453,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <table class="tbl wide" style="margin-top:22px; font-size:18px">
     <thead><tr><th>항목</th><th>내용</th></tr></thead>
     <tbody>
-      <tr><td>설비</td><td>프레스(PM-3), 성형기 4대(2·3·4·6호기), 분쇄기 2대, 조명(L-1전등), 분전반 3개, 건조기, 호이스트</td></tr>
+      <tr><td>설비</td><td>프레스(PM-3), 성형기 4대(2·3·4·6호기), 분쇄기 2대, 조명(L-1전등), 분전반(전기를 나눠 보내는 상자) 3개, 건조기, 호이스트(천장 크레인)</td></tr>
       <tr><td>기간·단위</td><td>2024.12.1 ~ 2025.4.29, 5초 단위 센서 → 1분·1시간으로 줄여 씀</td></tr>
       <tr><td>값</td><td>유효전력(kW), 사용량(kWh), 역률(%), 무효전력, 전압, 전류</td></tr>
       <tr><td>들어 있는 패턴</td><td>2교대·3교대, 주말·설 연휴, 추울수록 늘어나는 난방 부하</td></tr>
-      <tr><td>숨겨 둔 이상 (정답표 있음)</td><td>베어링 마모, 역률 저하, 순간 과부하, 센서 끊김, 전원 미차단 등 7종 18건</td></tr>
+      <tr><td>숨겨 둔 이상 (정답표 있음)</td><td>베어링(도는 축을 받치는 부품) 마모, 역률 저하, 순간 과부하, 센서 끊김, 전원 미차단 등 7종 18건</td></tr>
     </tbody>
   </table>
   <p class="mini" style="margin-top:14px">수업용 데이터는 직접 만든 것입니다(<code>tools/generate_power.py</code>, 누구나 같은 값). 실제 수집 데이터(데이톤 데이터)도 같은 형식이고, <b>팀 프로젝트는 그 데이터가 기본</b>입니다.</p>
@@ -482,10 +482,28 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
 
+<section class="slide">
+  <h2>오늘 실습: 어디까지 하고, 무엇이 보이면 되나</h2>
+  <table class="tbl wide" style="margin-top:22px; font-size:17px">
+    <thead><tr><th>교시</th><th>여는 노트북 (labs/day2)</th><th>수업에서 할 곳</th><th>이것이 보이면 된 것</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><code>2_01_sensor_data</code></td><td>0 ~ 2절 (남으면 3·4절)</td><td>2절 그래프: 5초, 1분, 1시간 선 세 개</td></tr>
+      <tr><td>2</td><td><code>2_02_eda_cost</code></td><td>1 ~ 4절</td><td>3절 표: 최대부하의 사용량 34.7%, 요금 41.6%</td></tr>
+      <tr><td>3</td><td><code>2_03_llm_basics</code></td><td>1 ~ 5절</td><td>LLM의 답(사람마다 다름). 숫자가 표와 같은지 맞춰 보기</td></tr>
+      <tr><td>4</td><td><code>2_04_forecast</code></td><td>1 ~ 7절(Kiro Hook)</td><td>4절 표: 트리 모델 5.40kW</td></tr>
+      <tr><td>5</td><td><code>2_05_anomaly</code></td><td>1 ~ 4절</td><td>3절 표: 재현율 27.1과 16.9, 정밀도 20.5와 23.2</td></tr>
+      <tr><td>6</td><td><code>2_06_llm_report</code></td><td>1 ~ 4절</td><td>3절의 리포트, 4절의 <code>🔧 1단계</code> 줄</td></tr>
+    </tbody>
+  </table>
+  <p class="mini" style="margin-top:14px">노트북은 Kiro에서 열고, 셀을 위에서부터 <b>Shift + Enter</b>로 실행합니다. 🔧 표시는 값을 바꿔 다시 실행해 보라는 뜻입니다. 숫자는 값을 바꾸지 않았을 때의 것입니다.</p>
+  <div class="punch" style="margin-top:18px; font-size:18px">교시마다 <strong>개념 장 → 노트북 → 다시 슬라이드</strong> 순서입니다. 장 아래에 "이제 실습"이 나오면 노트북으로 갑니다. 노트북 끝의 "더 해 보기"는 시간이 남을 때만 합니다.</div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
+</section>
+
 <section class="slide divider">
   <div class="part">1교시</div>
   <h2>센서 데이터 다루기</h2>
-  <p class="lede">센서는 5초마다 값을 보냅니다. 5개월이면 3,000만 줄. 목적에 맞게 묶어서 줄이는 것이 첫 단계입니다. 실습 노트북: 2-1.</p>
+  <p class="lede">센서는 5초마다 값을 보냅니다. 5개월이면 3,000만 줄. 목적에 맞게 묶어서 줄이는 것(리샘플링)이 첫 단계입니다. 실습 노트북: 2-1.</p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
 
@@ -494,9 +512,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <div class="cols3" style="margin-top:34px">
     <div><h3>순서가 의미다</h3><p>시계열은 시간 순서대로 쌓인 값입니다. 어제가 오늘에 영향을 주고, 섞으면 정보가 사라집니다.</p></div>
     <div><h3>주기가 있다</h3><p>하루(교대), 일주일(주말), 계절(난방). 예측의 가장 큰 단서입니다.</p></div>
-    <div><h3>빠진 값이 있다</h3><p>통신이 끊기면 값이 비어 있습니다. 그대로 두면 합계가 틀어집니다.</p></div>
+    <div><h3>빠진 값이 있다 (결측치)</h3><p>통신이 끊기면 값이 비어 있습니다. 1시간으로 묶으면 평균은 비고 합계는 0이 되어, 전기를 안 쓴 것처럼 보입니다.</p></div>
   </div>
-  <div class="punch">묶을수록 흐름은 잘 보이지만 <strong>짧게 튀는 값은 사라집니다.</strong> 요금은 1시간, 이상 순간은 1분, 설비 사이클(한 번 찍고 돌아오는 짧은 되풀이)은 5초 단위로 봅니다.</div>
+  <div class="punch">5초 값을 1분, 1시간으로 묶는 일을 <strong>리샘플링</strong>이라고 합니다. 묶을수록 흐름은 잘 보이지만 <strong>짧게 튀는 값은 사라집니다.</strong> 요금은 1시간, 이상 순간은 1분, 설비 사이클(한 번 찍고 돌아오는 짧은 되풀이)은 5초 단위로 봅니다.</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
 
@@ -505,11 +523,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
       <div><div class="n">1</div><div><b>규칙 파일 위치</b><span><code>.kiro/steering/*.md</code> (이 프로젝트), <code>~/.kiro/steering/</code> (내 모든 프로젝트)</span></div></div>
-      <div><div class="n">2</div><div><b>적용 방식</b><span><code>always</code> 항상 · <code>fileMatch</code> 특정 파일 작업 때 · <code>manual</code> #이름으로 부를 때</span></div></div>
+      <div><div class="n">2</div><div><b>언제 붙나</b><span><code>always</code> 항상 · <code>fileMatch</code> 특정 파일 작업 때 · <code>manual</code> 부를 때</span></div></div>
       <div><div class="n">3</div><div><b>기본 규칙은 이미 있음</b><span><code>labs/.kiro/steering/course.md</code>: 한국어, uv run, 데이터 위치, 원본은 LLM에 보내지 않기</span></div></div>
       <div><div class="n">4</div><div><b>파일을 짚어서 시키기</b><span>채팅창에 <code>#File</code> common/data.py, <code>#Folder</code> data/docs. 노트북을 열어 둔 채로</span></div></div>
     </div>
-    <pre class="code" style="font-size:14px"><span class="c"># .kiro/steering/plot-style.md 를 만들어 보기</span>
+    <pre class="code" style="font-size:14px"><span class="c">(파일 이름: plot-style.md. 파일 안에는 아래 ---부터 넣습니다)</span>
 ---
 inclusion: fileMatch
 fileMatchPattern: <span class="k">"**/*.ipynb"</span>
@@ -519,8 +537,9 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
 - 제목에 설비 이름과 기간
 - 축 이름에 단위(kW, kWh, %)</pre>
   </div>
-  <div class="punch" style="margin-top:20px; font-size:18px">규칙 파일 덕분에 <strong>짧게 시켜도 맞는 코드</strong>가 나오고, 같은 설명을 반복하지 않아 크레딧도 아낍니다.</div>
-  <footer class="foot"><div class="src">실습: labs/day2/2_01_sensor_data.ipynb (0번 절)</div><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
+  <div class="punch" style="margin-top:20px; font-size:18px">규칙 파일 덕분에 <strong>짧게 시켜도 맞는 코드</strong>가 나옵니다. 다른 코딩 AI에도 이런 파일이 있고, 여러 도구가 함께 읽는 이름은 <code>AGENTS.md</code>입니다(Kiro도 읽음).</div>
+  <p class="mini" style="margin-top:14px; font-size:17px; color:var(--ink)"><b style="color:var(--hema)">이제 실습</b> · 노트북 <code>day2/2_01_sensor_data.ipynb</code>의 0절(규칙 만들기)부터 2절까지. 시간이 남으면 3·4절. 끝나면 2교시 표지로 돌아옵니다.</p>
+  <footer class="foot"><div class="src">더 보기: <a href="https://kiro.dev/docs/steering/" target="_blank" rel="noopener">Kiro Steering 문서</a>(영어) · <a href="https://agents.md/" target="_blank" rel="noopener">AGENTS.md 소개</a>(영어)</div><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide divider">
@@ -540,7 +559,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
       <tr><td>최대부하</td><td>204.6원</td><td>156.0원</td><td>09~12, 16~19시</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px">⚠️ 수업용 예시 단가입니다(산업용(을) 고압A 선택Ⅱ 정리 자료 기준). 실제 청구서와 다를 수 있으며 <code>labs/common/tariff.py</code>에서 바꿉니다. 실습은 <b>전력량요금만</b> 계산합니다(기본요금·역률 조정·부가세 제외). 봄 시간대는 최대부하 11~12·13~18시, 중간부하 08~11·12~13·18~22시.</p>
+  <p class="mini" style="margin-top:14px">⚠️ 수업용 예시 단가이고(<code>labs/common/tariff.py</code>), 시간대는 데이터 기간(2024.12~2025.4)의 것입니다. <b>2026년 4월 16일부터는</b> 봄·여름·가을의 최대부하가 15~21시로 옮겨 갔습니다(겨울은 그대로). 태양광 전기가 많은 낮에 쓰게 하려는 것입니다(<a href="https://www.khan.co.kr/article/202604150600101" target="_blank" rel="noopener">기사</a>). 실습은 <b>전력량요금만</b> 계산합니다(기본요금·역률 조정·부가세 제외). 봄 시간대는 최대부하 11~12·13~18시, 중간부하 08~11·12~13·18~22시.</p>
   <div class="punch" style="margin-top:18px; font-size:18px">비싼 시간대(최대부하)의 사용을 경부하로 옮기면 <strong>같은 생산량으로 요금을 줄일 수 있습니다.</strong></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
@@ -550,9 +569,10 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
   <div class="cols3" style="margin-top:34px">
     <div><h3>설비별 순위</h3><p>6호기·PM-3가 가장 많이 씁니다. 3교대 설비와 2교대 설비의 차이.</p></div>
     <div><h3>요일 × 시간 히트맵</h3><p>값이 클수록 진하게 칠한 표(히트맵)에 설비마다 근무 형태가 그대로 보입니다. 조명(L-1전등), 분전반(좌측분전반), 성형기(6호기)를 비교해 보세요.</p></div>
-    <div><h3>월 요금·탄소</h3><p>수업용 단가로 월 640만~880만 원(전력량요금만, 기본요금 제외). 겨울 단가가 비싸 12~2월이 높습니다. 탄소는 쓴 양(kWh)에 배출계수를 곱합니다.</p></div>
+    <div><h3>월 요금·탄소</h3><p>수업용 단가로 월 640만~880만 원(전력량요금만, 기본요금 제외). 겨울 단가가 비싸 12~2월이 높습니다. 탄소는 쓴 양(kWh)에 배출계수(전기 1kWh에 나오는 이산화탄소 kg)를 곱합니다.</p></div>
   </div>
   <div class="punch">역률이 낮으면 요금에 할증이 붙습니다. <strong>3호기는 2월에 역률이 뚝 떨어집니다.</strong> 5교시 이상탐지(노트북 2-5의 4절 그래프)에서 직접 봅니다.</div>
+  <p class="mini" style="margin-top:14px; font-size:17px; color:var(--ink)"><b style="color:var(--hema)">이제 실습</b> · 노트북 <code>day2/2_02_eda_cost.ipynb</code>의 1절부터 4절까지. 끝나면 점심입니다. 오후는 3교시 표지부터 봅니다.</p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
 
@@ -575,7 +595,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">이 과정에서 쓰는 LLM</h3>
       <ul class="plain" style="gap:12px; margin-top:16px">
-        <li style="font-size:19px"><strong>Gemini (기본)</strong><span>클라우드. 한국어·이미지, 무료 등급</span></li>
+        <li style="font-size:19px"><strong>Gemini (기본)</strong><span>클라우드. 무료 등급. 글과 그림을 함께 읽음(멀티모달)</span></li>
         <li style="font-size:19px"><strong>Upstage Solar</strong><span>클라우드. 한국어 글에 강함</span></li>
         <li style="font-size:19px"><strong>Ollama gemma3:4b</strong><span>로컬(내 노트북이 계산). 무료·오프라인. 4b는 파라미터 약 40억 개(1일차). LLM 가운데서는 작은 편이라 더 자주 틀립니다</span></li>
       </ul>
@@ -604,11 +624,12 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
 <section class="slide">
   <h2>프롬프트, 컨텍스트, 그리고 환각</h2>
   <div class="cols3" style="margin-top:34px">
-    <div><h3>프롬프트 (prompt)</h3><p>LLM에게 보내는 글 전체입니다. 질문, 역할, 형식 조건, 참고 자료가 모두 여기에 들어갑니다.</p></div>
-    <div><h3>컨텍스트 (context)</h3><p>프롬프트에 함께 넣어 주는 참고 자료입니다. 한 번에 읽을 수 있는 양에는 한도가 있고, 그 한도도 토큰으로 셉니다.</p></div>
+    <div><h3>프롬프트 (prompt)</h3><p>LLM에게 보내는 글 전체입니다. 질문, 역할(누구로서 답할지), 형식 조건, 참고 자료가 모두 여기에 들어갑니다.</p></div>
+    <div><h3>컨텍스트 (context)</h3><p>프롬프트에 함께 넣어 주는 참고 자료입니다. 한 번에 읽을 수 있는 양에는 한도가 있고, 그 한도도 토큰으로 셉니다. 1교시에 #File로 파일을 짚어 준 것도 Kiro에게 컨텍스트를 준 것입니다.</p></div>
     <div><h3>환각 (hallucination)</h3><p>LLM이 모르는 것도 그럴듯하게 지어내는 것입니다. 다음 조각을 이어 붙이는 방식이라 모를 때도 멈추지 않습니다.</p></div>
   </div>
   <div class="punch">그래서 표를 통째로 넣지 않고 <strong>집계한 숫자만</strong> 넣어 줍니다. 5개월치 1시간 데이터(46,813줄)는 한 번에 읽을 수 있는 양을 넘고, 클라우드에 보내면 공장 데이터가 밖으로 나가고, LLM은 계산기가 아니라서 합계 같은 계산을 틀리기도 합니다.</div>
+  <p class="mini" style="margin-top:14px; font-size:17px; color:var(--ink)"><b style="color:var(--hema)">이제 실습</b> · 노트북 <code>day2/2_03_llm_basics.ipynb</code>의 1절부터 5절까지. 끝나면 다음 장에서 틀린 답을 함께 정리합니다.</p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
 
@@ -634,9 +655,9 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
   <h2>예측의 세 단계</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
-      <div><div class="n">1</div><div><b>피처 만들기</b><span>시각, 요일, 공휴일, 어제(24시간 전)·지난주(168시간 전) 같은 시각, 직전 24시간 평균</span></div></div>
+      <div><div class="n">1</div><div><b>피처(모델에 넣는 입력 정보) 만들기</b><span>시각, 요일, 공휴일, 어제(24시간 전)·지난주(168시간 전) 같은 시각, 직전 24시간 평균</span></div></div>
       <div><div class="n">2</div><div><b>시간순으로 나누기</b><span>3월까지 학습, 4월로 평가. 섞으면 미래를 미리 본 셈(데이터 누수)</span></div></div>
-      <div><div class="n">3</div><div><b>기준(베이스라인)과 비교</b><span>"지난주 같은 시각"보다 나아야 모델이 쓸모 있음</span></div></div>
+      <div><div class="n">3</div><div><b>단순 기준(베이스라인)과 비교</b><span>"지난주 같은 시각"보다 나아야 모델이 쓸모 있음</span></div></div>
     </div>
     <pre class="code" style="font-size:14px">d[<span class="k">"lag_168"</span>] = d.y.shift(168)  <span class="c"># 지난주 같은 시각</span>
 d[<span class="k">"roll_24"</span>] = d.y.shift(1).rolling(24).mean()
@@ -653,7 +674,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 </section>
 
 <section class="slide">
-  <h2>단순 규칙보다 나은가? <span style="font-size:26px; color:var(--muted); font-weight:500">노트북 2-4</span></h2>
+  <h2>단순 기준보다 나은가? <span style="font-size:26px; color:var(--muted); font-weight:500">노트북 2-4</span></h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px">
     <div class="steps" style="gap:16px">
       <div><div class="n">1</div><div><b>평균값으로 찍기</b><span>몇 시든 학습 기간의 평균 하나로 답하는 규칙</span></div></div>
@@ -679,7 +700,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
   <h2>Kiro Hooks: 저장할 때마다 품질 자동 점검</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
-      <div><div class="n">1</div><div><b>Hook 파일</b><span><code>.kiro/hooks/forecast-check.json</code> (지금은 꺼져 있음). Windows는 <code>forecast-check-windows.json</code></span></div></div>
+      <div><div class="n">1</div><div><b>Hook 파일</b><span><code>.kiro/hooks/forecast-check.json</code> (지금은 꺼져 있음). Windows는 <code>forecast-check-windows.json</code>. 오른쪽은 줄인 것: <code>trigger</code> 언제, <code>matcher</code> 어떤 파일에, <code>action</code> 무엇을</span></div></div>
       <div><div class="n">2</div><div><b>무엇을</b><span>Kiro가 예측 파일을 저장하면 → 점검 스크립트 실행. 스크립트의 모델은 노트북 2-4의 모델에서 공휴일 피처만 뺀 것(4월 MAE 5.60kW)</span></div></div>
       <div><div class="n">3</div><div><b>결과 보기</b><span>채팅에 '1 hook triggered'가 뜨고, 결과는 <code>forecast_check.log</code> 마지막 줄에 (기준: 4월 MAE 7kW 이하)</span></div></div>
     </div>
@@ -695,6 +716,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 }</pre>
   </div>
   <div class="punch" style="margin-top:20px; font-size:18px">Hook은 <strong>Kiro가 바꾼 파일</strong>에 반응합니다. Kiro 패널 Agent Hooks의 <b>+ → Ask Kiro to create a hook</b>으로 말로 만들 수도 있습니다.</div>
+  <p class="mini" style="margin-top:14px; font-size:17px; color:var(--ink)"><b style="color:var(--hema)">이제 실습</b> · 노트북 <code>day2/2_04_forecast.ipynb</code>의 1절부터 6절로 예측을 하고, 7절에서 Hook을 켭니다. 끝나면 5교시 표지로 돌아옵니다.</p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
 
@@ -706,9 +728,21 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 </section>
 
 <section class="slide">
-  <h2>두 방법으로 찾고, 정답표로 채점하기 <span style="font-size:26px; color:var(--muted); font-weight:500">노트북 2-5</span></h2>
+  <h2>평소와 다른 때를 찾고, 잘 찾았는지 재기</h2>
+  <div class="cols3" style="margin-top:34px">
+    <div><h3>z-점수: 정상 범위 정하기</h3><p>같은 요일·시각의 평소 값에서, 평소 흔들림의 몇 배나 벗어났나를 잰 값입니다. 3배를 넘으면 이상치(평소와 크게 다른 값)로 봅니다. 이 3처럼 경보를 울릴 기준을 임계값이라고 합니다.</p></div>
+    <div><h3>IsolationForest</h3><p>전력, 역률, 전류를 함께 보는 머신러닝 모델입니다. 값을 아무 데서나 잘라 나눌 때 몇 번 만에 혼자 떨어져 나오는 점을 이상으로 봅니다. 어제 본 나무처럼 값을 나누는 모델을 여러 그루 쓰므로 이름이 숲(forest)입니다.</p></div>
+    <div><h3>재현율과 정밀도</h3><p>재현율: 진짜 이상 100시간 중 27시간을 찾았으면 27%. 정밀도: 경보 100번 중 20번이 진짜면 20%. 나머지 80번은 헛경보(오탐)입니다.</p></div>
+  </div>
+  <div class="punch">고장 나기 전에 조짐을 찾아 미리 손보는 일을 현장에서는 <strong>예지보전</strong>이라고 합니다. 오늘 찾을 분쇄기(1)의 베어링 마모(2주 동안 서서히 진행)가 그런 조짐입니다.</div>
+  <p class="mini" style="margin-top:14px; font-size:17px; color:var(--ink)"><b style="color:var(--hema)">이제 실습</b> · 노트북 <code>day2/2_05_anomaly.ipynb</code>의 1절부터 4절까지. 끝나면 다음 장에서 결과를 함께 읽습니다.</p>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2>두 방법으로 찾고, 정답표로 채점하기 <span style="font-size:26px; color:var(--muted); font-weight:500">노트북 2-5의 결과</span></h2>
   <table class="tbl wide" style="margin-top:22px; font-size:16px">
-    <thead><tr><th>숨겨 둔 이상</th><th>z-점수 (전력만)</th><th>IsolationForest (여러 값)</th></tr></thead>
+    <thead><tr><th>숨겨 둔 이상</th><th>z-점수 (전력만)</th><th>IsolationForest (전력·역률·전류)</th></tr></thead>
     <tbody>
       <tr><td>베어링 마모 · 분쇄기(1)</td><td>1/1</td><td>1/1</td></tr>
       <tr><td>고장 정지</td><td>0/1</td><td>1/1</td></tr>
@@ -719,7 +753,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
       <tr><td>정밀도 (시간 단위)</td><td>20.5%</td><td>23.2%</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px"><b>z-점수</b>: 같은 요일·시각의 평소 값에서 평소 흔들림의 몇 배 벗어났나. <b>IsolationForest</b>: 여러 값을 함께 보고 혼자 동떨어진 점을 찾는 모델. 위 다섯 줄은 구간 수입니다(한 시간만 잡아도 1/1). 값이 없는 센서 끊김 1건은 뺐습니다. 시간으로는 z-점수도 정답 639시간 가운데 173시간(27.1%)만 표시했습니다.</p>
+  <p class="mini" style="margin-top:14px">위 다섯 줄은 구간 수입니다(한 시간만 잡아도 1/1). 값이 없는 센서 끊김 1건은 뺐습니다. 시간으로는 z-점수도 정답 639시간 가운데 173시간(27.1%)만 표시했습니다.</p>
   <div class="punch" style="margin-top:18px; font-size:18px">이상탐지는 <strong>놓치지 않기(재현율)와 헛경보 줄이기(정밀도)의 줄다리기</strong>입니다. 임계값(경보를 울릴 기준)은 "하루에 경보 몇 개까지 볼 수 있나"로 정합니다.</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
@@ -748,6 +782,8 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
       <tr><td>데이터 보호</td><td>원본은 LLM에 안 감</td><td>함수가 돌려준 집계 값만 전달</td></tr>
     </tbody>
   </table>
+  <p class="mini" style="margin-top:14px">요즘 LLM 서비스에는 두 기능이 들어 있습니다. 문서에서는 structured output(구조화 출력), function calling(함수 호출)이라고 부릅니다. 어제 이름을 본 MCP는 이런 도구를 어느 AI에나 같은 방식으로 꽂는 약속입니다.</p>
+  <p class="mini" style="margin-top:14px; font-size:17px; color:var(--ink)"><b style="color:var(--hema)">이제 실습</b> · 노트북 <code>day2/2_06_llm_report.ipynb</code>의 1절부터 4절까지. 끝나면 다음 장에서 오늘을 정리합니다.</p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
 
@@ -758,7 +794,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
     <div><h3>기준보다 나아야 모델</h3><p>'지난주 같은 시각' 6.18kW를 트리 모델이 5.40kW로 줄였습니다. 평가는 시간순으로.</p></div>
     <div><h3>숫자는 코드가, 문장은 LLM이</h3><p>LLM은 다음 조각(토큰)을 이어 붙일 뿐이라 지어내기도 합니다(환각). 집계 값만 주고, 필요한 데이터는 도구로 요청하게 합니다.</p></div>
   </div>
-  <div class="aws" style="margin-top:36px"><b>내일</b><span>먼저 오늘의 예측을 딥러닝으로 한 번 더 해 봅니다. 그다음은 LLM입니다. 오늘 LLM은 넣어 준 숫자만 알았으니, 내일은 문서를 찾아서 넣어 주고(RAG) 도구를 여러 번 쓰게 해서 전문가 팀(멀티에이전트)을 만듭니다. 끝으로 큰 모델의 판단을 작은 모델에게 가르쳐 봅니다(증류). Docker가 켜져 있는지 확인해 주세요.</span></div>
+  <div class="aws" style="margin-top:36px"><b>내일</b><span>오늘의 1시간 데이터, 예측 모델, LLM 답변은 4일차에 서비스의 데이터, 예측 서버, 챗봇이 됩니다. 내일은 먼저 오늘의 예측을 딥러닝으로 한 번 더 해 봅니다. 그다음은 LLM입니다. 오늘 LLM은 넣어 준 숫자만 알았으니, 내일은 문서를 찾아서 넣어 주고(RAG) 도구를 여러 번 쓰게 해서 전문가 팀(멀티에이전트)을 만듭니다. 끝으로 큰 모델의 판단을 작은 모델에게 가르쳐 봅니다(증류). Docker가 켜져 있는지 확인해 주세요.</span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
 
@@ -767,8 +803,8 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
   <ul class="refs">
     <li>실습 노트북: labs/day2/2_01 ~ 2_06</li>
     <li>요금·탄소 계산: labs/common/tariff.py (수업용 예시 값)</li>
-    <li>산업용 전기요금 단가 정리 (ECOK)<br><a href="https://www.ecokkorea.kr/energy-info/?bmode=view&idx=175573499" target="_blank" rel="noopener">ecokkorea.kr</a></li>
-    <li>한전 전기요금표<br><a href="https://cyber.kepco.co.kr/ckepco/front/jsp/CY/E/E/CYEEHP00103.jsp" target="_blank" rel="noopener">cyber.kepco.co.kr</a></li>
+    <li>산업용 전기요금 단가·시간대 정리, 2026년 (ECOK)<br><a href="https://www.ecokkorea.kr/energy-info/?bmode=view&idx=175573499" target="_blank" rel="noopener">ecokkorea.kr</a></li>
+    <li>2026년 4월 산업용 전기요금 개편 (경향신문)<br><a href="https://www.khan.co.kr/article/202604150600101" target="_blank" rel="noopener">khan.co.kr</a></li>
     <li>Kiro Steering · Hooks<br><a href="https://kiro.dev/docs/steering/" target="_blank" rel="noopener">kiro.dev/docs/steering</a>, <a href="https://kiro.dev/docs/hooks/" target="_blank" rel="noopener">kiro.dev/docs/hooks</a></li>
     <li>후보 확률과 토큰 수는 Windows 점검 기기에서 gemma3:4b로, 그 밖의 숫자는 수업용 데이터로 강사 맥(M1 Max)에서 측정. 강의장 노트북에서는 실행 시간이 다를 수 있음</li>
   </ul>
