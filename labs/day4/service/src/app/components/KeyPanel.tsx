@@ -1,7 +1,7 @@
 "use client";
 // 화면 계층: LLM 과 모델을 고르고 키를 넣는 칸. 키는 이 브라우저에만 저장된다(src/lib/llmKey.ts).
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { EFFORTS, MODELS, parseKey, readKeyText, saveKey, watchKey, type Effort, type Provider } from "@/lib/llmKey";
+import { DEFAULT_EFFORT, EFFORTS, MODELS, parseKey, readKeyText, saveKey, watchKey, type Effort, type Provider } from "@/lib/llmKey";
 
 type OllamaModel = { id: string; tools: boolean; thinking: boolean };
 const NAMES = { gemini: "Gemini", upstage: "Upstage", ollama: "Ollama (내 노트북)" };
@@ -35,7 +35,7 @@ export default function KeyPanel() {
           </select>
           {canThink && (
             <select value={saved.effort} onChange={(e) => saveKey({ ...saved, effort: e.target.value as Effort })} aria-label="노력치 고르기">
-              {EFFORTS.map(([v, name]) => <option key={v} value={v}>{name}</option>)}
+              {EFFORTS.map(([v, name]) => <option key={v} value={v}>{name}{!v && DEFAULT_EFFORT[saved.model] && ` (${DEFAULT_EFFORT[saved.model]})`}</option>)}
             </select>
           )}
         </div>

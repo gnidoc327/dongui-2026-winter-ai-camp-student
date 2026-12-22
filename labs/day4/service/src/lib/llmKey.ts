@@ -1,7 +1,7 @@
 // 화면에서 고른 LLM 과 키를 이 브라우저에만 저장한다(localStorage: 브라우저가 사이트마다 따로 두는 작은 저장 칸).
 // GitHub 에도, Vercel 에도, DB 에도 남지 않는다. 질문할 때만 요청 헤더에 담아 API 로 보내고, API 는 쓰고 나서 버린다.
 export type Provider = "gemini" | "upstage" | "ollama";
-export type Effort = "" | "low" | "medium" | "high"; // 노력치: 답하기 전에 얼마나 깊이 생각할지. 빈 값은 모델에 맡김
+export type Effort = "" | "low" | "medium" | "high"; // 노력치: 답하기 전에 얼마나 깊이 생각할지. 빈 값은 보내지 않는다는 뜻이고, 모델마다 정해진 기본값이 쓰인다
 export type LlmKey = { provider: Provider; key: string; model: string; effort: Effort }; // Ollama 는 key 가 빈 값
 
 // 고를 수 있는 모델. 맨 앞이 기본값이다. Ollama 는 내 노트북에 받아 둔 것을 /api/models 가 알려 준다.
@@ -10,6 +10,11 @@ export const MODELS = {
   upstage: ["solar-mini-4-5", "solar-pro-4"],
 };
 export const EFFORTS: [Effort, string][] = [["", "노력치: 기본"], ["low", "노력치: 낮음"], ["medium", "노력치: 보통"], ["high", "노력치: 높음"]];
+
+// 노력치를 보내지 않았을 때 모델이 쓰는 값 (2026-12-22, https://ai.google.dev/gemini-api/docs/thinking). '최소'는 '낮음'보다 낮다.
+export const DEFAULT_EFFORT: Record<string, string> = {
+  "gemini-3.5-flash-lite": "최소", "gemini-3.1-flash-lite": "최소", "gemini-3.6-flash": "보통", "gemini-3.8-flash": "보통",
+};
 
 const NAME = "llm-key";
 const CHANGED = "llm-key-changed";

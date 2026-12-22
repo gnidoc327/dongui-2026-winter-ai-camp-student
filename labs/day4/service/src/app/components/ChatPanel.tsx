@@ -57,7 +57,7 @@ const EXAMPLES = [
 ];
 
 export default function ChatPanel({ period }: { period: Period }) {
-  const { messages, sendMessage, status, error } = useChat({
+  const { messages, sendMessage, regenerate, status, error } = useChat({
     transport: new DefaultChatTransport({ api: "/api/chat", headers: keyHeaders }),
   });
   const [input, setInput] = useState("");
@@ -85,7 +85,11 @@ export default function ChatPanel({ period }: { period: Period }) {
           </div>
         ))}
         {busy && <p className="step now">{nowDoing(messages.at(-1))}</p>}
-        {error && <p className="error">오류: {error.message}</p>}
+        {error && (
+          <p className="error">
+            오류: {error.message} <button type="button" onClick={() => regenerate({ body: { period } })}>다시 묻기</button>
+          </p>
+        )}
       </div>
       <form
         onSubmit={(e) => {

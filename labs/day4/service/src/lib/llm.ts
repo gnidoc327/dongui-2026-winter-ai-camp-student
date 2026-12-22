@@ -77,9 +77,10 @@ export async function ollamaModels(): Promise<{ id: string; tools: boolean; thin
 
 // LLM 이 돌려준 오류를 고칠 수 있는 말로 바꾼다
 export function llmHint(msg: string): string {
+  if (/\b503\b|high demand|overloaded|unavailable/i.test(msg)) return "지금 이 모델을 쓰는 사람이 많아 LLM 회사의 서버가 답하지 못했습니다(503). 잠시 뒤 '다시 묻기'를 누르거나 다른 모델을 고르세요";
   if (/401|403|API key|unauthorized|permission|invalid.*key/i.test(msg)) return "키가 틀렸거나 지워진 키입니다. 화면에서 '키 지우기'를 누르고 다시 넣으세요";
   if (/429|quota|rate.?limit|exhausted/i.test(msg)) return "무료 한도를 넘었습니다. 1분 뒤 다시. 하루 한도면 한국 시각 오후 5시 뒤에 다시";
   if (/ECONNREFUSED|fetch failed|Cannot connect/i.test(msg)) return "LLM에 연결하지 못했습니다. Ollama 를 쓴다면 켜져 있는지 보세요 (ollama serve)";
   if (/not found/i.test(msg)) return "그 이름의 모델이 없습니다. Ollama 라면 ollama pull 로 먼저 받으세요";
-  return "LLM이 답하지 못했습니다. 노력치를 '기본'으로 바꾸거나 다른 모델을 골라 보세요";
+  return `LLM이 답하지 못했습니다. 다른 모델을 골라 다시 물어보세요. (받은 오류: ${msg.trim().slice(0, 150)})`;
 }
