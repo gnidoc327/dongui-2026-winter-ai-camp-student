@@ -401,7 +401,7 @@ Kiro로 `~/my-energy-service` 폴더를 열고, `.env.local`에서 두 줄을 �
 
 - Kiro에서 **File → Open Folder**를 누릅니다.
 - macOS는 홈 폴더의 `my-energy-service`를 고릅니다.
-- Windows는 폴더 고르는 창의 주소 칸에 `\\wsl.localhost\Ubuntu-24.04\home\내이름\my-energy-service`를 넣습니다. 주소를 모르면 Ubuntu 창에서 `cd ~/my-energy-service && explorer.exe .`를 칩니다. 탐색기가 열리면 그 주소를 복사합니다.
+- Windows는 폴더 고르는 창 아래쪽의 **폴더** 칸에 `\\wsl.localhost\Ubuntu-24.04\home\내이름\my-energy-service`를 넣습니다. 주소를 모르면 Ubuntu 창에서 `cd ~/my-energy-service && explorer.exe .`를 칩니다. 탐색기가 열리면 그 주소를 복사합니다.
 
 고칠 두 줄은 아래와 같습니다.
 

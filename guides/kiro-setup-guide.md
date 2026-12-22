@@ -102,7 +102,11 @@ Windows 11에는 서명이 없는 프로그램을 막는 **스마트 앱 컨트�
 
 Kiro IDE는 Windows 프로그램이고, 실습 도구(`uv`, Python, `aws`)는 Ubuntu(WSL2) 안에 있습니다. 그대로 두면 Kiro가 명령을 PowerShell에서 실행해서 `uv`를 찾지 못합니다. **1일차에 아래를 맞춰 둡니다.** macOS는 건너뜁니다.
 
-1. **실습 폴더 열기**: File → Open Folder → 주소창에 `\\wsl.localhost\Ubuntu-24.04\home\내이름\dongui-2026-winter-ai-camp-student\labs` 를 넣습니다. `내이름`은 Ubuntu 사용자 이름입니다. Ubuntu 창에서 실습 폴더로 가서 `explorer.exe .`를 치면 탐색기가 열려 주소를 복사할 수 있습니다.
+1. **실습 폴더 열기**: File → Open Folder → 아래쪽 **폴더** 칸에 `\\wsl.localhost\Ubuntu-24.04\home\내이름\dongui-2026-winter-ai-camp-student\labs` 를 넣습니다. `내이름`은 Ubuntu 사용자 이름입니다. Ubuntu 창에서 실습 폴더로 가서 `explorer.exe .`를 치면 탐색기가 열려 주소를 복사할 수 있습니다.
+
+   ![Kiro의 폴더 열기 창 (Windows)](img/kiro-14-open-folder.jpg)
+
+   ▲ **네모 1**: 아래쪽 **폴더** 칸에 주소를 넣습니다. `내이름` 자리는 내 Ubuntu 사용자 이름입니다. 한글 Windows에서는 `\`가 `₩`로 보이지만 같은 글자입니다. **네모 2**: **Select folder**를 누릅니다.
 2. **터미널 기본값을 Ubuntu로**: `Ctrl + Shift + P` → `Terminal: Select Default Profile`을 입력해 고르고 → 목록에서 **Ubuntu-24.04 (WSL)** 을 고릅니다(수업용 Ubuntu를 다른 이름으로 만들었다면 그 이름).
 
    ![터미널 기본값을 고르는 목록](img/kiro-11-terminal-profile.jpg)
