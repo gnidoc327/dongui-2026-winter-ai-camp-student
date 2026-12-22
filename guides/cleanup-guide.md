@@ -219,7 +219,7 @@ bash cleanup.sh --delete
 
 ```bash
 ollama list                      # 받아 둔 모델 보기
-ollama rm gemma3:4b bge-m3       # 지우기 (gemma3:1b 를 받았다면 그것도)
+ollama rm gemma3:4b bge-m3       # 지우기 (gemma3:1b 나 qwen3:4b 처럼 더 받은 것이 있으면 그것도)
 ```
 
 ### 3-3. 실습 폴더와 Python 환경
@@ -275,6 +275,7 @@ wsl --unregister Ubuntu-24.04      # 그 Ubuntu 안의 모든 것을 지움. 되
 | (Windows) `.wslconfig`로 메모리 늘림 | 1일차, 8GB 노트북만 | 탐색기 주소창에 `%UserProfile%` → `.wslconfig` 파일 삭제 → PowerShell에서 `wsl --shutdown` |
 | (Windows) WSL 기본 배포판을 Ubuntu-24.04로 | 1일차, 전부터 WSL을 쓰던 사람만 | PowerShell에서 `wsl --set-default 원래_쓰던_이름` |
 | Kiro에 MCP 서버 등록 | 1일차 | Kiro를 계속 쓰면 그대로. 빼려면 `kiro-cli mcp remove --name playwright --scope global` (`aws-knowledge`도 같은 식으로) |
+| Ollama가 내 사이트를 받아 주게 함(`OLLAMA_ORIGINS`) | 4일차, 배포한 사이트에서 Ollama를 써 본 사람만 | Windows(Ubuntu 창): `sudo rm /etc/systemd/system/ollama.service.d/origins.conf` → `sudo systemctl daemon-reload` → `sudo systemctl restart ollama`. macOS: `launchctl unsetenv OLLAMA_ORIGINS` 뒤 Ollama를 껐다 켜기 |
 
 - 스마트 앱 컨트롤 화면에서 **켬**을 고를 수 없으면(회색) Windows 업데이트를 한 뒤 다시 봅니다. 그래도 안 되면 강사에게 알려 주세요.
 

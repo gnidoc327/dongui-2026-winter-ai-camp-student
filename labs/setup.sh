@@ -311,7 +311,7 @@ fi
 
 if ! command -v ollama >/dev/null 2>&1 && ! ollama_up; then
   if [ "${OS}" = mac ]; then
-    warn "Ollama가 없습니다. https://ollama.com/download 에서 설치·실행한 뒤 bash setup.sh 를 다시 실행하세요"
+    warn "Ollama가 없습니다. bash download.sh 를 실행하세요 (설치 화면을 열어 주고, 설치 뒤 다시 치면 모델까지 받습니다)"
   else
     warn "Ollama가 없습니다. 아래 명령으로 설치하고 모델까지 받으세요 (sudo 비밀번호 = Ubuntu 처음 열 때 정한 것)"
     info "bash download.sh"
