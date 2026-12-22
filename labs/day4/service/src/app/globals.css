@@ -40,6 +40,9 @@ button:disabled { opacity: .5; }
 .examples { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .examples p { margin: 0; }
 .examples button { background: #eef3f8; color: var(--accent); border: 1px solid #cfdbe7; text-align: left; font-size: 14px; }
+.chathead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.chathead h2 { margin: 0; }
+.chathead button { font-size: 13px; padding: 4px 10px; background: none; color: var(--accent); border: 1px solid var(--accent); }
 .helplinks { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 10px; }
 .helplink { background: none; color: var(--accent); padding: 0; font-size: 13px; text-decoration: underline; }
 .popup { border: none; border-radius: 12px; padding: 0; width: min(820px, calc(100vw - 32px)); max-height: 88vh; color: var(--ink); box-shadow: 0 12px 40px rgba(0,0,0,.25); }

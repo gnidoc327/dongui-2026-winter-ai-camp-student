@@ -2,7 +2,7 @@
 // 화면 계층: AI 챗봇 (Vercel AI SDK, /api/chat 사용)
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, getToolName, isToolUIPart, type UIMessage } from "ai";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Period } from "@/lib/dates";
 import { keyHeaders } from "@/lib/llmKey";
 import KeyPanel from "./KeyPanel";
@@ -56,8 +56,14 @@ const EXAMPLES = [
   "역률이 낮은 설비부터 고친다면 어떤 순서가 좋을까?",
 ];
 
+// LLM 서버가 붐빌 때(503) 저절로 다시 묻는 횟수와 간격. 다른 오류는 다시 물어도 같으니 단추로만 묻는다
+const AUTO_RETRY = 2;
+const RETRY_SECONDS = 8;
+
 export default function ChatPanel({ period }: { period: Period }) {
-  const { messages, sendMessage, regenerate, status, error } = useChat({
+  const [chatNo, setChatNo] = useState(0); // 번호가 바뀌면 빈 대화로 새로 시작한다
+  const { messages, sendMessage, regenerate, stop, status, error } = useChat({
+    id: `chat-${chatNo}`,
     transport: new DefaultChatTransport({ api: "/api/chat", headers: keyHeaders }),
   });
   const [input, setInput] = useState("");
@@ -65,11 +71,24 @@ export default function ChatPanel({ period }: { period: Period }) {
   const busy = status === "submitted" || status === "streaming";
 
   // 질문과 함께, 왼쪽에서 고른 기간도 보낸다
-  const ask = (text: string) => sendMessage({ text }, { body: { period } });
+  const ask = (text: string) => { setTries(0); sendMessage({ text }, { body: { period } }); };
+
+  const [tries, setTries] = useState(0);
+  const waiting = !!error?.message.includes("(503)") && tries < AUTO_RETRY;
+  useEffect(() => {
+    if (!waiting) return;
+    const timer = setTimeout(() => { setTries((n) => n + 1); regenerate({ body: { period } }); }, RETRY_SECONDS * 1000);
+    return () => clearTimeout(timer);
+  }, [waiting, regenerate, period]);
+
+  const clear = () => { stop(); setTries(0); setInput(""); setChatNo((n) => n + 1); };
 
   return (
     <section className="card chat">
-      <h2>에너지 도우미 (AI)</h2>
+      <div className="chathead">
+        <h2>에너지 도우미 (AI)</h2>
+        {messages.length > 0 && <button type="button" onClick={clear}>대화 지우기</button>}
+      </div>
       <KeyPanel />
       <ModelHelp />
       <div className="messages">
@@ -85,7 +104,8 @@ export default function ChatPanel({ period }: { period: Period }) {
           </div>
         ))}
         {busy && <p className="step now">{nowDoing(messages.at(-1))}</p>}
-        {error && (
+        {waiting && <p className="step now">⏳ LLM 서버가 붐빕니다(503). {RETRY_SECONDS}초 뒤 저절로 다시 묻습니다 ({tries + 1}/{AUTO_RETRY})</p>}
+        {error && !waiting && (
           <p className="error">
             오류: {error.message} <button type="button" onClick={() => regenerate({ body: { period } })}>다시 묻기</button>
           </p>
