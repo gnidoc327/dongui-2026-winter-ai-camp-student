@@ -181,7 +181,7 @@ export async function GET(request: Request) {
     } catch (e) {
       const msg = errText(e);
       const hint = /401|403|API key|invalid/i.test(msg) ? "키가 틀렸거나 폐기됨. 새로 발급해 넣고 Redeploy"
-        : /429|quota|rate/i.test(msg) ? "무료 한도 초과. 잠시 뒤 다시, 또는 다른 제공자(upstage)"
+        : /429|quota|rate/i.test(msg) ? "무료 한도 초과. 1분 뒤 다시. 하루 한도면 한국 시각 오후 5시 뒤에 다시"
         : /ECONNREFUSED|fetch failed/.test(msg) ? "Ollama 가 켜져 있는지 (ollama serve)"
         : "모델 이름(GEMINI_MODEL·UPSTAGE_MODEL)이 맞는지 확인";
       add({ id: "5-1", layer: "LLM", title: "LLM 호출", status: "fail", detail: msg.slice(0, 160), hint });

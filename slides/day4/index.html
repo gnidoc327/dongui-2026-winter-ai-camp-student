@@ -466,7 +466,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
       <tr><td>DB (PostgreSQL)</td><td>표 데이터를 넣어 두고 골라 꺼내 주는 프로그램</td><td>노트북 3-2에서 벡터를 넣어 둔 것과 같은 프로그램입니다. 오늘은 1시간 단위 전력 데이터를 넣습니다</td></tr>
       <tr><td><code>localhost</code></td><td>'이 컴퓨터 자신'을 가리키는 주소</td><td>인터넷에 있는 서버에서는 내 노트북이 보이지 않습니다. 그래서 DB는 인터넷 쪽에 한 번 더 만들고, 예측은 내 노트북에서만 합니다</td></tr>
       <tr><td>환경변수</td><td>코드 밖에 두는 설정 값 (키, 주소)</td><td>같은 코드에 값만 갈아 끼웁니다(내 노트북 주소 ↔ 인터넷 주소). 코드는 GitHub에 올라가도 키는 올라가지 않습니다</td></tr>
-      <tr><td>Docker 이미지 · 컨테이너</td><td>프로그램을 통째로 담은 상자 · 그 상자를 켠 것</td><td>'이미지'는 그림이 아닙니다. 프로그램과 그것이 도는 데 필요한 것을 함께 담습니다. 예측 모델을 이미지로 묶어 가짜 AWS에 올립니다</td></tr>
+      <tr><td>Docker 이미지 · 컨테이너</td><td>프로그램을 통째로 담은 상자 · 그 상자를 켠 것</td><td>'이미지'는 그림이 아닙니다. 프로그램과 그것이 도는 데 필요한 것을 함께 담습니다. 예측 모델을 이미지로 묶어 가짜 AWS(내 노트북 안에서 AWS를 흉내 내는 프로그램, 3일차)에 올립니다</td></tr>
       <tr><td>서버 · 서버리스</td><td>요청에 답하는 프로그램 · 요청이 올 때만 켜는 방식</td><td>'예측 서버'는 값을 받아 예측 kW를 돌려줍니다. Vercel·Lambda는 서버리스라 쓴 만큼만 내고, 오래 안 부르면 첫 요청이 몇 초 걸립니다(고장 아님)</td></tr>
     </tbody>
   </table>
@@ -721,10 +721,10 @@ s3.download_file(bucket, prefix + <span class="k">"model.joblib"</span>, ...)
 </section>
 
 <section class="slide">
-  <h2>Kiro로 가짜 AWS 다루기: 터미널 명령과 MCP</h2>
+  <h2>Kiro Powers(MCP)로 AWS 다루기 (가짜 AWS)</h2>
   <div class="cols3" style="margin-top:34px">
     <div><h3>aws-knowledge (MCP)</h3><p>MCP는 Kiro가 바깥 도구(AWS 문서, 브라우저)를 쓰게 꽂아 주는 연결입니다. Powers는 MCP 연결과 사용 요령을 한 묶음으로 만든 것이고, 오늘 쓰는 두 개는 1일차에 연결한 MCP 서버입니다. 이 서버는 AWS 공식 문서를 찾아 답합니다. "Lambda 함수 URL이 무엇인지" 물어보세요.</p></div>
-    <div><h3>가짜 AWS 작업 (터미널)</h3><p>“가짜 AWS(http://localhost:4566)의 power-predict 함수 상태를 aws 명령으로 확인해 줘”처럼 시키면 Kiro가 터미널에서 <code>aws lambda …</code>를 실행합니다. 명령은 진짜 AWS와 같고 주소만 다릅니다. 설정 한 줄은 README 3-5절에 있습니다(거기의 키 <code>test</code>는 진짜 키가 아닙니다).</p></div>
+    <div><h3>가짜 AWS 작업 (터미널)</h3><p>“가짜 AWS(http://localhost:4566)의 power-predict 함수 상태를 aws 명령으로 확인해 줘”처럼 시키면 Kiro가 터미널에서 <code>aws lambda …</code>를 실행합니다. 시킬 문장은 README 3-5절에 있습니다(거기의 키 <code>test</code>는 진짜 키가 아닙니다).</p></div>
     <div><h3>playwright (MCP)</h3><p>1일차에 연결한 또 하나입니다. 지금은 <code>http://localhost:3000</code>을, 5교시에는 배포한 화면을 브라우저로 열어 동작을 확인하게 시킵니다.</p></div>
   </div>
   <div class="punch">문서는 <strong>MCP로 찾고</strong>, 일은 <strong>터미널 명령으로</strong> 시킵니다. Kiro가 실행하려는 명령은 <strong>읽어 보고</strong> 허락합니다.</div>
@@ -739,14 +739,14 @@ s3.download_file(bucket, prefix + <span class="k">"model.joblib"</span>, ...)
 </section>
 
 <section class="slide">
-  <h2>배포한 사이트의 챗봇에게 리포트 받기</h2>
+  <h2>서비스에 LLM 리포트 붙이기</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
       <div><div class="n">1</div><div><b>Vercel 환경변수에 두 줄, 그리고 Redeploy</b><span><code>LLM_PROVIDER</code>=gemini (Config), <code>GOOGLE_GENERATIVE_AI_API_KEY</code>=내 키 (Secret)</span></div></div>
       <div><div class="n">2</div><div><b>LLM까지 검사</b><span><code>npm run check -- https://내주소.vercel.app --llm</code> → 5-1 ✅</span></div></div>
       <div><div class="n">3</div><div><b>리포트 쓰게 하기</b><span>"지난주 전력 사용을 세 줄 리포트로 써 줘. 가장 많이 쓴 설비와 역률이 낮은 설비를 넣어 줘"</span></div></div>
       <div><div class="n">4</div><div><b>표와 견주기</b><span>사용량 1위는 6호기, 역률이 낮은 것은 주황색 네 대</span></div></div>
-      <div><div class="n">5</div><div><b>말투 바꿔 보기</b><span><code>src/app/api/chat/route.ts</code>의 <code>instructions</code>(챗봇에게 미리 주는 지시) 한 줄 수정 → push</span></div></div>
+      <div><div class="n">5</div><div><b>리포트 형식 붙이기</b><span><code>src/app/api/chat/route.ts</code>의 <code>instructions</code>(챗봇에게 미리 주는 지시)에 "세 줄 리포트로" → push → "지난주 어땠어?"</span></div></div>
     </div>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">챗봇이 아는 것과 모르는 것</h3>

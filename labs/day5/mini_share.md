@@ -4,10 +4,23 @@
 
 | 순서 | 할 일 |
 |---|---|
-| 마무리 (20분쯤) | 어제 못 끝낸 것을 마저 하고 GitHub에 올립니다(`git add . && git commit -m "바꾼 내용" && git push`). 막히면 손을 듭니다 |
-| 공유 글 올리기 | 아래 틀을 채워 슬랙 `#미니프로젝트` 채널에 올립니다. 어제 올렸다면 달라진 곳만 고칩니다 |
+| 마무리 (20분쯤) | 먼저 어제 끈 것을 다시 켭니다(아래 '먼저 다시 켜기'). 어제 못 끝낸 것을 마저 하고 GitHub에 올립니다(`git add . && git commit -m "바꾼 내용" && git push`). 막히면 손을 듭니다 |
+| 공유 글 올리기 (마무리 시간 안에) | 아래 틀을 채워 슬랙 `#미니프로젝트` 채널에 올립니다. 어제 올렸다면 달라진 곳만 고칩니다 |
 | 서로 보기 (20분쯤) | 다른 사람의 글을 두세 개 열어 주소를 직접 눌러 보고, 그 글의 스레드(댓글)에 한 줄을 남깁니다 |
 | 함께 정리 (10분쯤) | 여럿이 같이 막힌 곳을 강사 화면으로 같이 풉니다 |
+
+## 먼저 다시 켜기 (2~3분)
+
+어제 수업 끝에 모두 껐습니다. Docker Desktop을 켠 뒤 아래를 실행합니다.
+
+```bash
+cd ~/dongui-2026-winter-ai-camp-student/labs
+(cd day4 && docker compose up -d --wait)    # DB와 가짜 AWS
+bash day4/lambda/deploy_floci.sh            # 예측을 쓸 때만
+cd ~/my-energy-service && npm run dev       # http://localhost:3000
+```
+
+## 공유 글 올리기
 
 공유 글은 **4일차 수업이 끝나기 전에 한 번** 올려 둡니다. 다 못 끝냈어도 된 데까지 올립니다. 잘 된 것만큼 **막힌 곳과 푼 방법**이 다른 사람에게 도움이 됩니다.
 
@@ -48,7 +61,7 @@
 2. 무엇을 바꿨나:
    WHEN 사용자가 설비를 고르면 THE SYSTEM SHALL 그 설비의 시간별 kW 그래프로 바꿔 그린다
 3. Kiro에게 시킨 말:
-   "specs-example/equipment-dropdown 의 tasks.md 1번부터 해 줘"
+   ".kiro/specs/equipment-dropdown 의 tasks.md 1번부터 해 줘"
    → 결과: power.ts에 함수 2개 추가. 그런데 설비 이름을 SQL에 그대로 붙여서, design.md의 "$1 자리표시자" 규칙을 다시 짚어 줌
 4. 막힌 곳과 푼 방법:
    - 증상: docker compose up -d 에서 "port is already allocated"

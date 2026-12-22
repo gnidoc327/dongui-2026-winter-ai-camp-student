@@ -153,6 +153,8 @@ gh repo create 팀이름 --private --source=. --push
 
 `팀이름` 자리에는 영문·숫자·`-`만 씁니다(예: `team-a-energy`). 이후는 [`labs/day4/README.md`](../labs/day4/README.md)의 1-2 ~ 1-3절(Vercel로 가져오기, 내 주소), 2절(DB 만들기, 다시 배포, 검사), 4-1 ~ 4-2절(LLM 키, 검사)과 같습니다.
 
+내 노트북에서 띄워 보려면 설정 파일을 새 폴더로 복사합니다: `cp ~/my-energy-service/.env.local ~/team-service/`. 그 뒤는 4일차 README 3-2절과 같습니다(폴더 이름만 `~/team-service`).
+
 - **배포 담당을 한 명 정합니다.** Vercel 프로젝트와 DB는 그 사람 계정으로 만듭니다. 팀원은 GitHub 저장소의 Settings → Collaborators에서 초대합니다(아래 '팀이 함께 고칠 때').
 - **배포는 배포 담당의 커밋으로만 됩니다.** Vercel 무료(Hobby) 플랜은 비공개 저장소에서 계정 주인이 만든 커밋만 배포합니다(Vercel 문서: "The Hobby Plan does not support collaboration for private repositories"). 팀원이 올린 변경을 배포하려면 배포 담당이 받아서 자기 이름으로 커밋을 하나 더 올립니다: `git pull` → `git commit --allow-empty -m "배포"` → `git push`. 배포 담당 노트북의 `git config user.email`이 GitHub 계정 메일과 같아야 합니다.
 - DB 주소와 API 키는 슬랙에 붙여 넣지 않습니다. 배포 담당만 Vercel에 넣고, 팀원은 각자 내 노트북의 DB(`docker compose`)와 내 키로 개발합니다.
@@ -227,7 +229,7 @@ uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
 4일차에는 혼자 올리기만 했습니다. 여럿이 한 저장소를 고칠 때는 **받기 → 고치기 → 올리기** 순서를 지킵니다.
 
 1. 저장소를 만든 사람이 팀원을 초대합니다. GitHub 저장소 화면의 **Settings → Collaborators**에서 팀원의 GitHub 아이디를 넣습니다. 팀원은 메일이나 GitHub 알림으로 온 초대를 수락합니다.
-2. 팀원은 `gh repo clone 만든사람아이디/팀이름`으로 받습니다. 배포하는 길이면 받은 폴더에서 `cp .env.example .env.local`로 설정 파일을 만들어 내 값을 넣고 `npm install`을 합니다(`.env.local`과 `node_modules`는 저장소에 올라가지 않습니다).
+2. 팀원은 `gh repo clone 만든사람아이디/팀이름`으로 받습니다. 배포하는 길이면 받은 폴더에서 `cp .env.example .env.local`로 설정 파일을 만들어 내 값을 넣고(넣을 값은 4일차 README 3-2절) `npm install`을 합니다(`.env.local`과 `node_modules`는 저장소에 올라가지 않습니다).
 3. 고치기 전에 `git pull`로 팀원이 올린 것을 먼저 받습니다.
 4. 고친 뒤 `git add . && git commit -m "바꾼 내용" && git push`로 올립니다.
 5. `git push`가 `rejected`로 거절되면 그 사이에 팀원이 먼저 올린 것입니다. `git pull --no-rebase --no-edit`로 받아 합친 뒤 다시 `git push` 합니다. `CONFLICT`가 나오면 같은 파일의 같은 곳을 둘이 고친 것입니다. 화면 캡처와 함께 슬랙에 올리거나 Kiro에게 "충돌을 풀어 줘"라고 시킵니다.
@@ -264,6 +266,6 @@ uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
 
 - **① 고르기**: Vercel 사이트와 DB를 남길지 지울지 (실제 데이터로 배포했다면 DB는 꼭 지웁니다. 팀 프로젝트로 만든 것은 배포 담당이 합니다)
 - **② 꼭**: Gemini·Upstage 키 삭제
-- **③ 꼭**: 받은 실제 데이터 삭제 (실습 폴더와 팀 프로젝트 폴더의 `labs/data/power_daton/` 둘 다, 내려받은 `power_daton.zip`, 복사본도)
+- **③ 꼭**: 받은 실제 데이터 삭제 (실습 폴더와 팀 프로젝트 폴더의 `labs/data/power_daton/` 둘 다, 내려받은 `power_daton.zip`, 복사본도. 내 노트북 DB에 넣었다면 `bash cleanup.sh --delete`도 꼭)
 - **원하면**: 내 노트북의 Docker 데이터(`bash cleanup.sh --delete`), 모델, 실습 폴더와 팀 프로젝트 폴더 (정리 가이드 3절)
 - 팀 GitHub 저장소는 지우지 않습니다. 학교에 증빙으로 낸 결과물이라 비공개인 채로 둡니다.

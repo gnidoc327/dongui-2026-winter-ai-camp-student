@@ -89,12 +89,10 @@ def get_provider(name: str | None = None) -> Provider:
         raise LLMConfigError(f"LLM_PROVIDER='{name}'는 지원하지 않습니다. ollama, upstage, gemini 중 하나를 쓰세요.")
     p = PROVIDERS[name]
     if not explicit and p.key_env and not os.environ.get(p.key_env, "").strip():
-        # 다른 클라우드 키가 있으면 그것을, 없으면 로컬 ollama 를 쓴다
-        other = next((q for q in PROVIDERS.values() if q.key_env and os.environ.get(q.key_env, "").strip()), None)
-        sub = other or PROVIDERS["ollama"]
+        # 늘 로컬 ollama 로 대신한다 (Upstage 새 계정은 크레딧이 없어 403 이 나므로 저절로 넘어가지 않는다)
+        sub = PROVIDERS["ollama"]
         if not _warned_fallback:
-            what = f"{sub.name}" if other else f"로컬 ollama({ollama_model()})"
-            print(f"[안내] labs/.env 에 {p.key_env} 가 아직 없어 {what}로 대신 답합니다. "
+            print(f"[안내] labs/.env 에 {p.key_env} 가 아직 없어 로컬 ollama({ollama_model()})로 대신 답합니다. "
                   f"키 발급: {p.signup} (세팅 가이드 4-2)", file=sys.stderr)
             _warned_fallback = True
         return sub

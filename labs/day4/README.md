@@ -5,7 +5,7 @@ React나 FastAPI를 배우는 시간이 아닙니다. **이미 돌아가는 서�
 | 교시 | 하는 일 | 이 문서 |
 |---|---|---|
 | 수업 전 | 가입과 내려받기 | [수업 전에 집에서 한 번](#수업-전에-집에서-한-번) |
-| 1교시 | 서비스 구조와 Kiro Specs | [서비스 구조](#서비스-구조-3계층) |
+| 1교시 | 서비스 구조와 Kiro Specs | [서비스 구조](#서비스-구조-3계층), [요구사항 한 줄](#1교시-끝에-할-일-요구사항-한-줄) |
 | 2교시 | 첫 배포 | 1절 |
 | 3교시 | 데이터 연결 | 2절 |
 | 4교시 | 모델 연결 | 3절 |
@@ -73,7 +73,15 @@ React나 FastAPI를 배우는 시간이 아닙니다. **이미 돌아가는 서�
 | 화면·API | `npm run dev` | Vercel (GitHub 연결) | Hobby 플랜 무료(개인·비상업) |
 | DB | docker compose 의 PostgreSQL | Vercel 에서 만드는 DB (Neon 제공, 따로 가입 없음) | 무료 플랜 |
 | 예측 모델 | 가짜 AWS (Floci) | 올리지 않음. 배포한 사이트의 예측 칸에는 안내가 나옴 (3-4절) | 무료 (내 노트북 안) |
-| LLM | Ollama 또는 Gemini·Upstage | Gemini·Upstage | 무료 등급 |
+| LLM | Ollama 또는 Gemini·Upstage | Gemini·Upstage | Gemini는 무료 등급, Upstage는 크레딧이 있을 때만 |
+
+### 1교시 끝에 할 일: 요구사항 한 줄
+
+[5절](#5-개인-미니-프로젝트-6교시)의 표에서 바꾸고 싶은 것 하나를 골라 한 줄로 적어 둡니다. 메모장이나 종이면 됩니다. `WHEN`(언제) … `THE SYSTEM SHALL`(시스템은 ~해야 한다) … 이 틀입니다.
+
+예: `WHEN 사용자가 설비를 고르면 THE SYSTEM SHALL 그 설비의 시간별 전력 그래프를 보여 준다`
+
+6교시에 이 문장으로 Kiro Specs(만들기 전에 적는 요구사항·설계·작업 목록)를 시작합니다.
 
 ### 같은 역할, 다른 선택지
 
@@ -82,7 +90,7 @@ React나 FastAPI를 배우는 시간이 아닙니다. **이미 돌아가는 서�
 | 화면·API 호스팅 | Vercel | Next.js를 Docker로 직접 실행 | Amplify Hosting, Lambda + API Gateway |
 | DB (PostgreSQL) | Vercel DB (Neon 제공) | PostgreSQL 직접 설치, Neon·Supabase (오픈소스) | RDS for PostgreSQL, Aurora Serverless v2 |
 | 예측 모델 서버 | 가짜 AWS의 Lambda (Docker 이미지) | Docker 컨테이너 직접 실행 | Lambda, ECS·Fargate |
-| 파일 저장 (모델 파일) | 가짜 AWS의 S3 | Floci (AWS 에뮬레이터), MinIO 대체품 | S3 |
+| 파일 저장 (모델 파일) | 가짜 AWS의 S3 | MinIO 같은 S3 호환 저장소 (연습은 Floci) | S3 |
 
 Neon은 쓰지 않을 때 자동으로 멈추고 요청이 오면 켜지는 **서버리스 PostgreSQL**입니다(Apache-2.0 오픈소스). Vercel 화면에서 만들면 Vercel 계정만으로 쓸 수 있습니다. AWS에서 가장 비슷한 것은 Aurora Serverless v2입니다.
 
@@ -127,7 +135,7 @@ uv run python day4/lambda/check_aws.py      # 예측 서버 검사 → "예측 �
 bash cleanup.sh                             # 끄기
 ```
 
-`예측 서버 검사 통과`가 나왔고 `npm install`이 오류 없이 끝났으면 된 것입니다. 화면은 아직 띄우지 않습니다. 끄면 가짜 AWS에 올린 것은 사라지지만, 내려받은 이미지와 DB에 넣은 데이터는 남습니다. 안 되는 단계가 있으면 화면 캡처와 함께 슬랙에 올려 주세요.
+`예측 서버 검사 통과`가 나왔고 `npm install`이 오류 없이 끝났으면 된 것입니다. 끝에 나오는 `PREDICT_URL=` 줄은 지금 쓰지 않습니다. `~/my-energy-service` 폴더는 수업 때 만드니 미리 만들지 않습니다. 화면은 아직 띄우지 않습니다. 끄면 가짜 AWS에 올린 것은 사라지지만, 내려받은 이미지와 DB에 넣은 데이터는 남습니다. 안 되는 단계가 있으면 화면 캡처와 함께 슬랙에 올려 주세요.
 
 ## 1. 첫 배포 (2교시)
 
@@ -315,11 +323,11 @@ npm run check -- https://내-주소.vercel.app    # 내-주소 자리에 Domains
 | `npm run check`가 `401`/`403` | 미리보기 주소(`…-git-…vercel.app`)는 Vercel 로그인이 막음 | Production 주소(프로젝트 화면 왼쪽 **Domains**에 나온 주소)로 검사 |
 | `npm run check`가 `404` | 주소가 다른 사람의 사이트이거나, `/check`가 없는 예전 코드가 배포됨 | 먼저 주소가 내 것인지(**Domains**). 맞다면 `git push` 했는지, Vercel 배포가 끝났는지 |
 
-## 3. 모델 연결 (4교시)
+| 3-1 예측 서버 올리기 → 3-2 화면에서 예측 확인 → 3-3 모델 한 번 바꾸기(첫째 명령) → 3-4 배포한 사이트에서는 왜 안 되나 → 3-5 Kiro Powers(MCP)로 AWS 다루기 | 3-3 원래 모델로 되돌리기(둘째 명령), 3-5의 `aws` 명령을 손으로 해 보기 |
 
 이번에는 예측 모델입니다. 노트북 2-4에서 만든 트리 모델을 Docker 이미지로 묶어 예측 서버(Lambda)로 올리고, 화면의 "예측하기"가 그 서버를 부르게 합니다.
 
-이 교시는 **내 노트북 안에서** 합니다. 예측 서버는 가짜 AWS(Floci)에 올립니다. 가짜 AWS는 내 노트북 안에서 AWS처럼 대답하는 프로그램이라 돈이 들지 않고, AWS 계정도 로그인도 필요 없습니다. 명령은 진짜 AWS와 같고 주소만 다릅니다.
+이 교시는 **내 노트북 안에서** 합니다. 예측 서버는 가짜 AWS(Floci)에 올립니다. 가짜 AWS는 내 노트북 안에서 AWS처럼 대답하는 프로그램이라 돈이 들지 않고, AWS 계정도 로그인도 필요 없습니다. 명령의 모양은 진짜 AWS와 같습니다.
 
 | 꼭 하는 것 | 시간이 남으면 |
 |---|---|
@@ -389,7 +397,13 @@ cd ~/my-energy-service
 npm install                                        # 집에서 해 뒀으면 몇 초, 아니면 1분 안팎
 ```
 
-Kiro로 `~/my-energy-service` 폴더를 열고, `.env.local`에서 두 줄을 고쳐 저장합니다.
+Kiro로 `~/my-energy-service` 폴더를 열고, `.env.local`에서 두 줄을 고쳐 저장합니다. 폴더 여는 법은 이렇습니다.
+
+- Kiro에서 **File → Open Folder**를 누릅니다.
+- macOS는 홈 폴더의 `my-energy-service`를 고릅니다.
+- Windows는 폴더 고르는 창의 주소 칸에 `\\wsl.localhost\Ubuntu-24.04\home\내이름\my-energy-service`를 넣습니다. 주소를 모르면 Ubuntu 창에서 `cd ~/my-energy-service && explorer.exe .`를 칩니다. 탐색기가 열리면 그 주소를 복사합니다.
+
+고칠 두 줄은 아래와 같습니다.
 
 ```
 PREDICT_URL=http://localhost:4566/lambda-url/…/
@@ -427,6 +441,8 @@ cd ~/my-energy-service && npm run check
 ![npm run check 결과가 나온 터미널 화면](img/local-07-npm-check.jpg)
 
 ▲ **빨간 네모**: ❌가 0이고 `모두 통과`가 나오면 된 것입니다. 배포한 사이트에서는 ⏭️이던 예측 네 줄이 여기서는 ✅입니다.
+
+아래 `/check` 화면은 같은 검사를 브라우저로 보는 것입니다. 둘 중 하나만 하면 됩니다. LLM 검사는 5교시에 합니다.
 
 ![내 노트북의 검사 화면(/check)](img/local-06-check.jpg)
 
@@ -487,9 +503,16 @@ bash day4/lambda/update_model.sh                # 원래 설정으로 되돌리�
 - 배포한 사이트를 검사하면(`/check` 화면, `npm run check -- 주소`) 예측에 걸린 네 줄(검사 1-2, 3-1, 3-2, 4-1)이 ❌가 아니라 ⏭️(건너뜀)로 나옵니다.
 - 실제 서비스라면 예측 서버도 인터넷에 올립니다(AWS Lambda 등). 그때도 같은 이미지와 같은 종류의 명령을 씁니다. 주소가 달라지고, 로그인과 권한을 주는 일이 더 듭니다. 이 과정에서는 올리지 않습니다. 결과물은 GitHub 저장소로 내고, 예측은 내 노트북에서 시연합니다.
 
-### 3-5. Kiro로 가짜 AWS 다뤄 보기 (시간이 남으면)
+### 3-5. Kiro Powers(MCP)로 AWS 다루기 (약 5분, 가짜 AWS)
 
-가짜 AWS에는 `aws` 명령이 그대로 통합니다. 명령이 향하는 주소만 내 노트북으로 돌리면 됩니다. 아래 첫 줄이 그 설정입니다. `test`는 진짜 키가 아닙니다(가짜 AWS는 아무 값이나 받습니다).
+Powers는 MCP 연결과 사용 요령을 한 묶음으로 만든 것입니다. MCP는 Kiro가 바깥 도구를 쓰게 꽂아 주는 연결입니다. 오늘은 1일차에 연결한 MCP 서버를 씁니다. Kiro 채팅에 아래 두 가지를 차례로 시킵니다.
+
+1. **문서 찾기 (aws-knowledge MCP)**: "Lambda 함수 URL이 무엇인지 aws-knowledge로 찾아 설명해 줘"
+2. **일 시키기 (터미널 명령)**: "가짜 AWS(Floci, http://localhost:4566)에 있는 power-predict Lambda 함수의 상태와 S3 버킷 power-models 의 파일 목록을 aws 명령으로 확인해 줘. 키는 둘 다 test, 리전은 us-east-1 이야." Kiro가 터미널에서 `aws lambda ...`를 실행하려고 하면 명령을 읽어 보고 허락합니다. 함수 `power-predict`와 파일 `model.joblib`, `model_info.json`이 답에 나오면 된 것입니다.
+
+- Windows는 1일차에 Kiro 터미널 기본값을 **Ubuntu-24.04 (WSL)** 로 맞춰 두었어야 Kiro가 `aws`·`npm`·`uv`를 Ubuntu에서 실행합니다([Kiro 가이드 3단계](../../guides/kiro-setup-guide.md#windows-kiro가-ubuntuwsl2를-쓰게-맞추기)). Kiro가 "`aws` 용어가 ... 인식되지 않습니다"라고 하면 그 설정이 빠진 것입니다(`Ctrl + Shift + P` → Terminal: Select Default Profile).
+
+**시간이 남으면** 같은 것을 손으로도 해 봅니다. 가짜 AWS에는 `aws` 명령이 그대로 통합니다. 첫 줄은 명령이 내 노트북으로 가게 하는 설정입니다. `test`는 진짜 키가 아닙니다(가짜 AWS는 아무 값이나 받습니다).
 
 ```bash
 export AWS_ENDPOINT_URL=http://localhost:4566 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1
@@ -497,13 +520,9 @@ aws lambda list-functions --query 'Functions[].FunctionName'    # 함수 목록:
 aws s3 ls s3://power-models/models/                             # S3의 모델 파일: model.joblib, model_info.json
 ```
 
-- Kiro에게 시킬 때는 주소를 함께 알려 줍니다. "가짜 AWS(Floci, http://localhost:4566)에 있는 power-predict Lambda 함수의 상태와 S3 버킷 power-models 의 파일 목록을 aws 명령으로 확인해 줘. 주소와 키는 day4/lambda/deploy_floci.sh 의 export 줄을 그대로 써 줘"처럼 말하면 Kiro가 터미널에서 `aws lambda ...`를 실행합니다.
-- 1일차에 연결한 aws-knowledge MCP는 AWS 문서 검색용입니다. "Lambda 함수 URL이 무엇인지 aws-knowledge로 찾아 설명해 줘"처럼 씁니다.
-- Windows는 1일차에 Kiro 터미널 기본값을 **Ubuntu-24.04 (WSL)** 로 맞춰 두었어야 Kiro가 `aws`·`npm`·`uv`를 Ubuntu에서 실행합니다([Kiro 가이드 3단계](../../guides/kiro-setup-guide.md#windows-kiro가-ubuntuwsl2를-쓰게-맞추기)). Kiro가 "`aws` 용어가 ... 인식되지 않습니다"라고 하면 그 설정이 빠진 것입니다(`Ctrl + Shift + P` → Terminal: Select Default Profile).
-
 ## 4. LLM 기능과 키 관리 (5교시)
 
-배포한 사이트에 LLM 기능을 켭니다. 이 템플릿의 LLM 기능은 **사용량을 묻고 리포트를 받는 챗봇**(화면 제목은 "에너지 도우미")입니다. LLM을 부르려면 API 키가 필요하고, 키는 코드가 아니라 Vercel 환경변수에 둡니다.
+배포한 사이트에 LLM 기능을 켭니다. 이 템플릿의 LLM 기능은 **사용량을 묻고 리포트를 받는 챗봇**(화면 제목은 "에너지 도우미")입니다. LLM을 부르려면 API 키가 필요하고, 키는 코드가 아니라 Vercel 환경변수에 둡니다. 순서는 이렇습니다: 키를 넣어 켜고(4-1), 리포트를 받아 보고(4-3), 그 형식을 서비스에 붙입니다(4-4).
 
 ### 4-1. Vercel에 LLM 키 넣기
 
@@ -519,7 +538,7 @@ aws s3 ls s3://power-models/models/                             # S3의 모델 �
 |---|---|---|
 | `LLM_PROVIDER` | `gemini` (또는 `upstage`. Vercel 에서는 `ollama` 불가) | Config |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | Gemini 키 (노트북 `.env`의 `GEMINI_API_KEY`와 **이름이 다름**) | **Secret** |
-| `UPSTAGE_API_KEY` | Upstage 키 (Upstage 를 쓸 때만) | Secret |
+| `UPSTAGE_API_KEY` | Upstage 키 (크레딧이 있을 때만. 새 계정은 `403`) | Secret |
 | `PREDICT_URL` | **Vercel에는 넣지 않습니다.** 예측 서버는 내 노트북에서만 돕니다 | |
 | `DATABASE_URL` | Neon 이 자동으로 넣음 (직접 넣지 않음) | |
 
@@ -574,20 +593,20 @@ LLM의 문장은 물을 때마다 조금씩 다릅니다. **순위나 "가장 �
 >
 > ▲ **빨간 네모**: 범위 밖인 4월 9일을 물으면 챗봇이 지어내지 않고 알 수 없다고 답합니다.
 
-### 4-4. 챗봇 말투 바꿔 보기
+### 4-4. 리포트 형식을 서비스에 붙이기
 
-코드 한 줄을 고쳐 올리면 Vercel이 저절로 다시 배포하는 것을 확인합니다.
+4-3절에서는 물을 때마다 "세 줄 리포트로"라고 적었습니다. 이번에는 그 지시를 코드에 넣어, 짧게 물어도 리포트로 답하게 합니다. 코드 한 줄을 고쳐 올리면 Vercel이 저절로 다시 배포합니다.
 
 1. `~/my-energy-service/src/app/api/chat/route.ts`를 엽니다(실습 저장소의 `labs/day4/service`가 아닙니다. 거기서 고친 것은 내 GitHub 저장소로 올라가지 않습니다).
-2. `instructions:` 아래 따옴표 안의 `짧게 답하세요`를 `공장장에게 보고하듯 세 줄로 답하세요`처럼 바꾸고 저장합니다. 따옴표와 `+`는 그대로 둡니다.
+2. `instructions:` 아래 따옴표 안의 `짧게 답하세요`를 `공장장에게 보고하듯 세 줄 리포트로 답하세요`처럼 바꾸고 저장합니다. 따옴표와 `+`는 그대로 둡니다.
 3. GitHub에 올립니다.
 
    ```bash
    cd ~/my-energy-service
-   git add . && git commit -m "말투" && git push
+   git add . && git commit -m "리포트 형식" && git push
    ```
 
-4. 1분쯤 뒤 **배포한 내 사이트**에서 같은 질문을 다시 합니다. 답의 말투가 바뀌었으면 된 것입니다. `npm run dev`가 켜져 있으면 http://localhost:3000 에서는 저장하자마자 바뀝니다. 새 배포가 생기지 않으면 맨 아래 '문제 해결'의 "`git push`는 됐는데" 줄을 봅니다.
+4. 1분쯤 뒤 **배포한 내 사이트**에서 "지난주 어땠어?"라고 짧게 묻습니다. 세 줄 리포트로 답하면 된 것입니다. 숫자는 이번에도 표와 견줍니다. `npm run dev`가 켜져 있으면 http://localhost:3000 에서는 저장하자마자 바뀝니다. 새 배포가 생기지 않으면 맨 아래 '문제 해결'의 "`git push`는 됐는데" 줄을 봅니다.
 
 ### 4-5. 키 관리 규칙
 
