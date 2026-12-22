@@ -77,7 +77,7 @@ export async function GET(request: Request) {
   if ("error" in picked) {
     add({ id: "1-3", layer: "설정", title: "LLM 설정", status: "skip", detail: "키는 챗봇 화면에서 넣습니다 (넣은 브라우저에만 저장)" });
   } else {
-    add({ id: "1-3", layer: "설정", title: "LLM 설정", status: "ok", detail: picked.name === "ollama" ? "ollama (내 노트북)" : `${picked.name} · 화면에서 넣은 키 있음` });
+    add({ id: "1-3", layer: "설정", title: "LLM 설정", status: "ok", detail: picked.name === "ollama" ? `ollama ${picked.id} (내 노트북)` : `${picked.name} · 화면에서 넣은 키 있음` });
   }
 
   // ── 2. 데이터(DB) ─────────────────────────────────

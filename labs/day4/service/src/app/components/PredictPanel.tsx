@@ -1,6 +1,7 @@
 "use client";
 // 화면 계층: 예측 서버(Lambda 방식) 호출 결과 (/api/predict 사용)
 import { useState } from "react";
+import { addDays, type Period } from "@/lib/dates";
 
 type ModelInfo = { test_mae_kw?: number; source?: string; trained_at?: string };
 type Result = {
@@ -8,7 +9,7 @@ type Result = {
   notice?: string;   // 오류가 아닌 안내. 배포한 사이트(Vercel)에서는 "예측 서버는 내 노트북에서만 동작합니다"가 온다
 };
 
-export default function PredictPanel() {
+export default function PredictPanel({ range }: { range: Period | null }) {
   const [ts, setTs] = useState("2025-04-09T14:00");
   const [result, setResult] = useState<Result | null>(null);
   const [loading, setLoading] = useState(false);
@@ -32,9 +33,10 @@ export default function PredictPanel() {
 
   return (
     <section className="card">
-      <h2>사용량 예측 (Lambda 모델)</h2>
+      <h2>사용량 예측 (내 노트북의 예측 서버)</h2>
       <div className="row">
-        <input type="datetime-local" value={ts} onChange={(e) => setTs(e.target.value)} />
+        {/* 예측에는 일주일 전 값이 필요해서 데이터가 시작되고 7일 뒤부터 고른다 */}
+        <input type="datetime-local" value={ts} min={range ? `${addDays(range.start, 7)}T00:00` : undefined} max={range ? `${range.end}T23:00` : undefined} onChange={(e) => setTs(e.target.value)} />
         <button onClick={run} disabled={loading}>{loading ? "예측 중..." : "예측하기"}</button>
       </div>
       {result?.notice && <p>{result.notice}</p>}

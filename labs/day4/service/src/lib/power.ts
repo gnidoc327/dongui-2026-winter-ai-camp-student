@@ -24,6 +24,28 @@ export async function getUsage(start: string, end: string) {
   return { start, end, hourly: hourly.rows, byEquipment: byEquipment.rows };
 }
 
+/** 데이터가 있는 첫날과 마지막 날. 마지막 날이 하루를 다 채우지 못했으면(23시 값이 없으면) 그 전날까지로 본다 */
+export async function getPeriod() {
+  const { rows } = await pool.query<{ start: string; end: string }>(
+    `SELECT to_char(min(ts), 'YYYY-MM-DD') AS start,
+            to_char(max(ts) - interval '23 hours', 'YYYY-MM-DD') AS end FROM factory_hourly`,
+  );
+  return rows[0];
+}
+
+/** 기간 [start, end) 의 공장 전체 날짜별 사용량과 최대 전력 */
+export async function getDailyUsage(start: string, end: string) {
+  const { rows } = await pool.query<{ day: string; dow: string; kwh: number; max_kw: number }>(
+    `SELECT to_char(ts, 'YYYY-MM-DD') AS day,
+            (ARRAY['일','월','화','수','목','금','토'])[extract(dow FROM min(ts))::int + 1] AS dow,
+            round(sum(total_kw)::numeric, 1)::float AS kwh,      -- 1시간 평균 kW 를 더하면 그날의 kWh
+            round(max(total_kw)::numeric, 1)::float AS max_kw
+       FROM factory_hourly WHERE ts >= $1 AND ts < $2 GROUP BY 1 ORDER BY 1`,
+    [start, end],
+  );
+  return rows;
+}
+
 /** 예측 모델(Lambda)에 넣을 피처: 시각, 요일, 어제·지난주 같은 시각, 직전 24시간 평균 */
 export async function getFeatures(ts: string) {
   const { rows } = await pool.query(

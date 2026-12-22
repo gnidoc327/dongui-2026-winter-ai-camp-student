@@ -1,6 +1,7 @@
 "use client";
 // 화면 계층: 공장 전체 시간별 전력 그래프 + 설비별 표 (/api/usage 사용)
 import { useEffect, useState } from "react";
+import { addDays, isDay, type Period } from "@/lib/dates";
 
 type Usage = {
   hourly: { ts: string; total_kw: number }[];
@@ -8,13 +9,13 @@ type Usage = {
   error?: string;
 };
 
-export default function UsagePanel() {
-  const [start, setStart] = useState("2025-04-07");
-  const [end, setEnd] = useState("2025-04-14");
+export default function UsagePanel({ period, range, onChange }: { period: Period; range: Period | null; onChange: (p: Period) => void }) {
+  const { start, end } = period;
   const [data, setData] = useState<Usage | null>(null);
 
   useEffect(() => {
-    fetch(`/api/usage?start=${start}&end=${end}`)
+    let old = false; // 날짜를 빨리 바꾸면 먼저 부른 답이 늦게 올 수 있다. 늦은 답은 버린다
+    fetch(`/api/usage?start=${start}&end=${addDays(end, 1)}`)   // API 의 end 는 들어가지 않는 날이라 하루를 더한다
       .then(async (r) => {
         const text = await r.text();
         try {
@@ -24,13 +25,20 @@ export default function UsagePanel() {
         }
       })
       .catch((e) => ({ hourly: [], byEquipment: [], error: `서버에 연결하지 못했습니다: ${String(e)}` }))
-      .then(setData);
+      .then((d) => { if (!old) setData(d); });
+    return () => { old = true; };
   }, [start, end]);
 
+  // 데이터가 있는 날만 고르게 한다. 글자로 직접 쳐서 넣은 날짜도 기간 안으로 맞춘다.
+  const pick = (which: "start" | "end", day: string) => {
+    if (!isDay(day)) return;
+    const d = range && day < range.start ? range.start : range && day > range.end ? range.end : day;
+    onChange(which === "start" ? { start: d, end: d > end ? d : end } : { start: d < start ? d : start, end: d });
+  };
   const dateInputs = (
     <>
-      <label>시작 <input type="date" value={start} onChange={(e) => setStart(e.target.value)} /></label>
-      <label>끝 <input type="date" value={end} onChange={(e) => setEnd(e.target.value)} /></label>
+      <label>시작 <input type="date" required value={start} min={range?.start} max={range?.end} onChange={(e) => pick("start", e.target.value)} /></label>
+      <label>끝 <input type="date" required value={end} min={range?.start} max={range?.end} onChange={(e) => pick("end", e.target.value)} /></label>
     </>
   );
   if (!data) return <section className="card">불러오는 중...</section>;
@@ -50,7 +58,7 @@ export default function UsagePanel() {
       <h2>공장 전체 전력 (1시간 평균, kW)</h2>
       <div className="row">
         {dateInputs}
-        <span className="muted">총 사용량 {totalKwh.toLocaleString()} kWh · 최대 {max.toFixed(1)} kW</span>
+        <span className="muted">총 사용량 {totalKwh.toLocaleString()} kWh · 최대 {max.toFixed(1)} kW{range && ` · 데이터 ${range.start} ~ ${range.end}`}</span>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} className="chart" preserveAspectRatio="none">
         <polyline points={points} fill="none" stroke="currentColor" strokeWidth="1.5" />

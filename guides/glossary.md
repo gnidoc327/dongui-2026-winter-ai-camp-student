@@ -164,6 +164,9 @@
 | **Vercel** | GitHub의 코드를 가져가 화면과 API를 인터넷에 올려 주는 서비스 | 2교시 | [더 보기(영어)](https://vercel.com/docs) |
 | **Next.js / npm** | 화면과 API를 한 묶음으로 만드는 도구 / 그 부품을 설치하고 실행하는 명령 | README 용어 표 |  |
 | **Neon** | 인터넷에 있는 PostgreSQL. 안 쓰면 멈추고 요청이 오면 켜진다 | 3교시 | [더 보기(영어)](https://neon.com/docs) |
+| **ReAct** | 생각하고 도구를 부르고 결과를 보는 것을 답이 나올 때까지 되풀이하는 에이전트 방식 (Reasoning + Acting) | 5교시 | [더 보기(영어)](https://www.ibm.com/think/topics/react-agent) |
+| **노력치(reasoning effort)** | LLM이 답하기 전에 얼마나 깊이 생각할지 정하는 값. 높이면 느려지고 토큰을 더 씀 | 5교시 |  |
+| **BYOK** | 서비스를 쓰는 사람이 자기 API 키를 넣어 쓰는 방식 (Bring Your Own Key) | 5교시 |  |
 | **Redeploy** | 환경변수를 바꾼 뒤 다시 배포하는 것 | 3교시 |  |
 | **Lambda** | 요청이 올 때만 프로그램을 켜 주는 AWS 서비스 | 4교시 | [더 보기](https://docs.aws.amazon.com/ko_kr/lambda/latest/dg/welcome.html) |
 | **ECR** | AWS의 Docker 이미지 보관소 | 4교시 |  |

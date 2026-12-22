@@ -202,7 +202,7 @@ gh repo create 팀이름 --private --source=. --push
 |---|---|
 | 데이터를 읽어 집계 (하루 사용량, 설비별 합계, 경보 목록 등) | Python으로 미리 계산해 DB 표로 넣기 (`~/dongui-2026-winter-ai-camp-student/labs/day4/db/load_to_postgres.py`를 고쳐 표를 추가) → API는 조회만 |
 | 모델로 예측 | 내 노트북에서 Python으로 **미리 예측해** DB 표로 넣기 (위 줄과 같은 방법: `load_to_postgres.py`에서 모델을 돌려 예측값 표를 추가. 모델 코드는 `~/dongui-2026-winter-ai-camp-student/labs/day4/lambda/train.py`와 예제 02에 있습니다) → API는 조회만. 실제 데이터로 예측했다면 하루 단위로 묶은 값만 넣습니다 |
-| LLM에게 묻기 | `/api/chat`의 instructions에 집계 숫자를 넣기 |
+| LLM에게 묻기 | 조회 함수를 `src/lib/power.ts`에 만들고 `src/lib/chatTools.ts`에 도구로 등록하기 → 챗봇이 필요할 때 부릅니다 |
 | 화면 | Kiro에게 "이 API 결과를 그래프로 보여 줘" |
 
 **팀 저장소(`~/team-service`)에는 화면과 API만 들어 있습니다.** 위 표의 DB에 넣는 스크립트와 예측 서버 코드, 예제는 팀 저장소에 없습니다. 각자의 실습 저장소(`~/dongui-2026-winter-ai-camp-student/labs/…`)에 있습니다. 그래서 이렇게 합니다.

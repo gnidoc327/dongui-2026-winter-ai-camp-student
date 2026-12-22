@@ -763,10 +763,10 @@ s3.download_file(bucket, prefix + <span class="k">"model.joblib"</span>, ...)
       <div><div class="n">5</div><div><b>리포트 형식 붙이기</b><span><code>src/app/api/chat/route.ts</code>의 <code>instructions</code>(챗봇에게 미리 주는 지시)에 "세 줄 리포트로" → push → "지난주 어땠어?"</span></div></div>
     </div>
     <div>
-      <h3 style="font-size:21px; color:var(--ink)">챗봇이 아는 것과 모르는 것</h3>
+      <h3 style="font-size:21px; color:var(--ink)">챗봇은 이렇게 답합니다</h3>
       <ul class="plain" style="gap:12px; margin-top:16px">
-        <li style="font-size:19px"><strong>아는 것</strong><span>4/7~4/13 설비별 사용량·평균 전력·역률 (DB에서 집계해 넣어 줌)</span></li>
-        <li style="font-size:19px"><strong>모르는 것</strong><span>그 밖의 날짜. "모른다"고 답하게 해 둠</span></li>
+        <li style="font-size:19px"><strong>일하는 방식: ReAct</strong><span>생각 → 도구 부르기 → 결과 보기를 되풀이. 화면에 과정이 나옵니다</span></li>
+        <li style="font-size:19px"><strong>가진 도구</strong><span>설비별 사용량, 날짜별 사용량. DB는 우리 코드가 읽습니다</span></li>
         <li style="font-size:19px"><strong>키가 있는 곳</strong><span>내 브라우저에만. 서버는 질문할 때 받아 쓰고 버림</span></li>
       </ul>
     </div>
@@ -818,7 +818,7 @@ s3.download_file(bucket, prefix + <span class="k">"model.joblib"</span>, ...)
       <tr><td>그래프</td><td>"공장 전체 대신 설비를 골라 볼 수 있게 드롭다운을 추가해 줘"</td></tr>
       <tr><td>새 API</td><td>"/api/cost를 만들어 시간대별 요금을 계산해 줘. 단가는 ~/dongui-2026-winter-ai-camp-student/labs/common/tariff.py와 같게"</td></tr>
       <tr><td>예측</td><td>"하루 24시간을 한 번에 예측해 그래프로 보여 줘. 예측 서버는 <code>instances</code>(여러 건을 담는 칸)에 24개를 담아 한 번만 불러 줘"</td></tr>
-      <tr><td>챗봇</td><td>"역률이 낮은 설비를 물으면 표의 숫자로 답하게 instructions를 고쳐 줘"</td></tr>
+      <tr><td>챗봇</td><td>"시간대별 평균 전력을 알려 주는 도구를 챗봇에 하나 더 만들어 줘"</td></tr>
       <tr><td>디자인</td><td>"공장 관제 화면처럼 바꿔 줘"</td></tr>
     </tbody>
   </table>
