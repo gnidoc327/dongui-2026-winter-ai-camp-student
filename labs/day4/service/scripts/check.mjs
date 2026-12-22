@@ -1,7 +1,7 @@
 // 터미널에서 배포 검사: /api/check 를 불러 결과를 보여 준다. 하나라도 ❌ 이면 실패(종료 코드 1).
 //   npm run check                                   로컬 (npm run dev 를 켠 상태에서)
 //   npm run check -- https://내-주소.vercel.app         Vercel (내 주소는 Vercel 프로젝트 화면의 Domains 에서 복사)
-//   npm run check -- https://내-주소.vercel.app --llm   LLM 까지
+//   npm run check -- --llm                           LLM 까지 (내 노트북의 Ollama). 키로 쓰는 LLM 은 /check 화면의 "LLM까지 검사"로 본다
 // Vercel 에서는 예측에 걸린 검사(1-2, 3-1, 3-2, 4-1)가 ⏭️ 로 나온다. 예측 서버는 내 노트북에서만 돌기 때문이다(실패가 아니다).
 const args = process.argv.slice(2);
 // 주소는 https:// 없이 붙여도 되고(my-app.vercel.app), /check 같은 뒤쪽 경로가 붙어 있어도 된다
@@ -49,4 +49,4 @@ if (first) {
   console.log(`처음 ❌ 난 ${first.id} ${first.title} 부터 고치세요.`);
   process.exit(1);
 }
-console.log(llm ? "모두 통과" : "모두 통과 (LLM 까지 보려면 --llm)");
+console.log(llm ? "모두 통과" : "모두 통과 (LLM 까지 보려면 브라우저의 /check 화면에서 \"LLM까지 검사\")");

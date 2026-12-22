@@ -5,7 +5,7 @@
 import { generateText } from "ai";
 import { pool } from "@/lib/db";
 import { getFeatures } from "@/lib/power";
-import { pickModel } from "@/lib/llm";
+import { llmHint, pickModel } from "@/lib/llm";
 import { getPredictUrl, isLocalUrl, predictOnlyOnLaptop } from "@/lib/predictUrl";
 
 export const maxDuration = 60;
@@ -72,19 +72,12 @@ export async function GET(request: Request) {
     add({ id: "1-2", layer: "설정", title: "PREDICT_URL", status: "ok", detail: isLocalUrl(predictUrl) ? "있음 (로컬 Floci)" : "있음" });
   }
 
-  const provider = (process.env.LLM_PROVIDER ?? "gemini").toLowerCase();
-  const keyName = provider === "upstage" ? "UPSTAGE_API_KEY" : provider === "gemini" ? "GOOGLE_GENERATIVE_AI_API_KEY" : "";
-  if (!["gemini", "upstage", "ollama"].includes(provider)) {
-    add({ id: "1-3", layer: "설정", title: "LLM 설정", status: "fail", detail: `LLM_PROVIDER=${provider} 는 모르는 값`,
-      hint: "gemini, upstage, ollama 중 하나" });
-  } else if (provider === "ollama") {
-    add({ id: "1-3", layer: "설정", title: "LLM 설정", status: onVercel ? "fail" : "ok", detail: "ollama",
-      hint: "Vercel 에서는 Ollama 를 쓸 수 없습니다. LLM_PROVIDER=gemini 와 GOOGLE_GENERATIVE_AI_API_KEY 를 넣고 Redeploy" });
-  } else if (!process.env[keyName]) {
-    add({ id: "1-3", layer: "설정", title: "LLM 설정", status: "fail", detail: `${provider} · ${keyName} 없음`,
-      hint: `${keyName} 를 ${onVercel ? "Vercel 환경변수" : ".env.local"} 에 넣기${provider === "gemini" ? " (노트북의 GEMINI_API_KEY 와 이름이 다릅니다)" : ""}` });
+  // LLM 키는 화면에서 넣은 것이 헤더로 온다. 터미널 검사(npm run check)에는 키가 오지 않으므로 없으면 건너뜀으로 둔다.
+  const picked = pickModel(request);
+  if ("error" in picked) {
+    add({ id: "1-3", layer: "설정", title: "LLM 설정", status: "skip", detail: "키는 챗봇 화면에서 넣습니다 (넣은 브라우저에만 저장)" });
   } else {
-    add({ id: "1-3", layer: "설정", title: "LLM 설정", status: "ok", detail: `${provider} · ${keyName} 있음` });
+    add({ id: "1-3", layer: "설정", title: "LLM 설정", status: "ok", detail: picked.name === "ollama" ? "ollama (내 노트북)" : `${picked.name} · 화면에서 넣은 키 있음` });
   }
 
   // ── 2. 데이터(DB) ─────────────────────────────────
@@ -168,11 +161,10 @@ export async function GET(request: Request) {
   }
 
   // ── 5. LLM (무료 한도를 아끼려고 요청할 때만 실제로 부름) ─────
-  const picked = pickModel();
   if (!wantLlm) {
     add({ id: "5-1", layer: "LLM", title: "LLM 호출", status: "skip", detail: "\"LLM까지 검사\"를 누르면 실제로 한 번 불러 봅니다" });
   } else if ("error" in picked) {
-    add({ id: "5-1", layer: "LLM", title: "LLM 호출", status: "fail", detail: picked.error ?? "", hint: "1-3 을 먼저 고치기" });
+    add({ id: "5-1", layer: "LLM", title: "LLM 호출", status: "fail", detail: "키 없음", hint: "브라우저로 내 사이트를 열어 챗봇 칸에 키를 넣고, /check 화면의 \"LLM까지 검사\"를 누르기" });
   } else {
     try {
       const t0 = Date.now();
@@ -180,11 +172,7 @@ export async function GET(request: Request) {
       add({ id: "5-1", layer: "LLM", title: "LLM 호출", status: "ok", detail: `"${r.text.trim().slice(0, 20)}" · ${Date.now() - t0}ms` });
     } catch (e) {
       const msg = errText(e);
-      const hint = /401|403|API key|invalid/i.test(msg) ? "키가 틀렸거나 폐기됨. 새로 발급해 넣고 Redeploy"
-        : /429|quota|rate/i.test(msg) ? "무료 한도 초과. 1분 뒤 다시. 하루 한도면 한국 시각 오후 5시 뒤에 다시"
-        : /ECONNREFUSED|fetch failed/.test(msg) ? "Ollama 가 켜져 있는지 (ollama serve)"
-        : "모델 이름(GEMINI_MODEL·UPSTAGE_MODEL)이 맞는지 확인";
-      add({ id: "5-1", layer: "LLM", title: "LLM 호출", status: "fail", detail: msg.slice(0, 160), hint });
+      add({ id: "5-1", layer: "LLM", title: "LLM 호출", status: "fail", detail: msg.slice(0, 160), hint: llmHint(msg) });
     }
   }
 

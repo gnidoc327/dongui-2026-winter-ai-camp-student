@@ -1,7 +1,7 @@
 // API 계층: POST /api/chat  — 공장 데이터를 아는 AI 챗봇 (Vercel AI SDK)
-// 키는 서버(이 파일)에서만 읽는다. 화면(브라우저) 코드에는 절대 넣지 않는다.
+// 키는 쓰는 사람이 화면에서 넣은 것이 요청 헤더로 온다. 서버는 그 요청에만 쓰고 저장하지 않는다(src/lib/llm.ts).
 import { streamText, convertToModelMessages, createUIMessageStreamResponse, toUIMessageStream, type UIMessage } from "ai";
-import { pickModel } from "@/lib/llm";
+import { llmHint, pickModel } from "@/lib/llm";
 import { getUsage } from "@/lib/power";
 
 // 배포한 주소는 누구나 부를 수 있다. 요청 한 번에 LLM으로 보내는 대화의 크기를 정해 둔다.
@@ -10,8 +10,8 @@ const MAX_MESSAGES = 20;
 const MAX_CHARS = 8000;
 
 export async function POST(request: Request) {
-  const picked = pickModel();
-  if ("error" in picked) return Response.json({ error: picked.error }, { status: 500 });
+  const picked = pickModel(request);
+  if ("error" in picked) return new Response(picked.error, { status: 401 });
 
   const body = (await request.json().catch(() => null)) as { messages?: unknown } | null;
   // 화면이 보내는 것은 사용자와 도우미의 말뿐이다. 그 밖의 역할(system)과 모양이 다른 값은 버린다. 밖에서 지시문을 바꿔치기하지 못하게.
@@ -40,5 +40,5 @@ export async function POST(request: Request) {
       "데이터에 없는 내용은 모른다고 답하세요.\n\n[2025-04-07 ~ 04-13 설비별 사용량]\n" + context,
     messages: await convertToModelMessages(messages),
   });
-  return createUIMessageStreamResponse({ stream: toUIMessageStream({ stream: result.stream }) });
+  return createUIMessageStreamResponse({ stream: toUIMessageStream({ stream: result.stream, onError: (e) => llmHint(e instanceof Error ? `${(e as { statusCode?: number }).statusCode ?? ""} ${e.message}` : String(e)) }) });
 }

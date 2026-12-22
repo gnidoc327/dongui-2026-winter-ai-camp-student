@@ -3,10 +3,12 @@
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import { useState } from "react";
+import { keyHeaders } from "@/lib/llmKey";
+import KeyPanel from "./KeyPanel";
 
 export default function ChatPanel() {
   const { messages, sendMessage, status, error } = useChat({
-    transport: new DefaultChatTransport({ api: "/api/chat" }),
+    transport: new DefaultChatTransport({ api: "/api/chat", headers: keyHeaders }),
   });
   const [input, setInput] = useState("");
   // 오류가 난 뒤에도(status "error") 다시 물어볼 수 있게, 답을 받는 중일 때만 막는다
@@ -15,6 +17,7 @@ export default function ChatPanel() {
   return (
     <section className="card chat">
       <h2>에너지 도우미 (AI)</h2>
+      <KeyPanel />
       <div className="messages">
         {messages.length === 0 && <p className="muted">예: &quot;지난주 전기를 가장 많이 쓴 설비는?&quot;</p>}
         {messages.map((m) => (

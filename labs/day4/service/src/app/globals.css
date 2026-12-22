@@ -26,3 +26,7 @@ button:disabled { opacity: .5; }
 .msg.ai { background: #f2f4f7; }
 .chat form { display: flex; gap: 8px; margin-top: 8px; }
 .chat form input { flex: 1; }
+.keybox { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; font-size: 14px; }
+.keybox input { flex: 1; min-width: 140px; }
+.keybox select { font: inherit; padding: 6px; border-radius: 6px; border: 1px solid #cfd4dc; }
+.keybox p { flex-basis: 100%; margin: 0; }

@@ -2,6 +2,7 @@
 // 화면 계층: 배포 검사 화면 (/check). /api/check 결과를 계층별로 보여 주고, 안 된 곳의 고치는 법을 알려 준다.
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { keyHeaders } from "@/lib/llmKey";
 
 type Check = { id: string; layer: string; title: string; status: "ok" | "warn" | "fail" | "skip"; detail: string; hint?: string };
 type Result = { where: string; checkedAt: string; summary: Record<string, number>; checks: Check[] };
@@ -14,7 +15,7 @@ export default function CheckPage() {
   const [loading, setLoading] = useState(true);
 
   const load = useCallback((llm: boolean) =>
-    fetch(`/api/check${llm ? "?llm=1" : ""}`, { cache: "no-store" })
+    fetch(`/api/check${llm ? "?llm=1" : ""}`, { cache: "no-store", headers: keyHeaders() })
       .then((res) => res.json())
       .then((r: Result) => { setResult(r); setError(""); })
       .catch((e) => setError(`검사 API 를 부르지 못했습니다: ${e}`))
