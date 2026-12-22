@@ -60,7 +60,7 @@ function Using({ llm }: { llm: LlmKey }) {
       <ModelTest key={llm.model} llm={llm} />
       {lost && <p className="error">Ollama에 연결하지 못했습니다.</p>}
       {provider === "ollama" && <OllamaHelp />}
-      {local && !local.tools && <p className="muted">이 모델은 도구를 스스로 부르지 못합니다. 코드가 화면의 기간을 읽어 주고 모델은 답만 씁니다.</p>}
+      {local && !local.tools && <p className="muted">이 모델은 도구를 스스로 부르지 못합니다. 코드가 화면의 기간을 읽어 주고 모델은 답만 씁니다. 그 기간 밖을 물으면 숫자를 지어낼 수 있습니다.</p>}
     </>
   );
 }

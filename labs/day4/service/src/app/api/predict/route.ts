@@ -19,6 +19,9 @@ export async function GET(request: Request) {
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(ts)) {
     return Response.json({ error: "날짜·시각 형식이 틀렸습니다 (예: 2025-04-09T14:00)." }, { status: 400 });
   }
+  if (!ts.endsWith(":00")) {
+    return Response.json({ error: "예측은 1시간 단위입니다. 분을 00으로 맞추세요 (예: 14:00)." }, { status: 400 });
+  }
   let features: Record<string, number | null>, actual: number | null;
   try {
     ({ features, actual } = await getFeatures(ts));
