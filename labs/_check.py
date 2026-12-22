@@ -281,7 +281,14 @@ def check_cp1(rep: Report) -> tuple[str, float | None]:
             rep.item(WARN, "Homebrew", "없음", "터미널 설정 가이드 3단계 (설치했다면 경로 설정 후 터미널 다시 열기)")
 
     free_gb = shutil.disk_usage(HERE).free / 1024**3
-    if free_gb < 5:
+    c_gb = shutil.disk_usage("/mnt/c").free / 1024**3 if kind == "wsl2" and Path("/mnt/c/Windows").exists() else None
+    if c_gb is not None and free_gb >= MIN_DISK_GB:   # Ubuntu 안에서 보이는 값은 가상 디스크(최대 1TB)라 실제 드라이브를 본다
+        if c_gb < MIN_DISK_GB:
+            rep.item(WARN, "저장 공간", f"C: 드라이브에 {c_gb:.0f}GB 남음",
+                     f"C:를 비우거나(권장 {MIN_DISK_GB}GB) setup-guide.md 'C: 대신 D:에 설치하기'. 이미 D:에 설치했으면 괜찮습니다")
+        else:
+            rep.item(OK, "저장 공간", f"C: 드라이브에 {c_gb:.0f}GB 남음")
+    elif free_gb < 5:
         rep.item(FAIL, "저장 공간", f"남은 공간 {free_gb:.0f}GB", "5GB 이상 비워 두세요 (Docker 이미지·노트북 결과가 들어갈 자리)")
     elif free_gb < MIN_DISK_GB:
         rep.item(WARN, "저장 공간", f"남은 공간 {free_gb:.0f}GB",
