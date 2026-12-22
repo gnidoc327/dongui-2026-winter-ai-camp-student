@@ -11,9 +11,7 @@ export async function GET(request: Request) {
   try {
     return Response.json(await getUsage(start, end));
   } catch (e) {
-    return Response.json(
-      { error: "DB에 연결하지 못했습니다. DATABASE_URL 과 데이터 적재를 확인하세요.", detail: String(e) },
-      { status: 500 },
-    );
+    console.error("사용량 읽기 실패:", e instanceof Error ? e.message : e);
+    return Response.json({ error: "DB에 연결하지 못했습니다. DATABASE_URL 과 데이터 적재를 확인하세요." }, { status: 500 });
   }
 }

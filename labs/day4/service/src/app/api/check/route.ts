@@ -23,7 +23,7 @@ function errText(e: unknown): string {
   const first = err?.errors?.[0];
   const code = first?.code ?? err?.code;
   const msg = first?.message ?? err?.message ?? String(e);
-  return (code && !msg.includes(code) ? `${code}: ${msg}` : msg).slice(0, 160);
+  return (code && !msg.includes(code) ? `${code}: ${msg}` : msg).replace(/[\w.-]+\.neon\.tech/g, "(DB 서버)").slice(0, 160);
 }
 
 function withTimeout<T>(p: Promise<T>, ms: number, what: string): Promise<T> {

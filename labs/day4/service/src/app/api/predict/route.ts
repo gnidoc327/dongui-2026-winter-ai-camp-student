@@ -26,7 +26,8 @@ export async function GET(request: Request) {
   try {
     ({ features, actual } = await getFeatures(ts));
   } catch (e) {
-    return Response.json({ error: "DB에서 데이터를 읽지 못했습니다 (DATABASE_URL·데이터 넣기 확인, /check 1-1·2-1).", detail: String(e) }, { status: 500 });
+    console.error("예측에 쓸 값 읽기 실패:", e instanceof Error ? e.message : e);
+    return Response.json({ error: "DB에서 데이터를 읽지 못했습니다 (DATABASE_URL·데이터 넣기 확인, /check 1-1·2-1)." }, { status: 500 });
   }
   if (Object.values(features).some((v) => v === null)) {
     return Response.json({ error: `${ts} 의 앞쪽 데이터가 부족해 예측할 수 없습니다 (최소 1주 전 데이터 필요).` }, { status: 400 });
