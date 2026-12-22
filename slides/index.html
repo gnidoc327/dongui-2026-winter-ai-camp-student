@@ -4,7 +4,7 @@
 <style>
 :root{--bg:#fff;--ink:#1d232b;--muted:#5b6573;--hema:#1f4ed8;--line:#dde3ea}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
-main{max-width:780px;margin:0 auto;padding:40px 16px}
+main{max-width:940px;margin:0 auto;padding:40px 16px}
 h1{color:var(--hema);font-size:28px;margin:0 0 4px}
 p{color:var(--muted);margin:0 0 6px;font-size:15px}
 p.sum{font-size:17px;margin-bottom:22px}
@@ -20,6 +20,13 @@ a.all{color:var(--hema);font-weight:700;font-size:15px;text-decoration:none;whit
 a.all:hover,a.all:focus{border-color:var(--hema);background:#eaf0ff;outline:none}
 a.last{flex-basis:100%;margin:6px 0 4px 4px;font-size:14px;color:var(--hema)}
 a.last[hidden]{display:none}
+ol.pd{flex-basis:100%;list-style:none;margin:6px 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+ol.pd a{display:block;height:100%;box-sizing:border-box;padding:8px 12px;border-radius:8px;background:#f4f6f9;border:1px solid transparent;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.45}
+ol.pd a:hover,ol.pd a:focus{border-color:var(--hema);background:#eaf0ff;outline:none}
+ol.pd small{display:flex;gap:8px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+ol.pd small b{color:var(--hema)}
+ol.pd small i{margin-left:auto;font-style:normal}
+@media(max-width:640px){ol.pd{grid-template-columns:repeat(2,1fr)}}
 .keys{margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
 .keys p{font-size:14px}
 </style>
@@ -32,14 +39,14 @@ a.last[hidden]{display:none}
 </head><body><main>
 <h1>동의대학교 2026 동계 AI 교육</h1>
 <p class="sum">강의 슬라이드 · 5일 · 모두 133장</p>
-<div class="row"><a class="day" data-d="1" href="day1/index.html"><kbd>1</kbd><b>1일차 12.28(월)</b><span class="t">개발환경 구축과 AI 기초</span><span class="n">30장</span></a><a class="all" href="day1/index.html#all">▦ 펼쳐 보기</a><a class="last" data-last="1" href="day1/index.html" hidden></a></div>
-<div class="row"><a class="day" data-d="2" href="day2/index.html"><kbd>2</kbd><b>2일차 12.29(화)</b><span class="t">시계열 분석과 LLM</span><span class="n">27장</span></a><a class="all" href="day2/index.html#all">▦ 펼쳐 보기</a><a class="last" data-last="2" href="day2/index.html" hidden></a></div>
-<div class="row"><a class="day" data-d="3" href="day3/index.html"><kbd>3</kbd><b>3일차 12.30(수)</b><span class="t">딥러닝, RAG, 멀티에이전트</span><span class="n">26장</span></a><a class="all" href="day3/index.html#all">▦ 펼쳐 보기</a><a class="last" data-last="3" href="day3/index.html" hidden></a></div>
-<div class="row"><a class="day" data-d="4" href="day4/index.html"><kbd>4</kbd><b>4일차 1.4(월)</b><span class="t">서비스 만들고 배포하기</span><span class="n">30장</span></a><a class="all" href="day4/index.html#all">▦ 펼쳐 보기</a><a class="last" data-last="4" href="day4/index.html" hidden></a></div>
-<div class="row"><a class="day" data-d="5" href="day5/index.html"><kbd>5</kbd><b>5일차 1.5(화)</b><span class="t">제조 데이터 연계와 예제 프로젝트</span><span class="n">20장</span></a><a class="all" href="day5/index.html#all">▦ 펼쳐 보기</a><a class="last" data-last="5" href="day5/index.html" hidden></a></div>
+<div class="row"><a class="day" data-d="1" href="day1/index.html"><kbd>1</kbd><b>1일차 12.28(월)</b><span class="t">개발환경 구축과 AI 기초</span><span class="n">30장</span></a><a class="all" href="day1/index.html#all">▦ 펼쳐 보기</a><a class="last" data-last="1" href="day1/index.html" hidden></a><ol class="pd"><li><a href="day1/index.html#s1"><small><b>1교시</b>10:00<i>1~5장</i></small>오리엔테이션</a></li><li><a href="day1/index.html#s6"><small><b>2교시</b>11:00<i>6~9장</i></small>개발환경 구축 1</a></li><li><a href="day1/index.html#s10"><small><b>3교시</b>13:00<i>10~14장</i></small>개발환경 구축 2</a></li><li><a href="day1/index.html#s15"><small><b>4교시</b>14:00<i>15~18장</i></small>개발환경 구축 3</a></li><li><a href="day1/index.html#s19"><small><b>5교시</b>15:00<i>19~22장</i></small>환경 점검</a></li><li><a href="day1/index.html#s23"><small><b>6교시</b>16:00<i>23~30장</i></small>AI·머신러닝 기초</a></li></ol></div>
+<div class="row"><a class="day" data-d="2" href="day2/index.html"><kbd>2</kbd><b>2일차 12.29(화)</b><span class="t">시계열 분석과 LLM</span><span class="n">27장</span></a><a class="all" href="day2/index.html#all">▦ 펼쳐 보기</a><a class="last" data-last="2" href="day2/index.html" hidden></a><ol class="pd"><li><a href="day2/index.html#s1"><small><b>1교시</b>10:00<i>1~8장</i></small>센서 데이터 다루기</a></li><li><a href="day2/index.html#s9"><small><b>2교시</b>11:00<i>9~11장</i></small>전력 데이터 탐색</a></li><li><a href="day2/index.html#s12"><small><b>3교시</b>13:00<i>12~16장</i></small>LLM 활용</a></li><li><a href="day2/index.html#s17"><small><b>4교시</b>14:00<i>17~20장</i></small>사용량 예측</a></li><li><a href="day2/index.html#s21"><small><b>5교시</b>15:00<i>21~23장</i></small>이상탐지</a></li><li><a href="day2/index.html#s24"><small><b>6교시</b>16:00<i>24~27장</i></small>LLM 리포트 자동화</a></li></ol></div>
+<div class="row"><a class="day" data-d="3" href="day3/index.html"><kbd>3</kbd><b>3일차 12.30(수)</b><span class="t">딥러닝, RAG, 멀티에이전트</span><span class="n">26장</span></a><a class="all" href="day3/index.html#all">▦ 펼쳐 보기</a><a class="last" data-last="3" href="day3/index.html" hidden></a><ol class="pd"><li><a href="day3/index.html#s1"><small><b>1교시</b>10:00<i>1~5장</i></small>딥러닝 시계열 예측</a></li><li><a href="day3/index.html#s6"><small><b>2교시</b>11:00<i>6~9장</i></small>임베딩과 벡터 검색</a></li><li><a href="day3/index.html#s10"><small><b>3교시</b>13:00<i>10~12장</i></small>RAG</a></li><li><a href="day3/index.html#s13"><small><b>4교시</b>14:00<i>13~15장</i></small>멀티에이전트 1</a></li><li><a href="day3/index.html#s16"><small><b>5교시</b>15:00<i>16~18장</i></small>멀티에이전트 2</a></li><li><a href="day3/index.html#s19"><small><b>6교시</b>16:00<i>19~26장</i></small>증류</a></li></ol></div>
+<div class="row"><a class="day" data-d="4" href="day4/index.html"><kbd>4</kbd><b>4일차 1.4(월)</b><span class="t">서비스 만들고 배포하기</span><span class="n">30장</span></a><a class="all" href="day4/index.html#all">▦ 펼쳐 보기</a><a class="last" data-last="4" href="day4/index.html" hidden></a><ol class="pd"><li><a href="day4/index.html#s1"><small><b>1교시</b>10:00<i>1~8장</i></small>서비스 구조와 Kiro Specs</a></li><li><a href="day4/index.html#s9"><small><b>2교시</b>11:00<i>9~11장</i></small>첫 배포</a></li><li><a href="day4/index.html#s12"><small><b>3교시</b>13:00<i>12~14장</i></small>데이터 연결</a></li><li><a href="day4/index.html#s15"><small><b>4교시</b>14:00<i>15~20장</i></small>모델 연결</a></li><li><a href="day4/index.html#s21"><small><b>5교시</b>15:00<i>21~24장</i></small>LLM 기능과 키 관리</a></li><li><a href="day4/index.html#s25"><small><b>6교시</b>16:00<i>25~30장</i></small>개인 미니 프로젝트</a></li></ol></div>
+<div class="row"><a class="day" data-d="5" href="day5/index.html"><kbd>5</kbd><b>5일차 1.5(화)</b><span class="t">제조 데이터 연계와 예제 프로젝트</span><span class="n">20장</span></a><a class="all" href="day5/index.html#all">▦ 펼쳐 보기</a><a class="last" data-last="5" href="day5/index.html" hidden></a><ol class="pd"><li><a href="day5/index.html#s1"><small><b>1교시</b>10:00<i>1~4장</i></small>미니 프로젝트 공유</a></li><li><a href="day5/index.html#s5"><small><b>2교시</b>11:00<i>5~8장</i></small>제조 데이터 연계</a></li><li><a href="day5/index.html#s9"><small><b>3교시</b>13:00<i>9~11장</i></small>예제 프로젝트 1</a></li><li><a href="day5/index.html#s12"><small><b>4교시</b>14:00<i>12~13장</i></small>예제 프로젝트 2</a></li><li><a href="day5/index.html#s14"><small><b>5교시</b>15:00<i>14~15장</i></small>팀 구성</a></li><li><a href="day5/index.html#s16"><small><b>6교시</b>16:00<i>16~20장</i></small>프로젝트 OT</a></li></ol></div>
 <div class="keys">
 <p>모르는 말이 나오면 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/glossary.md" target="_blank" rel="noopener">용어집</a>에서 찾으세요. 5일 동안 나오는 말을 한 줄씩 풀었습니다.</p>
-<p>이 화면에서: 숫자 1 ~ 5를 누르면 그 날의 슬라이드가 열립니다. <b>펼쳐 보기</b>는 그 날의 모든 장을 한 화면에 늘어놓고 골라서 엽니다.</p>
+<p>이 화면에서: 숫자 1 ~ 5를 누르면 그 날의 슬라이드가 열립니다. <b>교시</b>를 누르면 그 교시의 첫 장부터 열립니다. <b>펼쳐 보기</b>는 그 날의 모든 장을 한 화면에 늘어놓고 골라서 엽니다.</p>
 <p>슬라이드에서: ← → 이동 · 숫자 + Enter 그 장으로 · G 펼쳐 보기 · D 이 화면으로 · F 전체화면</p>
 </div>
 </main>
