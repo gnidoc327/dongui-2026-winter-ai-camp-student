@@ -2,9 +2,10 @@
 // GitHub 에도, Vercel 에도, DB 에도 남지 않는다. 질문할 때만 요청 헤더에 담아 API 로 보내고, API 는 쓰고 나서 버린다.
 export type Provider = "gemini" | "upstage" | "ollama";
 export type Effort = "" | "low" | "medium" | "high"; // 노력치: 답하기 전에 얼마나 깊이 생각할지. 빈 값은 보내지 않는다는 뜻이고, 모델마다 정해진 기본값이 쓰인다
-export type LlmKey = { provider: Provider; key: string; model: string; effort: Effort }; // Ollama 는 key 가 빈 값
+export type LlmKey = { provider: Provider; key: string; model: string; effort: Effort; url: string }; // Ollama 는 key 가 빈 값, url 은 Ollama 에서만 쓴다
+export const OLLAMA_URL = "http://localhost:11434"; // Ollama 가 처음부터 쓰는 주소
 
-// 고를 수 있는 모델. 맨 앞이 기본값이다. Ollama 는 내 노트북에 받아 둔 것을 /api/models 가 알려 준다.
+// 고를 수 있는 모델. 맨 앞이 기본값이다. Ollama 는 내 노트북에 받아 둔 것을 물어본다(src/lib/ollama.ts).
 export const MODELS = {
   gemini: ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"],
   upstage: ["solar-mini-4-5", "solar-pro-4"],
@@ -26,9 +27,9 @@ export function readKeyText(): string {
 export function parseKey(text: string): LlmKey | null {
   try {
     const v = JSON.parse(text) as Partial<LlmKey>;
-    if (v?.provider === "ollama") return v.model ? { provider: "ollama", key: "", model: v.model, effort: v.effort ?? "" } : null;
+    if (v?.provider === "ollama") return v.model ? { provider: "ollama", key: "", model: v.model, effort: v.effort ?? "", url: v.url || OLLAMA_URL } : null;
     if (!v?.key || (v.provider !== "gemini" && v.provider !== "upstage")) return null;
-    return { provider: v.provider, key: v.key, model: v.model || MODELS[v.provider][0], effort: v.effort ?? "" };
+    return { provider: v.provider, key: v.key, model: v.model || MODELS[v.provider][0], effort: v.effort ?? "", url: "" };
   } catch { return null; }
 }
 

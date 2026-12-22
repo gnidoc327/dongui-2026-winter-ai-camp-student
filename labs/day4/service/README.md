@@ -5,10 +5,10 @@
 | 폴더 | 계층 | 내용 |
 |---|---|---|
 | `src/app/page.tsx`, `src/app/components/` | 화면 | 대시보드, 예측, 챗봇 |
-| `src/app/api/` | API | `/api/usage`, `/api/period`(데이터가 있는 기간), `/api/predict`, `/api/chat`, `/api/models`(내 노트북의 Ollama 모델), `/api/check`(배포 검사) |
+| `src/app/api/` | API | `/api/usage`, `/api/period`(데이터가 있는 기간), `/api/predict`, `/api/chat`, `/api/tools`(브라우저에서 도는 챗봇의 도구), `/api/check`(배포 검사) |
 | `src/app/check/` | 화면 | 배포 검사 화면 (`/check`) |
 | `scripts/check.mjs` | 검사 | `npm run check` (로컬) / `npm run check -- https://내-주소.vercel.app` (Vercel) |
-| `src/lib/` | 데이터 연결 | PostgreSQL 조회 함수(`power.ts`), 챗봇의 도구(`chatTools.ts`), LLM 고르기(`llm.ts`), 화면에서 넣은 키 보관(`llmKey.ts`), 예측 서버 주소(`predictUrl.ts`) |
+| `src/lib/` | 데이터 연결 | PostgreSQL 조회 함수(`power.ts`), 챗봇의 본체(`agent.ts`)와 도구(`chatTools.ts`), 걸린 시간 재기(`times.ts`), 브라우저에서 Ollama 부르기(`ollama.ts`), LLM 고르기(`llm.ts`), 화면에서 넣은 키 보관(`llmKey.ts`), 예측 서버 주소(`predictUrl.ts`) |
 
 `AGENTS.md`는 Kiro 같은 AI 도구에게 "이 Next.js 버전의 문서를 먼저 읽어라"라고 알려 주는 파일입니다. 지우지 마세요.
 

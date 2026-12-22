@@ -1,15 +1,22 @@
 "use client";
 // 화면 계층: AI 챗봇 (Vercel AI SDK, /api/chat 사용)
 import { useChat } from "@ai-sdk/react";
-import { DefaultChatTransport, getToolName, isToolUIPart, type UIMessage } from "ai";
+import { DefaultChatTransport, getToolName, isToolUIPart, type ChatTransport, type UIMessage } from "ai";
 import { useEffect, useState } from "react";
 import type { Period } from "@/lib/dates";
-import { keyHeaders } from "@/lib/llmKey";
+import { keyHeaders, parseKey, readKeyText } from "@/lib/llmKey";
 import type { Times } from "@/lib/times";
 import KeyPanel from "./KeyPanel";
 import ModelHelp from "./ModelHelp";
 
-// 도구 이름을 사람이 읽는 말로. 도구를 늘리면(src/lib/chatTools.ts) 여기에도 한 줄 넣는다.
+// 질문을 보내는 곳. Gemini·Upstage 는 우리 서버로, Ollama 는 브라우저에서 바로 (서버에서는 내 노트북이 보이지 않아서)
+const server = new DefaultChatTransport({ api: "/api/chat", headers: keyHeaders });
+const transport: ChatTransport<UIMessage> = {
+  sendMessages: async (o) => (parseKey(readKeyText())?.provider === "ollama" ? (await import("@/lib/ollama")).askOllama(o) : server.sendMessages(o)),
+  reconnectToStream: async () => null,
+};
+
+// 도구 이름을 사람이 읽는 말로. 도구를 늘리면(src/lib/agent.ts) 여기에도 한 줄 넣는다.
 const TOOL_NAMES: Record<string, string> = { usageByEquipment: "설비별 사용량 조회", usageByDay: "날짜별 사용량 조회" };
 
 /** 지금 무엇을 하는 중인지. 서버가 실제로 보내 온 마지막 조각을 보고 정한다 */
@@ -91,7 +98,7 @@ export default function ChatPanel({ period }: { period: Period }) {
   const [chatNo, setChatNo] = useState(0); // 번호가 바뀌면 빈 대화로 새로 시작한다
   const { messages, sendMessage, regenerate, stop, status, error } = useChat({
     id: `chat-${chatNo}`,
-    transport: new DefaultChatTransport({ api: "/api/chat", headers: keyHeaders }),
+    transport,
   });
   const [input, setInput] = useState("");
   // 오류가 난 뒤에도(status "error") 다시 물어볼 수 있게, 답을 받는 중일 때만 막는다

@@ -19,7 +19,7 @@ const EFFORT_HELP: [string, string, string][] = [
 ];
 
 /** 누르면 뜨는 팝업. 바깥(어두운 곳)을 누르거나 Esc 를 눌러도 닫힌다 */
-function Popup({ open, title, children }: { open: string; title: string; children: ReactNode }) {
+export function Popup({ open, title, children }: { open: string; title: string; children: ReactNode }) {
   const popup = useRef<HTMLDialogElement>(null);
   return (
     <>

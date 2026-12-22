@@ -5,7 +5,8 @@
 import { generateText } from "ai";
 import { pool } from "@/lib/db";
 import { getFeatures } from "@/lib/power";
-import { llmHint, pickModel } from "@/lib/llm";
+import { llmHint } from "@/lib/agent";
+import { pickModel } from "@/lib/llm";
 import { getPredictUrl, isLocalUrl, predictOnlyOnLaptop } from "@/lib/predictUrl";
 
 export const maxDuration = 60;

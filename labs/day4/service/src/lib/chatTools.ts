@@ -1,22 +1,9 @@
-// 챗봇이 부를 수 있는 도구. LLM 은 "어느 도구를, 어떤 날짜로" 부를지만 고르고, DB 를 읽는 일은 여기 코드가 한다.
-// LLM 이 SQL 을 쓰게 하지 않는다. 도구를 늘리려면 power.ts 에 조회 함수를 만들고 여기에 하나 더 적는다.
+// 챗봇의 도구가 하는 일: DB 를 읽어 LLM 이 볼 표로 만든다. 도구의 이름과 설명은 agent.ts 의 chatTools 에 있다.
+// 도구를 늘리려면 power.ts 에 조회 함수를, 여기에 표 만드는 함수를 만들고, agent.ts 의 Readers 와 chatTools 에 하나 더 적는다.
 import "server-only";
-import { jsonSchema, tool } from "ai";
+import { ToolProblem, type Readers } from "./agent";
 import { addDays, isDay, type Period } from "./dates";
 import { getDailyUsage, getPeriod, getUsage } from "./power";
-
-const inputSchema = jsonSchema<Period>({
-  type: "object",
-  properties: {
-    start: { type: "string", description: "첫날 YYYY-MM-DD" },
-    end: { type: "string", description: "마지막 날 YYYY-MM-DD (이날도 들어간다. 하루만 볼 때는 start 와 같게)" },
-  },
-  required: ["start", "end"],
-  additionalProperties: false,
-});
-
-/** 도구가 LLM 과 화면에 그대로 보여 줄 오류 */
-export class ToolProblem extends Error {}
 
 // LLM 이 준 날짜는 그대로 믿지 않고 확인한다. 데이터가 있는 기간과 겹치는 만큼만 읽는다.
 async function clip({ start, end }: Period): Promise<Period> {
@@ -46,7 +33,4 @@ export async function usageByDay(asked: Period) {
   return { 읽은기간, 자료 };
 }
 
-export const chatTools = {
-  usageByEquipment: tool({ description: "기간 안의 설비별 사용량(kWh), 평균 전력(kW), 역률(%). 많이 쓴 설비부터. 달끼리 견주려면 달마다 한 번씩 부른다", inputSchema, execute: usageByEquipment }),
-  usageByDay: tool({ description: "공장 전체의 날짜별 사용량(kWh)과 그날의 최대 전력(kW). 추세나 평소와 다른 날을 찾을 때. 62일이 넘으면 월별로 묶어 준다", inputSchema, execute: usageByDay }),
-};
+export const readers: Readers = { usageByEquipment, usageByDay };
