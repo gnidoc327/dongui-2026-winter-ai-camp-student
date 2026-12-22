@@ -11,6 +11,8 @@
 
 ## 먼저 다시 켜기 (2~3분)
 
+> **4일차에 빠졌다면** 아래 상자 대신 [4일차 README](../day4/README.md)의 1절(첫 배포)과 2절(데이터 연결)을 합니다. 가입을 안 했으면 '4일차 준비' ①부터 합니다. 이 교시에 다 못 해도 됩니다. 2교시(노트북 5-2)부터는 4일차 것 없이 됩니다. 팀에서 배포하는 길을 고르면 배포 담당은 4일차에 배포해 본 사람이 맡습니다.
+
 어제 수업 끝에 모두 껐습니다. Docker Desktop을 켠 뒤 아래를 실행합니다.
 
 ```bash
@@ -29,10 +31,10 @@ cd ~/my-energy-service && npm run dev       # http://localhost:3000
 `npm run dev`를 켠 창은 그대로 둡니다. **터미널 창을 하나 더 열어** 실행합니다.
 
 ```bash
-cd ~/my-energy-service
-npm run build                                          # 오류 없이 끝나는지 먼저 확인
-git add . && git commit -m "바꾼 내용" && git push     # 올리면 Vercel이 저절로 다시 배포
+cd ~/my-energy-service && npm run build && git add . && git commit -m "바꾼 내용" && git push
 ```
+
+빌드가 오류 없이 끝나야 올라갑니다. 올리면 Vercel이 저절로 다시 배포합니다.
 
 ## 공유 글 올리기
 

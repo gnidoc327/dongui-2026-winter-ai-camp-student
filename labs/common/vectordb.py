@@ -56,6 +56,8 @@ def search(conn, query_vector: np.ndarray, k: int = 3) -> list[dict]:
     조각이 수만 개를 넘어 느려지면 인덱스를 만든다:
         CREATE INDEX ON doc_chunks USING hnsw (embedding vector_cosine_ops);
     """
+    if conn.execute("SELECT to_regclass(%s)", (TABLE,)).fetchone()[0] is None:
+        raise RuntimeError("벡터 DB에 문서가 아직 없습니다. 노트북 3-3을 1절 '문서 넣기' 셀까지 실행한 뒤 다시 하세요.")
     rows = conn.execute(
         f"""SELECT source, title, text, 1 - (embedding <=> %s) AS score
             FROM {TABLE} ORDER BY embedding <=> %s LIMIT %s""",

@@ -255,6 +255,8 @@ gh repo create my-energy-service --private --source=. --push
 
 순서는 **DB 만들기 → 데이터 넣기 → Redeploy → 검사**입니다.
 
+2교시에 빠졌다면 1절(1-1 ~ 1-3)부터 합니다. 이 절은 거기서 만든 Vercel 프로젝트에 DB를 붙입니다. 1-1절에서 만드는 `~/my-energy-service` 폴더는 4교시부터 계속 씁니다.
+
 ### 2-1. DB 만들고 프로젝트에 연결하기
 
 Vercel 프로젝트 화면에서 왼쪽 **Storage** → **Create Database** → **Neon** → Continue. 옆의 **Connect Database**는 다른 단추입니다.
@@ -744,8 +746,7 @@ LLM의 문장은 물을 때마다 조금씩 다릅니다. **순위나 "가장 �
 3. GitHub에 올립니다.
 
    ```bash
-   cd ~/my-energy-service
-   git add . && git commit -m "리포트 형식" && git push
+   cd ~/my-energy-service && git add . && git commit -m "리포트 형식" && git push
    ```
 
 4. 1분쯤 뒤 **배포한 내 사이트**에서 "지난주 어땠어?"라고 짧게 묻습니다. 세 줄 리포트로 답하면 된 것입니다. 숫자는 이번에도 표와 견줍니다. 내 노트북의 작은 모델(`gemma3:4b`)은 지시를 어기고 긴 표를 쓰거나 합계를 틀리기도 하니, Gemini로 봅니다. `npm run dev`가 켜져 있으면 http://localhost:3000 에서는 저장하자마자 바뀝니다. 새 배포가 생기지 않으면 맨 아래 '문제 해결'의 "`git push`는 됐는데" 줄을 봅니다.
@@ -838,8 +839,7 @@ Kiro가 두 번 되묻습니다. 둘 다 **Recommended**(추천)라고 표시된
 2. GitHub에 올립니다. Vercel이 자동으로 다시 배포합니다.
 
    ```bash
-   cd ~/my-energy-service
-   git add . && git commit -m "바꾼 내용" && git push
+   cd ~/my-energy-service && git add . && git commit -m "바꾼 내용" && git push
    ```
 
 3. 배포가 끝나면 `npm run check -- https://내-주소.vercel.app`로 다시 검사합니다.
