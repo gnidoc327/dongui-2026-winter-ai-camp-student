@@ -40,8 +40,8 @@
 | 저장 공간이나 메모리가 모자람 | `gemma3:1b`로 바꾸거나(`uv run python -m common.hardware --use gemma3:1b`) Gemini 키만 씁니다 |
 | 로컬 모델(Ollama)이 안 됨 | Gemini 키만 있으면 1·2일차 실습은 됩니다. 3일차 2·3교시(3-2, 3-3)와 6교시의 노트북 3-6 3절부터는 임베딩에 Ollama가 있어야 해서 옆 사람 화면으로 봅니다. 4·5교시(3-4, 3-5)는 되고, 문서 담당의 답만 안 나옵니다 |
 | Gemini 키를 못 만듦 | 로컬 모델이 대신 답합니다. `.env`에 `LLM_PROVIDER=ollama`를 적습니다 |
-| Kiro 로그인이 안 됨, 비밀번호 메일이 없음 | [Kiro 계정 문제](#kiro-계정-문제) 대로 글을 남기고, 노트북은 **브라우저 JupyterLab**으로 합니다. Kiro에게 시키는 실습은 https://gemini.google.com 에 같은 말을 붙여 넣어 코드를 받아 새 셀에 넣습니다 |
-| Kiro IDE만 안 열림 (스마트 앱 컨트롤) | Kiro CLI(Ubuntu 창에서 `kiro-cli`)와 브라우저 JupyterLab |
+| Kiro 로그인이 안 됨, 비밀번호 메일이 없음 | [Kiro 계정 문제](#kiro-계정-문제) 대로 글을 남기고, 노트북은 **브라우저 JupyterLab**으로 합니다. Kiro에게 시키는 실습은 https://gemini.google.com 에 같은 말을 붙여 넣습니다. Gemini는 내 파일을 못 보니, 말에 파일 이름이 나오면 **그 파일의 내용도 함께** 붙이고, 받은 코드는 새 셀이나 그 파일에 넣습니다(`.env`와 `.env.local`은 붙이지 않습니다). Steering과 Specs는 옆 사람 화면으로 봅니다. 2-4의 Hook은 JupyterLab에서 `tools/check_forecast.py`를 열어 `FEATURES`의 `roll_24`를 직접 지우고, labs 폴더에서 `uv run python tools/check_forecast.py --max 7`을 치면 같은 결과를 봅니다(되돌리기: `git checkout tools/check_forecast.py`) |
+| Kiro IDE만 안 열림 (스마트 앱 컨트롤) | Kiro CLI(Ubuntu 창의 labs 폴더에서 `kiro-cli`)와 브라우저 JupyterLab. 처음에 이 폴더를 믿느냐고 물으면 믿는다고 답합니다. 파일은 `#File` 대신 `@common/data.py`처럼 짚습니다. Hook은 `labs/.kiro/hooks/forecast-check.json`의 `"enabled"`를 `true`로 고치고 `kiro-cli`를 다시 켭니다(`-windows`가 붙은 파일이 아닙니다) |
 | Docker가 안 됨 | 3일차 2교시는 노트북 3-2의 2절까지, 3교시(3-3)와 4일차 4교시는 옆 사람 화면으로 봅니다. 3일차 4~6교시와 4일차 2·3·5교시는 Docker 없이 됩니다(3일차 문서 담당의 답만 안 나옵니다). 4일차 6교시와 5일차 1교시에는 내 노트북 화면(`localhost:3000`)에 "DB에 연결하지 못했습니다"가 나옵니다. 고친 것은 `npm run build`가 통과하면 GitHub에 올려 **배포한 주소**에서 봅니다. 배포한 주소에서는 예측이 안 되니 예측 말고 다른 것을 고릅니다 |
 | GitHub나 Vercel 가입이 안 됨 | 4일차는 옆 사람과 한 주소로 같이 합니다. 화면을 고치는 실습은 내 노트북에서 `npm run dev`로 합니다 |
 | 노트북의 숫자나 셀이 뒤엉킴 | 처음 파일로 되돌립니다. labs 폴더에서 `git checkout -- day2/2_04_forecast.ipynb`(파일 이름은 내 것으로). **그 노트북에서 고친 것은 사라집니다.** 남기려면 먼저 파일을 다른 이름으로 복사합니다 |

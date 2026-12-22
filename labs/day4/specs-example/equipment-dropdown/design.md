@@ -6,7 +6,7 @@
 |---|---|---|
 | 화면 | `src/app/components/UsagePanel.tsx` | 그래프 위에 `<select>` 추가. 고른 값으로 `/api/usage?equipment=...` 호출 |
 | API | `src/app/api/usage/route.ts` | `equipment` 쿼리 값 받기. 목록에 없으면 400 |
-| 데이터 | `src/lib/power.ts` | 설비 목록 함수 `listEquipment()`, 설비 하나의 시간별 kW 함수 `equipmentSeries()` 추가 (`power_hourly` + `equipment` 테이블) |
+| 데이터 | `src/lib/power.ts` | 설비 목록 함수 `listEquipment()`(가나다순이 되게 `ORDER BY equipment COLLATE "C"`), 설비 하나의 시간별 kW 함수 `equipmentSeries()` 추가 (`power_hourly` + `equipment` 테이블) |
 
 ## API
 

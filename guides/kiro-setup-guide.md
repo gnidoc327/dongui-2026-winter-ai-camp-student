@@ -347,7 +347,7 @@ npx -y playwright install --with-deps chrome       # playwright MCP가 기본으
 
 ### 6-5. Powers 둘러보기 (선택)
 
-- **IDE**: 왼쪽의 **유령 + 번개 아이콘**을 눌러 Powers 패널을 엽니다 → **Available Powers**에서 이름을 검색 → 고른 뒤 **+ Install** → **Try the power**로 사용법 안내를 따라 해 봅니다. https://kiro.dev/powers 에서 **Add to Kiro**를 눌러 설치할 수도 있습니다.
+- **IDE**: Kiro 패널(왼쪽 세로줄의 **Kiro Settings** 아이콘) 아래쪽의 **Powers**를 눌러 펼칩니다 → **Available**에서 이름을 검색 → 고른 뒤 **+ Install** → **Try power**로 사용법 안내를 따라 해 봅니다. https://kiro.dev/powers 에서 **Add to Kiro**를 눌러 설치할 수도 있습니다.
 - **CLI**: `kiro-cli --v3`로 대화를 시작한 뒤 `/powers`(설치 목록), `/powers install <이름>`(설치).
 - 수업에서 꼭 설치할 Power는 없습니다. 4일차에 강사 화면으로 한 번 같이 살펴봅니다.
 

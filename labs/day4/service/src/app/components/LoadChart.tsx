@@ -17,7 +17,8 @@ function ticks(max: number) {
   return Array.from({ length: Math.ceil(max / step) + 1 }, (_, i) => i * step);
 }
 
-export default function LoadChart({ hourly }: { hourly: Point[] }) {
+export default function LoadChart({ hourly: all }: { hourly: Point[] }) {
+  const hourly = all.filter((p) => p.total_kw !== null); // 센서가 끊겨 값이 없는 시간은 뺀다
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(720);
   const [at, setAt] = useState<number | null>(null); // 마우스나 화살표 키로 가리킨 점
