@@ -234,7 +234,7 @@ def check_cp1(rep: Report) -> tuple[str, float | None]:
             major = 0
         if rel.get("ID") == "ubuntu" and major < 22:
             rep.item(FAIL, "운영체제", f"WSL2 · {name}",
-                     "Kiro CLI는 Ubuntu 22.04 이상이 필요합니다. `wsl --install Ubuntu-24.04` (가이드 1단계)")
+                     "Kiro CLI는 Ubuntu 22.04 이상이 필요합니다. `wsl --install -d Ubuntu-24.04` (가이드 1단계)")
         else:
             rep.item(OK, "운영체제", f"WSL2 · {name}")
     elif kind == "mac":

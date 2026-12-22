@@ -91,7 +91,7 @@
 3. 시작 메뉴에서 **PowerShell**을 찾아 **마우스 오른쪽 → 관리자 권한으로 실행**:
 
 ```powershell
-wsl --install Ubuntu-24.04
+wsl --install -d Ubuntu-24.04
 ```
 
 > **버전을 꼭 붙여 주세요(`Ubuntu-24.04`).** 그냥 `wsl --install`만 치면 그때그때 최신 Ubuntu(지금은 26.04)가 깔려서, 수업 자료를 맞춰 둔 24.04와 달라집니다. 모두 같은 버전으로 맞춥니다.
@@ -132,8 +132,8 @@ wsl -l -v
 
 | 목록에 보이는 것 | 할 일 |
 |---|---|
-| `Ubuntu`, `Ubuntu-22.04` 등 (`Ubuntu-24.04`는 없음) | 위 3번 명령 `wsl --install Ubuntu-24.04` 그대로. `Ubuntu-24.04`가 **새로** 생깁니다 |
-| `Ubuntu-24.04`가 이미 있음 | 이름을 붙여 따로 만듭니다: `wsl --update` 후 `wsl --install Ubuntu-24.04 --name dongui`. 이 경우 가이드의 `Ubuntu-24.04`를 모두 `dongui`로 바꿔 읽습니다(창은 Windows Terminal 목록의 **dongui**) |
+| `Ubuntu`, `Ubuntu-22.04` 등 (`Ubuntu-24.04`는 없음) | 위 3번 명령 `wsl --install -d Ubuntu-24.04` 그대로. `Ubuntu-24.04`가 **새로** 생깁니다 |
+| `Ubuntu-24.04`가 이미 있음 | 이름을 붙여 따로 만듭니다: `wsl --update` 후 `wsl --install -d Ubuntu-24.04 --name dongui`. 이 경우 가이드의 `Ubuntu-24.04`를 모두 `dongui`로 바꿔 읽습니다(창은 Windows Terminal 목록의 **dongui**) |
 | `docker-desktop` | Docker가 쓰는 것이라 신경 쓰지 않습니다 |
 
 3. 새 Ubuntu 창이 열리면 사용자 이름·비밀번호를 **새로** 정합니다(위 5번과 같음. 기존 Ubuntu 비밀번호와 따로입니다. 이것도 꼭 적어 두기).
@@ -156,7 +156,7 @@ wsl --set-default Ubuntu-24.04
 | `0x80370102` 오류, "가상 머신 플랫폼을 사용하도록 설정" 안내 | BIOS(컴퓨터를 켤 때 여는 기본 설정 화면)에서 **가상화(Intel VT-x / AMD SVM)** 를 켜고, [Windows 기능](#windows-기능-켜기-windows-1011-wsl2와-docker가-안-켜질-때)도 켜야 합니다. 가상화는 컴퓨터 안에서 다른 컴퓨터를 하나 더 돌리게 해 주는 CPU 기능이고, WSL2가 이것을 씁니다. 순서는 [BIOS에서 가상화 켜기](stuck-guide.md#bios에서-가상화-켜기-windows-0x80370102) |
 | `wsl -l -v`의 VERSION이 1 | PowerShell(관리자)에서 `wsl --set-version Ubuntu-24.04 2` |
 | `setup.sh`가 `Ubuntu 26.04 입니다`처럼 24.04가 아니라고 함 | 버전 없이 `wsl --install`로 설치한 것. 위 [이미 WSL을 쓰고 있다면](#이미-wsl을-쓰고-있다면-수업용-ubuntu-따로-만들기)대로 `Ubuntu-24.04`를 새로 만들어 씁니다 |
-| `wsl --install`이 도움말만 출력 | WSL이 오래된 버전. `wsl --update` 후 다시 `wsl --install Ubuntu-24.04` |
+| `wsl --install`이 도움말만 출력 | WSL이 오래된 버전. `wsl --update` 후 다시 `wsl --install -d Ubuntu-24.04` |
 | `--name`을 모른다는 오류 (`Invalid command line argument: --name`) | WSL이 오래된 버전. `wsl --update` 후 다시 |
 | 메모리 8GB 노트북에서 느림 | 아래 "메모리 8GB 노트북에서 느릴 때" 참고 |
 | **sudo 비밀번호를 잊음** (`Sorry, try again`이 3번 나오고 멈춤) | 아래 [sudo 비밀번호를 잊었을 때](#sudo-비밀번호를-잊었을-때) |

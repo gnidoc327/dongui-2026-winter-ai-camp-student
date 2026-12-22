@@ -177,7 +177,7 @@ rm -rf ~/team-project/labs/data/power_daton     # 팀 프로젝트 폴더에도 
 
 | 무엇 | 크기 (점검 기기에서 잰 값) | 지우는 법 | 다시 필요하면 |
 |---|---|---|---|
-| Ollama 모델 (`gemma3:4b`, `bge-m3`) | 약 4.5GB | `ollama rm gemma3:4b bge-m3` | `bash setup.sh` |
+| Ollama 모델 (`gemma3:4b`, `bge-m3`) | 약 4.5GB | `ollama rm gemma3:4b`, `ollama rm bge-m3` | `bash setup.sh` |
 | Docker 이미지·볼륨·빌드 캐시 | 약 4GB | `bash cleanup.sh --delete` | 3·4일차 절차를 다시 |
 | 실습 환경 (`labs/.venv`) | 1.8GB | 실습 폴더를 지울 때 같이 (팀 프로젝트 폴더를 따로 받았다면 그 안에 하나 더 있습니다) | `bash setup.sh` |
 | Python 패키지 캐시 (uv) | 1.7GB | `uv cache clean` | 자동으로 다시 받음 |
@@ -219,7 +219,8 @@ bash cleanup.sh --delete
 
 ```bash
 ollama list                      # 받아 둔 모델 보기
-ollama rm gemma3:4b bge-m3       # 지우기 (gemma3:1b 나 qwen3:4b 처럼 더 받은 것이 있으면 그것도)
+ollama rm gemma3:4b              # 지우기. 위 목록에 있는 이름만 (gemma3:1b, qwen3:4b 도 같은 식으로)
+ollama rm bge-m3
 ```
 
 ### 3-3. 실습 폴더와 Python 환경

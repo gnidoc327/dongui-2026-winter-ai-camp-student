@@ -181,9 +181,9 @@ Kiro 활용의 Specs는 4일차에, Steering과 Hooks는 2일차에 `labs` 폴�
 화면과 API는 Vercel에, 데이터는 DB(Neon)에 올립니다. 4일차에 한 번 해 본 길입니다. 예측 서버는 올리지 않습니다. 4일차처럼 내 노트북 안에서만 돕니다.
 
 ```bash
-cp -r ~/dongui-2026-winter-ai-camp-student/labs/day4/service ~/team-service
-cd ~/team-service
-git init && git add . && git commit -m "시작"
+cp -r ~/dongui-2026-winter-ai-camp-student/labs/day4/service ~/team-service &&
+cd ~/team-service &&
+git init && git add . && git commit -m "시작" &&
 gh repo create 팀이름 --private --source=. --push
 ```
 
@@ -234,16 +234,18 @@ Kiro에게는 이렇게 시킵니다: "~/dongui-2026-winter-ai-camp-student/labs
 예제는 `labs/common/`, `labs/examples/_shared.py`, `labs/data/`를 함께 씁니다. **`app.py` 파일만 복사하면 실행되지 않습니다.** 실습 저장소를 새로 받아 팀 저장소로 만듭니다.
 
 ```bash
-cd ~
-git clone https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student.git team-project   # team-project 폴더로 새로 받기
-cd team-project && rm -rf .git             # 수업 저장소의 기록을 떼어 내기 (꼭 team-project 안에서만)
-git init && git add . && git commit -m "시작"   # 우리 팀의 기록을 새로 시작
-gh repo create 팀이름 --private --source=. --push   # 팀이름은 영문·숫자·- 로 (예: team-a-energy)
-cd labs
-cp ~/dongui-2026-winter-ai-camp-student/labs/.env .env   # 내 API 키 옮기기 (새 폴더에는 키가 없습니다)
-NO_LAUNCH=1 bash setup.sh                 # 새 폴더에서 한 번 (패키지와 수업용 데이터 준비)
+cd ~ &&
+git clone https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student.git team-project &&   # team-project 폴더로 새로 받기
+cd team-project && rm -rf .git &&             # 수업 저장소의 기록을 떼어 내기 (꼭 team-project 안에서만)
+git init && git add . && git commit -m "시작" &&   # 우리 팀의 기록을 새로 시작
+gh repo create 팀이름 --private --source=. --push &&   # 팀이름은 영문·숫자·- 로 (예: team-a-energy)
+cd labs &&
+cp ~/dongui-2026-winter-ai-camp-student/labs/.env .env &&   # 내 API 키 옮기기 (새 폴더에는 키가 없습니다)
+NO_LAUNCH=1 bash setup.sh &&                 # 새 폴더에서 한 번 (패키지와 수업용 데이터 준비)
 uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
 ```
+
+중간에 멈추면 오류를 고친 뒤 **멈춘 줄부터** 칩니다. 처음부터 다시 붙여 넣지 않습니다.
 
 - **API 키는 폴더마다 따로 읽습니다.** 실습 코드는 그 폴더의 `labs/.env`에서 키를 읽고, 이 파일은 git에 올라가지 않습니다. 위의 `cp` 줄을 빼먹으면 `setup.sh`가 키가 빈 `.env`를 새로 만들고, LLM을 쓰는 예제(04·06)는 오류 없이 로컬 모델로 답합니다. 터미널에 `[안내] labs/.env 에 GEMINI_API_KEY 가 아직 없어 …`가 한 번 찍히고, 예제 06 화면 맨 위에 `LLM: ollama`라고 나옵니다. Gemini로 돌리려면 여기가 `LLM: gemini`인지 확인합니다.
 - 팀원은 초대를 받은 뒤(아래 '팀이 함께 고칠 때') `gh repo clone 만든사람아이디/팀이름`으로 받습니다. `만든사람아이디/`를 빼면 내 계정에서 찾다가 못 찾습니다. 받은 뒤에는 `cd 팀이름/labs`로 들어가 위와 똑같이 `cp ~/dongui-2026-winter-ai-camp-student/labs/.env .env`로 내 키를 옮기고 `NO_LAUNCH=1 bash setup.sh`를 실행합니다.

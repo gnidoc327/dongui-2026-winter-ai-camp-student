@@ -125,7 +125,7 @@ if [ "${OS}" = wsl ]; then
   UBU="$(. /etc/os-release 2>/dev/null; echo "${VERSION_ID:-0}")"
   if [ "${UBU}" != "24.04" ]; then
     # 수업 자료는 Ubuntu 24.04 기준. 버전 없이 wsl --install 하면 최신(26.04 등)이 깔려 학생마다 달라진다
-    warn "Ubuntu ${UBU} 입니다. 수업은 Ubuntu 24.04 기준입니다 → PowerShell에서 wsl --install Ubuntu-24.04 로 수업용을 새로 만들어 쓰세요 (가이드 1단계 '이미 WSL을 쓰고 있다면')"
+    warn "Ubuntu ${UBU} 입니다. 수업은 Ubuntu 24.04 기준입니다 → PowerShell에서 wsl --install -d Ubuntu-24.04 로 수업용을 새로 만들어 쓰세요 (가이드 1단계 '이미 WSL을 쓰고 있다면')"
   fi
 fi
 

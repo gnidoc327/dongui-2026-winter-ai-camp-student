@@ -174,9 +174,9 @@ git config --global user.email    # GitHub에 가입한 메일이 나오면 된 
 
 ```bash
 cd ~/dongui-2026-winter-ai-camp-student && git pull    # 바뀐 자료 받기
-cp -r ~/dongui-2026-winter-ai-camp-student/labs/day4/service ~/my-energy-service
-cd ~/my-energy-service
-git init && git add . && git commit -m "첫 배포"
+cp -r ~/dongui-2026-winter-ai-camp-student/labs/day4/service ~/my-energy-service &&
+cd ~/my-energy-service &&
+git init && git add . && git commit -m "첫 배포" &&
 gh repo create my-energy-service --private --source=. --push
 ```
 
@@ -553,14 +553,14 @@ Powers는 MCP 연결과 사용 요령을 한 묶음으로 만든 것입니다. M
 오늘은 1일차에 연결한 MCP 서버를 씁니다. Kiro 채팅에 아래 두 가지를 차례로 시킵니다.
 
 1. **문서 찾기 (aws-knowledge MCP)**: "Lambda 함수 URL이 무엇인지 aws-knowledge로 찾아 설명해 줘"
-2. **일 시키기 (터미널 명령)**: "가짜 AWS(Floci, http://localhost:4566)에 있는 power-predict Lambda 함수의 상태와 S3 버킷 power-models 의 파일 목록을 aws 명령으로 확인해 줘. 키는 둘 다 test, 리전은 us-east-1 이야." Kiro가 터미널에서 `aws lambda ...`를 실행하려고 하면 명령을 읽어 보고 허락합니다. 함수 `power-predict`와 파일 `model.joblib`, `model_info.json`이 답에 나오면 된 것입니다.
+2. **일 시키기 (터미널 명령)**: "가짜 AWS(Floci, http://localhost:4566)에 있는 power-predict Lambda 함수의 상태와 S3 버킷 power-models 의 파일 목록을 aws 명령으로 확인해 줘. 키는 둘 다 test, 리전은 us-east-1 이야." Kiro가 터미널에서 `aws lambda ...`를 실행하려고 하면 명령을 읽어 보고 허락합니다. 함수 `power-predict`와 파일 `model.joblib`, `model_info.json`이 답에 나오면 된 것입니다. 결과가 `(END)`에서 멈춰 있으면 터미널을 누르고 `q`를 칩니다.
 
 - Windows는 1일차에 Kiro 터미널 기본값을 **Ubuntu-24.04 (WSL)** 로 맞춰 두었어야 Kiro가 `aws`·`npm`·`uv`를 Ubuntu에서 실행합니다([Kiro 가이드 3단계](../../guides/kiro-setup-guide.md#windows-kiro가-ubuntuwsl2를-쓰게-맞추기)). Kiro가 "`aws` 용어가 ... 인식되지 않습니다"라고 하면 그 설정이 빠진 것입니다(`Ctrl + Shift + P` → Terminal: Select Default Profile).
 
 **시간이 남으면** 같은 것을 손으로도 해 봅니다. 가짜 AWS에는 `aws` 명령이 그대로 통합니다. 첫 줄은 명령이 내 노트북으로 가게 하는 설정입니다. `test`는 진짜 키가 아닙니다(가짜 AWS는 아무 값이나 받습니다).
 
 ```bash
-export AWS_ENDPOINT_URL=http://localhost:4566 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1
+export AWS_ENDPOINT_URL=http://localhost:4566 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1 AWS_PAGER=""
 aws lambda list-functions --query 'Functions[].FunctionName'    # 함수 목록: power-predict
 aws s3 ls s3://power-models/models/                             # S3의 모델 파일: model.joblib, model_info.json
 ```
@@ -889,7 +889,7 @@ Specs를 처음 써 본다면 [`specs-example/`](specs-example/)의 예시(드�
 | 챗봇 "시간 초과" 또는 "(503)" | LLM 회사의 서버가 붐빔. **다시 묻기**, 또는 `gemini-3.5-flash-lite`로 바꿈 |
 | 챗봇 "API 키가 없습니다" | 챗봇 위의 칸에 내 키를 넣고 저장. 내 노트북에서는 `.env.local`에 `LLM_PROVIDER=ollama`를 적어도 됩니다 |
 | 챗봇 "키가 틀렸거나 지워진 키입니다" | **키 지우기**를 누르고 발급 화면에서 다시 복사해 넣기 |
-| `docker compose up -d`에서 `port is already allocated` | 3일차 것이 켜져 있습니다. labs 폴더에서 `(cd day3 && docker compose down)` 후 다시. 그래도 `5432`가 겹치면 내 노트북에 설치된 Postgres를 끄기(macOS `brew services stop postgresql`) |
+| `docker compose up -d`에서 `port is already allocated` | 3일차 것이 켜져 있습니다. labs 폴더에서 `(cd day3 && docker compose down)` 후 다시. 그래도 `5432`가 겹치면 내 노트북에 설치된 Postgres를 끄기(macOS: `brew services list`로 이름을 보고 `brew services stop postgresql@17`처럼 그 이름으로) |
 | `Port 3000 is in use` | 다른 창에서 켠 `npm run dev`를 `Ctrl + C`로 끄고 다시. 끄지 않고 쓰려면: `Another next dev server is already running`이 함께 나왔으면 먼저 켠 것이 돌고 있으니 http://localhost:3000 을 엽니다. 그 말이 없으면 새 창의 `Local:` 줄에 나온 주소(예: http://localhost:3001)를 엽니다 |
 | `next: not found` | `cd ~/my-energy-service && npm install` 뒤에 다시 |
 | `ENOENT ... package.json` | 다른 폴더에서 친 것입니다. `cd ~/my-energy-service` 뒤에 다시 |
