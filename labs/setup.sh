@@ -153,7 +153,7 @@ elif [ -d /mnt/c/Windows ]; then
   # WSL 에서 보이는 값은 가상 디스크(최대 1TB)라 실제 드라이브를 본다
   C_GB=$(( $(df -Pk /mnt/c | awk 'NR==2 {print $4}') / 1024 / 1024 ))
   if [ "${C_GB}" -lt 20 ]; then
-    warn "C: 드라이브에 ${C_GB}GB 남았습니다. 패키지와 모델, Docker에 20GB 이상을 권장합니다 (Ubuntu를 D:에 설치했으면 괜찮습니다)"
+    warn "C: 드라이브에 ${C_GB}GB 남았습니다. 패키지와 모델, Docker에 20GB 이상을 권장합니다 (Ubuntu를 다른 드라이브에 설치했으면 괜찮습니다)"
   else
     ok "저장 공간: C: 드라이브에 ${C_GB}GB 남음"
   fi

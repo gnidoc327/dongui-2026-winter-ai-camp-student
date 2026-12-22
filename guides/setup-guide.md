@@ -39,7 +39,7 @@
 
 ## 시작 전 확인
 
-- 충전기를 꼭 챙기세요. 저장 공간은 **20GB 이상** 비워 두세요. Windows에서 C:가 좁고 D:가 있거나, 재부팅하면 C:가 초기화되는 PC면 설치하기 전에 [C: 대신 D:에 설치하기](#c-대신-d에-설치하기-c가-좁거나-재부팅하면-c가-초기화되는-pc)를 봅니다.
+- 충전기를 꼭 챙기세요. 저장 공간은 **20GB 이상** 비워 두세요. Windows에서 C:가 좁고 다른 드라이브(D:, E: 등)가 있거나, 재부팅하면 C:가 초기화되는 PC면 설치하기 전에 [다른 드라이브에 설치하기](#다른-드라이브에-설치하기-c가-좁거나-재부팅하면-초기화되는-pc)를 봅니다.
 - **macOS는 Apple 칩(M1 이후) + macOS 15(Sequoia) 이상**을 권합니다. macOS 14(Sonoma)도 실습 패키지와 Ollama는 되지만, Homebrew와 Docker Desktop의 지원이 끝나 설치가 막힐 수 있습니다. 14라면 `시스템 설정 → 일반 → 소프트웨어 업데이트`에서 올립니다(1시간쯤 걸릴 수 있어 점심시간에 걸어 둡니다). Intel 칩 맥이거나 macOS를 올릴 수 없으면 **[브라우저에서 실습하기](stuck-guide.md#브라우저에서-실습하기-github-codespaces)로 합니다**.
 - **Windows 11은 스마트 앱 컨트롤(Smart App Control)을 확인**하세요. 켜져 있으면 수업에서 쓰는 Kiro IDE가 열리지 않습니다. 확인하는 곳과 선택지는 [Kiro 가이드 3단계](kiro-setup-guide.md#windows-11-설치하기-전에-smart-app-control-확인)에 있습니다. Docker 같은 다른 도구는 막히지 않습니다.
 - 내 노트북 메모리 확인
@@ -98,7 +98,7 @@ wsl --install -d Ubuntu-24.04
 >
 > **이미 WSL을 쓰고 있다면** 먼저 아래 [이미 WSL을 쓰고 있다면](#이미-wsl을-쓰고-있다면-수업용-ubuntu-따로-만들기)을 읽으세요. 기존 Ubuntu는 그대로 두고 수업용을 따로 만듭니다.
 >
-> **C:가 좁거나 재부팅하면 초기화되는 PC라면** 이 명령 대신 [C: 대신 D:에 설치하기](#c-대신-d에-설치하기-c가-좁거나-재부팅하면-c가-초기화되는-pc)의 명령을 칩니다.
+> **C:가 좁거나 재부팅하면 초기화되는 PC라면** 이 명령 대신 [다른 드라이브에 설치하기](#다른-드라이브에-설치하기-c가-좁거나-재부팅하면-초기화되는-pc)의 명령을 칩니다.
 
 4. 끝나면 **재부팅**합니다(처음 WSL을 설치한 경우).
 5. 재부팅 후 Ubuntu 창이 열리면 **사용자 이름**(영문 소문자)과 **비밀번호**를 정합니다. 비밀번호는 입력해도 화면에 안 보이는 게 정상입니다(`*`도 안 나옴). 그대로 치고 Enter.
@@ -151,64 +151,77 @@ wsl --set-default Ubuntu-24.04
 > - Docker Desktop은 설정 → WSL integration에서 **새 Ubuntu도 골라 줘야** 합니다(5단계).
 > - 발표(1/15)가 끝난 뒤 수업용 Ubuntu를 지우려면 PowerShell에서 `wsl --unregister Ubuntu-24.04` (안의 파일이 **모두 지워집니다**. 필요한 파일은 먼저 옮기기). 지우기 전에 할 일과 순서는 [정리 가이드](cleanup-guide.md) 3-4에 있습니다.
 
-#### C: 대신 D:에 설치하기 (C:가 좁거나, 재부팅하면 C:가 초기화되는 PC)
+#### 다른 드라이브에 설치하기 (C:가 좁거나, 재부팅하면 초기화되는 PC)
 
-드라이브가 둘인 PC에서만 봅니다. C:에 20GB 넘게 남아 있고 재부팅해도 그대로인 내 노트북이면 건너뜁니다. 아래는 모두 `D:` 기준입니다. 다른 드라이브면 글자만 바꿉니다. USB나 외장 디스크에는 설치하지 않습니다(느리고, 빠지면 Ubuntu가 멈춥니다).
+드라이브가 둘 이상인 PC에서만 봅니다. C:에 20GB 넘게 남아 있고 재부팅해도 그대로인 내 노트북이면 건너뜁니다.
 
-**① 처음부터 D:에 설치하기.** 위 3번 명령 대신 PowerShell(관리자)에서:
+**⓪ 쓸 드라이브 고르기.** PowerShell에서 아래를 치면 쓸 수 있는 드라이브가 나옵니다. C:가 아니고, `NTFS`이고, 남은 용량이 20GB를 넘는 것을 고릅니다. 여러 개면 가장 많이 남은 것으로 합니다. USB와 외장 디스크는 쓰지 않습니다(느리고, 빠지면 Ubuntu가 멈춥니다). 외장 SSD는 목록에 나올 수 있으니 꽂은 것이 있으면 뽑고 칩니다. C:만 나오면 이 방법은 쓸 수 없습니다. C:를 비우거나 [브라우저에서 실습](stuck-guide.md#브라우저에서-실습하기-github-codespaces)합니다.
 
 ```powershell
-wsl --update                                                             # --location 을 쓰려면 새 WSL 이 필요합니다
-wsl --install -d Ubuntu-24.04 --location D:\WSL\Ubuntu-24.04
+Get-Volume | Where-Object { $_.DriveLetter -and $_.DriveType -eq 'Fixed' } | Format-Table DriveLetter, FileSystemType, @{ n='남은GB'; e={ [int]($_.SizeRemaining/1GB) } }
 ```
 
-탐색기에서 `D:\WSL\Ubuntu-24.04`에 `ext4.vhdx`가 보이면 된 것입니다. **이 파일 하나가 내 Ubuntu 전체**입니다. 실습 폴더, 모델, `.env`의 키가 모두 이 안에 있습니다. 쓰는 만큼 저절로 커지니(최대 1TB) 크기를 미리 정하지 않아도 됩니다([Microsoft: 디스크 공간](https://learn.microsoft.com/ko-kr/windows/wsl/disk-space)). 이 파일을 지우거나 옮기지 않습니다.
+아래 명령은 모두 첫 줄이 `$D = "D:"`입니다. **고른 드라이브가 E:면 `$D = "E:"`, F:면 `$D = "F:"`로 이 글자만 고쳐서** 상자를 통째로 붙여 넣습니다. PowerShell 창을 새로 열 때마다 첫 줄부터 다시 칩니다.
 
-**② 이미 C:에 설치했으면 D:로 옮기기.** 하던 일을 저장하고 Docker Desktop을 종료(작업 표시줄 오른쪽 고래 아이콘 → Quit)한 뒤 PowerShell에서:
+**① 처음부터 다른 드라이브에 설치하기.** 위 3번 명령 대신 PowerShell(관리자)에서:
 
 ```powershell
-wsl --shutdown                                                           # 모든 Ubuntu 가 꺼집니다
-wsl --manage Ubuntu-24.04 --move D:\WSL\Ubuntu-24.04
+$D = "D:"                                          # 내가 고른 드라이브로 고치기
+wsl --update                                       # --location 을 쓰려면 새 WSL 이 필요합니다
+wsl --install -d Ubuntu-24.04 --location "$D\WSL\Ubuntu-24.04"
+```
+
+탐색기에서 그 드라이브의 `WSL\Ubuntu-24.04` 폴더에 `ext4.vhdx`가 보이면 된 것입니다. **이 파일 하나가 내 Ubuntu 전체**입니다. 실습 폴더, 모델, `.env`의 키가 모두 이 안에 있습니다. 쓰는 만큼 저절로 커지니(최대 1TB) 크기를 미리 정하지 않아도 됩니다([Microsoft: 디스크 공간](https://learn.microsoft.com/ko-kr/windows/wsl/disk-space)). 이 파일을 지우거나 옮기지 않습니다.
+
+**② 이미 C:에 설치했으면 옮기기.** 하던 일을 저장하고 Docker Desktop을 종료(작업 표시줄 오른쪽 고래 아이콘 → Quit)한 뒤 PowerShell에서:
+
+```powershell
+$D = "D:"                                          # 내가 고른 드라이브로 고치기
+wsl --shutdown                                     # 모든 Ubuntu 가 꺼집니다
+wsl --manage Ubuntu-24.04 --move "$D\WSL\Ubuntu-24.04"
 ```
 
 `다른 프로세스가 파일을 사용 중`(`ERROR_SHARING_VIOLATION`)이 나오면 Ubuntu가 아직 켜져 있는 것입니다. Ubuntu 창과 Kiro를 닫고 `wsl --shutdown`부터 다시 합니다. `--move`를 모른다고 하면 `wsl --update`를 먼저 합니다.
 
-**③ Docker Desktop의 큰 파일도 D:로 옮기기.** Docker Desktop을 설치한 뒤(5단계) **Settings → Resources → Advanced → Disk image location**에서 `D:\Docker`처럼 폴더를 고르고 **Apply**를 누릅니다. 프로그램은 C:에 남고, 용량이 큰 이미지와 데이터가 D:로 갑니다.
+**③ Docker Desktop의 큰 파일도 옮기기.** Docker Desktop을 설치한 뒤(5단계) **Settings → Resources → Advanced → Disk image location**에서 고른 드라이브의 폴더(예: `D:\Docker`, `E:\Docker`)를 고르고 **Apply**를 누릅니다. 프로그램은 C:에 남고, 용량이 큰 이미지와 데이터가 옮겨집니다.
 
 #### 재부팅하면 C:가 초기화되는 PC (학교 실습실 등)
 
 학교 실습실 PC에는 껐다 켜면 C:를 처음 상태로 되돌리는 프로그램이 깔려 있기도 합니다. 그런 PC에서는 C:에 설치한 것이 다음 날 모두 사라집니다. **될 수 있으면 내 노트북으로 합니다.** 그 PC로 해야 하면 아래 순서입니다.
 
-1. **먼저 확인합니다(큰 파일을 받기 전에).** 바탕 화면과 `D:\`에 빈 폴더를 하나씩 만들고 재부팅합니다. 바탕 화면 것만 사라졌으면 C:만 초기화되는 PC입니다. 둘 다 사라졌으면 이 PC에는 아무것도 남길 수 없으니 [브라우저에서 실습하기](stuck-guide.md#브라우저에서-실습하기-github-codespaces)로 합니다.
+1. **먼저 확인합니다(큰 파일을 받기 전에).** 바탕 화면과 **다른 드라이브마다**(D:, E:, F: 등 보이는 대로) 빈 폴더를 하나씩 만들고 재부팅합니다. 폴더가 **남아 있는 드라이브**가 쓸 수 있는 드라이브입니다. 모두 사라졌으면 이 PC에는 아무것도 남길 수 없으니 [브라우저에서 실습하기](stuck-guide.md#브라우저에서-실습하기-github-codespaces)로 합니다. 바탕 화면 것까지 남아 있으면 초기화되는 PC가 아닙니다.
 2. **WSL이 이미 켜져 있는지 봅니다.** PowerShell에서 `wsl --version`을 칩니다. 버전이 나오면 3번으로 갑니다. 안 나오면 WSL을 새로 켜야 하는데, 켜려면 재부팅이 필요하고 재부팅하면 다시 꺼집니다. 이때는 실습실 관리자에게 초기화를 잠깐 풀고 WSL을 설치해 달라고 하거나, 브라우저에서 실습합니다.
-3. **Ubuntu를 D:에 설치합니다.** 위 ①의 두 줄입니다. 사용자 이름과 비밀번호를 정한 뒤, **Ubuntu 창에서** 이 한 줄을 쳐 둡니다. 다시 연결했을 때 내 계정으로 열리게 합니다.
+3. **남는 드라이브에 Ubuntu를 설치합니다.** 위 ①의 상자입니다. 사용자 이름과 비밀번호를 정한 뒤, **Ubuntu 창에서** 이 한 줄을 쳐 둡니다. 다시 연결했을 때 내 계정으로 열리게 합니다.
 
 ```bash
 grep -q '^\[user\]' /etc/wsl.conf || printf '\n[user]\ndefault=%s\n' "$(whoami)" | sudo tee -a /etc/wsl.conf
 ```
 
-4. **Docker Desktop 대신 Ubuntu 안에 Docker를 설치합니다.** Docker Desktop은 C:에 깔려 매번 사라지지만, 이렇게 하면 D:에 남습니다([Docker 공식 설치 스크립트](https://docs.docker.com/engine/install/ubuntu/#install-using-the-convenience-script)). Ubuntu 창에서 치고, 창을 닫았다 새로 엽니다. 설치 중에 `WSL DETECTED: We recommend using Docker Desktop`이 나와도 그대로 두면 20초 뒤 이어집니다. 가이드의 'Docker Desktop을 켭니다'는 건너뜁니다. Ubuntu를 열면 같이 켜집니다.
+4. **다시 연결하는 파일을 만들어 둡니다.** PowerShell에서 칩니다. 고른 드라이브의 `WSL` 폴더에 `reconnect.bat`이 생깁니다.
+
+```powershell
+$D = "D:"                                          # 내가 고른 드라이브로 고치기
+Set-Content -Encoding ascii "$D\WSL\reconnect.bat" '@echo off', 'wsl --import-in-place Ubuntu-24.04 "%~dp0Ubuntu-24.04\ext4.vhdx"', 'wsl -d Ubuntu-24.04 --cd ~'
+```
+
+5. **Docker Desktop 대신 Ubuntu 안에 Docker를 설치합니다.** Docker Desktop은 C:에 깔려 매번 사라지지만, 이렇게 하면 Ubuntu와 함께 남습니다([Docker 공식 설치 스크립트](https://docs.docker.com/engine/install/ubuntu/#install-using-the-convenience-script)). Ubuntu 창에서 치고, 창을 닫았다 새로 엽니다. 설치 중에 `WSL DETECTED: We recommend using Docker Desktop`이 나와도 그대로 두면 20초 뒤 이어집니다. 가이드의 'Docker Desktop을 켭니다'는 건너뜁니다. Ubuntu를 열면 같이 켜집니다.
 
 ```bash
 curl -fsSL https://get.docker.com -o /tmp/get-docker.sh && sudo sh /tmp/get-docker.sh
 sudo usermod -aG docker $USER      # sudo 없이 docker 를 쓰게. 창을 새로 열어야 적용됩니다
 ```
 
-5. **재부팅한 날마다 다시 연결합니다.** `wsl -l -v`에 `Ubuntu-24.04`가 없어도 D:의 파일은 그대로 있습니다. PowerShell에서 한 줄을 치면 어제 상태로 돌아옵니다(`wsl --install`을 다시 하지 않습니다).
-
-```powershell
-wsl --import-in-place Ubuntu-24.04 D:\WSL\Ubuntu-24.04\ext4.vhdx
-wsl -d Ubuntu-24.04
-```
+6. **재부팅한 날에는 `reconnect.bat`을 두 번 누릅니다.** 탐색기에서 고른 드라이브의 `WSL` 폴더에 있습니다. `wsl -l -v`에 `Ubuntu-24.04`가 없어도 파일은 그대로라, 어제 상태로 Ubuntu 창이 열립니다. 이 파일은 자기가 있는 자리에서 찾으므로 드라이브 글자가 바뀌어도 됩니다(D:였던 것이 E:로 보여도 그대로). `wsl --install`을 다시 하지 않습니다.
 
 | 다시 연결한 뒤 | 이렇게 합니다 |
 |---|---|
-| 이름이 `root@`로 나옴 | 3번의 한 줄을 안 친 것. PowerShell에서 `wsl --manage Ubuntu-24.04 --set-default-user 내이름` |
-| 실습 폴더, 모델, `.env`, Kiro CLI 로그인, Docker 데이터 | 모두 D:의 파일 안에 있어 그대로입니다 |
+| 이름이 `root@`로 나옴 | 3번의 `grep` 줄을 안 친 것. PowerShell에서 `wsl --manage Ubuntu-24.04 --set-default-user 내이름` |
+| 실습 폴더, 모델, `.env`, Kiro CLI 로그인, Docker 데이터 | 모두 `ext4.vhdx` 안에 있어 그대로입니다 |
 | Kiro IDE(Windows 프로그램) | C:에 있어 사라집니다. 날마다 다시 설치하거나, Ubuntu의 **Kiro CLI**와 브라우저 JupyterLab으로 합니다 |
-| 바탕 화면, 다운로드 폴더, 브라우저 로그인 | 사라집니다. 남길 파일은 Ubuntu의 `~`나 D:에 둡니다 |
+| 바탕 화면, 다운로드 폴더, 브라우저 로그인 | 사라집니다. 남길 파일은 Ubuntu의 `~`나 고른 드라이브에 둡니다 |
+| `reconnect.bat`에 "이미 있음"이라고 나옴 | 이번에는 초기화되지 않은 것. Ubuntu는 그대로 열립니다 |
 
-6. **여럿이 쓰는 PC라면** D:의 파일을 다른 사람도 열 수 있습니다. 수업이 끝나는 날 만든 것을 GitHub에 올렸는지 보고, `wsl --unregister Ubuntu-24.04`로 지웁니다(D:의 파일까지 지워집니다). [API 키도 지웁니다](cleanup-guide.md).
+7. **여럿이 쓰는 PC라면** 그 드라이브의 파일을 다른 사람도 열 수 있습니다. 수업이 끝나는 날 만든 것을 GitHub에 올렸는지 보고, `wsl --unregister Ubuntu-24.04`로 지웁니다(`ext4.vhdx`까지 지워집니다). [API 키도 지웁니다](cleanup-guide.md).
 
 **Windows에서 자주 생기는 문제**
 

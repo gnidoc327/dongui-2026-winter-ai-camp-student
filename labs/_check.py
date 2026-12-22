@@ -285,7 +285,7 @@ def check_cp1(rep: Report) -> tuple[str, float | None]:
     if c_gb is not None and free_gb >= MIN_DISK_GB:   # Ubuntu 안에서 보이는 값은 가상 디스크(최대 1TB)라 실제 드라이브를 본다
         if c_gb < MIN_DISK_GB:
             rep.item(WARN, "저장 공간", f"C: 드라이브에 {c_gb:.0f}GB 남음",
-                     f"C:를 비우거나(권장 {MIN_DISK_GB}GB) setup-guide.md 'C: 대신 D:에 설치하기'. 이미 D:에 설치했으면 괜찮습니다")
+                     f"C:를 비우거나(권장 {MIN_DISK_GB}GB) setup-guide.md '다른 드라이브에 설치하기'. 이미 다른 드라이브에 설치했으면 괜찮습니다")
         else:
             rep.item(OK, "저장 공간", f"C: 드라이브에 {c_gb:.0f}GB 남음")
     elif free_gb < 5:
