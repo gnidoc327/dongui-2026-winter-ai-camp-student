@@ -309,7 +309,10 @@ if ! command -v ollama >/dev/null 2>&1 && [ "${OS}" = mac ] && [ -d /Application
   open -a Ollama; sleep 8
 fi
 
-if ! command -v ollama >/dev/null 2>&1 && ! ollama_up; then
+if [ -f "${HOME}/.ollama-installing" ] && ! pgrep -f 'download\.sh' >/dev/null 2>&1; then
+  # download.sh 가 설치를 시작할 때 만들고 끝나면 지우는 표시. 남아 있으면 끊긴 것이다 (켜져 보여도 답을 못 한다)
+  warn "Ollama 설치가 중간에 끊겼습니다. bash download.sh 를 다시 실행하세요 (설치를 마치고 모델까지 받습니다)"
+elif ! command -v ollama >/dev/null 2>&1 && ! ollama_up; then
   if [ "${OS}" = mac ]; then
     warn "Ollama가 없습니다. bash download.sh 를 실행하세요 (설치 화면을 열어 주고, 설치 뒤 다시 치면 모델까지 받습니다)"
   else

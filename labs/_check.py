@@ -561,7 +561,9 @@ def check_cp4(rep: Report, ram_gb: float | None, quick: bool, kind: str = "") ->
         if small and (sec > 60 or (toks and sec and toks / sec < hardware.SLOW_TOK_S)):
             rep.item(WARN, "응답 속도", "느립니다", f"`uv run python -m common.hardware --use {small}` 로 더 작은 모델")
     except (urllib.error.URLError, OSError, KeyError, ValueError) as e:
-        rep.item(FAIL, "응답 테스트", str(e)[:80], f"`ollama run {model}`으로 직접 확인")
+        broken = (Path.home() / ".ollama-installing").exists()   # download.sh 의 설치가 끊긴 표시
+        rep.item(FAIL, "응답 테스트", str(e)[:80],
+                 "Ollama 설치가 중간에 끊겼습니다. `bash download.sh`를 다시 실행" if broken else f"`ollama run {model}`으로 직접 확인")
 
 
 def check_llm_api(rep: Report, quick: bool) -> None:
