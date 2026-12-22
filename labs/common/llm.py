@@ -124,7 +124,7 @@ def get_client(provider: str | None = None):
         model = os.environ.get("LLM_MODEL", "").strip()   # 대신 ollama 로 왔으면 LLM_MODEL(다른 공급자 모델)은 쓰지 않음
     if p.name == "ollama" and not model:
         model = ollama_model()
-    client = OpenAI(base_url=p.base_url, api_key=key, timeout=120)
+    client = OpenAI(base_url=p.base_url, api_key=key, timeout=120 if p.key_env else 900)   # 로컬 모델은 느린 노트북에서 긴 답에 2~3분 걸린다
     if p.key_env:   # 클라우드: 무료 등급은 1분에 보낼 수 있는 횟수가 정해져 있다 (Gemini 무료 등급 15번, 2026-12 확인)
         _wait_on_rate_limit(client, p.name)
     return client, (model or p.default_model)
