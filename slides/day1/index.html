@@ -594,7 +594,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <h2>실습 준비는 한 줄: <code>bash setup.sh</code></h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
-      <div><div class="n">1</div><div><b>실습 저장소(실습 파일이 든 폴더) 받기</b><span><code>git clone .../dongui-2026-winter-ai-camp-student.git</code></span></div></div>
+      <div><div class="n">1</div><div><b>새 탭을 엽니다</b><span>실습 저장소(실습 파일이 든 폴더)는 2교시에 <code>git clone</code>으로 받아 두었습니다</span></div></div>
       <div><div class="n">2</div><div><b><code>cd</code> 저장소<code>/labs</code> → <code>bash setup.sh</code></b><span>Windows는 Ubuntu 창, macOS는 터미널</span></div></div>
       <div><div class="n">3</div><div><b>7단계를 알아서</b><span>컴퓨터 확인 → Python·pip 확인 → uv → 패키지(Python 3.12) → 데이터 → Ollama 모델 → 점검</span></div></div>
       <div><div class="n">4</div><div><b>끝나면 JupyterLab이 이 창을 차지</b><span>JupyterLab은 실습 파일을 여는 화면. 다음 명령은 <strong>새 탭</strong>에서</span></div></div>
@@ -672,7 +672,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <tbody>
       <tr><td><code>gemma3:1b</code></td><td>약 10억 개</td><td>약 0.8GB</td><td>약 2GB</td><td>가장 가벼움. 이미지는 못 읽음</td></tr>
       <tr><td><code>gemma3:4b</code></td><td>약 40억 개 (정확히는 약 39억 개)</td><td>약 3.3GB</td><td>약 4GB</td><td>수업 기준 모델. 한국어·이미지</td></tr>
-      <tr><td><code>gemma3:12b</code></td><td>약 120억 개</td><td>약 8.1GB</td><td>약 14GB</td><td>더 똑똑하지만 무겁고 느림</td></tr>
+      <tr><td><code>gemma3:12b</code></td><td>약 120억 개</td><td>약 8.1GB</td><td>약 14GB</td><td>더 똑똑하지만 무거움. 그래픽카드 메모리 12GB쯤부터 (선택)</td></tr>
+      <tr><td><code>gemma3:27b</code></td><td>약 270억 개</td><td>약 17GB</td><td>약 32GB</td><td>가장 똑똑함. 그래픽카드 메모리 24GB부터 (선택)</td></tr>
     </tbody>
   </table>
   <p class="mini" style="margin-top:14px"><code>4b</code>(개수)와 4GB(크기)는 다른 단위입니다. 모델을 쓸 때 파일을 통째로 메모리에 올리기 때문에 메모리가 파일 크기보다 커야 합니다. 다른 모델의 3B·7B도 같은 식으로 읽습니다(약 30억·70억 개. M은 million, 100만). GB 값은 대략이고, 메모리는 CPU로 돌릴 때 기준입니다. 이 숫자들이 무슨 일을 하는지는 6교시에 봅니다.</p>
@@ -736,6 +737,24 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <li><b>명령을 못 찾음 (command not found)</b><span>설치 직후 터미널을 닫았다 다시 열면 대부분 해결됩니다. 그래도 안 되면 ~/.zshrc의 경로 설정을 확인합니다.</span></li>
     <li class="key"><b>막히면 손을 들고, 옆 사람과 화면을 같이 보세요</b><span>check.py 결과 화면을 캡처해 두면 원인을 바로 찾습니다. 5교시까지 못 끝내도 괜찮습니다.</span></li>
   </ul>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2>쉬어 가기: 모델을 돌리는 GPU는 얼마일까</h2>
+  <table class="tbl wide" style="margin-top:22px; font-size:16.5px">
+    <thead><tr><th>무엇</th><th>GPU 메모리</th><th>이 과정의 모델로 치면</th><th>값 (2026년 12월)</th></tr></thead>
+    <tbody>
+      <tr><td>RTX 5060</td><td>8GB</td><td><code>gemma3:4b</code></td><td>70만 원 안팎</td></tr>
+      <tr><td>RTX 5060 Ti · RTX 5070</td><td>16GB · 12GB</td><td><code>gemma3:12b</code></td><td>120만~140만 원 · 140만~170만 원</td></tr>
+      <tr><td>RTX 5080 · RTX 5090</td><td>16GB · 32GB</td><td><code>gemma3:12b</code> · <code>gemma3:27b</code></td><td>330만~380만 원 · 1,100만~1,400만 원</td></tr>
+      <tr><td>AI용 GPU 1장: H100 · H200</td><td>94GB · 141GB</td><td>70b급 (숫자 약 700억 개)</td><td>4,500만~6,000만 원 · 5,500만~8,400만 원</td></tr>
+      <tr><td>AI 서버 1대: B300 8장</td><td>약 2TB</td><td>숫자 수천억 개짜리 모델</td><td>약 7억 원부터</td></tr>
+      <tr><td>서버 랙 1대: 72장 (GB300 · Vera Rubin)</td><td>약 20TB</td><td>챗봇 회사가 쓰는 큰 모델, 여러 사람이 동시에</td><td>50억~80억 원 · 70억~120억 원 (추정)</td></tr>
+    </tbody>
+  </table>
+  <p class="mini" style="margin-top:14px">2026-12-22 다나와 판매가. 서버·랙은 미국 판매점 값과 언론 추정을 원화로 바꾼 것. 더 보기: <a href="https://prod.danawa.com/list/?cate=112753" target="_blank" rel="noopener">다나와 그래픽카드</a> · <a href="https://gatewellusa.com/ai-compute/datacenter-gpu-prices" target="_blank" rel="noopener">AI 서버 값(영어)</a> · <a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/" target="_blank" rel="noopener">Vera Rubin 랙(영어)</a></p>
+  <div class="punch" style="margin-top:18px; font-size:18px">로컬 LLM은 <strong>GPU 메모리에 모델이 들어가는지</strong>가 먼저입니다. AI용 GPU는 한 장씩 쓰지 않고 <strong>서버 한 대에 8장, 랙 한 대에 72장</strong>을 묶어 씁니다.</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 

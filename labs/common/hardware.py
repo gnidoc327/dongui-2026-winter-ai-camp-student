@@ -53,7 +53,31 @@ MODELS = {
     "gemma3:1b": Model("gemma3:1b", 0.8, 2.0, 2.0, False, "가장 가벼움. 한국어 OK, 이미지는 못 읽음"),
     "gemma3:4b": Model("gemma3:4b", 3.3, 5.5, 4.0, True, "수업 기준 모델. 한국어·이미지"),
     "gemma3:12b": Model("gemma3:12b", 8.1, 11.0, 14.0, True, "더 똑똑하지만 무거움"),
+    "gemma3:27b": Model("gemma3:27b", 17.0, 22.0, 32.0, True, "가장 똑똑함. 그래픽카드 메모리 24GB 이상"),
 }
+
+# 4일차 챗봇에서 도구를 스스로 부르는 모델 (gemma3 는 못 부른다). 이름: 내려받는 크기(GB)
+TOOL_MODELS = {"qwen3:1.7b": 1.4, "qwen3:4b": 2.5, "qwen3:8b": 5.2, "qwen3:14b": 9.3, "qwen3:30b": 19.0}
+
+
+def bigger_model(gb: float, apple: bool = False) -> str | None:
+    """기준 모델보다 큰 것 가운데 메모리에 들어가는 가장 큰 모델. 맥은 화면·프로그램과 메모리를 나눠 쓰므로 더 넉넉해야 한다."""
+    for name in ("gemma3:27b", "gemma3:12b"):
+        if gb >= (MODELS[name].ram_gb if apple and name == "gemma3:27b" else 16 if apple else MODELS[name].vram_gb):
+            return name
+    return None
+
+
+def tool_model(spec: Spec) -> str:
+    """4일차 챗봇용 모델 추천 (선택)."""
+    gpu = spec.best_gpu
+    gb = (gpu.vram_gb or 0) if gpu else 0
+    if gpu and gpu.kind == "apple":
+        gb *= 0.65   # 맥은 전체 메모리 중 이만큼만 모델 몫으로 본다
+    for need, name in ((22, "qwen3:30b"), (15, "qwen3:14b"), (8, "qwen3:8b")):
+        if gb >= need:
+            return name
+    return "qwen3:4b" if gb >= 3.5 or int(spec.ram_gb) >= 4 else "qwen3:1.7b"
 
 
 @dataclass
@@ -215,7 +239,7 @@ def detect() -> Spec:
 # 추천
 
 def recommend(spec: Spec) -> Advice:
-    big, base, small = MODELS["gemma3:12b"], MODELS["gemma3:4b"], MODELS["gemma3:1b"]
+    base, small = MODELS["gemma3:4b"], MODELS["gemma3:1b"]
     gpu = spec.best_gpu
     ram = spec.ram_gb
     tips: list[str] = []
@@ -227,14 +251,14 @@ def recommend(spec: Spec) -> Advice:
                           tips=["이미지 실습은 Gemini 키로 합니다 (gemma3:1b는 이미지를 못 읽음)"])
         return Advice(base.name, "Apple 칩 내장 GPU",
                       [f"메모리 {ram:.0f}GB, Apple 칩 GPU가 바로 쓰입니다"],
-                      optional=big.name if ram >= 16 else None)
+                      optional=bigger_model(ram, apple=True))
 
     if gpu and gpu.kind == "nvidia":
         v = gpu.vram_gb or 0
         if v >= base.vram_gb:
             return Advice(base.name, f"GPU ({gpu.name}, 전용 메모리 {v:g}GB)",
                           [f"그래픽카드 메모리 {v:g}GB에 모델(약 {base.size_gb}GB)이 다 올라가 빠릅니다"],
-                          optional=big.name if v >= big.vram_gb else None)
+                          optional=bigger_model(v))
         if v >= 3.5 and ram >= 4:
             return Advice(base.name, f"GPU 일부 + CPU ({gpu.name}, 전용 메모리 {v:g}GB)",
                           [f"그래픽카드 메모리 {v:g}GB에 모델 대부분이 올라가고 나머지는 CPU가 계산합니다"])
@@ -372,7 +396,7 @@ SLOW_TOK_S = 4.0   # 이보다 느리면 수업 중 답을 기다리기 답답�
 
 
 def smaller(model: str) -> str | None:
-    order = ["gemma3:1b", "gemma3:4b", "gemma3:12b"]
+    order = list(MODELS)
     return order[order.index(model) - 1] if model in order and order.index(model) > 0 else None
 
 
@@ -406,7 +430,10 @@ def print_report(spec: Spec, adv: Advice) -> None:
         o = MODELS[adv.optional]
         print(f"  ➕ 여유가 있어 {o.name}도 쓸 수 있습니다 ({o.desc}, 약 {o.size_gb}GB, 선택)")
         print(f"     바꾸려면: uv run python -m common.hardware --use {o.name}")
+        print("     수업 자료의 답과 숫자는 gemma3:4b로 잰 것이라, 먼저 4b로 해 본 뒤 바꿔 견줘 보세요")
     print(f"  임베딩(3일차 RAG): {EMBED_MODEL} (약 1.2GB, 모든 컴퓨터 공통)")
+    t = tool_model(spec)
+    print(f"  4일차 챗봇(선택): {t} (약 {TOOL_MODELS[t]}GB, 도구를 스스로 부르는 모델) → ollama pull {t}")
     for t in adv.tips:
         print(f"  💡 {t}")
 

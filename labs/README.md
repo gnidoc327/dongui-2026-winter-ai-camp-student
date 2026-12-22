@@ -123,7 +123,7 @@ LLM 답 문장은 실행할 때마다, 그리고 모델(Gemini·Upstage·Ollama)
 | `connection refused` (3일차) | `day3` 폴더에서 `docker compose up -d` (Docker Desktop이 켜져 있어야 함) |
 | 그래프 한글이 네모(□)로 나옴 | 셀 맨 위의 `import koreanize_matplotlib`을 먼저 실행 |
 | 폴더를 옮긴 뒤 이상함 | `rm -rf .venv` 후 `bash setup.sh` |
-| `git pull`이 `Your local changes ... would be overwritten`으로 멈춤 | 내가 실행해 저장한 노트북과 새 자료가 겹쳤습니다. `git stash` → `git pull` → `git stash pop`. 마지막에 `CONFLICT`가 나오면 강사에게 |
+| `git pull`이 `Your local changes ... would be overwritten`으로 멈춤 | 내가 실행해 저장한 노트북과 새 자료가 겹쳤습니다. `git stash`를 친 뒤 다시 `git pull` 합니다. 내가 고친 것은 따로 치워 둔 것이라 지워지지 않습니다. 꼭 되살려야 하면 `git stash pop`을 강사와 함께 합니다(노트북은 대개 새 자료와 부딪힙니다) |
 | WSL에서 브라우저가 안 열림 | 터미널의 `http://localhost:8888/lab?token=...` 주소를 Windows 브라우저에 붙여 넣기 |
 
 ![JupyterLab의 Kernel 메뉴를 연 화면. Restart Kernel…로 커널을 다시 시작합니다](img/kernel-restart.jpg)
