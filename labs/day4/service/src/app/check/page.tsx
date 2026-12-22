@@ -26,7 +26,7 @@ export default function CheckPage() {
     load(llm);
   }
 
-  useEffect(() => { load(false); }, [load]);   // 처음 열면 한 번 검사
+  useEffect(() => { const t = setTimeout(() => load(false)); return () => clearTimeout(t); }, [load]);   // 처음 열면 한 번 검사
 
   const firstFail = result?.checks.find((c) => c.status === "fail");
 
