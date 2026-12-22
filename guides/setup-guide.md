@@ -570,14 +570,46 @@ ollama run gemma3:4b "공장 전력 데이터를 분석할 때 먼저 볼 것을
 
    ▲ **빨간 네모**: 가운데의 **Continue**를 누릅니다. 가입도 여기서 시작합니다.
 
-2. API keys 화면에서 **Create new key**를 눌러 키를 만들고 복사합니다.
+   ![Upstage에 처음 들어가면 뜨는 안내 창](img/setup-21-upstage-welcome.jpg)
+
+   ▲ **빨간 네모**: 처음 들어가면 "How would you like to start?" 창이 뜹니다. **Skip**을 눌러 닫습니다. 아래에 쿠키 안내가 보이면 **Decline**을 누릅니다.
+
+2. API keys 화면에서 키를 만들고, **목록에서** 복사합니다. 만든 직후의 창에는 키가 나오지 않습니다.
+
+   ![Upstage API keys 화면](img/setup-22-upstage-create.jpg)
+
+   ▲ **빨간 네모**: 오른쪽 위의 **Create new key**를 누릅니다.
+
+   ![키 이름을 넣는 창](img/setup-23-upstage-name.jpg)
+
+   ▲ **네모 1**: 알아보기 쉬운 이름을 적습니다. 처음 적혀 있는 이름을 그대로 둬도 됩니다. **네모 2**: **Create**를 누릅니다.
+
+   ![키가 만들어졌다는 창](img/setup-24-upstage-done.jpg)
+
+   ▲ **빨간 네모**: **Done**을 눌러 닫습니다.
+
+   ![키 목록에서 복사하는 곳](img/setup-25-upstage-copy.jpg)
+
+   ▲ **빨간 네모**: 목록에서 내 키 오른쪽의 **복사 아이콘**을 누릅니다. 회색으로 덮은 자리에 내 키가 보입니다. 나중에 다시 와서 복사해도 됩니다.
 3. 카드(결제 수단)를 넣으라는 화면은 건너뜁니다. 설문에 답하면 크레딧을 준다는 안내가 보이면 답해도 됩니다. 크레딧이 들어왔는지는 [Billing → Credit](https://console.upstage.ai/billing/credit)에서 봅니다.
+
+   ![Upstage 크레딧 화면](img/setup-26-upstage-credit.jpg)
+
+   ▲ **네모 1**: 왼쪽 메뉴의 **Credit**을 누릅니다. **네모 2**: 남은 크레딧입니다. **$0.00**이면 키를 불렀을 때 `403`이 나옵니다. **Purchase credits**와 **Start auto-recharge**는 돈을 내는 단추이니 누르지 않습니다.
 
 **키가 `403`이면 웹 화면으로 견줘 봅니다.** [Playground](https://console.upstage.ai/playground/chat)는 로그인하지 않아도 무료입니다. 개인 정보나 회사 자료는 넣지 않습니다.
 
 ![Upstage Playground 화면. 오른쪽에서 모델을 고르고 아래 칸에 질문을 씁니다](img/setup-16-upstage-playground.jpg)
 
-▲ **네모 1**: 쓸 모델입니다. **Solar Mini 4.5** 그대로 둡니다. **네모 2**: 여기에 질문을 씁니다. 아래의 쿠키 안내가 가리면 **Decline**을 눌러 닫습니다. 보내면 **새 탭**(Solar Chat)이 열리고 거기에 답이 나옵니다. 로그인하라고 하면 방금 만든 계정으로 들어갑니다.
+▲ **네모 1**: 쓸 모델입니다. **Solar Mini 4.5** 그대로 둡니다. **네모 2**: 여기에 질문을 씁니다. 아래의 쿠키 안내가 가리면 **Decline**을 눌러 닫습니다. 보내면 **새 탭**(Solar Chat)이 열립니다. 로그인하라고 하면 방금 만든 계정으로 들어갑니다.
+
+![새 탭에 질문이 옮겨진 화면](img/setup-27-upstage-solar-send.jpg)
+
+▲ **빨간 네모**: 새 탭에 내 질문이 옮겨져 있습니다. **보내기 단추를 한 번 더** 눌러야 답이 나옵니다.
+
+![Solar Chat의 답](img/setup-28-upstage-solar-answer.jpg)
+
+▲ **빨간 네모**: 여기에 답이 나옵니다. 같은 질문을 해도 답은 조금씩 다릅니다.
 
 #### ③ `.env`에 키 넣기
 

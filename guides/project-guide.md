@@ -228,7 +228,15 @@ uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
 
 4일차에는 혼자 올리기만 했습니다. 여럿이 한 저장소를 고칠 때는 **받기 → 고치기 → 올리기** 순서를 지킵니다.
 
-1. 저장소를 만든 사람이 팀원을 초대합니다. GitHub 저장소 화면의 **Settings → Collaborators**에서 팀원의 GitHub 아이디를 넣습니다. 팀원은 메일이나 GitHub 알림으로 온 초대를 수락합니다.
+1. 저장소를 만든 사람이 팀원을 초대합니다. GitHub 저장소 화면의 **Settings → Collaborators → Add people**에서 팀원의 GitHub 아이디를 넣고 **Add to repository**를 누릅니다. 팀원은 메일이나 GitHub 알림으로 온 초대를 수락합니다.
+
+   ![팀원을 초대하는 곳](../labs/day4/img/github-01-collaborators.jpg)
+
+   ▲ **네모 1**: 저장소 화면 위쪽의 **Settings**를 누릅니다. **네모 2**: 왼쪽의 **Collaborators**를 누릅니다. **네모 3**: **Add people**을 누릅니다.
+
+   ![팀원의 아이디를 넣는 창](../labs/day4/img/github-02-add-people.jpg)
+
+   ▲ **네모 1**: 팀원의 GitHub 아이디를 넣고, 나온 목록에서 그 사람을 고릅니다. **네모 2**: **Add to repository**를 누릅니다. 사람을 고르기 전에는 흐리게 보입니다.
 2. 팀원은 `gh repo clone 만든사람아이디/팀이름`으로 받습니다. 배포하는 길이면 받은 폴더에서 `cp .env.example .env.local`로 설정 파일을 만들어 내 값을 넣고(넣을 값은 4일차 README 3-2절) `npm install`을 합니다(`.env.local`과 `node_modules`는 저장소에 올라가지 않습니다).
 3. 고치기 전에 `git pull`로 팀원이 올린 것을 먼저 받습니다.
 4. 고친 뒤 `git add . && git commit -m "바꾼 내용" && git push`로 올립니다.

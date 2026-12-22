@@ -104,8 +104,20 @@ GitHub(https://github.com)에 가입하고, 터미널에서 로그인합니다.
 
 ```bash
 brew install gh          # GitHub 명령 도구 (macOS·WSL 모두 Homebrew로)
-gh auth login            # GitHub.com → HTTPS → Login with a web browser → 화면의 코드를 브라우저에 입력
+gh auth login            # GitHub.com → Login with a web browser → HTTPS → Set up gh as ... → 화면의 코드를 브라우저에 입력
 ```
+
+![gh auth login이 묻는 것](img/local-10-gh-login.jpg)
+
+▲ **네모 1**: 위에서부터 **GitHub.com**, **Login with a web browser**, **HTTPS**를 고릅니다(화살표 키로 옮기고 Enter). gh 버전에 따라 묻는 순서가 다를 수 있습니다. **네모 2**: **Set up gh as your Git credential helper (recommended)** 를 고릅니다. `git push`를 할 때 gh의 로그인을 쓰게 하는 설정입니다. **네모 3**: 괄호 안이 1회용 코드입니다(그림에서는 `XXXX-XXXX`로 바꿨습니다). Enter를 누르면 브라우저가 열립니다. 안 열리면 https://github.com/login/device 를 직접 엽니다.
+
+![브라우저에서 계정을 확인하는 화면](img/github-03-device-account.jpg)
+
+▲ **빨간 네모**: 브라우저에 이미 로그인돼 있으면 이 화면이 먼저 나옵니다. 내 아이디가 맞으면 **Continue**를 누릅니다.
+
+![코드를 넣는 화면](img/github-04-device-code.jpg)
+
+▲ **네모 1**: 터미널에 나온 여덟 글자 코드를 넣습니다. **네모 2**: **Continue**를 누릅니다. 남이 보내 준 코드는 넣지 않습니다.
 
 먼저 git에 내 이름과 메일이 등록되어 있는지 봅니다. 등록이 없으면 1-1절의 `git commit`이 `Author identity unknown`이라는 말과 함께 멈춥니다.
 
@@ -180,6 +192,10 @@ gh repo create my-energy-service --private --source=. --push
 ▲ **빨간 네모**: 내 저장소 줄 오른쪽의 **Import**를 누릅니다.
 
 - 목록에 내 저장소가 없으면 아래 **Adjust GitHub App Permissions** → GitHub 화면에서 **Only select repositories**에 내 저장소를 추가하고 **Save**.
+
+  ![Vercel이 볼 수 있는 저장소를 고르는 GitHub 화면](img/github-05-vercel-repos.jpg)
+
+  ▲ **네모 1**: **Only select repositories**를 고릅니다. **네모 2**: **Select repositories**를 눌러 내 저장소를 고릅니다. **네모 3**: **Save**를 누릅니다. 바꾼 것이 없으면 Save가 흐리게 보입니다.
 
 **② 설정 확인 후 Deploy**: Framework(Application Preset)는 **Next.js**로 자동 인식됩니다. Root Directory는 그대로(`./`), 환경변수는 비운 채 **Deploy**.
 
