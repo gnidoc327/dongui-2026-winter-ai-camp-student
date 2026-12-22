@@ -33,7 +33,7 @@ export default function LoadChart({ hourly }: { hourly: Point[] }) {
   for (const p of hourly) byDay.set(p.ts.slice(0, 10), (byDay.get(p.ts.slice(0, 10)) ?? 0) + p.total_kw);
   const daily = byDay.size > 31;
   const marks: Mark[] = daily ? [...byDay].map(([ts, value]) => ({ ts, value })) : hourly.map((p) => ({ ts: p.ts, value: p.total_kw }));
-  if (marks.length === 0) return <p className="muted">이 기간에는 데이터가 없습니다.</p>;
+  if (marks.length === 0) return <p className="muted">이 기간에는 데이터가 없습니다. 어느 날짜를 골라도 이렇게 나오면 DB에 데이터를 아직 넣지 않은 것입니다(/check 의 2-2).</p>;
 
   const unit = daily ? "kWh" : "kW";
   const yTicks = ticks(Math.max(...marks.map((m) => m.value), 1));

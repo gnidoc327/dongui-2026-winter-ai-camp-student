@@ -30,6 +30,7 @@ export async function getPeriod() {
     `SELECT to_char(min(ts), 'YYYY-MM-DD') AS start,
             to_char(max(ts) - interval '23 hours', 'YYYY-MM-DD') AS end FROM factory_hourly`,
   );
+  if (!rows[0]?.start) throw new Error("표는 있지만 데이터가 없습니다"); // 데이터를 아직 넣지 않은 DB
   return rows[0];
 }
 

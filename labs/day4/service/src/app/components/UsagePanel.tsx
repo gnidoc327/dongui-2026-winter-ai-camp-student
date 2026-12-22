@@ -10,6 +10,22 @@ type Usage = {
   error?: string;
 };
 
+/** 날짜 칸 하나. 자판으로 연도를 치는 중에는 0002년 같은 값이 잠깐 온다. 그동안은 친 글자를 그대로 두고, 칸을 떠날 때 기간 안으로 맞춘다 */
+function DayInput({ value, range, onPick }: { value: string; range: Period | null; onPick: (day: string) => void }) {
+  const [typed, setTyped] = useState<string | null>(null);
+  return (
+    <input
+      type="date" required value={typed ?? value} min={range?.start} max={range?.end}
+      onChange={(e) => {
+        const day = e.target.value;
+        setTyped(day);
+        if (isDay(day) && day >= (range?.start ?? "1900-01-01") && day <= (range?.end ?? "2999-12-31")) onPick(day);
+      }}
+      onBlur={() => { if (typed) onPick(typed); setTyped(null); }}
+    />
+  );
+}
+
 export default function UsagePanel({ period, range, onChange }: { period: Period; range: Period | null; onChange: (p: Period) => void }) {
   const { start, end } = period;
   const [data, setData] = useState<(Usage & { of: string }) | null>(null);
@@ -47,8 +63,8 @@ export default function UsagePanel({ period, range, onChange }: { period: Period
         </div>
       )}
       <div className="dates">
-        <label>시작 <input type="date" required value={start} min={range?.start} max={range?.end} onChange={(e) => pick("start", e.target.value)} /></label>
-        <label>끝 <input type="date" required value={end} min={range?.start} max={range?.end} onChange={(e) => pick("end", e.target.value)} /></label>
+        <label>시작 <DayInput value={start} range={range} onPick={(day) => pick("start", day)} /></label>
+        <label>끝 <DayInput value={end} range={range} onPick={(day) => pick("end", day)} /></label>
       </div>
     </div>
   );
