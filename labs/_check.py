@@ -544,8 +544,9 @@ def check_cp4(rep: Report, ram_gb: float | None, quick: bool, kind: str = "") ->
         "messages": [{"role": "system", "content": "항상 한국어로 답하세요."}, {"role": "user", "content": "공장 전력 데이터를 분석할 때 먼저 볼 것을 한 문장으로 알려 줘."}],
         "max_tokens": 40,
     }
-    t0 = time.time()
     try:
+        http_json(f"{OLLAMA_URL}/api/generate", {"model": model}, timeout=300)  # 모델을 먼저 올려 둔다. 올리는 시간이 속도에 섞이지 않게
+        t0 = time.time()
         res = http_json(f"{OLLAMA_URL}/v1/chat/completions", payload, timeout=180)
         sec = time.time() - t0
         text = res["choices"][0]["message"]["content"].strip().replace("\n", " ")

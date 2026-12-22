@@ -49,6 +49,10 @@ if ! command -v ollama >/dev/null 2>&1 && ! up; then
     fi | sh || { echo "   ❌ 설치하지 못했습니다. 인터넷을 확인하고 다시 실행하세요."; exit 1; }
   fi
 fi
+# 방금 설치했으면 Ollama가 스스로 켜지는 데 잠깐 걸린다. 기다리지 않고 하나 더 켜면 모델이 다른 폴더에 들어간다
+if [ -d /run/systemd/system ] && [ -f /etc/systemd/system/ollama.service ]; then
+  for _ in 1 2 3 4 5 6 7 8 9 10; do up && break; sleep 1; done
+fi
 if ! up; then
   if [ "$(uname)" = Darwin ]; then open -a Ollama 2>/dev/null; else nohup ollama serve >"${HOME}/.ollama-serve.log" 2>&1 & fi
   for _ in $(seq 1 20); do up && break; sleep 1; done

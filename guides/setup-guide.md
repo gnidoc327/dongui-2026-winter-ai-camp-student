@@ -17,7 +17,7 @@
 
 | 언제 | 할 일 |
 |---|---|
-| 4교시에 꼭 | ① 2교시에 걸어 둔 모델이 다 받아졌는지 보기(4-1. 아직이면 기다리지 않고 다음으로) ② Gemini 키와 노트북 1-4의 2절(4-2) ③ Docker(5단계) ④ Kiro에 `aws-knowledge` MCP 연결([Kiro 가이드 6-2](kiro-setup-guide.md#6-2-mcp-등록--kiro-cli)의 첫 줄) ⑤ 실습 데이터 확인(`ls data/power`) |
+| 4교시에 꼭 | ① 2교시에 걸어 둔 모델이 다 받아졌는지 보기(4-1. 아직이면 기다리지 않고 다음으로) ② Gemini 키와 노트북 1-4의 2절(4-2) ③ Docker(5단계) ④ Kiro에 `aws-knowledge` MCP 연결([Kiro 가이드 6-2](kiro-setup-guide.md#6-2-mcp-등록--kiro-cli)의 첫 줄) ⑤ 실습 데이터 확인(`ls ~/dongui-2026-winter-ai-camp-student/labs/data/power`) |
 | 5교시에 이어서 | ① AWS CLI(5단계) ② Node.js와 `playwright` MCP(Kiro 가이드 6-1 ~ 6-3) ③ `bash download.sh` 한 번 더(Docker 이미지와 화면 패키지) ④ GitHub·Vercel 가입([4일차 준비 ①](../labs/day4/README.md#4일차-준비-1일차에-함께)) |
 | 시간이 남으면 | Upstage 키(4-2의 ②) |
 
@@ -364,7 +364,7 @@ uv sync --inexact
 
 6. 점검:
 
-> **Python 파일은 항상 `uv run ...`으로 실행하세요.** `python3 check.py`처럼 실행하면 노트북에 원래 깔린 오래된 Python(예: 3.9)이 쓰여 오류가 납니다. `check.py`는 이 경우 "Python 버전이 너무 낮습니다"라는 안내를 띄우고 멈춥니다.
+> **Python 파일은 항상 `uv run ...`으로 실행하세요.** `python3 check.py`처럼 실행하면 노트북에 원래 깔린 오래된 Python(예: 3.9)이 쓰여 오류가 납니다. `check.py`는 이 경우 "Python 버전이 너무 낮습니다"라는 안내를 띄우고 멈춥니다. Windows(Ubuntu)의 `python3`는 버전은 맞지만 실습 패키지가 없어 `numpy` 같은 줄이 `[실패]`로 나옵니다. 고장이 아니니 `uv run check.py`로 다시 실행합니다.
 
 ```bash
 uv run check.py --quick
@@ -518,6 +518,14 @@ uv run python -m common.hardware --test
 | 24GB 이상 | 노트북용 RTX 5090(24GB), RTX 4090, 5090(32GB) | `gemma3:27b` (17GB) | `qwen3:30b` (19GB) |
 | 맥 Apple 칩 | 메모리 16GB / 32GB 이상 | `gemma3:12b` / `gemma3:27b` | `qwen3:8b` / `qwen3:14b` |
 
+속도가 얼마나 다른지는 이 정도입니다. 강사 PC(RTX 3080 Ti 12GB)에서 2026-12-22에 잰 값이고, 모델이 그래픽카드 메모리에 다 들어갔을 때입니다. 1초에 토큰이 많을수록 빠릅니다.
+
+| 모델 | 쓴 그래픽 메모리 | 1초에 쓰는 토큰 |
+|---|---|---|
+| `gemma3:4b` | 2.9GB | 약 156개 |
+| `gemma3:12b` | 8.0GB | 약 77개 |
+| `qwen3:4b` / `8b` / `14b` | 3.2GB / 5.6GB / 9.6GB | 약 128개 / 118개 / 70개 |
+
 이름이 같은 그래픽카드라도 노트북용과 데스크톱용은 메모리가 다릅니다. 표를 외울 필요는 없습니다. 위의 `common.hardware` 명령이 내 메모리를 읽어 알맞은 이름과 받는 명령을 알려 줍니다. 바꾸는 명령은 `uv run python -m common.hardware --use gemma3:12b`입니다.
 
 - `--test` 결과가 느리다고 나오면(초당 4토큰 미만) 한 단계 작은 모델을 권합니다.
@@ -657,7 +665,7 @@ ollama run gemma3:4b "공장 전력 데이터를 분석할 때 먼저 볼 것을
 
    ```bash
    cd ~/dongui-2026-winter-ai-camp-student/labs
-   cp -n .env.example .env     # 이미 있으면 덮어쓰지 않습니다
+   [ -f .env ] || cp .env.example .env     # 이미 있으면 그대로 둡니다
    ```
 
 2. 파일을 엽니다. 이름이 점(`.`)으로 시작하는 파일은 JupyterLab의 파일 목록에 보이지 않습니다. 터미널에서 여는 것이 가장 쉽습니다.
@@ -794,7 +802,7 @@ Docker는 프로그램을 돌리는 데 필요한 것까지 한 상자에 담아
    - 기존에 쓰던 `Ubuntu`도 Docker를 쓰고 싶으면 같이 골라도 됩니다. `docker-desktop`은 고르지 않습니다
    - 위의 *Enable integration with my default WSL distro* 스위치는 켜져 있든 꺼져 있든 괜찮습니다
 3. 아래 **Apply & Restart Engine** 클릭 (엔진이 다시 켜질 때까지 잠깐 기다림)
-4. 열려 있던 Ubuntu 창을 **모두 닫고 새로 열어** 아래 확인 명령을 칩니다. 창을 새로 열지 않으면 `permission denied` 오류가 납니다
+4. 열려 있던 Ubuntu 창을 **모두 닫고 새로 열어** 아래 확인 명령을 칩니다. 창을 새로 열지 않으면 `permission denied` 오류가 납니다. 창을 닫으면 JupyterLab과 받는 중이던 `download.sh`도 꺼집니다. 새 창에서 `cd ~/dongui-2026-winter-ai-camp-student/labs`로 간 뒤 `uv run jupyter lab --no-browser`를 치고 새로 나온 주소를 엽니다. 모델을 덜 받았으면 탭을 하나 더 열어 `bash download.sh`도 다시 칩니다
 
 ![Docker Desktop 설정 → WSL integration. Enable integration with additional distros에서 Ubuntu(수업용은 Ubuntu-24.04)를 고르고 Apply & Restart Engine을 누릅니다](img/setup-10-docker-wsl.jpg)
 
@@ -823,7 +831,7 @@ docker run --rm hello-world      # "Hello from Docker!" 가 나오면 성공
 ### 실습 데이터
 
 수업용 전력 데이터는 내려받지 않고 **직접 만듭니다**(약 20초). 누가 만들어도 똑같은 데이터가 나옵니다.
-**`setup.sh`를 돌렸다면 이미 만들어져 있어 건너뜁니다**(`ls data/power`로 확인). 지웠거나 다시 만들 때만 아래를 실행합니다.
+**`setup.sh`를 돌렸다면 이미 만들어져 있어 건너뜁니다**(`ls ~/dongui-2026-winter-ai-camp-student/labs/data/power`로 확인). 지웠거나 다시 만들 때만 아래를 실행합니다.
 
 ```bash
 cd ~/dongui-2026-winter-ai-camp-student/labs

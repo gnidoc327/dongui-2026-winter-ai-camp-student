@@ -115,7 +115,7 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/too
 | macOS (M1 이후, Apple 칩) | `echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zshrc` |
 | macOS (Intel 칩) | `echo 'eval "$(/usr/local/bin/brew shellenv)"' >> ~/.zshrc` |
 
-적용하고 확인합니다. `source ~/.zshrc`는 바뀐 설정 파일을 지금 창에서 다시 읽으라는 명령입니다. `brew install wget`은 설치가 되는지 보는 연습입니다(`wget`은 파일을 내려받는 작은 도구).
+적용하고 확인합니다. `source ~/.zshrc`는 바뀐 설정 파일을 지금 창에서 다시 읽으라는 명령입니다. `brew install wget`은 설치가 되는지 보는 연습입니다(`wget`은 파일을 내려받는 작은 도구). `Do you want to proceed with the installation? [y/n]`이 나오면 `y`를 치고 Enter를 누릅니다. 함께 필요한 프로그램까지 설치해도 되는지 묻는 말입니다.
 
 ```bash
 source ~/.zshrc
@@ -183,6 +183,8 @@ brew install autojump
 git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
 git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
 ```
+
+`[y/n]`을 물으면 `y`를 치고 Enter를 누릅니다. 답해야 다음 줄이 이어서 실행됩니다.
 
 ### 5-2. 켜기
 
