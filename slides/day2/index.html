@@ -4,9 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2일차 · 시계열 분석과 LLM</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@300;500;700;800;900&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 글꼴: 쓰는 글자만 담아 자료 안에 둔다 (tools/slides/fonts.py). 인터넷이 느려도 바로 그려진다 */
+@font-face { font-family: "Gothic A1"; font-weight: 300; font-display: swap; src: url(../fonts/gothic-300.woff2) format("woff2"); }
+@font-face { font-family: "Gothic A1"; font-weight: 500; font-display: swap; src: url(../fonts/gothic-500.woff2) format("woff2"); }
+@font-face { font-family: "Gothic A1"; font-weight: 700; font-display: swap; src: url(../fonts/gothic-700.woff2) format("woff2"); }
+@font-face { font-family: "Gothic A1"; font-weight: 900; font-display: swap; src: url(../fonts/gothic-900.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Sans KR"; font-weight: 400; font-display: swap; src: url(../fonts/plex-400.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Sans KR"; font-weight: 500; font-display: swap; src: url(../fonts/plex-500.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Sans KR"; font-weight: 700; font-display: swap; src: url(../fonts/plex-700.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url(../fonts/mono-400.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url(../fonts/mono-500.woff2) format("woff2"); }
+</style>
+<link rel="prefetch" href="../index.html">
 <style>
 /* Layout: 1280×720 slides, white tech-lecture look; one blue "era ribbon" is the recurring signature, everything else stays quiet.
    Single light look on purpose (projector deck), so no dark tokens. */
@@ -315,6 +325,10 @@ ol.rank li.dim::before { content: "·"; }
 }
 #help { position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); font-size: 12px; color: var(--muted); z-index: 4; }
 body.scroll #help { display: none; }
+#help { display: flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, .96); border-radius: 10px; padding: 4px 8px; transition: opacity .25s; }
+#help.idle { opacity: 0; pointer-events: none; }
+#help a, #help button { font: 700 13px/1 var(--body); color: var(--hema); background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 7px 11px; cursor: pointer; text-decoration: none; }
+#help a:hover, #help button:hover { border-color: var(--hema); background: #EAF0FF; }
 /* 조작: 숫자 + Enter 그 장으로 · G(또는 O) 펼쳐 보기 · D 일차 목록 */
 body:not(.scroll) .foot .pg { cursor: pointer; }
 #jump { position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%); z-index: 7; background: var(--ink); color: #fff; font-size: 20px; font-weight: 700; padding: 10px 20px; border-radius: 10px; font-variant-numeric: tabular-nums; }
@@ -766,7 +780,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 <div id="notepane" hidden></div>
 <div id="ovbar"><b id="ovtitle"></b><span>장을 누르거나 방향키로 골라 Enter · 숫자 + Enter 그 장으로 · Esc 닫기</span><a id="ovdays" href="../index.html">일차 목록 (D)</a></div>
 <div id="jump" hidden></div>
-<div id="help">← → 이동 · 숫자 + Enter 그 장으로 · G 펼쳐 보기 · D 일차 목록 · F 전체화면</div>
+<div id="help"><button id="btnov" type="button">▦ 펼쳐 보기 (G)</button><a href="../index.html">일차 목록 (D)</a><span>← → 이동 · 숫자 + Enter 그 장으로 · F 전체화면</span></div>
 
 <script>
 (() => {
@@ -831,8 +845,16 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
   setInterval(paint, 30000);
   window.addEventListener('beforeunload', () => notesWin && !notesWin.closed && notesWin.close());
 
-  function show(n) {
+  // 마지막으로 본 장을 이 브라우저에 적어 둔다. 일차 목록에 "지난번 14번 장"으로 나온다
+  const DAY = (/day(\d+)/.exec(location.pathname) || [])[1];
+  const lastSeen = () => { try { return parseInt(localStorage.getItem('dongui-last-' + DAY), 10) || 0; } catch (e) { return 0; } };
+  function remember() {
+    try { localStorage.setItem('dongui-last-' + DAY, i + 1); localStorage.setItem('dongui-last-title-' + DAY, titleOf(slides[i])); } catch (e) {}
+  }
+
+  function show(n, first) {
     i = Math.max(0, Math.min(total - 1, n));
+    if (!first) remember();
     slides.forEach((s, k) => s.classList.toggle('active', k === i));
     pane.textContent = slides[i].dataset.notes || '';
     paint();
@@ -870,6 +892,14 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
     window.scrollTo(0, 0);
   }
   function go(n) { closeOv(); show(n); }
+  // 아래 단추 줄은 마우스를 움직일 때만 보인다 (쪽 번호를 가리지 않게)
+  const help = document.getElementById('help');
+  let helpTimer = null;
+  const wake = () => { help.classList.remove('idle'); clearTimeout(helpTimer); helpTimer = setTimeout(() => { if (!help.matches(':hover')) help.classList.add('idle'); }, 3000); };
+  document.addEventListener('mousemove', wake);
+  document.addEventListener('touchstart', wake, { passive: true });
+  wake();
+  document.getElementById('btnov').addEventListener('click', e => { e.currentTarget.blur(); openOv(); });
 
   stage.addEventListener('click', e => {
     if (ov) {   // 펼쳐 보기에서는 장 안의 링크를 열지 않고 그 장으로 간다
@@ -939,8 +969,10 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 
 
   const m = /^#s(\d+)$/.exec(location.hash);
-  show(m ? parseInt(m[1], 10) - 1 : 0);
+  const all = location.hash === '#all';   // 일차 목록의 "펼쳐 보기": 지난번에 본 장이 보이게 펼친다
+  show(m ? parseInt(m[1], 10) - 1 : all && lastSeen() ? lastSeen() - 1 : 0, true);
   fit();
+  if (all) openOv();
   window.addEventListener('resize', fit);
 })();
 </script>

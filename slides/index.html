@@ -14,22 +14,48 @@ a.day kbd{font:700 14px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--mute
 a.day b{color:var(--hema);white-space:nowrap}
 a.day .t{flex:1;min-width:0}
 a.day .n{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:0 10px;align-items:center;margin:10px 0}
+.row a.day{flex:1;min-width:300px;margin:0}
+a.all{color:var(--hema);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;border:1px solid var(--line);border-radius:10px;padding:17px 14px}
+a.all:hover,a.all:focus{border-color:var(--hema);background:#eaf0ff;outline:none}
+a.last{flex-basis:100%;margin:6px 0 4px 4px;font-size:14px;color:var(--hema)}
+a.last[hidden]{display:none}
 .keys{margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
 .keys p{font-size:14px}
-</style></head><body><main>
+</style>
+<script type="speculationrules">{"prerender": [{"urls": ["day1/index.html", "day2/index.html", "day3/index.html", "day4/index.html", "day5/index.html"], "eagerness": "immediate"}]}</script>
+<link rel="prefetch" href="day1/index.html">
+<link rel="prefetch" href="day2/index.html">
+<link rel="prefetch" href="day3/index.html">
+<link rel="prefetch" href="day4/index.html">
+<link rel="prefetch" href="day5/index.html">
+</head><body><main>
 <h1>동의대학교 2026 동계 AI 교육</h1>
 <p class="sum">강의 슬라이드 · 5일 · 모두 124장</p>
-<a class="day" data-d="1" href="day1/index.html"><kbd>1</kbd><b>1일차 12.28(월)</b><span class="t">개발환경 구축과 AI 기초</span><span class="n">27장</span></a>
-<a class="day" data-d="2" href="day2/index.html"><kbd>2</kbd><b>2일차 12.29(화)</b><span class="t">시계열 분석과 LLM</span><span class="n">25장</span></a>
-<a class="day" data-d="3" href="day3/index.html"><kbd>3</kbd><b>3일차 12.30(수)</b><span class="t">딥러닝, RAG, 멀티에이전트</span><span class="n">24장</span></a>
-<a class="day" data-d="4" href="day4/index.html"><kbd>4</kbd><b>4일차 1.4(월)</b><span class="t">서비스 만들고 배포하기</span><span class="n">30장</span></a>
-<a class="day" data-d="5" href="day5/index.html"><kbd>5</kbd><b>5일차 1.5(화)</b><span class="t">제조 데이터 연계와 예제 프로젝트</span><span class="n">18장</span></a>
+<div class="row"><a class="day" data-d="1" href="day1/index.html"><kbd>1</kbd><b>1일차 12.28(월)</b><span class="t">개발환경 구축과 AI 기초</span><span class="n">27장</span></a><a class="all" href="day1/index.html#all">▦ 펼쳐 보기</a><a class="last" data-last="1" href="day1/index.html" hidden></a></div>
+<div class="row"><a class="day" data-d="2" href="day2/index.html"><kbd>2</kbd><b>2일차 12.29(화)</b><span class="t">시계열 분석과 LLM</span><span class="n">25장</span></a><a class="all" href="day2/index.html#all">▦ 펼쳐 보기</a><a class="last" data-last="2" href="day2/index.html" hidden></a></div>
+<div class="row"><a class="day" data-d="3" href="day3/index.html"><kbd>3</kbd><b>3일차 12.30(수)</b><span class="t">딥러닝, RAG, 멀티에이전트</span><span class="n">24장</span></a><a class="all" href="day3/index.html#all">▦ 펼쳐 보기</a><a class="last" data-last="3" href="day3/index.html" hidden></a></div>
+<div class="row"><a class="day" data-d="4" href="day4/index.html"><kbd>4</kbd><b>4일차 1.4(월)</b><span class="t">서비스 만들고 배포하기</span><span class="n">30장</span></a><a class="all" href="day4/index.html#all">▦ 펼쳐 보기</a><a class="last" data-last="4" href="day4/index.html" hidden></a></div>
+<div class="row"><a class="day" data-d="5" href="day5/index.html"><kbd>5</kbd><b>5일차 1.5(화)</b><span class="t">제조 데이터 연계와 예제 프로젝트</span><span class="n">18장</span></a><a class="all" href="day5/index.html#all">▦ 펼쳐 보기</a><a class="last" data-last="5" href="day5/index.html" hidden></a></div>
 <div class="keys">
-<p>이 화면에서: 숫자 1 ~ 5를 누르면 그 날의 슬라이드가 열립니다.</p>
+<p>이 화면에서: 숫자 1 ~ 5를 누르면 그 날의 슬라이드가 열립니다. <b>펼쳐 보기</b>는 그 날의 모든 장을 한 화면에 늘어놓고 골라서 엽니다.</p>
 <p>슬라이드에서: ← → 이동 · 숫자 + Enter 그 장으로 · G 펼쳐 보기 · D 이 화면으로 · F 전체화면</p>
 </div>
 </main>
 <script>
+// 지난번에 어디까지 봤나 (슬라이드가 이 브라우저에 적어 둔 것)
+function last() {
+  document.querySelectorAll('a.last').forEach(a => {
+    let n = 0, t = '';
+    try { n = parseInt(localStorage.getItem('dongui-last-' + a.dataset.last), 10) || 0; t = localStorage.getItem('dongui-last-title-' + a.dataset.last) || ''; } catch (e) {}
+    a.hidden = n < 2;
+    a.textContent = '이어서 보기: 지난번 ' + n + '번 장' + (t ? ' · ' + t : '');
+    a.href = 'day' + a.dataset.last + '/index.html#s' + n;
+  });
+}
+last();
+window.addEventListener('pageshow', last);
+document.addEventListener('visibilitychange', last);
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const a = document.querySelector('a.day[data-d="' + e.key + '"]');

@@ -1,0 +1,2 @@
+Gothic A1, IBM Plex Sans KR, IBM Plex Mono: SIL Open Font License 1.1 (https://openfontlicense.org). 슬라이드에 쓰는 글자만 남긴 것.
+Copyright (c) Sandoll Communications Inc. (Gothic A1), Copyright (c) IBM Corp. (IBM Plex)
