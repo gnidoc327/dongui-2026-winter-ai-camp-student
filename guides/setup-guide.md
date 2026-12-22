@@ -926,6 +926,13 @@ Docker는 프로그램을 돌리는 데 필요한 것까지 한 상자에 담아
 
 ▲ **네모 1**: 오른쪽 위 톱니바퀴(Settings)를 누릅니다. **네모 2**: 오른쪽 목록에서 **WSL integration**을 누릅니다. **네모 3**: **Enable integration with additional distros** 칸에서 수업용 Ubuntu를 고릅니다(이 그림에는 `UBUNTU`로 보이고, 수업용은 `UBUNTU-24.04`입니다). **네모 4**: **Apply & Restart Engine**을 누릅니다.
 
+> **이미 Rancher Desktop을 쓰고 있으면** Docker Desktop을 새로 설치하지 않아도 됩니다. Rancher Desktop은 `docker` 명령을 쓰게 해 주는 다른 무료 프로그램입니다. 켜 두고 두 가지만 확인합니다.
+>
+> 1. **Preferences → Container Engine → General**에서 **`dockerd (moby)`** 를 고르고 **Apply**를 누릅니다. `containerd`로 되어 있으면 `docker` 명령이 안 됩니다. 바꾸면 전에 받아 둔 이미지와 컨테이너가 안 보이는데, 되돌리면 다시 나옵니다([공식 설명(영어)](https://docs.rancherdesktop.io/ui/preferences/container-engine/general)).
+> 2. (Windows만) **Preferences → WSL → Integrations**에서 수업용 **`Ubuntu-24.04`** 를 켭니다.
+>
+> Docker Desktop과 Rancher Desktop을 **함께 켜 두지 않습니다.** `docker` 명령이 어느 쪽으로 가는지 헷갈립니다. 확인하는 명령은 아래와 같고, 가이드에서 "Docker Desktop을 켭니다"라고 하면 Rancher Desktop을 켜면 됩니다. 4일차 실습은 맥(M1)의 Rancher Desktop에서 확인했고, Windows에서는 해 보지 않았습니다.
+
 설치 후 Docker Desktop을 실행해 두고, Ubuntu 창(Windows) 또는 터미널(macOS)에서 확인합니다.
 
 ```bash
@@ -939,7 +946,7 @@ docker run --rm hello-world      # "Hello from Docker!" 가 나오면 성공
 
 | 증상 | 해결 |
 |---|---|
-| `Cannot connect to the Docker daemon` | Docker Desktop 앱이 켜져 있는지 확인 |
+| `Cannot connect to the Docker daemon` | Docker Desktop 앱이 켜져 있는지 확인. Rancher Desktop이면 Container Engine이 `dockerd (moby)`인지도 확인 |
 | (Windows) Docker Desktop이 안 켜지고 `Virtualization support not detected`, `Unexpected WSL error`, `HCS_E_HYPERV_NOT_INSTALLED` | [Windows 기능 켜기](#windows-기능-켜기-windows-1011-wsl2와-docker가-안-켜질-때) |
 | (Windows) `permission denied while trying to connect to the docker API at unix:///var/run/docker.sock` | WSL 연결을 켜기 **전에** 열어 둔 Ubuntu 창이라 권한이 아직 반영 안 됨. Ubuntu 창을 **모두 닫고 새로 열기**. 그래도 같으면 PowerShell에서 `wsl --shutdown` 후 Ubuntu 다시 열기 |
 | (Windows) 잘 되던 `docker`가 갑자기 `command not found`, 또는 Ubuntu 창을 열 때 `compinit: no such file or directory: .../vendor-completions/_docker` 경고 | Docker Desktop과 Ubuntu의 연결이 끊긴 것. Docker Desktop을 **완전히 종료**(작업 표시줄 오른쪽 고래 아이콘 → Quit)하고 다시 실행 → Ubuntu 창을 새로 열기. 그래도 같으면 PowerShell에서 `wsl --shutdown` 후 Docker Desktop 실행 → Ubuntu 열기 |
