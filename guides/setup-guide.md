@@ -155,7 +155,7 @@ wsl --set-default Ubuntu-24.04
 | `setup.sh`가 `Ubuntu 26.04 입니다`처럼 24.04가 아니라고 함 | 버전 없이 `wsl --install`로 설치한 것. 위 [이미 WSL을 쓰고 있다면](#이미-wsl을-쓰고-있다면-수업용-ubuntu-따로-만들기)대로 `Ubuntu-24.04`를 새로 만들어 씁니다 |
 | `wsl --install`이 도움말만 출력 | WSL이 오래된 버전. `wsl --update` 후 다시 `wsl --install Ubuntu-24.04` |
 | `--name`을 모른다는 오류 (`Invalid command line argument: --name`) | WSL이 오래된 버전. `wsl --update` 후 다시 |
-| 메모리 8GB 노트북에서 느림 | 아래 "WSL 메모리 늘리기" 참고 |
+| 메모리 8GB 노트북에서 느림 | 아래 "메모리 8GB 노트북에서 느릴 때" 참고 |
 | **sudo 비밀번호를 잊음** (`Sorry, try again`이 3번 나오고 멈춤) | 아래 [sudo 비밀번호를 잊었을 때](#sudo-비밀번호를-잊었을-때) |
 | `sudo` 비밀번호를 쳐도 화면에 아무것도 안 나옴 | 정상입니다. 안 보여도 입력되고 있으니 끝까지 치고 Enter |
 | `Sudo가 이 컴퓨터에서 사용하지 않도록 설정되어 있습니다` (또는 `sudo`·`apt`를 찾을 수 없음) | **PowerShell**에 친 것입니다. `sudo ...`, `bash ...`, `uv ...` 명령은 모두 **Ubuntu 창**에서 칩니다(프롬프트가 `PS C:\...>`면 PowerShell, `내이름@...:~$` 또는 `➜ ~`면 Ubuntu) |
@@ -220,14 +220,13 @@ sudo -v
 macOS의 `sudo` 비밀번호는 **맥 로그인 비밀번호**(잠금 화면에서 치는 것)와 같습니다. 따로 정한 것이 없습니다.
 로그인 비밀번호까지 잊었다면 Apple 지원 사이트(support.apple.com)에서 "Mac 로그인 암호 재설정"을 검색해 따라 합니다.
 
-**WSL 메모리 늘리기 (8GB 노트북만, 필요할 때)**
+**메모리 8GB 노트북에서 느릴 때**
 
-WSL은 기본으로 노트북 메모리의 절반만 씁니다. 로컬 LLM이 너무 느리면 Windows 탐색기 주소창에 `%UserProfile%`을 입력해 열린 폴더에 `.wslconfig` 파일을 만들고 아래 내용을 넣은 뒤, PowerShell에서 `wsl --shutdown` 후 Ubuntu를 다시 엽니다.
+WSL은 노트북 메모리의 절반(약 4GB)을 씁니다. 이 크기에서는 가벼운 `gemma3:1b`로 실습을 모두 할 수 있습니다. WSL 메모리는 늘리지 않습니다. 늘리면 더 크고 느린 `gemma3:4b`로 바뀌고, Windows가 쓸 메모리가 모자랍니다. 느리면 이렇게 합니다.
 
-```ini
-[wsl2]
-memory=6GB
-```
+1. JupyterLab 메뉴 **Kernel → Shut Down All Kernels...** 로 다 쓴 노트북의 커널을 끕니다. 지금 하던 노트북은 처음부터 다시 실행합니다.
+2. 안 쓰는 브라우저 탭과 프로그램을 닫습니다.
+3. 정확한 답과 그림 읽기는 Gemini 키로 합니다(4-2).
 
 ### macOS — 터미널 준비
 
@@ -503,7 +502,7 @@ uv run python -m common.hardware --test
 | 내 컴퓨터 | 계산하는 곳 | 추천 |
 |---|---|---|
 | NVIDIA 그래픽카드 (RTX·GTX, 전용 메모리 6GB 이상) | GPU (가장 빠름) | `gemma3:4b` (더 큰 모델은 아래 표) |
-| NVIDIA 그래픽카드 (전용 메모리 4GB 정도) | GPU 일부 + CPU | `gemma3:4b` |
+| NVIDIA 그래픽카드 (전용 메모리 4GB 정도) | GPU 일부 + CPU | `gemma3:4b` (WSL 몫 메모리가 4GB보다 작으면 `gemma3:1b`) |
 | 맥 Apple 칩 (M1 이후) | 내장 GPU | 메모리 8GB 이상 `gemma3:4b`, 8GB 미만 `gemma3:1b` (더 큰 모델은 아래 표) |
 | 내장 그래픽만 있는 Windows 노트북 (Intel Iris·UHD, AMD Radeon 내장) | CPU (WSL에서는 내장 그래픽을 못 씀) | WSL 몫 메모리 4GB 이상 `gemma3:4b`, 그보다 작으면 `gemma3:1b` |
 
@@ -516,7 +515,7 @@ uv run python -m common.hardware --test
 | 12GB | RTX 3080 Ti, 4070 | `gemma3:12b` (8.1GB) | `qwen3:8b` (5.2GB) |
 | 16GB | 노트북용 RTX 3080 Ti, 5080 | `gemma3:12b` (8.1GB) | `qwen3:14b` (9.3GB) |
 | 24GB 이상 | 노트북용 RTX 5090(24GB), RTX 4090, 5090(32GB) | `gemma3:27b` (17GB) | `qwen3:30b` (19GB) |
-| 맥 Apple 칩 | 메모리 16GB / 32GB 이상 | `gemma3:12b` / `gemma3:27b` | `qwen3:8b` / `qwen3:14b` |
+| 맥 Apple 칩 | 메모리 16GB / 32GB 이상 | `gemma3:12b` / `gemma3:27b` | `qwen3:8b` / `qwen3:14b` (24GB부터 `14b`, 36GB부터 `30b`) |
 
 속도가 얼마나 다른지는 이 정도입니다. 강사 PC(RTX 3080 Ti 12GB)에서 2026-12-22에 잰 값이고, 모델이 그래픽카드 메모리에 다 들어갔을 때입니다. 1초에 토큰이 많을수록 빠릅니다.
 
@@ -531,7 +530,7 @@ uv run python -m common.hardware --test
 - `--test` 결과가 느리다고 나오면(초당 4토큰 미만) 한 단계 작은 모델을 권합니다.
 - 모델을 바꾸려면: `uv run python -m common.hardware --use gemma3:1b` (`.env`에 적고 내려받음). 열어 둔 실습 노트북은 커널(노트북의 코드를 실제로 실행해 주는 프로그램)을 다시 시작해야 반영됩니다. 기본(자동 추천)으로 돌아가려면 `.env`의 `OLLAMA_MODEL=` 뒤를 비우고 `bash setup.sh`.
 - `gemma3:1b`는 이미지를 못 읽습니다. 이미지 실습은 Gemini 키로 합니다.
-- NVIDIA 그래픽카드가 있는데 "로컬 LLM에는 안 씀"으로 나오면: Windows에서 **NVIDIA 드라이버를 최신으로** 업데이트 → PowerShell에서 `wsl --shutdown` → Ubuntu 다시 열기. WSL 안에는 드라이버를 따로 설치하지 않습니다.
+- NVIDIA 그래픽카드가 있는데 "로컬 LLM에는 안 씀"으로 나오면: Windows에서 **NVIDIA 드라이버를 최신으로** 업데이트 → PowerShell에서 `wsl --shutdown` → Ubuntu 다시 열기 → labs 폴더에서 `bash setup.sh`. WSL 안에는 드라이버를 따로 설치하지 않습니다.
 
 직접 받으려면 `ollama pull gemma3:4b`(약 3.3GB) 또는 `ollama pull gemma3:1b`(약 0.8GB)입니다.
 

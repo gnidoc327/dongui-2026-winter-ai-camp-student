@@ -257,7 +257,7 @@ wsl --unregister Ubuntu-24.04      # 그 Ubuntu 안의 모든 것을 지움. 되
 |---|---|
 | 실습 폴더와 `.venv`, `~/my-energy-service`, 팀 프로젝트 폴더, `.env`의 키 | Docker Desktop과 그 안의 이미지·볼륨 (**먼저** `bash cleanup.sh --delete`) |
 | Ollama와 모델, uv, Node.js, AWS CLI, Kiro CLI, `gh` | Kiro IDE (Windows 프로그램) |
-| Ubuntu 안에 만든 내 파일 전부 | Windows 쪽에 저장한 파일, `.wslconfig` |
+| Ubuntu 안에 만든 내 파일 전부 | Windows 쪽에 저장한 파일 |
 
 순서는 ① 필요한 파일을 Windows 쪽으로 옮기기 → ② `bash cleanup.sh --delete` → ③ `wsl --unregister` 입니다.
 
@@ -272,7 +272,6 @@ wsl --unregister Ubuntu-24.04      # 그 Ubuntu 안의 모든 것을 지움. 되
 | (Windows 11) **스마트 앱 컨트롤 끔** | 1일차, Kiro IDE를 쓰려고 | Windows 보안 → 앱 및 브라우저 컨트롤 → 스마트 앱 컨트롤 설정 → **켬**. 다시 켜면 Kiro IDE는 열리지 않습니다. Kiro를 계속 쓸 거라면 끈 채로 둡니다 |
 | Kiro의 **Restricted Mode 끔** | 1일차, 노트북을 Kiro로 열려고 | Kiro 설정(`Ctrl/Cmd + ,`)에서 `workspace trust` 검색 → **Security › Workspace › Trust: Enabled** 다시 체크 |
 | (Windows) Kiro 터미널 기본값을 Ubuntu로 | 1일차 | 그대로 둬도 됩니다. Ubuntu를 지웠다면 `Ctrl + Shift + P` → Terminal: Select Default Profile → PowerShell |
-| (Windows) `.wslconfig`로 메모리 늘림 | 1일차, 8GB 노트북만 | 탐색기 주소창에 `%UserProfile%` → `.wslconfig` 파일 삭제 → PowerShell에서 `wsl --shutdown` |
 | (Windows) WSL 기본 배포판을 Ubuntu-24.04로 | 1일차, 전부터 WSL을 쓰던 사람만 | PowerShell에서 `wsl --set-default 원래_쓰던_이름` |
 | Kiro에 MCP 서버 등록 | 1일차 | Kiro를 계속 쓰면 그대로. 빼려면 `kiro-cli mcp remove --name playwright --scope global` (`aws-knowledge`도 같은 식으로) |
 | Ollama가 내 사이트를 받아 주게 함(`OLLAMA_ORIGINS`) | 4일차, 배포한 사이트에서 Ollama를 써 본 사람만 | Windows(Ubuntu 창): `sudo rm /etc/systemd/system/ollama.service.d/origins.conf` → `sudo systemctl daemon-reload` → `sudo systemctl restart ollama`. macOS: `launchctl unsetenv OLLAMA_ORIGINS` 뒤 Ollama를 껐다 켜기 |

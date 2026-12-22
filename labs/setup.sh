@@ -136,7 +136,7 @@ else
   MEM_GB=$(( $(awk '/MemTotal/ {print $2}' /proc/meminfo) / 1024 / 1024 ))
 fi
 if [ "${OS}" = wsl ] && [ "${MEM_GB}" -lt 5 ]; then
-  warn "WSL이 쓰는 메모리 ${MEM_GB}GB. 로컬 LLM이 느리면 가이드의 'WSL 메모리 늘리기'를 하세요"
+  ok "WSL이 쓰는 메모리 ${MEM_GB}GB (작으면 가벼운 모델 gemma3:1b를 씁니다. 수업은 모두 할 수 있습니다)"
 elif [ "${OS}" = mac ] && [ "${MEM_GB}" -lt 8 ]; then
   warn "메모리 ${MEM_GB}GB. 로컬 LLM은 작은 모델(gemma3:1b)을 씁니다"
 else

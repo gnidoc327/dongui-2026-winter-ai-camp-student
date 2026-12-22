@@ -498,6 +498,9 @@ def check_cp4(rep: Report, ram_gb: float | None, quick: bool, kind: str = "") ->
     value, manual = hardware.current_setting()
     want = value if manual else adv.model
     rep.item(OK, "사양 기준 추천", f"{adv.model} · {adv.device}" + (f" (.env 에 직접 고른 {value} 사용)" if manual and value != adv.model else ""))
+    uses = value or hardware.DEFAULT_MODEL   # 노트북이 실제로 부르는 모델 (common/llm.py 와 같은 규칙)
+    if not manual and uses != adv.model:
+        rep.item(WARN, "노트북이 쓰는 모델", f"{uses} (추천은 {adv.model})", "`bash setup.sh` 를 다시 실행하면 추천 모델로 바뀝니다")
 
     code, out = run(["ollama", "--version"])
     try:

@@ -274,8 +274,6 @@ def recommend(spec: Spec) -> Advice:
 
     host = f"컴퓨터 전체 {spec.host_ram_gb:.0f}GB 중 WSL 몫 " if spec.host_ram_gb else ""
     if int(ram) < 4:   # setup.sh 예전 기준과 같음 (8GB 노트북의 WSL 몫 ≈ 3.8GB)
-        if spec.os_kind == "wsl" and (spec.host_ram_gb or 0) >= 8:
-            tips.append("세팅 가이드의 'WSL 메모리 늘리기'(memory=6GB)를 하면 gemma3:4b를 쓸 수 있습니다")
         tips.append("이미지 실습은 Gemini 키로 합니다 (gemma3:1b는 이미지를 못 읽음)")
         return Advice(small.name, reason_dev,
                       [f"실습에 쓸 수 있는 메모리가 {host}{ram:.1f}GB라 기준 모델(4GB 필요)은 무겁습니다"], tips=tips)
