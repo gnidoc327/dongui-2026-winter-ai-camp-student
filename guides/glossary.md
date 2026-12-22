@@ -192,7 +192,6 @@
 | **CSV** | 칸을 쉼표로 나눈 표 파일. 엑셀로 열 수 있음 | 뜻풀이는 노트북 5-2의 4절 |  |
 | **README** | 저장소 첫 화면에 보이는 설명 글. 무엇이고 어떻게 켜는지 적음 | 6교시·프로젝트 안내 | [더 보기](https://docs.github.com/ko/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) |
 | **충돌 (CONFLICT)** | 같은 파일의 같은 곳을 둘이 고쳐, git이 어느 쪽을 남길지 묻는 것 | 프로젝트 안내 | [더 보기](https://docs.github.com/ko/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-using-the-command-line) |
-| **허들** | 슬랙 안에서 바로 여는 음성 통화 | 6교시·프로젝트 안내 |  |
 | **가동률** | 전체 시간 가운데 설비가 실제로 돌아간 시간의 비율 | 주제 10선 4번 |  |
 | **군집화 (K-means)** | 비슷한 값끼리 자동으로 묶는 방법 | 주제 10선 4번 |  |
 | **양품** | 불량이 아닌 정상 제품 | 선택 과제(이미지) |  |

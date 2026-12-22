@@ -346,7 +346,7 @@ npm run check -- https://내-주소.vercel.app    # 내-주소 자리에 Domains
 ⏭️  1-2 설정 · PREDICT_URL — 예측 서버는 내 노트북에서만 (Vercel 에는 넣지 않습니다)
 ❌ 1-3 설정 · LLM 설정 — gemini · GOOGLE_GENERATIVE_AI_API_KEY 없음
      → 고치는 법: GOOGLE_GENERATIVE_AI_API_KEY 를 Vercel 환경변수 에 넣기 (노트북의 GEMINI_API_KEY 와 이름이 다릅니다)
-✅ 2-1 데이터 · DB 연결 — 2ms
+✅ 2-1 데이터 · DB 연결 — 91ms
 ✅ 2-2 데이터 · DB 데이터 — 측정값 46,813행 · 설비 13개 · 마지막 2025-04-30
 ⏭️  3-1 모델 · 예측 서버 호출 — 예측 서버는 내 노트북에서만
 ⏭️  3-2 모델 · 모델 출처 — 예측 서버는 내 노트북에서만
