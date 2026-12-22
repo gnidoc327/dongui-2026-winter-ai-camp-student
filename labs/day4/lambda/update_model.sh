@@ -1,22 +1,15 @@
 #!/usr/bin/env bash
 # 모델만 바꾸기: 다시 학습 → S3에 올리기 → Lambda가 새 모델을 읽게 하기. Docker 이미지는 다시 만들지 않는다.
-#   bash day4/lambda/update_model.sh                     (labs 폴더에서, 로컬 Floci)
+# 내 노트북의 가짜 AWS(Floci)에 올려 둔 예측 서버를 바꾼다 (deploy_floci.sh 를 한 번 돌린 뒤에).
+#   bash day4/lambda/update_model.sh                     (labs 폴더에서)
 #   MAX_ITER=50 bash day4/lambda/update_model.sh         (학습 설정을 바꿔서)
-#   TARGET=aws bash day4/lambda/update_model.sh          (실제 AWS, deploy_aws.sh 를 한 번 돌린 뒤. 내 함수만 바꿈)
 set -euo pipefail
 cd "$(dirname "$0")"
 
-if [ "${TARGET:-floci}" = "aws" ]; then
-  source ./_aws_common.sh   # 내 이름(STUDENT), 함수 이름 power-predict-<이름>
-  aws lambda get-function --function-name "$NAME" >/dev/null 2>&1 || die "$NAME 함수가 없습니다. deploy_aws.sh 를 먼저"
-  BUCKET=$(aws lambda get-function-configuration --function-name "$NAME" --query Environment.Variables.MODEL_BUCKET --output text)
-  PREFIX=$(aws lambda get-function-configuration --function-name "$NAME" --query Environment.Variables.MODEL_PREFIX --output text)
-else
-  export AWS_ENDPOINT_URL=http://localhost:4566 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1
-  NAME=power-predict
-  BUCKET=power-models
-  PREFIX=models/
-fi
+export AWS_ENDPOINT_URL=http://localhost:4566 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1
+NAME=power-predict
+BUCKET=power-models
+PREFIX=models/
 
 echo "1) 다시 학습"
 (cd ../.. && uv run python day4/lambda/train.py)

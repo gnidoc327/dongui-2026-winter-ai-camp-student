@@ -5,6 +5,7 @@
     data = load_or_label(qs, teacher=team.route)  # labels.jsonl 이 있으면 그대로, 없으면 스승에게 물어 저장
 
 학습 자료(labels.jsonl)는 미리 만들어 두었습니다. 지우면 다시 스승에게 묻습니다(로컬 모델로 수 분).
+원래 학습 자료로 돌아가려면 labs 폴더에서 `git checkout data/distill/labels.jsonl`.
 """
 from __future__ import annotations
 
@@ -23,6 +24,7 @@ EQUIPS = ["PM-3", "2호기", "3호기", "4호기", "6호기", "분쇄기(1)", "�
           "L-1전등", "예비건조기", "좌측분전반"]
 
 # 범주마다 템플릿(질문 틀) 5개: 앞 4개는 학습에 쓰고(본 유형), 마지막 템플릿 하나는 통째로 평가에만 씀(처음 보는 유형)
+# 이 파일을 고친 뒤에는 노트북에서 메뉴 Kernel → Restart Kernel로 커널을 다시 시작해야 바뀐 틀이 읽힌다
 TEMPLATES = {
     "사용량": [
         "{date} 공장 전체 전기요금이 얼마였어?",

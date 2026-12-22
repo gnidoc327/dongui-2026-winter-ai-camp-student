@@ -3,7 +3,7 @@
 기간을 고르면 설비별 사용량·탄소배출을 집계하고, LLM이 그 숫자로 리포트를 쓴다.
 리포트는 마크다운 파일로 내려받을 수 있다. LLM에는 원본이 아니라 집계한 숫자만 보낸다.
 
-실행:  cd labs && uv run python examples/04_carbon_report/app.py
+실행:  labs 폴더에서  uv run python examples/04_carbon_report/app.py
 LLM:   labs/.env 의 LLM_PROVIDER (gemini | upstage | ollama)
 """
 import json

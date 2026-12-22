@@ -68,19 +68,31 @@ Windows 11에는 서명이 없는 프로그램을 막는 **스마트 앱 컨트�
 
 ![kiro.dev/downloads 페이지의 IDE 칸. macOS는 Download IDE(또는 내 칩에 맞는 DMG), Windows는 Windows 탭을 누릅니다. 페이지 위쪽의 CLI·Crew 칸은 IDE가 아닙니다](img/kiro-01-download.jpg)
 
+▲ **네모 1**: macOS는 **Download IDE**를 누릅니다(또는 아래에서 내 칩에 맞는 **DMG**). **네모 2**: 이 그림은 **macOS** 탭이 골라진 화면입니다. Windows는 **Windows** 탭을 봅니다(아래 그림).
+
+![kiro.dev/downloads를 Windows에서 연 화면의 IDE 칸. Windows 탭이 골라져 있고, x64·ARM64 줄에 User와 System이 있습니다](img/kiro-06-download-windows.jpg)
+
+▲ **네모 1**: Windows에서 열면 **Windows** 탭이 골라져 있습니다. **네모 2**: `x64` 줄의 **User**가 User Installer입니다. 이것을 눌러 받습니다(ARM 칩 노트북은 `ARM64` 줄의 **User**).
+
 ### 로그인
 
 1. 첫 화면에서 **Sign in**을 누릅니다. 기본 브라우저에 Kiro 로그인 화면이 열립니다(안 열리면 Kiro 창에 나온 `https://app.kiro.dev/signin...` 링크를 누릅니다).
 
    ![Kiro IDE를 처음 실행한 화면. 가운데 Sign in 단추를 누릅니다](img/kiro-02-signin.jpg)
 
+   ▲ **빨간 네모**: 가운데 **Sign in**을 누릅니다.
+
 2. 브라우저의 "Choose a way to sign in/sign up"에서 맨 아래 **Your organization**을 누릅니다(Google·GitHub·Builder ID가 아닙니다).
 
    ![브라우저에 열린 Kiro 로그인 화면. 맨 아래 Your organization을 누릅니다](img/kiro-03-choose.jpg)
 
+   ▲ **빨간 네모**: 맨 아래 **Your organization**을 누릅니다.
+
 3. "Sign in with your organization" 화면의 **Work email or start URL** 칸에 Start URL(`<과정 Start URL — 강사가 슬랙으로 안내>`)을 넣고 **Continue**를 누릅니다. 리전은 그 아래 **Select AWS region - optional**을 펼쳐 `us-east-1`을 넣거나 비워 둡니다.
 
    ![Sign in with your organization 화면. 칸에 Start URL을 넣고 Continue](img/kiro-04-organization.jpg)
+
+   ▲ **네모 1**: **Work email or start URL** 칸에 Start URL을 넣습니다. **네모 2**: **Continue**를 누릅니다.
 
 4. AWS **로그인** 화면이 나오면 **사용자 이름**에 등록한 이메일을 넣고 **다음**, 이어서 2단계에서 정한 비밀번호를 넣습니다.
 5. **"Kiro IDE이(가) 데이터에 액세스하도록 허용하시겠습니까?"** 에서 **액세스 허용**을 누릅니다.
@@ -95,6 +107,8 @@ Kiro IDE는 Windows 프로그램이고, 실습 도구(`uv`, Python, `aws`)는 Ub
 3. **확인**: `` Ctrl + ` `` 로 터미널을 엽니다. 아래처럼 실습 폴더 경로가 보이는 Ubuntu 프롬프트가 나오면 됩니다. `uv --version`을 쳐서 버전이 나오는지 봅니다.
 
    ![맞춘 뒤 Kiro에서 연 터미널. 탭 이름이 wsl이고 실습 폴더에서 Ubuntu 프롬프트로 시작합니다](img/kiro-05-wsl-terminal.jpg)
+
+   ▲ **네모 1**: 터미널 이름이 **wsl**로 시작합니다. **네모 2**: 실습 폴더 경로(`~/dongui-2026-winter-ai-camp-student/labs`)가 보이는 Ubuntu 프롬프트입니다.
 
 | | 맞추기 전 | 맞춘 뒤 |
 |---|---|---|
@@ -209,7 +223,7 @@ Kiro가 바깥 도구를 쓰게 하는 방법이 두 가지 있습니다.
 
 | 이름 | 하는 일 | 필요한 것 |
 |---|---|---|
-| `aws-knowledge` | AWS 공식 문서·모범 사례를 찾아 답함 (AWS가 운영하는 원격 서버) | 없음 (AWS 계정·키 불필요) |
+| `aws-knowledge` | AWS 공식 문서·모범 사례를 찾아 답함 (AWS가 운영하는 원격 서버). 4일차에 나오는 AWS 서비스(Lambda, S3)가 무엇인지 물을 때 씁니다 | 없음 (AWS 계정·키 불필요) |
 | `playwright` | 브라우저를 열어 웹페이지를 보고 클릭·입력함 (대시보드 화면 확인 등) | **Node.js 20 이상** |
 
 ### 6-1. Node.js 설치 (playwright용)
@@ -225,6 +239,14 @@ curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt install -y nodejs
 node --version     # v20 이상이면 OK
 ```
+
+![nodejs.org 첫 화면. Get Node.js®를 누르면 내려받기 화면으로 갑니다](img/kiro-07-node-home.jpg)
+
+▲ **빨간 네모**: 설치 파일(.pkg, .msi)은 https://nodejs.org 첫 화면의 **Get Node.js®**를 눌러 받으러 갑니다.
+
+![Node.js 내려받기 화면을 Windows에서 연 모습. 맨 아래에 Windows 설치 프로그램 (.msi) 단추가 있습니다](img/kiro-08-node-download.jpg)
+
+▲ **빨간 네모**: 맨 위 칸에 **LTS**가 보이는지 확인하고, 아래쪽의 **Windows 설치 프로그램 (.msi)** 를 눌러 받습니다. 가운데 검은 상자의 명령은 쓰지 않습니다.
 
 > **Windows는 IDE(Windows)와 CLI(WSL)가 서로 다른 컴퓨터처럼 동작**합니다. 그래서 Node.js와 MCP 설정을 양쪽에 각각 해야 합니다. macOS는 한 번이면 됩니다.
 
@@ -286,7 +308,7 @@ npx -y playwright install --with-deps chrome       # playwright MCP가 기본으
 
 - **IDE**: 왼쪽의 **유령 + 번개 아이콘**을 눌러 Powers 패널을 엽니다 → **Available Powers**에서 이름을 검색 → 고른 뒤 **+ Install** → **Try the power**로 사용법 안내를 따라 해 봅니다. https://kiro.dev/powers 에서 **Add to Kiro**를 눌러 설치할 수도 있습니다.
 - **CLI**: `kiro-cli --v3`로 대화를 시작한 뒤 `/powers`(설치 목록), `/powers install <이름>`(설치).
-- 수업에서 꼭 설치할 Power는 없습니다. 4일차 AWS 연동 시간에 같이 살펴봅니다.
+- 수업에서 꼭 설치할 Power는 없습니다. 4일차에 강사 화면으로 한 번 같이 살펴봅니다.
 
 ### 6-6. 브라우저 MCP 하나 더: Aside (선택)
 
@@ -315,12 +337,18 @@ Kiro는 질문·작업마다 **크레딧**을 씁니다. 크레딧이 떨어지�
 
 | 항목 | 이번 과정 계정 |
 |---|---|
-| 1인당 월 크레딧 | Kiro 창 맨 아래 상태 표시줄의 `Kiro Pro 0 / 1000` 같은 숫자가 쓴 양 / 한도입니다. 학생 계정 한도는 (수업 때 안내) |
-| 초기화 날짜 | (수업 때 안내) |
-| 다 쓰면 | (수업 때 안내) |
+| 1인당 월 크레딧 | **1,000** (Kiro Pro). Kiro 창 맨 아래 상태 표시줄의 `Kiro Pro 12 / 1000` 같은 숫자가 쓴 양 / 한도입니다. 뒤 숫자가 1000이 아니면 강사에게 알려 주세요 |
+| 초기화 날짜 | 매월 1일. 12월에 쓴 양은 1월 1일에 0으로 돌아갑니다. 남은 크레딧은 다음 달로 넘어가지 않습니다 |
+| 다 쓰면 | 다음 달 1일까지 Kiro가 멈춥니다. 쓴 양이 800을 넘으면 강사에게 알려 주세요 |
 | 쓸 수 있는 모델 | (수업 때 안내) |
 
-**모델과 노력치(effort) 고르는 법** (계정 조건이 확인되면 구체적인 모델 이름을 채웁니다)
+![Kiro IDE 창의 오른쪽 아래 상태 표시줄. Kiro Pro 0 / 1000처럼 쓴 양과 한도가 보입니다](img/kiro-09-credit.jpg)
+
+▲ **빨간 네모**: Kiro 창 맨 아래 오른쪽입니다. `Kiro Pro 0 / 1000`에서 앞 숫자가 쓴 양, 뒤 숫자가 한도입니다.
+
+**모델과 노력치(effort) 고르는 법**
+
+모델마다 크레딧이 닳는 속도가 다릅니다. 기본값(Auto)을 1배로 치면 Sonnet 계열은 1.3배, Opus 계열은 2배 이상입니다(2026-12 Kiro 문서 기준). **수업과 프로젝트에서는 기본값(Auto)을 씁니다.**
 
 | 상황 | 모델 | 노력치 |
 |---|---|---|

@@ -1,14 +1,14 @@
 # 개발환경 세팅 가이드 (Windows 10·11 / macOS)
 
 1일차(12/28)에 함께 진행합니다. 집에서 미리 해 와도 좋습니다.
-막히면 손을 들고, 마지막에 `uv run check.py` 결과의 **요약 줄**을 현황판에 붙여 넣어 주세요.
+막히면 손을 들고, 마지막에 `uv run check.py` 결과의 **요약 줄**을 과정 슬랙 채널에 붙여 넣어 주세요.
 
 | 단계 | 내용 | 걸리는 시간(대략) |
 |---|---|---|
 | 1단계 | 기본 환경: Windows는 WSL2(리눅스) 설치, 이어서 공통으로 터미널 설정(zsh·Oh My Zsh·Homebrew·플러그인) | Windows 60~90분 (재부팅 포함), macOS 30~40분 |
 | 2단계 | Python(uv)과 실습 저장소 | 15~20분 |
 | 3단계 | Kiro IDE·CLI 설치와 로그인, MCP 연결(AWS 지식·브라우저) | 30~40분 |
-| 4단계 | LLM: Ollama(로컬)와 모델 받기, Upstage·Gemini API 키 발급 | 25~40분 (인터넷 속도에 따라) |
+| 4단계 | LLM: Ollama(로컬)와 모델 받기, Gemini·Upstage API 키 만들기와 확인(노트북 1-4) | 30~45분 (인터넷 속도에 따라) |
 | 5단계 | AWS CLI, Docker, 실습 데이터 | 20~30분 |
 
 교시 안에 못 끝난 단계는 붙잡고 있지 말고 **5교시(환경 점검)** 에 이어서 합니다. Windows는 **1단계의 WSL2 설치(재부팅 포함)까지 집에서 해 오면** 수업이 훨씬 수월합니다. 모델 내려받기(4단계, 약 4.5GB)가 느리면 건너뛰고 쉬는 시간이나 집에서 받아도 됩니다.
@@ -36,7 +36,7 @@
 
 왜 쓰나요?
 - AI·데이터 도구(Python 패키지, Docker, Ollama, Kiro CLI, AWS)는 대부분 **리눅스와 macOS에서 먼저, 가장 잘** 돌아갑니다. Windows에서 바로 설치하면 경로(`C:\` vs `/`), 줄바꿈, 권한 차이로 자주 막힙니다.
-- 실제 서비스 서버도 대부분 리눅스입니다. 4일차에 배포하는 AWS Lambda도 리눅스에서 돕니다.
+- 실제 서비스 서버도 대부분 리눅스입니다. 4일차에 만드는 예측 서버도 리눅스에서 돕니다.
 - 그래서 Windows 사용자는 WSL2의 Ubuntu에서, macOS 사용자는 터미널에서 **같은 명령**으로 실습합니다. 가이드의 명령이 하나로 통일됩니다.
 
 어떻게 생겼나요?
@@ -55,7 +55,7 @@
 
 - 가상 머신처럼 리눅스가 따로 돌지만 **켜는 데 몇 초**면 되고, 메모리를 필요한 만큼만 씁니다.
 - 시작 메뉴의 **Ubuntu 24.04**(수업용)를 누르면 리눅스 터미널이 열립니다. 이 창이 macOS의 "터미널"과 같은 역할입니다.
-- **Windows 브라우저에서 `localhost` 주소로 WSL 안의 프로그램(JupyterLab, Gradio)을 열 수 있습니다.**
+- **Windows 브라우저에서 `localhost` 주소로 WSL 안의 프로그램(JupyterLab, Gradio)을 열 수 있습니다.** `localhost`는 내 컴퓨터 자신을 가리키는 주소입니다.
 - 파일은 서로 볼 수 있습니다. Windows 탐색기 주소창에 `\\wsl$`를 치면 Ubuntu 폴더가 보이고, Ubuntu에서는 `/mnt/c/`가 Windows의 C 드라이브입니다. 단, **실습 폴더는 Ubuntu 쪽(`~`)에 둡니다.** `/mnt/c/` 안에서 실습하면 매우 느립니다.
 - "WSL1"은 예전 방식입니다. Docker 등이 안 되니 반드시 **2**인지 확인합니다(아래 6번).
 
@@ -93,6 +93,8 @@ wsl -l -v
 
 이후 Ubuntu 창은 **Windows Terminal**에서 탭 옆 `∨` → **Ubuntu-24.04**(또는 시작 메뉴의 Ubuntu 24.04)로 엽니다. 이 가이드에서 "Ubuntu 창"은 모두 이 창입니다.
 
+7. 이어서 [터미널 설정 가이드](terminal-guide.md)를 처음부터 따라 합니다(기본 도구, zsh, Oh My Zsh, Homebrew, 테마, 플러그인). **2단계(uv)보다 먼저** 해야 경로 설정이 꼬이지 않습니다.
+
 #### 이미 WSL을 쓰고 있다면 (수업용 Ubuntu 따로 만들기)
 
 예전에 다른 수업·개인 용도로 WSL을 설치했다면, 거기에 이것저것 깔려 있어(다른 Python·conda, 예전 설정) 수업 중에 꼬일 수 있습니다. **기존 것은 그대로 두고, 수업용 Ubuntu 24.04를 하나 더 만듭니다.** 둘은 서로 다른 컴퓨터처럼 따로 움직이고, 기존 파일은 지워지지 않습니다.
@@ -123,8 +125,6 @@ wsl --set-default Ubuntu-24.04
 > - 기존 Ubuntu에 Ollama를 설치해 켜 두었다면, 새 Ubuntu에서도 그 Ollama 서버가 보입니다(WSL끼리는 네트워크를 같이 씀). `setup.sh`가 알아서 그것을 쓰니 그대로 두어도 됩니다.
 > - Docker Desktop은 설정 → WSL integration에서 **새 Ubuntu도 골라 줘야** 합니다(5단계).
 > - 발표(1/15)가 끝난 뒤 수업용 Ubuntu를 지우려면 PowerShell에서 `wsl --unregister Ubuntu-24.04` (안의 파일이 **모두 지워집니다**. 필요한 파일은 먼저 옮기기). 지우기 전에 할 일과 순서는 [정리 가이드](cleanup-guide.md) 3-4에 있습니다.
-
-7. 이어서 [터미널 설정 가이드](terminal-guide.md)를 처음부터 따라 합니다(기본 도구, zsh, Oh My Zsh, Homebrew, 테마, 플러그인). **2단계(uv)보다 먼저** 해야 경로 설정이 꼬이지 않습니다.
 
 **Windows에서 자주 생기는 문제**
 
@@ -231,7 +231,13 @@ bash setup.sh
 
 ![setup.sh를 실행한 화면. [1/7]부터 차례로 ✅가 붙으며 진행됩니다](img/setup-01-start.jpg)
 
-끝나면 JupyterLab이 브라우저에 뜨고(Windows는 화면에 나온 `http://localhost:8888/...` 주소를 브라우저에 붙여 넣기), 이 터미널은 JupyterLab이 차지합니다. 다음 명령은 **터미널 창(탭)을 하나 더 열어서** 입력하세요. JupyterLab을 끄려면 이 창에서 `Ctrl + C`를 두 번 누릅니다.
+▲ **빨간 네모**: 단계 제목(`[1/7] 컴퓨터 확인`) 아래의 줄마다 ✅가 붙으면 그 단계는 통과입니다. 아래 단계도 같은 모양으로 이어집니다.
+
+끝나면 JupyterLab(실습 파일을 여는 화면)이 브라우저에 뜨고(Windows는 화면에 나온 `http://localhost:8888/...` 주소를 브라우저에 붙여 넣기), 이 터미널은 JupyterLab이 차지합니다. 다음 명령은 **터미널 창(탭)을 하나 더 열어서** 입력하세요. JupyterLab을 끄려면 이 창에서 `Ctrl + C`를 두 번 누릅니다.
+
+![JupyterLab이 켜질 때 터미널에 나오는 글자. 맨 아래에 http://localhost:8888/lab?token=... 주소가 나옵니다](img/setup-12-jupyter-url.jpg)
+
+▲ **빨간 네모**: Windows에서는 setup.sh가 끝에 그림의 명령(`uv run jupyter lab --no-browser`)을 실행해, 맨 아래에 이런 주소가 나옵니다. `http://localhost:8888/lab?token=`으로 시작하는 줄을 끝까지 복사해 브라우저 주소창에 붙여 넣습니다(그림은 `token=` 뒤의 긴 글자를 줄여 적었습니다).
 
 `setup.sh`가 하는 일 (여러 번 실행해도 됩니다. 이미 된 단계는 건너뜁니다):
 
@@ -249,6 +255,8 @@ bash setup.sh
 - 7/7 점검에서 Kiro·API 키·Docker가 `[실패]`로 나오는 건 3~5단계를 아직 안 해서입니다. 정상입니다.
 
 ![setup.sh가 끝난 화면. 3단계(Kiro)가 [실패], API 키가 [주의]인 것은 아직 안 한 단계라서 정상. 마지막 ✅ 줄이 나오면 성공](img/setup-02-end.jpg)
+
+▲ **네모 1**: 요약 줄입니다. 이때는 `1단계 OK | 2단계 OK`면 되고, 아직 안 한 3~5단계의 `실패`·`주의`는 정상입니다. **네모 2**: 마지막에 `✅ 실습 Python 환경 준비 끝` 줄이 나오면 성공입니다.
 
 - 멈추면 화면의 `❌` 메시지와 같은 폴더의 **`setup.log`** 파일을 강사에게 보여 주세요.
 - Ollama가 없다면 setup.sh가 설치 방법을 알려 줍니다(4-1 참고). 설치 후 `bash setup.sh`를 다시 실행하면 모델을 받습니다. 다시 실행할 때 JupyterLab이 이미 켜져 있으면 **새로 띄우지 않고 쓰던 주소를 알려 줍니다**(브라우저에서 쓰던 창을 그대로 쓰면 됩니다).
@@ -296,11 +304,11 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 uv --version
 ```
 
-3. git에 내 이름·이메일 등록(팀 프로젝트용):
+3. git에 내 이름·이메일 등록(팀 프로젝트용). 이메일은 **GitHub에 가입할 메일(이미 가입했다면 그 메일)** 로 넣습니다. 4일차에 서비스를 배포할 때 이 메일이 GitHub 계정 메일과 같아야 합니다:
 
 ```bash
 git config --global user.name "홍길동"
-git config --global user.email "내이메일@example.com"
+git config --global user.email "GitHub에 가입할 메일 주소"
 ```
 
 4. 실습 저장소 받기:
@@ -337,7 +345,7 @@ uv run check.py --quick
 
 - **IDE**: Windows·macOS용 설치 파일로 설치 (Windows도 IDE는 Windows에 설치)
 - **CLI**: Windows는 **Ubuntu 창에서**, macOS는 터미널에서 설치
-- 둘 다 **Your Organization → IAM Identity Center**로 로그인
+- 둘 다 **Your organization**을 골라 Start URL(강사가 슬랙으로 알려 주는 로그인 주소)로 로그인. CLI 화면에는 **Use with Your Organization**으로 나옵니다
 - **Windows**: IDE 로그인 뒤 가이드 3단계 끝의 **"Kiro가 Ubuntu(WSL2)를 쓰게 맞추기"**(실습 폴더 열기, 터미널 기본값을 Ubuntu로)까지 합니다. 안 하면 Kiro가 명령을 PowerShell에서 실행해 `uv`를 찾지 못합니다
 - **Node.js 설치와 MCP 연결**(Kiro 가이드 6단계: `aws-knowledge`, `playwright`)은 **4교시에** 합니다(4단계 Ollama·API 키, 5단계 Docker와 함께). 3교시에는 로그인까지 합니다
 
@@ -351,7 +359,7 @@ kiro-cli mcp list         # aws-knowledge, playwright가 보이면 OK
 
 ---
 
-## 4단계. LLM (Ollama · Upstage · Gemini)
+## 4단계. LLM (Ollama · Gemini · Upstage)
 
 ### LLM이 뭔가요?
 
@@ -389,6 +397,17 @@ Ollama는 모델이 아니라, 모델 파일을 내려받아 내 노트북에서
 | `sudo apt install -y zstd && curl -fsSL https://ollama.com/install.sh \| sh` | https://ollama.com/download 에서 **Download manually**를 눌러 앱(.dmg)을 받아 설치하고 실행 |
 
 ![Ollama 다운로드 화면(macOS). 앱은 회색 명령 상자 아래 Download manually에서 받습니다](img/setup-03-ollama-download.jpg)
+
+▲ **빨간 네모**: macOS는 회색 명령 상자 아래의 **Download manually**를 눌러 앱(.dmg)을 받습니다.
+
+**설치했으면 실습 폴더에서 `bash setup.sh`를 다시 실행합니다.** 2단계에서 띄운 JupyterLab이 차지한 창이 아니라, 터미널 탭을 하나 더 열어 실행합니다.
+
+```bash
+cd ~/dongui-2026-winter-ai-camp-student/labs
+bash setup.sh
+```
+
+내 사양에 맞는 모델(보통 `gemma3:4b`)과 `bge-m3`를 받고(둘을 합쳐 약 4.5GB), 실제로 답을 받아 속도까지 재 줍니다. 받는 동안 아래 "모델 이름 읽는 법"을 읽습니다. 그 아래의 `--test`와 `ollama pull`은 따로 확인하거나 직접 받을 때 씁니다.
 
 #### 모델 이름 읽는 법 (`gemma3:4b`의 `4b`가 뭔가요?)
 
@@ -475,6 +494,8 @@ ollama run gemma3:4b "공장 전력 데이터를 분석할 때 먼저 볼 것을
 
 ![ollama run 결과. 한국어 답이 한 문장 나오면 성공](img/setup-04-ollama-run.jpg)
 
+▲ **빨간 네모**: 명령 아래에 한국어 답이 한 문장 나오면 성공입니다.
+
 답이 나오면 성공입니다. 대화 모드에 들어갔다면 `/bye`로 나옵니다.
 
 > 컴퓨터를 켜고 **처음 묻는 답은 30초~1분 넘게** 걸릴 수 있습니다(모델 파일을 메모리·GPU에 올리는 시간). 두 번째부터는 빠릅니다.
@@ -487,52 +508,160 @@ ollama run gemma3:4b "공장 전력 데이터를 분석할 때 먼저 볼 것을
 
 작은 로컬 모델은 빠르고 무료지만 사실을 틀리게 말할 때가 있습니다. 정확한 답이 필요한 리포트·설명은 아래 클라우드 API(Gemini, Upstage)를 씁니다.
 
-### 4-2. 클라우드 LLM API 키 (Upstage, Gemini)
+### 4-2. 클라우드 LLM API 키 (Gemini, Upstage)
 
 클라우드 LLM은 회사의 큰 컴퓨터에서 돕니다. 그래서 실습 코드가 인터넷으로 질문을 보내고 답을 받아 옵니다. 이렇게 프로그램이 다른 회사의 서비스를 불러 쓰는 창구를 **API**라고 합니다. **API 키**는 그 창구에서 누가 쓰는지 알려 주는 출입증(긴 글자열)입니다. 실습 코드는 질문을 보낼 때마다 이 키를 함께 보냅니다. 키는 코드가 아니라 `.env`라는 설정 파일에 적어 둡니다. 코드에 직접 쓰면 코드를 공유할 때 키도 같이 새기 때문입니다.
 
-둘 다 가입만 하면 무료로 쓸 수 있습니다. **둘 다** 발급해 두면 한쪽 한도가 차도 바로 바꿔 쓸 수 있습니다.
+**Gemini를 기본으로 씁니다.** 카드 없이 무료로 쓸 수 있고 그림도 읽기 때문입니다. Upstage도 가입해 키를 만들고, 같은 질문을 보내 둘을 견줘 봅니다.
 
-| 서비스 | 특징 | 키 발급 |
+| | Google Gemini (기본) | Upstage Solar (견줘 보기) |
 |---|---|---|
-| **Upstage (Solar)** | 한국어 글을 잘함(이미지 실습은 Gemini 사용). 신규 가입 시 무료 크레딧. 크레딧을 다 쓰면 키가 멈춥니다(`403` 오류). 그때는 Gemini를 씁니다 | https://console.upstage.ai/api-keys |
-| **Google Gemini** (기본) | 한국어 + **이미지** 이해. Google 계정으로 바로 발급. 무료 등급은 1분에 15번까지 보낼 수 있습니다(2026년 12월 기준). 넘으면 실습 코드가 잠깐 기다렸다가 이어서 합니다 | https://aistudio.google.com/apikey |
+| 어느 회사 | 구글 | 한국 회사 업스테이지 |
+| 수업에서 쓰는 모델 | `gemini-3.5-flash-lite` | `solar-mini-4-5` |
+| 잘하는 것 | 한국어 글, **그림 읽기** | 한국어 글 (이 과정에서는 그림을 보내지 않습니다) |
+| 돈 | 무료 등급이 있습니다. 카드를 넣지 않습니다 | 쓴 만큼 냅니다. 2026년 11월 12일부터 새로 가입한 사람에게 주던 무료 크레딧(미리 채워 둔 돈)이 없어졌습니다 |
+| 돈을 안 내면 | 정해진 한도까지 씁니다 | 키는 만들 수 있지만 부르면 `403` 오류가 납니다. 대신 웹 화면(Playground)은 무료입니다 |
+| 보낸 글은 | 구글이 서비스를 고치는 데 쓰고, 사람이 읽을 수도 있습니다 | API로 보낸 글은 모으지 않는다고 합니다. Playground에 넣은 글은 모델을 고치는 데 쓰일 수 있습니다 |
 
-1. 위 주소에서 각각 로그인 → **API 키 만들기** → 키를 복사합니다.
+(2026-12-22에 두 회사의 공식 문서에서 본 내용입니다. 바뀔 수 있습니다.)
+
+> **이 과정에서는 어느 쪽에도 카드를 등록하지 않습니다.** Upstage 키가 `403`이어도 수업은 모두 할 수 있습니다.
+
+#### ① Gemini: 가입부터 키 만들기까지
+
+**개인 구글 계정**을 씁니다. 학교 계정은 학교가 막아 둔 경우가 있습니다. 만 18세 이상만 쓸 수 있습니다(구글 약관).
+
+1. https://aistudio.google.com/apikey 를 열고 구글 계정으로 로그인합니다. 처음이면 약관에 동의합니다.
+2. **API 키 만들기**를 누릅니다. 처음 쓰는 계정이면 키가 이미 하나 만들어져 있기도 합니다. 그러면 그 키를 써도 됩니다.
 
    ![Google AI Studio의 API 키 화면. 오른쪽 위 "API 키 만들기"를 누릅니다(키 값은 가렸습니다)](img/setup-05-gemini-apikey.jpg)
 
+   ▲ **빨간 네모**: 오른쪽 위의 **API 키 만들기**를 누릅니다.
+
+3. 이름은 그대로 두고 **키 만들기**를 누릅니다.
+
    !["새 키 만들기" 창. 이름은 그대로 두고 "키 만들기" → 만들어진 키를 복사](img/setup-06-gemini-create.jpg)
 
-2. 실습 폴더에서 설정 파일을 만듭니다.
+   ▲ **빨간 네모**: 이름은 그대로 두고 **키 만들기**를 누릅니다.
+
+4. 만들어진 키를 **복사 단추**로 복사합니다. 손으로 옮겨 적으면 틀리기 쉽습니다.
+5. 표의 **결제 등급** 칸에 **무료 등급**이라고 나오는지 봅니다. 그 위의 **결제 설정**은 누르지 않습니다. 돈을 내는 등급으로 바꾸는 단추입니다.
+
+#### ② Upstage: 가입부터 키 만들기까지
+
+1. https://console.upstage.ai/api-keys 를 열고 **Continue**를 눌러 가입하거나 로그인합니다. 이메일로 가입하면 인증 번호가 메일로 옵니다(24시간 안에 넣습니다).
+
+   ![Upstage 콘솔의 로그인 화면. 가운데 Continue를 누릅니다](img/setup-15-upstage-login.jpg)
+
+   ▲ **빨간 네모**: 가운데의 **Continue**를 누릅니다. 가입도 여기서 시작합니다.
+
+2. API keys 화면에서 **Create new key**를 눌러 키를 만들고 복사합니다.
+3. 카드(결제 수단)를 넣으라는 화면은 건너뜁니다. 설문에 답하면 크레딧을 준다는 안내가 보이면 답해도 됩니다. 크레딧이 들어왔는지는 [Billing → Credit](https://console.upstage.ai/billing/credit)에서 봅니다.
+
+**키가 `403`이면 웹 화면으로 견줘 봅니다.** [Playground](https://console.upstage.ai/playground/chat)는 로그인하지 않아도 무료입니다. 개인 정보나 회사 자료는 넣지 않습니다.
+
+![Upstage Playground 화면. 오른쪽에서 모델을 고르고 아래 칸에 질문을 씁니다](img/setup-16-upstage-playground.jpg)
+
+▲ **네모 1**: 쓸 모델입니다. **Solar Mini 4.5** 그대로 둡니다. **네모 2**: 여기에 질문을 씁니다. 아래의 쿠키 안내가 가리면 **Decline**을 눌러 닫습니다.
+
+#### ③ `.env`에 키 넣기
+
+1. 실습 폴더에 설정 파일이 있는지 봅니다. `setup.sh`를 했다면 이미 있습니다.
+
+   ```bash
+   cd ~/dongui-2026-winter-ai-camp-student/labs
+   cp -n .env.example .env     # 이미 있으면 덮어쓰지 않습니다
+   ```
+
+2. 파일을 엽니다. 이름이 점(`.`)으로 시작하는 파일은 JupyterLab의 파일 목록에 보이지 않습니다. 터미널에서 여는 것이 가장 쉽습니다.
+
+   ```bash
+   nano .env
+   ```
+
+3. 화살표 키로 아래 두 줄을 찾아 `=` 바로 뒤에 키를 붙여 넣습니다. 따옴표와 빈칸은 넣지 않습니다.
+
+   ```
+   UPSTAGE_API_KEY=여기에 Upstage 키
+   GEMINI_API_KEY=여기에 Gemini 키
+   ```
+
+4. **Ctrl + O**, **Enter**를 눌러 저장하고 **Ctrl + X**로 나옵니다.
+
+`LLM_PROVIDER=gemini`는 그대로 둡니다. "따로 고르지 않으면 Gemini가 답한다"는 뜻입니다.
+
+#### ④ 키가 되는지 확인하기 (노트북 1-4)
+
+JupyterLab에서 **`day1/1_04_api_keys.ipynb`** 를 열고 셀을 위에서부터 실행합니다. 두 키를 한 번씩 불러 보고, 안 되면 까닭과 할 일을 표로 알려 줍니다. 이어서 같은 질문을 로컬·Gemini·Upstage에 보내 답을 견줍니다.
+
+터미널에서 키만 빨리 보려면 이렇게 합니다.
 
 ```bash
-cd ~/dongui-2026-winter-ai-camp-student/labs
-cp -n .env.example .env     # setup.sh를 했다면 이미 있어서 아무 일도 안 일어납니다(덮어쓰지 않음)
+uv run python -m common.keycheck
 ```
 
-3. `.env` 파일을 열어 키를 붙여 넣습니다(따옴표 없이).
+| 보이는 것 | 할 일 |
+|---|---|
+| `gemini`가 ✅ | 수업 준비가 끝났습니다 |
+| 키가 틀렸습니다 (`400`, `401`) | 키를 다시 복사해 붙여 넣고 저장합니다. 방금 만든 키면 1분 뒤에 다시 해 봅니다 |
+| 휴대폰 확인을 요구합니다 (`403`) | https://aistudio.google.com/projects 에서 **Verify project**를 누르고 휴대폰 카메라로 QR 코드를 찍습니다 |
+| `upstage`가 크레딧이 없습니다 (`403`) | 그대로 둡니다. Playground로 견줘 봅니다 |
 
-```
-UPSTAGE_API_KEY=발급받은키
-GEMINI_API_KEY=발급받은키
-```
+#### ⑤ 얼마나 쓸 수 있나요
 
-4. 확인:
+**5일 실습을 한 번 다 돌리면** LLM에 **약 95번** 묻습니다. 보내는 글이 약 37,000토큰, 받는 글이 약 7,600토큰입니다(노트북 전부, 4일차 챗봇 질문 10개, 예제 04·06. 자료를 만들며 로컬 모델로 잰 값). 토큰은 LLM이 글을 읽고 쓰는 단위(글 조각)이고, 한글은 대략 두 글자에 1토큰입니다. Gemini로 하면 그림을 더 잘게 세어 5만 토큰 안팎이 됩니다.
 
-```bash
-uv run python -m common.llm --provider upstage "한 문장으로 인사해 줘"
-uv run python -m common.llm --provider gemini "한 문장으로 인사해 줘"
-```
+**Gemini 무료 등급** (2026-12-22에 본 값, 바뀔 수 있음)
+
+| 한도 | 얼마 | 5일 실습에 견주면 |
+|---|---|---|
+| 1분에 보내는 횟수 (RPM) | 15번 (이 과정의 키로 확인한 값) | 가장 먼저 걸립니다. 95번을 쉬지 않고 보내면 7분쯤 걸리는 셈입니다 |
+| 하루에 보내는 횟수 (RPD) | 구글이 문서에 적지 않습니다. **내 화면에서 봅니다** | 아래 표로 바꿔 봅니다 |
+| 돈 | 0원 | |
+
+하루 한도는 [AI Studio의 비율 제한 화면](https://aistudio.google.com/rate-limit)에서 봅니다(왼쪽 메뉴 **비율 제한**). `Gemini 3.5 Flash-Lite` 줄의 **RPD** 숫자입니다. 그 숫자를 95로 나누면 "하루에 5일 실습을 몇 번 돌릴 수 있나"가 나옵니다.
+
+| 내 화면의 RPD가 (예로 든 숫자) | 5일 실습 전체를 하루에 | 예제 06(AI 어시스턴트)에 하루에 | 예제 04(탄소 리포트)를 하루에 |
+|---|---|---|---|
+| 100 | 약 1번 | 질문 약 30개 | 약 100장 |
+| 500 | 약 5번 | 질문 약 160개 | 약 500장 |
+| 1,000 | 약 10번 | 질문 약 330개 | 약 1,000장 |
+
+- 예제 06은 질문 하나에 LLM을 3번쯤 부릅니다(2번에서 많으면 11번). 예제 04는 리포트 한 장에 1번입니다.
+- 하루 한도는 **한국 시각 오후 5시**에 다시 찹니다(여름에는 오후 4시). 낮에 많이 썼어도 저녁에는 새 한도입니다.
+- 한도는 키마다가 아니라 **프로젝트**(구글이 키를 묶어 두는 단위)마다입니다. 키를 더 만들어도 늘지 않습니다.
+- **팀 프로젝트 기간(1/6 ~ 1/14)** 에도 같은 한도가 날마다 새로 찹니다. 각자 자기 키를 쓰면 한도도 각자입니다. 배포한 서비스는 배포한 사람의 키 하나를 모두가 나눠 씁니다.
+
+**Upstage** (2026-12-22에 본 값, 바뀔 수 있음. 부가세 10% 별도)
+
+| 모델 | 100만 토큰당 가격 (보낼 때 / 받을 때) | 5일 실습 한 번 | 1분 한도 |
+|---|---|---|---|
+| `solar-mini-4-5` (수업용) | 1월 7일 오전 9시까지 $0.03 / $0.12, 그 뒤 $0.08 / $0.32 | 약 $0.002, 그 뒤 약 $0.005 | 100번, 25만 토큰 |
+| `solar-pro-4` (더 큰 모델) | $0.15 / $0.60 | 약 $0.009 | 100번, 25만 토큰 |
+
+크레딧이 있다면 아주 넉넉합니다. $1로 5일 실습을 `solar-mini-4-5`로 200번 넘게 돌릴 수 있습니다. 1분 한도도 Gemini보다 큽니다. 그래도 기본이 Gemini인 까닭은 **새로 가입한 사람이 돈을 내지 않고 쓸 수 있는 쪽이 Gemini**이기 때문입니다.
+
+**쓸 수 있는 다른 모델**: Gemini 무료 등급에서는 `gemini-3.1-flash-lite`, `gemini-3.6-flash`, `gemini-3.8-flash`도 쓸 수 있습니다. 한도는 모델마다 따로이니 비율 제한 화면에서 먼저 봅니다. 바꾸려면 `.env`의 `LLM_MODEL=` 뒤에 이름을 적습니다. 수업은 기본값(빈칸)으로 합니다.
+
+#### ⑥ 한도에 걸리면 (429)
+
+`429`는 "너무 많이 보냈으니 잠시 뒤에 오라"는 오류 번호입니다. 키가 고장 난 것이 아닙니다.
+
+| 걸린 한도 | 어떻게 되나 | 할 일 |
+|---|---|---|
+| 1분 한도 | 실습 코드가 `[안내] … 기다렸다가 이어서 합니다`를 찍고 알아서 기다립니다 | 그대로 둡니다. 길면 2분쯤 멈춥니다 |
+| 하루 한도 | 기다려도 풀리지 않아 `RateLimitError`로 멈춥니다 | `.env`를 `LLM_PROVIDER=ollama`로 바꾸고 노트북 커널을 다시 시작해 로컬 모델로 합니다. 오후 5시가 지나면 되돌립니다 |
 
 > **API 키는 비밀번호와 같습니다.** 다른 사람에게 보내거나 GitHub에 올리지 마세요(`.env`는 git에 올라가지 않게 설정돼 있습니다).
-> 무료 등급은 보낸 내용이 서비스 개선에 쓰일 수 있으니, 실습 데이터는 **집계한 숫자만** 보냅니다.
+> 무료 등급은 보낸 내용이 서비스 개선에 쓰이니, 이름·연락처·원본 데이터는 보내지 않습니다. 실습 데이터는 **집계한 숫자만** 보냅니다.
 
 ---
 
 ## 5단계. AWS CLI, Docker, 실습 데이터
 
 ### AWS CLI 설치
+
+AWS CLI는 AWS(아마존의 클라우드 서비스)에 터미널에서 명령을 보내는 도구입니다. 4일차에 내 노트북의 가짜 AWS에 명령을 보낼 때 씁니다. 가짜 AWS는 내 노트북 안에서 AWS를 흉내 내는 프로그램(Floci)입니다. AWS 계정과 로그인은 필요 없고, 설치만 합니다.
 
 **Windows (Ubuntu 창)**
 
@@ -552,15 +681,17 @@ sudo installer -pkg AWSCLIV2.pkg -target / && rm AWSCLIV2.pkg
 aws --version
 ```
 
-자격 증명(`aws configure`)은 AWS 계정을 안내받은 뒤 설정합니다. 지금은 설치만 합니다.
-
 ### Docker 설치
 
-Docker는 프로그램을 실행 환경째 묶어(이미지) 어디서나 똑같이 실행하게 해 주는 도구입니다. 3일차에는 DB(데이터베이스, 데이터를 표로 저장해 두고 필요한 것만 꺼내 쓰는 프로그램. PostgreSQL이 그 가운데 하나입니다)를 띄우는 데 쓰고, 4일차에는 이미지를 만들어 AWS에 서버리스로 배포해 봅니다.
+Docker는 프로그램을 실행 환경째 묶어(이미지) 어디서나 똑같이 실행하게 해 주는 도구입니다. 3일차에는 DB(데이터베이스, 데이터를 표로 저장해 두고 필요한 것만 꺼내 쓰는 프로그램. PostgreSQL이 그 가운데 하나입니다)를 띄우는 데 쓰고, 4일차에는 예측 모델을 이미지로 묶어 내 노트북의 가짜 AWS에 올려 봅니다.
 
 | Windows | macOS |
 |---|---|
 | https://www.docker.com/products/docker-desktop/ 에서 **Docker Desktop for Windows** 설치 → 아래 **WSL 연결 켜기** | 같은 주소에서 **Docker Desktop for Mac**(Apple 칩 / Intel 칩 중 내 맥에 맞는 것) 설치. 따로 켤 것 없음 |
+
+![Docker Desktop 내려받기 페이지. Download Docker Desktop에 마우스를 올리면 컴퓨터 종류별 설치 파일 목록이 나옵니다](img/setup-14-docker-download.jpg)
+
+▲ **네모 1**: **Download Docker Desktop**에 마우스를 올리면 아래 목록이 나옵니다. **네모 2**: Windows는 **Download for Windows – AMD64**를 누릅니다(ARM 칩 노트북은 그 아래 **ARM64**). 맥은 위의 두 줄 가운데 내 칩에 맞는 것을 누릅니다.
 
 **WSL 연결 켜기 (Windows만, 처음 한 번)** — 이걸 안 하면 Ubuntu 창에서 `docker` 명령이 안 보입니다. macOS는 할 일이 없습니다.
 
@@ -573,6 +704,8 @@ Docker는 프로그램을 실행 환경째 묶어(이미지) 어디서나 똑같
 
 ![Docker Desktop 설정 → WSL integration. Enable integration with additional distros에서 Ubuntu(수업용은 Ubuntu-24.04)를 고르고 Apply & Restart Engine을 누릅니다](img/setup-10-docker-wsl.jpg)
 
+▲ **네모 1**: 오른쪽 위 톱니바퀴(Settings)를 누릅니다. **네모 2**: 오른쪽 목록에서 **WSL integration**을 누릅니다. **네모 3**: **Enable integration with additional distros** 칸에서 수업용 Ubuntu를 고릅니다(이 그림에는 `UBUNTU`로 보이고, 수업용은 `UBUNTU-24.04`입니다). **네모 4**: **Apply & Restart Engine**을 누릅니다.
+
 설치 후 Docker Desktop을 실행해 두고, Ubuntu 창(Windows) 또는 터미널(macOS)에서 확인합니다.
 
 ```bash
@@ -581,6 +714,8 @@ docker run --rm hello-world      # "Hello from Docker!" 가 나오면 성공
 ```
 
 ![docker 확인 화면. Hello from Docker!가 보이면 성공](img/setup-07-docker.jpg)
+
+▲ **빨간 네모**: `Hello from Docker!`가 나오면 성공입니다.
 
 | 증상 | 해결 |
 |---|---|
@@ -612,7 +747,7 @@ uv run python tools/generate_power.py
 | `production_daily.csv` | 생산 설비별 일일 생산량 |
 | `equipment.csv` | 설비 목록과 설명 |
 
-**데이톤 실제 데이터**(같은 형식)는 프로젝트 때 씁니다. 강사가 안내하는 링크로 받아 `labs/data/power_daton/`에 둡니다. 교육용으로 받은 데이터라 외부에 올리지 않습니다.
+**실제 수집 데이터**(데이톤 데이터, 수업용과 같은 형식)는 팀 프로젝트 때 씁니다. 5일차에 과정 슬랙 채널에 올라오는 링크에서 `power_daton.zip`을 받아 `labs/data/power_daton/`에 풉니다. 방법은 [프로젝트 안내](project-guide.md)의 "실제 데이터 받기"에 있습니다. 교육용으로 받은 데이터라 외부에 올리지 않습니다.
 
 ---
 
@@ -630,6 +765,8 @@ uv run jupyter lab
 브라우저가 열리면 왼쪽 목록에서 노트북을 엽니다. 셀을 고르고 **Shift + Enter**로 실행합니다. 끝낼 때는 터미널에서 `Ctrl + C`.
 
 ![JupyterLab에서 00_check_notebook을 실행한 화면. "실습 환경(.venv) 사용: True"가 보이면 준비 완료](img/setup-08-jupyterlab.jpg)
+
+▲ **네모 1**: 왼쪽 목록에서 `00_check_notebook.ipynb`를 두 번 눌러 엽니다. **네모 2**: 첫 셀을 실행해 `실습 환경(.venv) 사용: True`가 나오면 준비가 끝난 것입니다. 아래쪽 분홍 바탕의 `[안내]` 줄은 오류가 아니라, API 키를 넣기 전이라 로컬 모델이 대신 답했다는 뜻입니다.
 
 > Windows(WSL)에서 브라우저가 자동으로 안 열리면, 터미널에 나온 `http://localhost:8888/lab?token=...` 주소를 Windows 브라우저에 붙여 넣습니다.
 
@@ -655,6 +792,8 @@ kiro --install-extension ms-toolsai.jupyter
 
 ![Kiro IDE에서 labs 폴더를 열고 00_check_notebook을 실행한 화면(Windows). 왼쪽이 파일 목록, 오른쪽 위에 고른 커널 이름이 보입니다](img/setup-09-kiro-notebook.jpg)
 
+▲ **네모 1**: 오른쪽 위의 이 자리를 눌러 커널을 고릅니다. 그림은 고른 뒤라서 커널 이름(**Python 3 (ipykernel)**)이 보입니다. **네모 2**: `실습 환경(.venv) 사용: True`가 나오면 완료입니다.
+
 | 증상 | 해결 |
 |---|---|
 | 커널 목록에 "Install Python"만 보임 | 화면 아래 **Restricted Mode** 표시가 있으면 2번(제한 모드 끄기)을 하고 Reload Window |
@@ -670,7 +809,13 @@ kiro --install-extension ms-toolsai.jupyter
 >   2. Kiro에서 노트북 오른쪽 위 **Select Kernel** → **Existing Jupyter Server...** → 복사한 주소를 붙여 넣고 Enter → 이름을 묻는 칸은 비운 채 Enter → **Python 3 (ipykernel)** 을 고릅니다.
 >   3. 셀을 실행해 `실습 환경(.venv) 사용: True`가 나오면 됩니다. 위 그림이 이렇게 실행한 화면입니다. 번거로우면 **방법 1(브라우저)** 을 써도 같습니다.
 >
+>   ![uv run jupyter lab --no-browser를 실행한 터미널. 맨 아래에 복사할 주소가 나옵니다](img/setup-12-jupyter-url.jpg)
+>
+>   ▲ **빨간 네모**: 1번에서 복사할 주소입니다. `http://localhost:8888/lab?token=`으로 시작하는 줄을 끝까지 복사합니다(그림은 `token=` 뒤의 긴 글자를 줄여 적었습니다).
+>
 >   ![Select Kernel을 누르면 나오는 목록. Windows에서는 Existing Jupyter Server...를 고릅니다](img/setup-11-kiro-kernel.jpg)
+>
+>   ▲ **빨간 네모**: 2번에서 **Existing Jupyter Server...** 를 고릅니다.
 >
 > - **터미널과 Kiro가 실행하는 명령**: [Kiro 가이드 3단계 'Windows: Kiro가 Ubuntu(WSL2)를 쓰게 맞추기'](kiro-setup-guide.md#windows-kiro가-ubuntuwsl2를-쓰게-맞추기)대로 터미널 기본값을 **Ubuntu-24.04 (WSL)** 로 바꿔 둡니다. 그래야 Kiro가 `uv`·`aws`·`npm`을 Ubuntu에서 실행합니다(안 바꾸면 PowerShell에서 실행해 못 찾습니다).
 > - **Hook**: Kiro는 Hook 명령을 터미널 기본값과 상관없이 Windows 쪽에서 실행합니다. 그래서 2일차에는 `forecast-check.json` 대신 **`forecast-check-windows.json`** 을 켭니다(Ubuntu로 넘겨 실행하는 명령이 들어 있습니다).
@@ -682,20 +827,24 @@ cd ~/dongui-2026-winter-ai-camp-student/labs
 uv run check.py
 ```
 
-맨 아래 **요약** 줄을 현황판에 붙여 넣습니다. 예:
+맨 아래 **요약** 줄을 과정 슬랙 채널에 붙여 넣습니다. 예:
 
 ```
 my-laptop · wsl2 · 1단계 OK | 2단계 OK | 3단계 OK | 4단계 OK | 5단계 주의
 ```
 
 - `실패`가 있으면 맨 아래에 빨간 **[실패] 문제가 있습니다** 줄이 나옵니다. 그 단계의 `→` 안내를 따라 고친 뒤 다시 실행하세요. 해결이 안 되면 화면 전체를 캡처해 강사에게 보여주세요.
-- `주의`는 대부분 지금은 괜찮습니다(예: AWS 자격 증명, 데이터 미배포).
+- `주의`는 대부분 지금은 괜찮습니다(예: 5단계의 실제 수집 데이터 없음. 5일차에 받습니다). 다만 5단계의 `AWS CLI`가 `없음`이면 위 5단계의 설치 명령으로 설치합니다.
 
 ## 다 끝났다면 — 자율 실습
 
 노트북 **`day1/1_05_missions.ipynb`** 를 엽니다(JupyterLab 왼쪽 파일 목록에서 `day1` → `1_05_missions.ipynb`. 여는 법은 위 "실습 노트북 여는 법"). 미션 세 개가 들어 있고, 셀을 위에서부터 실행하면 됩니다.
 
-1. **미션 A. LLM과 대화하기**: 같은 질문을 로컬 모델(Ollama로 돌리는 gemma3)과 클라우드 모델(Gemini·Upstage)에 보내 답과 걸린 시간을 비교하기. 키가 없는 쪽은 안내 문구만 나오고 넘어갑니다
+![JupyterLab에서 day1 폴더에 들어가 1_05_missions.ipynb를 연 화면](img/setup-13-jupyter-day1.jpg)
+
+▲ **네모 1**: 왼쪽 목록에서 `day1` 폴더를 두 번 눌러 들어가면 목록 위에 `/ day1 /`이 보입니다. **네모 2**: `1_05_missions.ipynb`를 두 번 눌러 엽니다.
+
+1. **미션 A. LLM과 대화하기**: 궁금한 것을 직접 물어보고, 답 길이 한도와 모델을 바꿔 보기(세 모델 견주기는 4교시 노트북 1-4에서 했습니다)
 2. **미션 B. Kiro에게 그래프 코드 시키기**: 노트북에 적힌 문장을 Kiro 채팅창에 붙여 넣어 설비별 평균 전력 막대그래프 코드를 받고, 새 셀에서 실행하기
 3. **미션 C. 숫자 → LLM 요약 → 웹 화면**: 설비를 고르면 한 주 사용량을 집계하고 LLM이 요약해 주는 화면(Gradio)을 띄우기
 4. 옆 사람이 막혀 있으면 도와주세요. 가장 빠른 도움이 됩니다.

@@ -5,7 +5,7 @@
     uv run check.py --quick    # Ollama 응답 테스트 생략
 
 Windows는 반드시 WSL(Ubuntu) 터미널에서 실행합니다.
-결과 맨 아래 "요약" 줄을 현황판에 붙여 넣으세요.
+결과 맨 아래 "요약" 줄을 과정 슬랙 채널에 붙여 넣으세요.
 """
 
 from __future__ import annotations
@@ -234,7 +234,7 @@ def check_cp1(rep: Report) -> tuple[str, float | None]:
             major = 0
         if rel.get("ID") == "ubuntu" and major < 22:
             rep.item(FAIL, "운영체제", f"WSL2 · {name}",
-                     "Kiro CLI는 Ubuntu 22.04 이상이 필요합니다. `wsl --install -d Ubuntu-24.04` (가이드 1단계)")
+                     "Kiro CLI는 Ubuntu 22.04 이상이 필요합니다. `wsl --install Ubuntu-24.04` (가이드 1단계)")
         else:
             rep.item(OK, "운영체제", f"WSL2 · {name}")
     elif kind == "mac":
@@ -573,9 +573,15 @@ def check_llm_api(rep: Report, quick: bool) -> None:
         rep.item(WARN, ".env 파일", "없음", "`cp .env.example .env` 후 API 키를 넣으세요 (가이드 4-2)")
 
     working = 0
-    for name in ("upstage", "gemini"):
+    from common import keycheck  # noqa: PLC0415
+    for name in ("gemini", "upstage"):
         p = llm.PROVIDERS[name]
         label = f"{name} API"
+        # Upstage 는 견줘 보기용이고, 새로 가입한 계정은 크레딧이 없어 403이 나는 것이 보통이다. Gemini 가 되면 주의로 세지 않는다
+        extra = name == "upstage" and working > 0
+        if extra and not os.environ.get(p.key_env or "", "").strip():
+            rep.item(OK, label, "키 없음 (Gemini 가 되니 괜찮습니다)")
+            continue
         if not os.environ.get(p.key_env or "", "").strip():
             rep.item(WARN, label, f"{p.key_env} 없음", f"{p.signup} 에서 발급 → labs/.env에 입력 (가이드 4-2)")
             continue
@@ -589,34 +595,28 @@ def check_llm_api(rep: Report, quick: bool) -> None:
             rep.item(OK, label, f"{p.default_model} · {time.time() - t0:.1f}초 · \"{text[:40]}\"")
             working += 1
         except Exception as e:  # noqa: BLE001 — 인증·네트워크·크레딧 오류를 그대로 보여준다
-            msg = str(e).replace("\n", " ")[:90]
-            rep.item(FAIL, label, f"호출 실패: {type(e).__name__}: {msg}",
-                     "키를 다시 복사해 넣었는지, 크레딧·한도가 남았는지 확인하세요")
+            kind = keycheck.why(e)
+            meaning, fix = keycheck.FIXES[kind]
+            if extra and kind == "no_credit":
+                rep.item(OK, label, f"{meaning} (Gemini 가 되니 괜찮습니다)")
+            else:
+                rep.item(WARN if extra or kind == "no_credit" else FAIL, label, f"{meaning} ({type(e).__name__})", fix)
     if working == 0 and (os.environ.get("LLM_PROVIDER") or "").strip().lower() == "ollama":
         rep.item(WARN, "클라우드 LLM", "키 없음 (LLM_PROVIDER=ollama 라 로컬만 씀)",
                  "이미지·한국어 품질이 필요하면 Gemini 키를 넣으세요 (가이드 4-2)")
     elif working == 0:
         rep.item(FAIL, "클라우드 LLM", "동작하는 API가 없습니다",
-                 "Upstage와 Gemini 중 하나 이상 키를 발급해 labs/.env에 넣으세요 (가이드 4-2)")
+                 "Gemini 키를 만들어 labs/.env에 넣으세요 (가이드 4-2)")
 
 
 def check_cp5(rep: Report) -> None:
     rep.section("5단계", "AWS CLI·Docker·실습 데이터")
+    # AWS CLI는 4일차에 내 노트북의 가짜 AWS(Floci)에 명령을 보낼 때 쓴다. AWS 계정·로그인은 쓰지 않으므로 검사하지 않는다
     code, out = run(["aws", "--version"])
     if code == 0:
         rep.item(OK, "AWS CLI", first_line(out).split(" ")[0])
-        code, out = run(["aws", "sts", "get-caller-identity", "--output", "json"], timeout=20)
-        if code == 0:
-            try:
-                arn = json.loads(out).get("Arn", "")
-                rep.item(OK, "AWS 자격 증명", arn.split(":")[-1] if arn else "확인됨")
-            except ValueError:
-                rep.item(OK, "AWS 자격 증명", "확인됨")
-        else:
-            rep.item(WARN, "AWS 자격 증명", "설정 안 됨",
-                     "학생용 AWS 계정을 받은 뒤 설정합니다 (지금은 무시해도 됩니다)")
     else:
-        rep.item(WARN, "AWS CLI", "없음", "가이드 5단계 설치 명령 실행")
+        rep.item(WARN, "AWS CLI", "없음", "가이드 5단계 설치 명령 실행 (4일차에 내 노트북의 가짜 AWS에 명령을 보낼 때 씁니다)")
 
     code, out = run(["docker", "--version"])
     if code != 0:
@@ -666,7 +666,7 @@ def main() -> int:
         check_cp5(rep)
 
     summary = " | ".join(f"{cp} {st}" for cp, st in rep.cp_status.items())
-    print("\n== 요약 (현황판에 붙여 넣기) ==")
+    print("\n== 요약 (과정 슬랙 채널에 붙여 넣기) ==")
     print(f"  {platform.node()} · {kind} · {summary}")
     failed = [cp for cp, st in rep.cp_status.items() if st == FAIL]
     if failed:

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 로컬 AWS(Floci)에 예측 Lambda 를 배포한다. 실제 AWS 와 같은 명령이고 주소만 다르다.
+# 가짜 AWS(Floci)에 예측 Lambda 를 배포한다. 진짜 AWS 에 올릴 때와 같은 명령이고 주소만 다르다.
 #   cd labs/day4 && docker compose up -d     (Floci 실행)
 #   cd lambda && bash deploy_floci.sh
 set -euo pipefail
@@ -61,5 +61,5 @@ aws lambda invoke --function-name $NAME --cli-binary-format raw-in-base64-out \
 cat /tmp/power-predict-out.json; echo
 echo
 echo "완료. 단계별 검사: uv run python day4/lambda/check_aws.py   (labs 폴더에서)"
-echo "service/.env.local 에 다음 줄을 넣으세요:"
+echo "내 서비스 폴더(~/my-energy-service)의 .env.local 에 다음 줄을 넣으세요:"
 echo "PREDICT_URL=$URL"

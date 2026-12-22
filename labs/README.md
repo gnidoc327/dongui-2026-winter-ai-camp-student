@@ -20,6 +20,8 @@ bash setup.sh
 
 ![setup.sh가 끝난 화면. 1일차 첫 시간에는 Kiro·API 키 줄이 [실패]·[주의]로 나오는 게 정상](../guides/img/setup-02-end.jpg)
 
+▲ **네모 1**: 요약 줄입니다. 1일차 첫 시간에는 `1단계 OK | 2단계 OK`면 됩니다. **네모 2**: 마지막에 `✅ 실습 Python 환경 준비 끝` 줄이 나오면 성공입니다.
+
 다음에 노트북을 다시 열 때:
 
 ```bash
@@ -34,19 +36,21 @@ uv run jupyter lab
 
 ![JupyterLab에서 2-2 노트북을 실행한 화면. 왼쪽이 파일 목록, 오른쪽이 셀과 실행 결과(그래프)](img/notebook-run.jpg)
 
+▲ **네모 1**: 왼쪽 파일 목록에서 노트북을 두 번 눌러 엽니다. **네모 2**: 셀을 눌러 고르고 **Shift + Enter**를 치면 바로 아래에 결과(그래프)가 나옵니다.
+
 ## 수업 전에 할 일
 
 | 언제까지 | 할 일 | 크기·시간 |
 |---|---|---|
 | 1일차(12/28) | 충전기, 저장 공간 20GB 비우기. **Windows는 WSL2(Ubuntu-24.04) 설치까지 집에서 해 오기** ([세팅 가이드 1단계](../guides/setup-guide.md)). Windows 11은 스마트 앱 컨트롤이 켜져 있는지도 확인([Kiro 가이드 3단계](../guides/kiro-setup-guide.md#windows-11-설치하기-전에-smart-app-control-확인). 켜져 있으면 Kiro IDE가 열리지 않습니다). 여유가 되면 Ollama 설치(가이드 4-1)와 `ollama pull bge-m3`(1.2GB, 누구나 필요)까지. 노트북 메모리가 16GB 이상이면 `ollama pull gemma3:4b`(3.3GB)도 미리. 그보다 작으면 대화 모델은 수업 때 내 사양에 맞는 것을 고릅니다. 강의실에서 모두가 한꺼번에 받으면 오래 걸립니다 | 재부팅 포함 30분, 모델 1.2~4.5GB |
-| 2일차(12/29) | `.env`에 Gemini 또는 Upstage API 키 넣기 (가이드 4-2) | 5분 |
+| 2일차(12/29) | `.env`에 Gemini API 키 넣기 (가이드 4-2)와 노트북 1-4로 확인하기 | 10분 |
 | 3일차(12/30) | Docker Desktop 실행, `bash setup.sh` 한 번 더(모델 `bge-m3` 확인), `cd day3 && docker compose up -d` | 이미지 약 1GB |
-| 4일차(1/4) | 연휴 동안: ① GitHub 가입 후 `brew install gh && gh auth login` ② Vercel 가입(GitHub 계정으로) ③ `git pull` 뒤 [`day4/README.md`](day4/README.md) 1절 "로컬에서 띄우기"를 집에서 한 번 해 보기 ④ AWS 로그인 방법은 슬랙 안내를 따르기 | 30분, 처음엔 1GB 안팎 내려받기 |
+| 4일차(1/4) | 연휴 동안: ① GitHub 가입 후 `brew install gh && gh auth login`, git 메일을 GitHub 가입 메일로 맞추기(`git config --global user.email "가입한 메일"`) ② Vercel 가입(GitHub 계정으로) ③ `git pull` 뒤 [`day4/README.md`](day4/README.md)의 "수업 전에 집에서 한 번"을 그대로 해 보기(Docker Desktop을 켜고 합니다. 1일차에 설치한 AWS CLI도 씁니다) | 30분, 처음엔 1GB 안팎 내려받기 |
 | 5일차(1/5) | 팀에서 해 보고 싶은 주제 생각해 오기 ([주제 10선](../guides/project-topics.md)) | |
 
 ## 실제로 돌려 본 결과 (강사 맥 M1, 로컬 `gemma3:4b`)
 
-노트북 16개를 새로 받은 저장소에서 처음부터 실행해 모두 끝까지 돌았습니다(노트북당 3~40초). 내 결과가 아래와 크게 다르면 데이터를 다시 만들어 보세요(`uv run python tools/generate_power.py`).
+노트북을 새로 받은 저장소에서 처음부터 실행해 모두 끝까지 돌았습니다(노트북당 3~40초). 내 결과가 아래와 크게 다르면 데이터를 다시 만들어 보세요(`uv run python tools/generate_power.py`).
 
 | 노트북 | 이렇게 나오면 정상 |
 |---|---|
@@ -66,12 +70,13 @@ LLM 답 문장은 실행할 때마다, 그리고 모델(Gemini·Upstage·Ollama)
 | 날짜 | 노트북 | 내용 |
 |---|---|---|
 | 1일차 | `00_check_notebook` | 노트북이 실습 환경(`.venv`)으로 도는지 확인 |
-| | `day1/1_05_missions` | 먼저 끝난 사람: 로컬·클라우드 LLM, Kiro로 그래프, Gradio 화면 |
+| | `day1/1_04_api_keys` | API 키가 되는지 확인, 로컬·Gemini·Upstage 견주기, 한도와 토큰 |
+| | `day1/1_05_missions` | 먼저 끝난 사람: LLM에게 내 질문 하기, Kiro로 그래프, Gradio 화면 |
 | | `day1/1_06_ml_basics` | 학습·평가 나누기, 과적합 |
 | 2일차 | `day2/2_01_sensor_data` | 5초 → 1분 → 1시간 리샘플링, 결측치, **Kiro Steering** |
 | | `day2/2_02_eda_cost` | 설비별·시간대별 사용량, 전기요금·탄소 |
 | | `day2/2_03_llm_basics` | LLM에 역할 주기, temperature, 데이터·그래프 읽히기 |
-| | `day2/2_04_forecast` | 사용량 예측(베이스라인 → 트리 모델), 다음 달 요금, **Kiro Hooks** |
+| | `day2/2_04_forecast` | 사용량 예측(베이스라인 → 트리 모델), 예측으로 4월 요금 추정, **Kiro Hooks** |
 | | `day2/2_05_anomaly` | 이상탐지(z-점수, IsolationForest), 정답표로 채점 |
 | | `day2/2_06_llm_report` | JSON으로 답 받기, 도구 호출, 일일 리포트 |
 | 3일차 | `day3/3_01_deep_learning` | 신경망으로 예측, 트리 모델과 비교 |
@@ -80,19 +85,19 @@ LLM 답 문장은 실행할 때마다, 그리고 모델(Gemini·Upstage·Ollama)
 | | `day3/3_04_multi_agent` | 에이전트 = LLM + 도구(예측·이상탐지·검색) + 반복, 전문가 세 명 |
 | | `day3/3_05_multi_agent_team` | 지휘자와 전문가 팀, 채팅 화면 |
 | | `day3/3_06_distill` | 증류: 큰 모델의 판단을 작은 모델에게 |
-| 4일차 | `day4/` | 서비스 템플릿(화면·API, DB, 예측 모델, S3) 배포, Kiro Specs 예시 — [`day4/README.md`](day4/README.md) |
-| 5일차 | `day5/mini_share.md` | 1교시 미니 프로젝트 공유 발표 틀 (4일차 끝에 채워 슬랙에) |
+| 4일차 | `day4/` | 서비스 템플릿을 먼저 배포하고 데이터(DB), 예측 모델, LLM을 차례로 연결. 예측 서버와 S3는 가짜 AWS(Floci: 내 노트북 안에서 AWS를 흉내 내는 프로그램)에서 돌림. Kiro Specs 예시 — [`day4/README.md`](day4/README.md) |
+| 5일차 | `day5/mini_share.md` | 1교시 미니 프로젝트 마무리와 공유 글 틀 (4일차 끝에 채워 슬랙에) |
 | | `day5/5_02_mes_erp` | 전력 × 생산(MES) → 제품 원가(ERP) |
 | | `examples/` | 예제 프로젝트 6개 — [`examples/README.md`](examples/README.md) |
 
-3일차 전에는 `day3` 폴더에서 `docker compose up -d`를 실행해 둡니다(PostgreSQL, 로컬 AWS).
+3일차 전에는 `day3` 폴더에서 `docker compose up -d`를 실행해 둡니다(PostgreSQL과 가짜 AWS. 3일차에는 가짜 AWS의 S3만 씁니다).
 
 ## 폴더
 
 | 폴더·파일 | 내용 |
 |---|---|
 | `setup.sh` | 실습 준비 한 번에 (여러 번 실행해도 됨, 기록은 `setup.log`) |
-| `check.py` | 개발환경 점검 `uv run check.py` — 맨 아래 요약 줄을 현황판에 |
+| `check.py` | 개발환경 점검 `uv run check.py` — 맨 아래 요약 줄을 과정 슬랙 채널에 |
 | `common/` | 노트북이 같이 쓰는 함수: 데이터 읽기, 요금 계산, LLM, 임베딩, 벡터 DB, 에이전트, 증류, 내 사양에 맞는 로컬 모델 고르기(`hardware`) |
 | `tools/` | 수업용 데이터 생성기, 예측 점검(Hook용) |
 | `data/` | 수업용 데이터(생성), RAG 문서, 증류 학습 자료. 프로젝트 데이터는 `data/power_daton/`에 |
@@ -107,6 +112,7 @@ LLM 답 문장은 실행할 때마다, 그리고 모델(Gemini·Upstage·Ollama)
 | `SyntaxError`, `No module named ...`, `externally-managed-environment` | `python3`·`pip`로 실행한 것입니다. `uv run ...`으로 실행하거나 노트북은 `.venv` 커널로 |
 | `[안내] ... 로컬 ollama(...)로 대신 답합니다` | 오류가 아닙니다. `.env`에 키가 아직 없어 로컬 모델이 대신 답하는 중. 키를 넣으면(가이드 4-2) 사라집니다 |
 | 그 안내 뒤 `model "gemma3:4b" not found` | 로컬 모델을 아직 안 받았습니다. `bash setup.sh` 다시(또는 `ollama pull gemma3:4b`) |
+| API 키가 되는지 모르겠음, `401`·`403`·`429` 오류 | `uv run python -m common.keycheck` 또는 노트북 `day1/1_04_api_keys`. 까닭과 할 일이 나옵니다 |
 | `.env`에 키를 넣었는데 반영이 안 됨 | 노트북 메뉴 Kernel → Restart Kernel 후 다시 실행 |
 | 그 안내 뒤 `Connection error` | Ollama가 꺼져 있습니다. macOS는 Ollama 앱 실행, Windows는 Ubuntu 창 하나 더 열어 `ollama serve`. 또는 키를 넣기 |
 | `LLMConfigError: GEMINI_API_KEY ...` | `provider="gemini"`처럼 직접 고른 셀입니다. `.env`에 그 키를 넣기(가이드 4-2) |
@@ -117,3 +123,7 @@ LLM 답 문장은 실행할 때마다, 그리고 모델(Gemini·Upstage·Ollama)
 | 폴더를 옮긴 뒤 이상함 | `rm -rf .venv` 후 `bash setup.sh` |
 | `git pull`이 `Your local changes ... would be overwritten`으로 멈춤 | 내가 실행해 저장한 노트북과 새 자료가 겹쳤습니다. `git stash` → `git pull` → `git stash pop`. 마지막에 `CONFLICT`가 나오면 강사에게 |
 | WSL에서 브라우저가 안 열림 | 터미널의 `http://localhost:8888/lab?token=...` 주소를 Windows 브라우저에 붙여 넣기 |
+
+![JupyterLab의 Kernel 메뉴를 연 화면. Restart Kernel…로 커널을 다시 시작합니다](img/kernel-restart.jpg)
+
+▲ **빨간 네모**: 위쪽 메뉴에서 **Kernel**을 누르면 나오는 목록에서 **Restart Kernel…** 을 누릅니다(위 표의 "Kernel → Restart Kernel").

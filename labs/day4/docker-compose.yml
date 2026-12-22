@@ -1,4 +1,4 @@
-# 4일차 로컬 개발용: PostgreSQL(배포 땐 Neon) + Floci(배포 땐 실제 AWS)
+# 4일차 실습용: PostgreSQL(배포 땐 Neon) + Floci(가짜 AWS. 예측 서버는 내 노트북의 여기서만 돈다)
 #   docker compose up -d
 #   docker compose down        (데이터까지 지우려면 docker compose down -v)
 services:
@@ -20,7 +20,7 @@ services:
       retries: 20
 
   floci:
-    image: floci/floci:2.7.0         # 로컬 AWS 에뮬레이터 (S3, Lambda, ECR ...). 수업 자료를 점검한 버전으로 고정
+    image: floci/floci:2.7.0         # 가짜 AWS: 내 노트북에서 AWS 처럼 대답하는 에뮬레이터 (S3, Lambda, ECR ...). 수업 자료를 점검한 버전으로 고정
     container_name: floci
     user: root
     ports:

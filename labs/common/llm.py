@@ -132,10 +132,18 @@ def get_client(provider: str | None = None):
     return client, (model or p.default_model)
 
 
+def is_daily_limit(text: str) -> bool:
+    """한도 오류의 글이 하루 한도(Gemini의 quotaId "…PerDay…")를 말하는지."""
+    return "perday" in text.lower().replace(" ", "").replace("_", "")
+
+
 def _retry_seconds(err) -> float | None:
-    """한도 오류(429)가 알려 준 기다릴 시간(초). 못 읽으면 20초. 1분 넘게 기다리라면 None(하루 한도 등, 기다려도 소용없음)."""
+    """한도 오류(429)가 알려 준 기다릴 시간(초). 못 읽으면 20초. 기다려도 소용없으면 None(하루·한 달 한도, 1분 넘게 기다리라는 것)."""
     import re
-    m = re.search(r"retry in ([0-9.]+)\s*s", str(getattr(getattr(err, "response", None), "text", "")) + str(err))
+    text = str(getattr(getattr(err, "response", None), "text", "")) + str(err)
+    if is_daily_limit(text) or "usage_limit_exceeded" in text:   # 하루 한도에도 "retry in 11s"처럼 짧게 적혀 올 때가 있다
+        return None
+    m = re.search(r"retry in ([0-9.]+)\s*s", text)
     wait = float(m.group(1)) + 1 if m else 20.0
     return wait if wait <= 70 else None
 

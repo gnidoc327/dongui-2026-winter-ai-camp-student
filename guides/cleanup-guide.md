@@ -5,7 +5,7 @@
 | 어디에 | 무엇이 남나 | 그냥 두면 |
 |---|---|---|
 | 내 노트북 (켜져 있는 것) | JupyterLab, Docker 컨테이너와 Docker Desktop, 메모리에 올라온 LLM | 노트북이 느려지고 배터리가 빨리 닳습니다 |
-| 인터넷 | AWS의 내 예측 서버, Vercel 사이트와 DB, GitHub 저장소, API 키 | 누구나 열 수 있는 주소와, 여러 곳에 붙여 넣은 키가 계속 살아 있습니다 |
+| 인터넷 | Vercel 사이트와 DB, GitHub 저장소, API 키 | 누구나 열 수 있는 주소와, 여러 곳에 붙여 넣은 키가 계속 살아 있습니다 |
 | 내 노트북 (디스크) | LLM 모델 파일, Docker 이미지와 볼륨, 실습 환경 | 10GB 넘는 공간을 계속 차지합니다 |
 
 | 언제 | 할 일 | 어디를 보나 |
@@ -14,7 +14,7 @@
 | 발표(1/15)가 끝난 뒤 | 인터넷에 올린 것 정리, 키 삭제, 받은 실제 데이터 삭제 | [2절](#2-발표115가-끝난-뒤-인터넷에-올린-것) |
 | 발표(1/15)가 끝난 뒤, 원하는 만큼 | 노트북에서 지우기, 바꾼 설정 되돌리기 | [3절](#3-발표-뒤-원하는-만큼-노트북에서-지우기), [4절](#4-바꾼-설정-되돌리기) |
 
-> **발표(1/15) 전에는 2절과 3절을 하지 않습니다.** 팀 프로젝트가 4일차에 올린 예측 서버와 DB를 계속 씁니다.
+> **발표(1/15) 전에는 2절과 3절을 하지 않습니다.** 팀 프로젝트가 API 키와 받은 실제 데이터, 내 노트북의 DB와 예측 서버를 계속 씁니다.
 
 ---
 
@@ -34,6 +34,10 @@ bash cleanup.sh
 
 끝나면 **"아직 켜져 있는 것"** 을 알려 줍니다. 이것들은 저장하지 않은 작업이 있을 수 있어서 직접 끕니다.
 
+![bash cleanup.sh를 실행한 터미널 화면](img/cleanup-01-stop.jpg)
+
+▲ **네모 1**: 이 줄이 나오면 수업용 Docker 컨테이너가 모두 꺼진 것입니다. **네모 2**: **아직 켜져 있는 것**에 나온 것은 아래 표를 보고 직접 끕니다(이 그림에서는 4일차 서비스와 Docker Desktop).
+
 | 켜져 있는 것 | 끄는 법 |
 |---|---|
 | JupyterLab | 노트북을 저장하고(`Ctrl/Cmd + S`), JupyterLab을 켠 창에서 `Ctrl + C`를 두 번 |
@@ -50,46 +54,36 @@ wsl --shutdown
 
 지금 무엇이 켜져 있는지만 보고 싶으면 `bash cleanup.sh --status` 를 씁니다(아무것도 끄지 않습니다).
 
+![bash cleanup.sh --status를 실행한 터미널 화면](img/cleanup-02-status.jpg)
+
+▲ **빨간 네모**: 4일차 서비스까지 끈 뒤라 **아직 켜져 있는 것**에 Docker Desktop만 남았습니다.
+
 ### 다시 켤 때
 
 1. Docker Desktop을 켭니다.
 2. labs 폴더에서 쓸 것 하나만 켭니다. 3일차 것과 4일차 것은 같은 포트(프로그램마다 따로 쓰는 문 번호) 4566을 써서 동시에 켤 수 없습니다.
    - 4일차 서비스의 DB와 가짜 AWS: `(cd day4 && docker compose up -d --wait)`
    - 3일차 벡터 DB(문서 검색, RAG): `(cd day3 && docker compose up -d)`
-3. DB에 넣은 데이터는 그대로 있습니다(4일차의 전력 데이터, 3일차의 문서 조각). 가짜 AWS(Floci)에 올린 것은 끌 때 사라집니다. 4일차 서비스의 `.env.local`에서 `PREDICT_URL`이 `http://localhost`로 시작하면 `bash day4/lambda/deploy_floci.sh`를 다시 실행합니다. 끝에 나오는 `PREDICT_URL=` 주소는 전과 같아서 `.env.local`은 그대로 둡니다(다르게 나오면 그 줄로 바꿉니다). `…on.aws/`로 끝나는 AWS 주소면 할 일이 없습니다.
+3. DB에 넣은 데이터는 그대로 있습니다(4일차의 전력 데이터, 3일차의 문서 조각). 가짜 AWS(Floci)에 올린 것은 끌 때 사라집니다. 그래서 4일차 서비스에서 예측을 쓰려면 `bash day4/lambda/deploy_floci.sh`를 다시 실행해 예측 서버를 다시 올립니다. 끝에 나오는 `PREDICT_URL=` 주소는 전과 같아서 `.env.local`은 그대로 둡니다(다르게 나오면 그 줄로 바꿉니다).
 4. 4일차 서비스 화면은 서비스 폴더에서 `npm run dev`로 켭니다.
 
 ---
 
 ## 2. 발표(1/15)가 끝난 뒤: 인터넷에 올린 것
 
-위에서부터 차례로 합니다. ①·③·④는 꼭 합니다. ②는 남길지 지울지 고르고, ⑤·⑥은 원하면 합니다.
+위에서부터 차례로 합니다. ②·③은 꼭 합니다. ①은 남길지 지울지 고르고(실제 데이터로 배포한 DB만은 꼭 지웁니다), ④·⑤는 원하면 합니다.
 
-### ① AWS 예측 서버 (꼭)
+4일차의 예측 서버는 여기서 지울 것이 없습니다. 인터넷에 올리지 않고 내 노트북 안의 가짜 AWS(Floci)에서만 돌렸기 때문입니다. 노트북에 남은 Docker 데이터는 3절에서 지웁니다.
 
-```bash
-cd ~/dongui-2026-winter-ai-camp-student/labs
-bash day4/lambda/cleanup_aws.sh
-```
-
-`함수 지움`, `모델 파일 지움`이 나오면 된 것입니다. `AWS 로그인이 안 되어 있습니다`가 나오면 4일차 때처럼 로그인한 뒤([`labs/day4/README.md`](../labs/day4/README.md) 2-1절) 다시 실행합니다.
-
-- **내 이름이 붙은 것만** 지웁니다(내 함수, 내 이미지 저장소, 공용 버킷 안의 내 폴더). 여럿이 같이 쓰는 것은 강사가 지웁니다.
-- 지우고 나면 내 Vercel 사이트의 **예측 칸이 멈춥니다.**
-- 이어서 노트북에 남은 AWS 로그인을 지웁니다. 로그인한 방법에 따라 다릅니다.
-
-| 로그인한 방법 | 지우는 명령 |
-|---|---|
-| `aws sso login` | `aws sso logout` |
-| `aws configure`로 키를 넣음 | `rm ~/.aws/credentials` (이 파일에 과정 계정 키만 있을 때. 다른 AWS 계정도 쓰고 있다면 강사에게 물어보세요) |
-
-### ② Vercel 사이트와 DB (고르기: 남길지 지울지)
+### ① Vercel 사이트와 DB (고르기: 남길지 지울지)
 
 배포한 주소(`...vercel.app`)는 누구나 열 수 있습니다.
 
+**과정에서 받은 실제 데이터로 배포했다면 DB는 고르지 않고 꼭 지웁니다.** 팀 프로젝트에서 실제 데이터를 하루 단위로 묶어 올린 DB가 여기에 듭니다. 수업용 데이터만 넣은 사이트와 DB(4일차에 만든 내 것)는 아래에서 고릅니다.
+
 | 고르기 | 하는 일 | 알아 둘 것 |
 |---|---|---|
-| 남겨 둡니다 (포트폴리오) | 할 일 없음 | 그래프는 계속 보입니다. 예측 칸(①에서 지움)과 챗봇(③에서 키 삭제)은 멈춥니다 |
+| 남겨 둡니다 (포트폴리오) | 할 일 없음 | 그래프는 계속 보입니다. 챗봇은 ②에서 키를 삭제하면 멈춥니다. 예측 칸은 지금처럼 "예측 서버는 내 노트북에서만 동작합니다" 안내가 나옵니다 |
 | 지웁니다 | 아래 순서대로 | 지운 DB는 Neon이 7일 동안 보관했다가 없앱니다 |
 
 지울 때는 **DB를 먼저, 프로젝트를 나중에** 지웁니다. 프로젝트를 지울 때 함께 지워지는 것은 배포·주소·환경변수·설정이고, DB는 Storage에서 따로 지워야 합니다.
@@ -98,11 +92,10 @@ bash day4/lambda/cleanup_aws.sh
 2. **프로젝트**: 내 프로젝트 → **Settings** → **General** 맨 아래 **Delete Project** → **Delete** → 프로젝트 이름을 입력하고 **Continue**.
 
 - 수업에서는 무료 플랜(Vercel Hobby, Neon Free)을 썼습니다. 카드를 등록하지 않았다면 남겨 둬도 요금이 청구될 수단이 없습니다.
-- **과정에서 받은 실제 데이터로 배포했다면 DB는 꼭 지웁니다.**
 - 버튼 이름과 위치는 Vercel이 화면을 바꾸면 조금 다를 수 있습니다.
-- 팀 프로젝트로 만든 Vercel 프로젝트와 DB, 팀 저장소도 같은 방법으로 정리합니다(배포 담당이 합니다).
+- 팀 프로젝트로 만든 Vercel 프로젝트와 DB도 같은 방법으로 정리합니다(배포 담당이 합니다). 팀 GitHub 저장소는 학교에 증빙으로 낸 결과물이라 지우지 않습니다(④).
 
-### ③ API 키 (꼭)
+### ② API 키 (꼭)
 
 과정에서 쓴 Gemini·Upstage 키는 `.env`, `.env.local`, Vercel 환경변수 등 여러 곳에 붙여 넣었습니다. 발표(1/15)가 끝나면 **발급한 곳에서 키를 삭제**합니다. 키를 삭제하면 어디에 남아 있든 더는 쓸 수 없습니다.
 
@@ -113,23 +106,27 @@ bash day4/lambda/cleanup_aws.sh
 
 계속 공부하려고 키를 남겨 둘 거라면, 새 키를 발급해 내 노트북의 `.env`에만 넣고 과정 중에 쓰던 키는 삭제합니다.
 
-### ④ 과정에서 받은 실제 데이터 (꼭)
+### ③ 과정에서 받은 실제 데이터 (꼭)
 
 실제 수집 데이터(`labs/data/power_daton/`)는 교육용으로 받은 것입니다([프로젝트 안내](project-guide.md)의 "데이터를 밖으로 내보낼 때의 규칙"). 발표가 끝나면 지웁니다.
 
 ```bash
 rm -rf ~/dongui-2026-winter-ai-camp-student/labs/data/power_daton
+rm -rf ~/team-project/labs/data/power_daton     # 팀 프로젝트 폴더에도 풀어 두었다면. 폴더 이름은 내 것으로
 ```
 
-다른 곳에 복사해 둔 것(내려받기 폴더, 클라우드 드라이브, 메신저로 주고받은 파일)도 함께 지웁니다.
+- 팀 프로젝트 폴더의 이름은 사람마다 다릅니다. 저장소를 만든 사람은 `~/team-project`, 받은 팀원은 `~/팀이름`입니다([프로젝트 안내](project-guide.md)의 'Gradio 화면으로 시연하는 길').
+- 브라우저의 다운로드 폴더에 받은 `power_daton.zip`도 지웁니다.
+- 다른 곳에 복사해 둔 것(클라우드 드라이브, 메신저로 주고받은 파일)도 함께 지웁니다.
 
-### ⑤ GitHub 저장소와 로그인 (원하면)
+### ④ GitHub 저장소와 로그인 (원하면)
 
 - `my-energy-service` 저장소는 **비공개**라 그대로 둬도 됩니다. 지우려면 저장소 화면의 **Settings** → **General** 맨 아래 **Danger Zone** → **Delete this repository**.
+- 팀 프로젝트 저장소는 지우지 않고 비공개인 채로 둡니다. 학교에 증빙으로 낸 결과물입니다.
 - Vercel에 준 GitHub 권한을 거두려면 GitHub 오른쪽 위 프로필 → **Settings** → **Applications** → **Installed GitHub Apps** → Vercel 옆 **Configure** → **Uninstall**.
 - 노트북의 GitHub 로그인을 지우려면 `gh auth logout`.
 
-### ⑥ Kiro 로그아웃 (원하면)
+### ⑤ Kiro 로그아웃 (원하면)
 
 과정용 계정입니다. 노트북을 다른 사람과 같이 쓰거나 Kiro를 지울 거라면 로그아웃합니다.
 
@@ -148,7 +145,7 @@ rm -rf ~/dongui-2026-winter-ai-camp-student/labs/data/power_daton
 |---|---|---|---|
 | Ollama 모델 (`gemma3:4b`, `bge-m3`) | 약 4.5GB | `ollama rm gemma3:4b bge-m3` | `bash setup.sh` |
 | Docker 이미지·볼륨·빌드 캐시 | 약 4GB | `bash cleanup.sh --delete` | 3·4일차 절차를 다시 |
-| 실습 환경 (`labs/.venv`) | 1.8GB | 실습 폴더를 지울 때 같이 | `bash setup.sh` |
+| 실습 환경 (`labs/.venv`) | 1.8GB | 실습 폴더를 지울 때 같이 (팀 프로젝트 폴더를 따로 받았다면 그 안에 하나 더 있습니다) | `bash setup.sh` |
 | Python 패키지 캐시 (uv) | 1.7GB | `uv cache clean` | 자동으로 다시 받음 |
 | 4일차 서비스의 `node_modules` | 폴더마다 0.5GB | 그 폴더를 삭제 | `npm install` |
 
@@ -198,8 +195,11 @@ ollama rm gemma3:4b bge-m3       # 지우기 (gemma3:1b 를 받았다면 그것�
 ```bash
 rm -rf ~/dongui-2026-winter-ai-camp-student    # 실습 폴더 (.venv 포함)
 rm -rf ~/my-energy-service                     # 4일차에 복사한 서비스 폴더 (GitHub에 올라가 있습니다)
+rm -rf ~/team-project                          # 팀 프로젝트 폴더. 이름은 내 것으로 (GitHub 팀 저장소에 올린 뒤에)
 uv cache clean                                 # 내려받아 둔 패키지 캐시
 ```
+
+팀 프로젝트 폴더의 이름은 만든 길에 따라 다릅니다. Gradio 길로 저장소를 만든 사람은 `~/team-project`, 배포하는 길로 만든 사람은 `~/team-service`, 받은 팀원은 `~/팀이름`입니다. 지우기 전에 `git status`로 올리지 않은 것이 없는지 봅니다. 폴더를 지워도 GitHub의 팀 저장소는 그대로 남습니다.
 
 ### 3-4. 프로그램까지 지우기
 
@@ -221,7 +221,7 @@ wsl --unregister Ubuntu-24.04      # 그 Ubuntu 안의 모든 것을 지움. 되
 
 | 함께 지워지는 것 | 지워지지 않는 것 |
 |---|---|
-| 실습 폴더와 `.venv`, `~/my-energy-service`, `.env`의 키 | Docker Desktop과 그 안의 이미지·볼륨 (**먼저** `bash cleanup.sh --delete`) |
+| 실습 폴더와 `.venv`, `~/my-energy-service`, 팀 프로젝트 폴더, `.env`의 키 | Docker Desktop과 그 안의 이미지·볼륨 (**먼저** `bash cleanup.sh --delete`) |
 | Ollama와 모델, uv, Node.js, AWS CLI, Kiro CLI, `gh` | Kiro IDE (Windows 프로그램) |
 | Ubuntu 안에 만든 내 파일 전부 | Windows 쪽에 저장한 파일, `.wslconfig` |
 
@@ -254,10 +254,9 @@ wsl --unregister Ubuntu-24.04      # 그 Ubuntu 안의 모든 것을 지움. 되
 
 **발표(1/15)가 끝난 뒤**
 
-- [ ] ① (꼭) `bash day4/lambda/cleanup_aws.sh` 실행, AWS 로그인 지움
-- [ ] ② (고르기) Vercel 사이트와 DB를 남길지 지울지 정하고, 지운다면 DB → 프로젝트 순서로 지움
-- [ ] ③ (꼭) Gemini·Upstage 키 삭제
-- [ ] ④ (꼭) 받은 실제 데이터 삭제
+- [ ] ① (고르기) Vercel 사이트와 DB를 남길지 지울지 정하고, 지운다면 DB → 프로젝트 순서로 지움. 실제 데이터로 배포한 DB는 꼭 지움
+- [ ] ② (꼭) Gemini·Upstage 키 삭제
+- [ ] ③ (꼭) 받은 실제 데이터 삭제 (실습 폴더, 팀 프로젝트 폴더, 내려받은 `power_daton.zip`)
 
 **발표(1/15)가 끝난 뒤, 원하는 만큼**
 
@@ -269,9 +268,8 @@ wsl --unregister Ubuntu-24.04      # 그 Ubuntu 안의 모든 것을 지움. 되
 
 | 지운 것 | 다시 하는 법 |
 |---|---|
-| Docker 데이터 | Docker Desktop을 켜고, 3일차는 `cd day3 && docker compose up -d` 뒤 노트북 3-2부터 다시 실행. 4일차는 [`labs/day4/README.md`](../labs/day4/README.md) 1절을 처음부터 |
+| Docker 데이터 | Docker Desktop을 켜고, 3일차는 `cd day3 && docker compose up -d` 뒤 노트북 3-2부터 다시 실행. 4일차는 [`labs/day4/README.md`](../labs/day4/README.md) 3-1절을 처음부터 |
 | 모델, 실습 환경 | `bash setup.sh` |
 | 실습 폴더 | [세팅 가이드](setup-guide.md) 2단계부터 |
 | 수업용 Ubuntu | [세팅 가이드](setup-guide.md) 1단계부터 |
-| AWS 예측 서버 | 과정 계정이 열려 있는 동안만 `labs/day4/README.md` 2-1절 |
 

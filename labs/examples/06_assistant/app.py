@@ -3,7 +3,7 @@
 "3월 12일에 전기 제일 많이 쓴 설비는?" 같은 질문을 하면, LLM이 필요한 도구(집계 함수)를 골라 부르고
 그 결과로 답한다. 화면 오른쪽에 LLM이 어떤 도구를 불렀는지 보여 준다. (2-6 노트북의 도구 호출을 채팅 화면으로)
 
-실행:  cd labs && uv run python examples/06_assistant/app.py
+실행:  labs 폴더에서  uv run python examples/06_assistant/app.py
 LLM:   labs/.env 의 LLM_PROVIDER (gemini 권장. 작은 로컬 모델은 도구를 잘못 고를 때가 있음)
 """
 import json

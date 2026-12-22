@@ -1,7 +1,7 @@
 """예측 모델 품질 점검 (Kiro Hook 실습용).
 
     uv run python tools/check_forecast.py           # 기준: MAE 7kW 이하면 통과
-    uv run python tools/check_forecast.py --max 5
+    uv run python tools/check_forecast.py --max 5.5     # 기준을 낮추면 지금 모델(5.60kW)은 실패
 
 2-4 노트북과 같은 방식(단, 공휴일 피처는 빼고 시각·요일·지난 값만)으로 공장 전체 전력을 예측해, 4월 평균 오차(MAE)가 기준을 넘으면 실패(종료 코드 1)한다.
 결과는 화면에 찍고 labs/forecast_check.log 에도 한 줄씩 남긴다. Kiro Hook이 돌린 결과는 채팅에 '1 hook triggered'로만 보여서,

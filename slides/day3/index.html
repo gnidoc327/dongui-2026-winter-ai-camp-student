@@ -315,6 +315,24 @@ ol.rank li.dim::before { content: "·"; }
 }
 #help { position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); font-size: 12px; color: var(--muted); z-index: 4; }
 body.scroll #help { display: none; }
+/* 조작: 숫자 + Enter 그 장으로 · G(또는 O) 펼쳐 보기 · D 일차 목록 */
+body:not(.scroll) .foot .pg { cursor: pointer; }
+#jump { position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%); z-index: 7; background: var(--ink); color: #fff; font-size: 20px; font-weight: 700; padding: 10px 20px; border-radius: 10px; font-variant-numeric: tabular-nums; }
+#jump[hidden] { display: none; }
+#ovbar { display: none; position: fixed; left: 0; right: 0; top: 0; height: 52px; z-index: 6; align-items: center; gap: 18px; padding: 0 24px; background: rgba(255, 255, 255, .97); border-bottom: 1px solid var(--rule); font-size: 15px; color: var(--muted); }
+#ovbar b { color: var(--hema); font-size: 17px; white-space: nowrap; }
+#ovbar span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#ovbar a { color: var(--hema); font-weight: 700; text-decoration: none; white-space: nowrap; border: 1px solid var(--rule); border-radius: 8px; padding: 5px 12px; }
+#ovbar a:hover { border-color: var(--hema); }
+body.ov { overflow: auto; height: auto; padding: 0; background: #F1F3F7; }
+body.ov #ovbar { display: flex; }
+body.ov #help { display: none; }
+body.ov .stage { position: static; transform: none !important; width: auto; height: auto; display: grid; grid-template-columns: repeat(var(--ovc, 5), max-content); gap: 18px; justify-content: center; padding: 72px 24px 48px; counter-reset: ov; }
+body.ov .slide { position: relative; display: flex; width: 1280px; height: 720px; zoom: var(--ovz, .18); cursor: pointer; counter-increment: ov; outline: calc(1px / var(--ovz, .18)) solid var(--rule); }
+body.ov .slide::after { content: counter(ov) "  " attr(data-t); position: absolute; left: 0; right: 0; bottom: 0; padding: calc(4px / var(--ovz, .18)) calc(10px / var(--ovz, .18)); background: rgba(20, 23, 28, .88); color: #fff; font: 700 calc(13px / var(--ovz, .18))/1.5 var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.ov .slide.active::after { background: var(--hema); }
+body.ov .slide:hover { outline: calc(3px / var(--ovz, .18)) solid var(--hema); }
+body.ov .slide.sel { outline: calc(4px / var(--ovz, .18)) solid var(--eosin); outline-offset: calc(2px / var(--ovz, .18)); }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline-offset: 2px; }
 /* 5 layers of AI engineering: each row wraps the one above it */
 .layers { display: grid; gap: 8px; margin-top: 18px; }
@@ -435,7 +453,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <div>
       <h3 style="font-size:21px; color:var(--ink)">트리 모델과 비교하면</h3>
       <ul class="plain" style="gap:12px; margin-top:16px">
-        <li style="font-size:19px"><strong>트리</strong><span>규칙을 나눠 외움. 표 데이터(피처를 사람이 만든 데이터)에 강하고 빠름</span></li>
+        <li style="font-size:19px"><strong>트리</strong><span>질문을 이어 가며 답을 정함. 표 데이터(피처를 사람이 만든 데이터)에 강하고 빠름</span></li>
         <li style="font-size:19px"><strong>신경망</strong><span>곱하고 더하는 층을 쌓음. 이미지·글·긴 시계열에 강함</span></li>
         <li style="font-size:19px"><strong>오늘 데이터</strong><span>표 형태라 둘이 비슷 → 합치면 더 좋음</span></li>
       </ul>
@@ -450,7 +468,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px">
     <div class="steps" style="gap:16px">
       <div><div class="n">1</div><div><b>피처는 어제와 같게</b><span>시각, 요일, 어제·지난주 같은 시각 등</span></div></div>
-      <div><div class="n">2</div><div><b>작은 신경망</b><span>층 두 개, 고칠 숫자(파라미터) 3,009개. <code>gemma3:4b</code>는 약 39억 개. CPU로 몇 초 학습</span></div></div>
+      <div><div class="n">2</div><div><b>작은 시계열 예측 신경망</b><span>지난 값을 피처로 넣음. 층 두 개, 고칠 숫자(파라미터) 3,009개. <code>gemma3:4b</code>는 약 39억 개. CPU로 몇 초 학습</span></div></div>
       <div><div class="n">3</div><div><b>같은 4월로 평가</b><span>공정한 비교</span></div></div>
       <div><div class="n">4</div><div><b>두 모델 평균</b><span>서로 다른 실수를 상쇄</span></div></div>
     </div>
@@ -510,19 +528,19 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <table class="tbl compact" style="margin-top:24px; font-size:17px">
     <thead><tr><th>무엇</th><th>수업(로컬)</th><th>배포</th></tr></thead>
     <tbody>
-      <tr><td>원본 파일</td><td>Floci (내 컴퓨터에서 S3를 흉내 내는 프로그램)</td><td>S3</td></tr>
+      <tr><td>원본 파일</td><td>가짜 AWS(Floci. 내 컴퓨터에서 AWS를 흉내 내는 프로그램)의 S3</td><td>S3</td></tr>
       <tr><td>벡터</td><td>Docker로 켠 PostgreSQL + pgvector</td><td>Neon (4일차 서비스의 DB, pgvector 지원)</td></tr>
       <tr><td>임베딩 모델</td><td>Ollama bge-m3</td><td>클라우드 임베딩 서비스로 바꿀 수 있음</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px">DB는 자료를 보관하고 꺼내 주는 프로그램, 조각(청크)은 문서를 한 이야기씩 자른 덩어리입니다(2일차의 토큰과 다른 것).<br>'배포' 칸은 4일차에 하는 일이 아닙니다. 4일차 템플릿에는 문서 검색이 없고, 팀 프로젝트에서 붙일 때 이 칸을 봅니다.</p>
+  <p class="mini" style="margin-top:14px">DB는 자료를 보관하고 꺼내 주는 프로그램, 조각(청크)은 문서를 한 이야기씩 자른 덩어리입니다(2일차의 토큰과 다른 것).<br>'배포' 칸은 수업에서 하지 않는 참고입니다. 팀 프로젝트에서는 문서 검색을 내 노트북에서 띄우는 Gradio 화면(시연하는 길)에 붙입니다.</p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
   <h2>그래프 이미지 임베딩: 그림을 말로 찾기</h2>
   <table class="tbl wide" style="margin-top:22px; font-size:18px">
-    <thead><tr><th>방법</th><th>어떻게</th><th>결과 (그래프 6장, 질문 5개)</th></tr></thead>
+    <thead><tr><th>방법</th><th>어떻게</th><th>특징과 결과 (A·B는 그래프 6장·질문 5개)</th></tr></thead>
     <tbody>
       <tr><td>이미지 임베딩 모델 (CLIP류)</td><td>그림을 바로 벡터로. 그림과 글을 서로 견주게 학습한 모델</td><td>사진끼리 찾기는 잘함. 한국어로 공장 그래프 찾기는 약함 (더 해 보기)</td></tr>
       <tr><td><b>A. LLM 설명문</b></td><td>그림 → 이미지를 읽는 LLM이 설명문 → 글 임베딩</td><td>로컬 gemma3:4b <b>1/5</b>(역률 그래프를 "목표 달성률"로 읽음), Gemini <b>2~3/5</b></td></tr>
@@ -588,7 +606,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 <section class="slide divider">
   <div class="part">4교시</div>
   <h2>멀티에이전트 1: 전문가 에이전트</h2>
-  <p class="lede">RAG는 문서에 적힌 것만 답합니다. "3월 12일에 분쇄기(1)이 전기를 얼마나 썼나"의 답은 문서가 아니라 데이터에 있습니다. 에이전트는 검색·조회 같은 도구를 스스로 골라 여러 단계로 일을 끝내는 LLM 프로그램입니다(LLM + 도구 + 반복). 어제 노트북 2-6의 도구 호출을 여러 번 되풀이하는 것입니다.<br>4·5·6교시: 에이전트 한 명(3-4) → 세 명을 지휘자가 이끄는 팀으로(3-5) → 팀의 한 자리를 작은 모델로(3-6)<br>실습 노트북: 3-4</p>
+  <p class="lede">RAG는 문서에 적힌 것만 답합니다. "3월 12일에 분쇄기(1)이 전기를 얼마나 썼나"의 답은 문서가 아니라 데이터에 있습니다. 에이전트는 검색·조회 같은 도구를 스스로 골라 여러 단계로 일을 끝내는 LLM 프로그램입니다(LLM + 도구 + 반복). 어제 노트북 2-6에서 도구를 골라 되풀이하던 코드가 이미 작은 에이전트입니다. 오늘은 여기에 역할과 더 많은 도구를 줍니다.<br>4·5·6교시: 에이전트 한 명(3-4) → 세 명을 지휘자가 이끄는 팀으로(3-5) → 팀의 한 자리를 작은 모델로(3-6)<br>실습 노트북: 3-4</p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -596,7 +614,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <h2>예측도 도구로: 잘 맞는 대상, 안 맞는 대상</h2>
   <div class="split">
     <div class="later">
-      <h3>사용량 분석가의 새 도구</h3>
+      <h3>새 도구: 예측 <span style="font-size:17px; font-weight:500">(사용량 분석가가 씀)</span></h3>
       <ul class="plain">
         <li><code>forecast_usage(day, equipment)</code><span>그날 이전 4주 같은 요일·시각 평균 (노트북 2-4의 단순 규칙을 넓힌 것, 미래 데이터 안 씀)</span></li>
         <li>공장 전체 3/12<span>예측 2,050 / 실제 2,135 kWh · 오차 -4% → 평범한 날</span></li>
@@ -604,7 +622,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
       </ul>
     </div>
     <div class="now">
-      <h3>세 전문가가 이어받는 일</h3>
+      <h3>전문가 세 명이 이어받는 일 <span style="font-size:17px; font-weight:500">(노트북 3-4의 3절에서 만듦)</span></h3>
       <ul class="plain">
         <li>사용량 분석가<span>예측과 실제의 차이를 숫자로</span></li>
         <li>설비 진단가<span>들쑥날쑥한 설비는 z-점수와 마모 추세로 확인 (2일차 이상탐지)</span></li>
@@ -646,9 +664,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 <section class="slide">
   <h2>작은 로컬 모델로 팀을 돌려 보며 겪은 일</h2>
   <ul class="events" style="margin-top:28px">
-    <li><b>숫자를 지어낸다</b><span>도구를 안 부르고 그럴듯한 숫자를 말했습니다. 처음엔 반드시 도구를 쓰고, 숫자는 도구 결과에 있는 것만 쓰도록 코드로 막았습니다.</span></li>
+    <li><b>숫자를 지어낸다</b><span>도구를 안 부르고 그럴듯한 숫자를 말했습니다. 처음엔 반드시 도구를 부르게 코드로 막았습니다. 그 뒤에 지어내는 숫자는 못 막아서, 🔧 줄과 답을 사람이 견줍니다.</span></li>
     <li><b>고르기(라우팅)를 틀린다</b><span>"역률 90% 미만이면 요금이 어떻게 돼?"를 문서 담당에게 보내지 않았습니다.</span></li>
-    <li><b>해석이 과하다</b><span>z-점수 0.6(평소 범위)을 "심각한 이상"이라고 했습니다.</span></li>
+    <li><b>해석이 과하다</b><span>역률이 평소보다 0.1%p 낮은 것(거의 그대로)을 "심각한 이상"의 근거로 댔습니다.</span></li>
     <li class="key"><b>그래서</b><span>숫자는 코드가, 판단 근거는 도구 결과로. 틀리면 안 되는 판단은 더 큰 모델(Gemini)에게 맡깁니다. 다음 교시의 증류는 고르기를 더 정확하게가 아니라 더 빠르게 하는 방법입니다(스승의 실수도 같이 배웁니다).</span></li>
   </ul>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
@@ -713,7 +731,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
       <div><div class="n">2</div><div><b>TF-IDF 제자</b><span>한 글자~세 글자 묶음이 얼마나 나오는지(글자 모양)만 보는 비교 상대. 뜻은 모름</span></div></div>
       <div><div class="n">3</div><div><b>임베딩 제자</b><span>뜻으로 배워 처음 보는 유형에 강함 (TF-IDF 37% → 임베딩 66%)</span></div></div>
       <div><div class="n">4</div><div><b>본 유형 / 처음 보는 유형</b><span>학습 때 본 질문 틀 / 못 본 질문 틀 5개. 실제 사용자는 틀대로 묻지 않아 따로 잼</span></div></div>
-      <div><div class="n">5</div><div><b>더 잘하려면</b><span>질문을 더 다양하게, 또는 LoRA(모델 일부만 가볍게 추가 학습, 심화)</span></div></div>
+      <div><div class="n">5</div><div><b>더 잘하려면</b><span>질문을 더 다양하게, 또는 LoRA(덧붙인 작은 가중치만 학습, 심화)</span></div></div>
     </div>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">스승과 같은 판단을 한 비율 (%, 다섯 번 평균)</h3>
@@ -738,7 +756,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <div><h3>에이전트는 팀으로</h3><p>지휘자가 전문가를 고르고, 전문가가 도구로 답합니다. 숫자는 도구 결과만.</p></div>
     <div><h3>단순한 판단은 증류로</h3><p>보기 중 하나를 고르는 판단(지휘자의 고르기)은 작은 모델에 옮길 수 있습니다. 그 한 번은 수십 배 빨라지지만 팀 전체 시간은 거의 그대로입니다.</p></div>
   </div>
-  <div class="aws" style="margin-top:36px"><b>연휴 동안</b><span>지금까지 만든 것은 내 노트북 안에서만 돕니다. 1/4(4일차)에는 2일차에 만든 데이터·예측 모델·LLM 답변을 남이 쓸 수 있게 서비스로 올립니다. 오늘의 RAG·에이전트·증류는 4일차 템플릿에는 없고, 팀 프로젝트에서 골라 붙입니다.<br>준비: ① GitHub 가입, <code>brew install gh &amp;&amp; gh auth login</code> ② Vercel 가입(GitHub 계정으로) ③ <code>git pull</code> 뒤 day4/README.md 1절 "로컬에서 띄우기"를 집에서 한 번(처음엔 1GB 안팎 내려받음) ④ AWS 로그인 방법은 슬랙으로 안내. 환경을 못 끝낸 사람은 슬랙으로 연락 주세요.</span></div>
+  <div class="aws" style="margin-top:36px"><b>연휴 동안</b><span>지금까지 만든 것은 내 노트북 안에서만 돕니다. 1/4(4일차)에는 2일차에 만든 데이터·예측 모델·LLM 답변을 서비스 하나로 묶고, 남이 인터넷 주소로 열 수 있게 올립니다(예측은 내 노트북에서만). 오늘의 RAG·에이전트·증류는 4일차 템플릿에는 없고, 팀 프로젝트에서 골라 붙입니다.<br>준비: ① GitHub 가입, <code>brew install gh &amp;&amp; gh auth login</code>, git 메일을 GitHub 가입 메일로 ② Vercel 가입(GitHub 계정으로) ③ <code>git pull</code> 뒤 day4/README.md의 "수업 전에 집에서 한 번"을 그대로(처음엔 1GB 안팎 내려받음). 환경을 못 끝낸 사람은 슬랙으로 연락 주세요.</span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -746,7 +764,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <h2>부록: 작은 LLM을 직접 증류 (선택)</h2>
   <div class="cols3" style="margin-top:34px">
     <div><h3>Google Colab · Kaggle</h3><p>무료 GPU로 0.5B~1B급(파라미터 5억~10억 개, B = 10억) 작은 LLM을 LoRA로 학습합니다. 가장 쉬운 방법.</p></div>
-    <div><h3>AWS EC2 GPU</h3><p>시간당 약 1달러 안팎. 실제 회사 방식. 끝나면 반드시 인스턴스를 꺼야 합니다.</p></div>
+    <div><h3>AWS EC2 GPU</h3><p>내 AWS 계정이 있을 때만. 시간당 약 1달러 안팎. 실제 회사 방식. 끝나면 반드시 인스턴스를 꺼야 합니다.</p></div>
     <div><h3>순서는 같다</h3><p>학습 자료 옮기기 → 모델 고르기 → LoRA → 스승과 같은 판단 비율·속도 비교 → 환경 끄기</p></div>
   </div>
   <div class="punch">원본 공장 데이터는 올리지 않고, <strong>스승이 만든 학습 자료(질문 → 스승의 판단)</strong>만 옮깁니다.</div>
@@ -762,7 +780,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <li>pgvector<br><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener">github.com/pgvector/pgvector</a></li>
     <li>BGE-M3 (Ollama)<br><a href="https://ollama.com/library/bge-m3" target="_blank" rel="noopener">ollama.com/library/bge-m3</a></li>
     <li>증류 심화: guides/distill-advanced.md · 선택 과제(두부·다이캐스팅 이미지): guides/optional-vision.md</li>
-    <li>수치는 수업용 데이터로 강사 맥(M1 Max)·gemma3:4b에서 측정. LLM과 임베딩은 Ollama가 맥의 GPU로 실행한 시간이라, GPU가 없는 노트북에서는 더 느립니다</li>
+    <li>장에 따로 적지 않은 숫자는 수업용 데이터로 강사 맥(M1 Max)·gemma3:4b에서 측정. LLM·임베딩 시간은 Ollama가 맥의 GPU로 실행한 값이라, GPU가 없는 노트북에서는 더 느립니다</li>
   </ul>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
@@ -770,7 +788,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 </div>
 
 <div id="notepane" hidden></div>
-<div id="help">← → 이동 · F 전체화면</div>
+<div id="ovbar"><b id="ovtitle"></b><span>장을 누르거나 방향키로 골라 Enter · 숫자 + Enter 그 장으로 · Esc 닫기</span><a id="ovdays" href="../index.html">일차 목록 (D)</a></div>
+<div id="jump" hidden></div>
+<div id="help">← → 이동 · 숫자 + Enter 그 장으로 · G 펼쳐 보기 · D 일차 목록 · F 전체화면</div>
 
 <script>
 (() => {
@@ -780,13 +800,17 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   const total = slides.length;
   let i = 0;
 
-  slides.forEach((s, n) => { const pg = s.querySelector('.pg'); if (pg) pg.textContent = `${n + 1} / ${total}`; });
+  const jump = document.getElementById('jump');
+  const DAYS = '../index.html';   // 일차를 고르는 화면
+  let ov = false, sel = 0, cols = 5;   // 펼쳐 보기: 켜짐, 고른 장, 한 줄에 몇 장
+  slides.forEach((s, n) => { const pg = s.querySelector('.pg'); if (pg) { pg.textContent = `${n + 1} / ${total}`; pg.title = '모든 장 펼쳐 보기 (G)'; } });
 
   const narrow = () => window.innerWidth < 720;
 
   function fit() {
     document.body.classList.toggle('scroll', narrow());
     if (narrow()) {
+      if (ov) closeOv();
       const z = (document.body.clientWidth - 32) / 1280;
       slides.forEach(s => s.style.zoom = z);
       return;
@@ -794,6 +818,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     slides.forEach(s => s.style.zoom = '');
     const k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
     stage.style.transform = `translate(-50%, -50%) scale(${k})`;
+    if (ov) layoutOv();
   }
 
   // 발표자 노트는 별도 창에 띄운다. 이 창은 노트북 화면에 두고, 슬라이드 창만 프로젝터로 보낸다.
@@ -838,14 +863,99 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     try { history.replaceState(null, '', '#s' + (i + 1)); } catch (e) {}
   }
 
+  // ── 펼쳐 보기: 모든 장을 작게 늘어놓고 골라서 이동 ──
+  slides.forEach(s => { s.dataset.t = titleOf(s); });
+  document.getElementById('ovtitle').textContent = `${document.title} · ${total}장`;
+
+  function layoutOv() {
+    const w = document.documentElement.clientWidth;
+    cols = w >= 1500 ? 6 : w >= 1100 ? 5 : w >= 800 ? 4 : 3;
+    document.body.style.setProperty('--ovc', cols);
+    document.body.style.setProperty('--ovz', ((w - 48 - 18 * (cols - 1)) / cols / 1280).toFixed(4));
+  }
+  function mark(n, scroll) {
+    sel = Math.max(0, Math.min(total - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('sel', k === sel));
+    if (scroll) slides[sel].scrollIntoView({ block: 'nearest' });
+  }
+  function openOv() {
+    if (ov || narrow()) return;
+    ov = true;
+    document.body.classList.add('ov');
+    layoutOv();
+    mark(i, false);
+    slides[i].scrollIntoView({ block: 'center' });
+  }
+  function closeOv() {
+    if (!ov) return;
+    ov = false;
+    document.body.classList.remove('ov');
+    slides.forEach(s => s.classList.remove('sel'));
+    window.scrollTo(0, 0);
+  }
+  function go(n) { closeOv(); show(n); }
+
+  stage.addEventListener('click', e => {
+    if (ov) {   // 펼쳐 보기에서는 장 안의 링크를 열지 않고 그 장으로 간다
+      e.preventDefault(); e.stopPropagation();
+      const s = e.target.closest('.slide');
+      if (s) go(slides.indexOf(s));
+    } else if (e.target.closest('.pg') && !narrow()) openOv();
+  }, true);
+
+  // ── 숫자 + Enter: 그 장으로 ──
+  let num = '', numTimer = null;
+  function hud() {
+    clearTimeout(numTimer);
+    jump.hidden = !num;
+    if (!num) return;
+    const n = parseInt(num, 10);
+    jump.textContent = n >= 1 && n <= total ? `${n}번 장으로 · Enter` : `${num} · 1 ~ ${total} 사이의 번호`;
+    numTimer = setTimeout(() => { num = ''; hud(); }, 4000);
+  }
+
+  // 글자 키는 자판 위치(e.code)로 읽는다. 한글 입력 상태에서도 G·D·N·F·O 가 듣게.
+  const letter = e => /^Key[A-Z]$/.test(e.code || '') ? e.code[3].toLowerCase() : (e.key.length === 1 ? e.key.toLowerCase() : '');
+
   document.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (/^\d$/.test(e.key)) { e.preventDefault(); num = (num + e.key).slice(-3); hud(); return; }
+    if (num) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const n = parseInt(num, 10); num = ''; hud();
+        if (n >= 1) go(Math.min(n, total) - 1);
+        return;
+      }
+      if (e.key === 'Backspace') { e.preventDefault(); num = num.slice(0, -1); hud(); return; }
+      num = ''; hud();   // 다른 키를 누르면 치던 번호는 버린다
+      if (e.key === 'Escape') return;
+    }
+    const k = letter(e);
+    if (ov) {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') mark(sel + 1, true);
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') mark(sel - 1, true);
+      else if (e.key === 'ArrowDown') mark(sel + cols, true);
+      else if (e.key === 'ArrowUp') mark(sel - cols, true);
+      else if (e.key === 'Home') mark(0, true);
+      else if (e.key === 'End') mark(total - 1, true);
+      else if (e.key === 'Enter' || e.key === ' ') go(sel);
+      else if (e.key === 'Escape' || k === 'g' || k === 'o') closeOv();
+      else if (k === 'd') location.href = DAYS;
+      else return;
+      e.preventDefault();
+      return;
+    }
+    const onLink = e.target.closest && e.target.closest('a, button, input, textarea, select');
     if (['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); show(i + 1); }
     else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if ((e.key === ' ' || e.key === 'Enter') && !onLink && !narrow()) { e.preventDefault(); show(i + 1); }
     else if (e.key === 'Home') show(0);
     else if (e.key === 'End') show(total - 1);
-    else if (e.key === 'n' || e.key === 'N') openNotes();
-    else if (e.key === 'f' || e.key === 'F') {
+    else if (k === 'g' || k === 'o') openOv();
+    else if (k === 'd') location.href = DAYS;
+    else if (k === 'n') openNotes();
+    else if (k === 'f') {
       const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
       p?.catch?.(() => {});
     }

@@ -2,7 +2,7 @@
 
 설비와 기간을 고르면 사용량 그래프, 요일×시간 히트맵, 설비별 요금 표를 보여 준다.
 
-실행:  cd labs && uv run python examples/01_dashboard/app.py
+실행:  labs 폴더에서  uv run python examples/01_dashboard/app.py
 """
 import sys
 from pathlib import Path

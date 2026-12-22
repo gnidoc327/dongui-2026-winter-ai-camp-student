@@ -315,6 +315,24 @@ ol.rank li.dim::before { content: "·"; }
 }
 #help { position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); font-size: 12px; color: var(--muted); z-index: 4; }
 body.scroll #help { display: none; }
+/* 조작: 숫자 + Enter 그 장으로 · G(또는 O) 펼쳐 보기 · D 일차 목록 */
+body:not(.scroll) .foot .pg { cursor: pointer; }
+#jump { position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%); z-index: 7; background: var(--ink); color: #fff; font-size: 20px; font-weight: 700; padding: 10px 20px; border-radius: 10px; font-variant-numeric: tabular-nums; }
+#jump[hidden] { display: none; }
+#ovbar { display: none; position: fixed; left: 0; right: 0; top: 0; height: 52px; z-index: 6; align-items: center; gap: 18px; padding: 0 24px; background: rgba(255, 255, 255, .97); border-bottom: 1px solid var(--rule); font-size: 15px; color: var(--muted); }
+#ovbar b { color: var(--hema); font-size: 17px; white-space: nowrap; }
+#ovbar span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#ovbar a { color: var(--hema); font-weight: 700; text-decoration: none; white-space: nowrap; border: 1px solid var(--rule); border-radius: 8px; padding: 5px 12px; }
+#ovbar a:hover { border-color: var(--hema); }
+body.ov { overflow: auto; height: auto; padding: 0; background: #F1F3F7; }
+body.ov #ovbar { display: flex; }
+body.ov #help { display: none; }
+body.ov .stage { position: static; transform: none !important; width: auto; height: auto; display: grid; grid-template-columns: repeat(var(--ovc, 5), max-content); gap: 18px; justify-content: center; padding: 72px 24px 48px; counter-reset: ov; }
+body.ov .slide { position: relative; display: flex; width: 1280px; height: 720px; zoom: var(--ovz, .18); cursor: pointer; counter-increment: ov; outline: calc(1px / var(--ovz, .18)) solid var(--rule); }
+body.ov .slide::after { content: counter(ov) "  " attr(data-t); position: absolute; left: 0; right: 0; bottom: 0; padding: calc(4px / var(--ovz, .18)) calc(10px / var(--ovz, .18)); background: rgba(20, 23, 28, .88); color: #fff; font: 700 calc(13px / var(--ovz, .18))/1.5 var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.ov .slide.active::after { background: var(--hema); }
+body.ov .slide:hover { outline: calc(3px / var(--ovz, .18)) solid var(--hema); }
+body.ov .slide.sel { outline: calc(4px / var(--ovz, .18)) solid var(--eosin); outline-offset: calc(2px / var(--ovz, .18)); }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline-offset: 2px; }
 /* 5 layers of AI engineering: each row wraps the one above it */
 .layers { display: grid; gap: 8px; margin-top: 18px; }
@@ -422,7 +440,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <thead><tr><th>항목</th><th>내용</th></tr></thead>
     <tbody>
       <tr><td>설비</td><td>프레스(PM-3), 성형기 4대(2·3·4·6호기), 분쇄기 2대, 조명(L-1전등), 분전반 3개, 건조기, 호이스트</td></tr>
-      <tr><td>기간·단위</td><td>2024.12.1 ~ 2025.4.30, 5초 단위 센서 → 1분·1시간으로 줄여 씀</td></tr>
+      <tr><td>기간·단위</td><td>2024.12.1 ~ 2025.4.29, 5초 단위 센서 → 1분·1시간으로 줄여 씀</td></tr>
       <tr><td>값</td><td>유효전력(kW), 사용량(kWh), 역률(%), 무효전력, 전압, 전류</td></tr>
       <tr><td>들어 있는 패턴</td><td>2교대·3교대, 주말·설 연휴, 추울수록 늘어나는 난방 부하</td></tr>
       <tr><td>숨겨 둔 이상 (정답표 있음)</td><td>베어링 마모, 역률 저하, 순간 과부하, 센서 끊김, 전원 미차단 등 7종 18건</td></tr>
@@ -520,7 +538,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
     <div><h3>요일 × 시간 히트맵</h3><p>값이 클수록 진하게 칠한 표(히트맵)에 설비마다 근무 형태가 그대로 보입니다. 조명(L-1전등), 분전반(좌측분전반), 성형기(6호기)를 비교해 보세요.</p></div>
     <div><h3>월 요금·탄소</h3><p>수업용 단가로 월 640만~880만 원(전력량요금만, 기본요금 제외). 겨울 단가가 비싸 12~2월이 높습니다. 탄소는 쓴 양(kWh)에 배출계수를 곱합니다.</p></div>
   </div>
-  <div class="punch">역률이 낮으면 요금에 할증이 붙습니다. <strong>3호기의 2월 역률</strong>을 눈여겨보세요. 5교시 이상탐지에서 다시 나옵니다.</div>
+  <div class="punch">역률이 낮으면 요금에 할증이 붙습니다. <strong>3호기는 2월에 역률이 뚝 떨어집니다.</strong> 5교시 이상탐지(노트북 2-5의 4절 그래프)에서 직접 봅니다.</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
 
@@ -538,7 +556,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
       <div><div class="n">1</div><div><b>토큰으로 쪼갠다</b><span>글을 조각(토큰)으로 나눕니다. 크기는 다음 장에서 봅니다.</span></div></div>
       <div><div class="n">2</div><div><b>다음 조각을 맞힌다</b><span>앞 내용을 보고 다음 조각 후보마다 점수를 매기고, 하나를 골라 붙입니다. 이 일을 되풀이합니다(아래 예).</span></div></div>
       <div><div class="n">3</div><div><b>넣어 준 것과 배운 것만 안다</b><span>학습 때 읽은 글과, 지금 넣어 준 자료만 압니다. 우리 공장 데이터는 넣어 줘야 압니다.</span></div></div>
-      <div><div class="n">4</div><div><b>temperature (온도)</b><span>후보 가운데 무엇을 고를지 정하는 값. 0이면 늘 1등 후보만(아래 예의 "감"), 높이면 2등("약")도 가끔 고릅니다. 보고서는 낮게.</span></div></div>
+      <div><div class="n">4</div><div><b>temperature (온도)</b><span>후보 가운데 무엇을 고를지 정하는 값. 0이면 1등 후보(아래 예의 "감")를, 높이면 2등("약")도 가끔 고릅니다. 보고서는 낮게.</span></div></div>
     </div>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">이 과정에서 쓰는 LLM</h3>
@@ -585,7 +603,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
   <ul class="events" style="margin-top:28px">
     <li><b>숫자 비교를 틀림</b><span>"설비 A 1,200kWh, B 800kWh, 어디부터 절감?"에 gemma3:4b가 B가 더 많다고 답했습니다. 같은 질문에 Gemini는 A라고 맞게 답했습니다.</span></li>
     <li><b>그래프를 지어냄 (환각)</b><span>한 주 그래프를 보여 주자 그래프에 없는 "3/10부터 감소"를 설명했습니다.</span></li>
-    <li><b>짧은 질문에 언어가 섞임</b><span>"한 문장으로 인사해 줘"에 베트남어·힌디어가 섞인 답이 나왔습니다(llama3.2:3b).</span></li>
+    <li><b>짧은 질문에 언어가 섞임</b><span>"한 문장으로 인사해 줘"에 베트남어·힌디어가 섞인 답이 나왔습니다(수업에서 쓰지 않는 다른 작은 모델 llama3.2:3b).</span></li>
     <li class="key"><b>그래서 이렇게 씁니다</b><span>로컬 모델은 연습·초안, 정확해야 하는 리포트는 Gemini. 다만 설비 13대 사용량의 합계는 Gemini도 틀렸습니다. 숫자는 항상 우리 코드가 계산하고 LLM은 문장만 씁니다.</span></li>
   </ul>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
@@ -687,15 +705,15 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
       <tr><td>정밀도 (시간 단위)</td><td>20.5%</td><td>23.2%</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px"><b>z-점수</b>: 같은 요일·시각의 평소 값에서 평소 흔들림의 몇 배 벗어났나. <b>IsolationForest</b>: 여러 값을 함께 보고 혼자 동떨어진 점을 찾는 모델. 위 다섯 줄은 구간 수입니다(한 시간만 잡아도 1/1). 시간으로 세면 z-점수도 정답 639시간 가운데 173시간(27.1%)만 표시했습니다.</p>
-  <div class="punch" style="margin-top:18px; font-size:18px">이상탐지는 <strong>놓치지 않기(재현율)와 헛경보 줄이기(정밀도)의 줄다리기</strong>입니다. 기준은 "하루에 경보 몇 개까지 볼 수 있나"로 정합니다.</div>
+  <p class="mini" style="margin-top:14px"><b>z-점수</b>: 같은 요일·시각의 평소 값에서 평소 흔들림의 몇 배 벗어났나. <b>IsolationForest</b>: 여러 값을 함께 보고 혼자 동떨어진 점을 찾는 모델. 위 다섯 줄은 구간 수입니다(한 시간만 잡아도 1/1). 값이 없는 센서 끊김 1건은 뺐습니다. 시간으로는 z-점수도 정답 639시간 가운데 173시간(27.1%)만 표시했습니다.</p>
+  <div class="punch" style="margin-top:18px; font-size:18px">이상탐지는 <strong>놓치지 않기(재현율)와 헛경보 줄이기(정밀도)의 줄다리기</strong>입니다. 임계값(경보를 울릴 기준)은 "하루에 경보 몇 개까지 볼 수 있나"로 정합니다.</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide divider">
   <div class="part">6교시</div>
   <h2>LLM 리포트 자동화</h2>
-  <p class="lede">오늘 다룬 사용량·요금, 예측, 이상탐지를 모아 매일 아침 받는 리포트를 LLM이 쓰게 합니다. 3교시에 익힌 대로 숫자는 코드가 계산하고 LLM에는 집계한 값만 줍니다. 내일 배울 에이전트(도구를 스스로 골라 여러 단계로 일을 끝내는 LLM 프로그램)의 기초입니다. 실습 노트북: 2-6.</p>
+  <p class="lede">오늘 다룬 사용량·요금, 예측, 이상탐지를 모아 매일 아침 받는 리포트를 LLM이 쓰게 합니다. 리포트의 예측은 4교시 모델이 아니라 더 단순한 규칙을 씁니다(까닭은 노트북 2-6의 1절). 3교시에 익힌 대로 숫자는 코드가 계산하고 LLM에는 집계한 값만 줍니다. 내일 배울 에이전트(도구를 스스로 골라 여러 단계로 일을 끝내는 LLM 프로그램)의 기초입니다. 실습 노트북: 2-6.</p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
 
@@ -738,7 +756,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
     <li>산업용 전기요금 단가 정리 (ECOK)<br><a href="https://www.ecokkorea.kr/energy-info/?bmode=view&idx=175573499" target="_blank" rel="noopener">ecokkorea.kr</a></li>
     <li>한전 전기요금표<br><a href="https://cyber.kepco.co.kr/ckepco/front/jsp/CY/E/E/CYEEHP00103.jsp" target="_blank" rel="noopener">cyber.kepco.co.kr</a></li>
     <li>Kiro Steering · Hooks<br><a href="https://kiro.dev/docs/steering/" target="_blank" rel="noopener">kiro.dev/docs/steering</a>, <a href="https://kiro.dev/docs/hooks/" target="_blank" rel="noopener">kiro.dev/docs/hooks</a></li>
-    <li>슬라이드의 숫자는 수업용 데이터로 강사 맥(M1 Max)에서 측정. 강의장 노트북에서는 실행 시간이 다를 수 있음</li>
+    <li>후보 확률과 토큰 수는 Windows 점검 기기에서 gemma3:4b로, 그 밖의 숫자는 수업용 데이터로 강사 맥(M1 Max)에서 측정. 강의장 노트북에서는 실행 시간이 다를 수 있음</li>
   </ul>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
@@ -746,7 +764,9 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 </div>
 
 <div id="notepane" hidden></div>
-<div id="help">← → 이동 · F 전체화면</div>
+<div id="ovbar"><b id="ovtitle"></b><span>장을 누르거나 방향키로 골라 Enter · 숫자 + Enter 그 장으로 · Esc 닫기</span><a id="ovdays" href="../index.html">일차 목록 (D)</a></div>
+<div id="jump" hidden></div>
+<div id="help">← → 이동 · 숫자 + Enter 그 장으로 · G 펼쳐 보기 · D 일차 목록 · F 전체화면</div>
 
 <script>
 (() => {
@@ -756,13 +776,17 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
   const total = slides.length;
   let i = 0;
 
-  slides.forEach((s, n) => { const pg = s.querySelector('.pg'); if (pg) pg.textContent = `${n + 1} / ${total}`; });
+  const jump = document.getElementById('jump');
+  const DAYS = '../index.html';   // 일차를 고르는 화면
+  let ov = false, sel = 0, cols = 5;   // 펼쳐 보기: 켜짐, 고른 장, 한 줄에 몇 장
+  slides.forEach((s, n) => { const pg = s.querySelector('.pg'); if (pg) { pg.textContent = `${n + 1} / ${total}`; pg.title = '모든 장 펼쳐 보기 (G)'; } });
 
   const narrow = () => window.innerWidth < 720;
 
   function fit() {
     document.body.classList.toggle('scroll', narrow());
     if (narrow()) {
+      if (ov) closeOv();
       const z = (document.body.clientWidth - 32) / 1280;
       slides.forEach(s => s.style.zoom = z);
       return;
@@ -770,6 +794,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
     slides.forEach(s => s.style.zoom = '');
     const k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
     stage.style.transform = `translate(-50%, -50%) scale(${k})`;
+    if (ov) layoutOv();
   }
 
   // 발표자 노트는 별도 창에 띄운다. 이 창은 노트북 화면에 두고, 슬라이드 창만 프로젝터로 보낸다.
@@ -814,14 +839,99 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
     try { history.replaceState(null, '', '#s' + (i + 1)); } catch (e) {}
   }
 
+  // ── 펼쳐 보기: 모든 장을 작게 늘어놓고 골라서 이동 ──
+  slides.forEach(s => { s.dataset.t = titleOf(s); });
+  document.getElementById('ovtitle').textContent = `${document.title} · ${total}장`;
+
+  function layoutOv() {
+    const w = document.documentElement.clientWidth;
+    cols = w >= 1500 ? 6 : w >= 1100 ? 5 : w >= 800 ? 4 : 3;
+    document.body.style.setProperty('--ovc', cols);
+    document.body.style.setProperty('--ovz', ((w - 48 - 18 * (cols - 1)) / cols / 1280).toFixed(4));
+  }
+  function mark(n, scroll) {
+    sel = Math.max(0, Math.min(total - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('sel', k === sel));
+    if (scroll) slides[sel].scrollIntoView({ block: 'nearest' });
+  }
+  function openOv() {
+    if (ov || narrow()) return;
+    ov = true;
+    document.body.classList.add('ov');
+    layoutOv();
+    mark(i, false);
+    slides[i].scrollIntoView({ block: 'center' });
+  }
+  function closeOv() {
+    if (!ov) return;
+    ov = false;
+    document.body.classList.remove('ov');
+    slides.forEach(s => s.classList.remove('sel'));
+    window.scrollTo(0, 0);
+  }
+  function go(n) { closeOv(); show(n); }
+
+  stage.addEventListener('click', e => {
+    if (ov) {   // 펼쳐 보기에서는 장 안의 링크를 열지 않고 그 장으로 간다
+      e.preventDefault(); e.stopPropagation();
+      const s = e.target.closest('.slide');
+      if (s) go(slides.indexOf(s));
+    } else if (e.target.closest('.pg') && !narrow()) openOv();
+  }, true);
+
+  // ── 숫자 + Enter: 그 장으로 ──
+  let num = '', numTimer = null;
+  function hud() {
+    clearTimeout(numTimer);
+    jump.hidden = !num;
+    if (!num) return;
+    const n = parseInt(num, 10);
+    jump.textContent = n >= 1 && n <= total ? `${n}번 장으로 · Enter` : `${num} · 1 ~ ${total} 사이의 번호`;
+    numTimer = setTimeout(() => { num = ''; hud(); }, 4000);
+  }
+
+  // 글자 키는 자판 위치(e.code)로 읽는다. 한글 입력 상태에서도 G·D·N·F·O 가 듣게.
+  const letter = e => /^Key[A-Z]$/.test(e.code || '') ? e.code[3].toLowerCase() : (e.key.length === 1 ? e.key.toLowerCase() : '');
+
   document.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (/^\d$/.test(e.key)) { e.preventDefault(); num = (num + e.key).slice(-3); hud(); return; }
+    if (num) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const n = parseInt(num, 10); num = ''; hud();
+        if (n >= 1) go(Math.min(n, total) - 1);
+        return;
+      }
+      if (e.key === 'Backspace') { e.preventDefault(); num = num.slice(0, -1); hud(); return; }
+      num = ''; hud();   // 다른 키를 누르면 치던 번호는 버린다
+      if (e.key === 'Escape') return;
+    }
+    const k = letter(e);
+    if (ov) {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') mark(sel + 1, true);
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') mark(sel - 1, true);
+      else if (e.key === 'ArrowDown') mark(sel + cols, true);
+      else if (e.key === 'ArrowUp') mark(sel - cols, true);
+      else if (e.key === 'Home') mark(0, true);
+      else if (e.key === 'End') mark(total - 1, true);
+      else if (e.key === 'Enter' || e.key === ' ') go(sel);
+      else if (e.key === 'Escape' || k === 'g' || k === 'o') closeOv();
+      else if (k === 'd') location.href = DAYS;
+      else return;
+      e.preventDefault();
+      return;
+    }
+    const onLink = e.target.closest && e.target.closest('a, button, input, textarea, select');
     if (['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); show(i + 1); }
     else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if ((e.key === ' ' || e.key === 'Enter') && !onLink && !narrow()) { e.preventDefault(); show(i + 1); }
     else if (e.key === 'Home') show(0);
     else if (e.key === 'End') show(total - 1);
-    else if (e.key === 'n' || e.key === 'N') openNotes();
-    else if (e.key === 'f' || e.key === 'F') {
+    else if (k === 'g' || k === 'o') openOv();
+    else if (k === 'd') location.href = DAYS;
+    else if (k === 'n') openNotes();
+    else if (k === 'f') {
       const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
       p?.catch?.(() => {});
     }

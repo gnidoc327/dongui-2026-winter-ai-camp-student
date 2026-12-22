@@ -1,10 +1,11 @@
 "use client";
-// 화면 계층: 예측 모델(AWS Lambda) 호출 결과 (/api/predict 사용)
+// 화면 계층: 예측 서버(Lambda 방식) 호출 결과 (/api/predict 사용)
 import { useState } from "react";
 
 type ModelInfo = { test_mae_kw?: number; source?: string; trained_at?: string };
 type Result = {
   prediction_kw?: number; actual_kw?: number | null; features?: Record<string, number>; model?: ModelInfo; error?: string;
+  notice?: string;   // 오류가 아닌 안내. 배포한 사이트(Vercel)에서는 "예측 서버는 내 노트북에서만 동작합니다"가 온다
 };
 
 export default function PredictPanel() {
@@ -31,11 +32,12 @@ export default function PredictPanel() {
 
   return (
     <section className="card">
-      <h2>사용량 예측 (AWS Lambda 모델)</h2>
+      <h2>사용량 예측 (Lambda 모델)</h2>
       <div className="row">
         <input type="datetime-local" value={ts} onChange={(e) => setTs(e.target.value)} />
         <button onClick={run} disabled={loading}>{loading ? "예측 중..." : "예측하기"}</button>
       </div>
+      {result?.notice && <p>{result.notice}</p>}
       {result?.error && <p className="error">{result.error}</p>}
       {result?.prediction_kw !== undefined && (
         <p className="big">

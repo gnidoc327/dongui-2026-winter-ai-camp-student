@@ -1,4 +1,5 @@
-"""AWS Lambda 예측 함수. 직접 호출(Invoke)과 함수 URL(HTTP) 모두 받는다.
+"""Lambda 방식의 예측 함수. 직접 호출(Invoke)과 함수 URL(HTTP) 모두 받는다.
+이 과정에서는 내 노트북의 가짜 AWS(Floci)에서 돈다. 진짜 AWS Lambda 에 올릴 때도 같은 코드를 쓴다.
 
 입력 예: {"hour": 14, "dow": 2, "lag_24": 101.3, "lag_168": 99.8, "roll_24": 72.4}
       또는 여러 개: {"instances": [{...}, {...}]}
@@ -16,8 +17,6 @@ HERE = Path(__file__).resolve().parent
 
 def load_model():
     """모델 읽기. MODEL_BUCKET 이 있으면 S3의 MODEL_PREFIX(기본 models/) 에서 받고, 안 되면 이미지에 넣어 둔 모델을 쓴다.
-
-    여러 학생이 한 버킷을 같이 쓰면 MODEL_PREFIX 를 models/s07/ 처럼 학생마다 다르게 둔다.
 
     모델을 S3에 두면, 다시 학습했을 때 이미지를 새로 만들지 않고 S3에 올리기만 하면 된다.
     """

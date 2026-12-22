@@ -1,14 +1,18 @@
 // API 계층: GET /api/predict?ts=2025-04-09T14:00
-// DB에서 피처를 만들어 AWS Lambda(예측 모델)에 보내고, 실제값과 함께 돌려준다.
+// DB에서 피처를 만들어 예측 서버(Lambda 방식. 내 노트북의 가짜 AWS 안에 있다)에 보내고, 실제값과 함께 돌려준다.
 import { getFeatures } from "@/lib/power";
-import { getPredictUrl } from "@/lib/predictUrl";
+import { getPredictUrl, predictOnlyOnLaptop } from "@/lib/predictUrl";
 
 export async function GET(request: Request) {
   const ts = new URL(request.url).searchParams.get("ts") ?? "2025-04-09T14:00";
+  // 배포한 사이트(Vercel)는 내 노트북 안의 예측 서버를 부를 수 없다. 고장이 아니므로 오류(error)가 아니라 안내(notice)로 돌려준다.
+  if (predictOnlyOnLaptop()) {
+    return Response.json({ notice: "예측 서버는 내 노트북에서만 동작합니다. 배포한 사이트에서는 예측을 볼 수 없습니다." });
+  }
   const predictUrl = getPredictUrl();
   if (!predictUrl) {
     return Response.json(
-      { error: "PREDICT_URL 이 설정되지 않았습니다. Lambda 함수 URL 을 .env.local(로컬) 또는 Vercel 환경변수에 넣으세요." },
+      { error: "PREDICT_URL 이 설정되지 않았습니다. deploy_floci.sh 가 알려 준 주소를 .env.local 에 넣고 npm run dev 를 다시 실행하세요." },
       { status: 503 },
     );
   }

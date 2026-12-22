@@ -5,7 +5,7 @@
 
 생산량은 수업용 데이터의 production_daily.csv (MES에서 받는 생산 실적을 흉내 낸 것)를 쓴다.
 
-실행:  cd labs && uv run python examples/05_unit_cost/app.py
+실행:  labs 폴더에서  uv run python examples/05_unit_cost/app.py
 """
 import sys
 import tempfile

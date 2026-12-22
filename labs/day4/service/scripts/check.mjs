@@ -1,7 +1,8 @@
 // 터미널에서 배포 검사: /api/check 를 불러 결과를 보여 준다. 하나라도 ❌ 이면 실패(종료 코드 1).
 //   npm run check                                   로컬 (npm run dev 를 켠 상태에서)
-//   npm run check -- https://내-프로젝트.vercel.app   Vercel
-//   npm run check -- https://내-프로젝트.vercel.app --llm   LLM 까지
+//   npm run check -- https://내-주소.vercel.app         Vercel (내 주소는 Vercel 프로젝트 화면의 Domains 에서 복사)
+//   npm run check -- https://내-주소.vercel.app --llm   LLM 까지
+// Vercel 에서는 예측에 걸린 검사(1-2, 3-1, 3-2, 4-1)가 ⏭️ 로 나온다. 예측 서버는 내 노트북에서만 돌기 때문이다(실패가 아니다).
 const args = process.argv.slice(2);
 // 주소는 https:// 없이 붙여도 되고(my-app.vercel.app), /check 같은 뒤쪽 경로가 붙어 있어도 된다
 const addr = args.find((a) => !a.startsWith("--"));
@@ -19,11 +20,11 @@ try {
 }
 if (res.status === 401 || res.status === 403) {
   console.log(`❌ HTTP ${res.status}: Vercel 로그인 화면이 막고 있습니다`);
-  console.log("     → 미리보기 주소(...-git-...vercel.app) 대신 Production 주소(프로젝트이름.vercel.app)로 검사");
+  console.log("     → 미리보기 주소(...-git-...vercel.app) 대신 Production 주소(Vercel 프로젝트 화면의 Domains 주소)로 검사");
   process.exit(1);
 }
 if (res.status === 404) {
-  console.log("❌ HTTP 404: /api/check 가 없습니다 → 최신 코드를 GitHub 에 올렸는지(git push), Vercel 배포가 끝났는지 확인");
+  console.log("❌ HTTP 404: /api/check 가 없습니다 → 주소가 내 것인지(Domains), 최신 코드를 GitHub 에 올렸는지(git push), Vercel 배포가 끝났는지 확인");
   process.exit(1);
 }
 const raw = await res.text();
