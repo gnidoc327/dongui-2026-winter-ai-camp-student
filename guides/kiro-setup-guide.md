@@ -104,6 +104,10 @@ Kiro IDE는 Windows 프로그램이고, 실습 도구(`uv`, Python, `aws`)는 Ub
 
 1. **실습 폴더 열기**: File → Open Folder → 주소창에 `\\wsl.localhost\Ubuntu-24.04\home\내이름\dongui-2026-winter-ai-camp-student\labs` 를 넣습니다. `내이름`은 Ubuntu 사용자 이름입니다. Ubuntu 창에서 실습 폴더로 가서 `explorer.exe .`를 치면 탐색기가 열려 주소를 복사할 수 있습니다.
 2. **터미널 기본값을 Ubuntu로**: `Ctrl + Shift + P` → `Terminal: Select Default Profile`을 입력해 고르고 → 목록에서 **Ubuntu-24.04 (WSL)** 을 고릅니다(수업용 Ubuntu를 다른 이름으로 만들었다면 그 이름).
+
+   ![터미널 기본값을 고르는 목록](img/kiro-11-terminal-profile.jpg)
+
+   ▲ **빨간 네모**: Ubuntu 줄을 고릅니다. 이 그림을 찍은 PC에서는 이름이 **Ubuntu (WSL)** 입니다. 여러분 화면에는 **Ubuntu-24.04 (WSL)** 로 나옵니다.
 3. **확인**: `` Ctrl + ` `` 로 터미널을 엽니다. 아래처럼 실습 폴더 경로가 보이는 Ubuntu 프롬프트가 나오면 됩니다. `uv --version`을 쳐서 버전이 나오는지 봅니다.
 
    ![맞춘 뒤 Kiro에서 연 터미널. 탭 이름이 wsl이고 실습 폴더에서 Ubuntu 프롬프트로 시작합니다](img/kiro-05-wsl-terminal.jpg)
@@ -291,7 +295,17 @@ npx -y playwright install --with-deps chrome       # playwright MCP가 기본으
 }
 ```
 
-3. 저장하면 자동으로 연결됩니다. Kiro 패널의 **MCP servers**에서 두 서버가 연결 상태인지 확인합니다.
+3. 저장하면 자동으로 연결됩니다. 화면 왼쪽 세로줄에서 **유령과 톱니바퀴 모양의 아이콘(Kiro Settings)** 을 눌러 Kiro 패널을 엽니다.
+
+   ![Kiro 패널. 왼쪽 세로줄의 유령 아이콘을 누르면 열립니다](img/kiro-10-panel.jpg)
+
+   ▲ **빨간 네모**: **Kiro Settings** 아이콘입니다. 누르면 Specs, Agent Hooks, Agent Steering & Skills, MCP Servers가 차례로 보입니다. 앞으로 'Kiro 패널'은 이 화면을 말합니다.
+
+   **MCP Servers**에서 두 서버가 모두 연결됐는지 봅니다.
+
+   ![MCP Servers에 서버가 연결된 모습](img/kiro-13-mcp.jpg)
+
+   ▲ **빨간 네모**: `Connected`와 초록색 ✓가 나오면 연결된 것입니다. `playwright`도 이렇게 나와야 합니다. `Connection Failed`면 아래 문제 해결 표를 봅니다.
 4. 설정에서 "MCP"를 검색해 MCP 지원이 꺼져 있으면 켭니다.
 
 ### 6-4. 써 보기
@@ -302,7 +316,11 @@ npx -y playwright install --with-deps chrome       # playwright MCP가 기본으
 | playwright | "브라우저로 https://kiro.dev 를 열어서 첫 화면 제목을 알려줘" |
 | aside (6-6, 선택) | "Aside로 내 Vercel 대시보드를 열어 my-energy-service 프로젝트의 최근 배포 상태를 알려줘" |
 
-처음 도구를 쓸 때 Kiro가 **실행해도 되는지 물어보면 허용**을 누릅니다.
+도구나 명령을 쓰기 전에 Kiro가 실행해도 되는지 물어봅니다. 무엇을 하려는지 읽어 보고 **Allow**(허용)를 누릅니다.
+
+![Kiro가 명령을 실행해도 되는지 묻는 화면](img/kiro-12-allow.jpg)
+
+▲ **빨간 네모**: 이번 한 번만 허락하려면 **Allow**를 누릅니다. 하지 못하게 하려면 **Deny**입니다. 파일을 지우거나 내가 시키지 않은 일을 하려고 하면 Deny를 누르고 다시 말해 줍니다.
 
 ### 6-5. Powers 둘러보기 (선택)
 

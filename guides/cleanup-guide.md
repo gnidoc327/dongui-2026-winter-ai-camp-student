@@ -104,6 +104,12 @@ wsl --shutdown
 | Gemini | https://aistudio.google.com/apikey → 그 키 줄 오른쪽 끝의 **⋮** 메뉴에서 삭제 |
 | Upstage | https://console.upstage.ai/api-keys → 그 키를 삭제 |
 
+Gemini 키는 키 이름을 누르면 나오는 창에서도 지울 수 있습니다.
+
+![Gemini 키 세부정보 창](img/cleanup-03-gemini-delete.jpg)
+
+▲ **빨간 네모**: **키 삭제**를 누르고, 다시 묻는 창에서 **Delete**를 누릅니다. 지운 키는 되살릴 수 없습니다.
+
 계속 공부하려고 키를 남겨 둘 거라면, 새 키를 발급해 내 노트북의 `.env`에만 넣고 과정 중에 쓰던 키는 삭제합니다.
 
 ### ③ 과정에서 받은 실제 데이터 (꼭)
