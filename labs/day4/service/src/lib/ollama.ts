@@ -5,7 +5,7 @@ import { createOpenAI } from "@ai-sdk/openai";
 import type { ChatTransport, UIMessage } from "ai";
 import { cleanMessages, runChat, ToolProblem, type Readers } from "./agent";
 import type { Period } from "./dates";
-import { parseKey, readKeyText } from "./llmKey";
+import { parseKey, readKeyText, type TestResult } from "./llmKey";
 
 export type OllamaModel = { id: string; tools: boolean; thinking: boolean };
 
@@ -21,6 +21,28 @@ export async function ollamaModels(url: string): Promise<OllamaModel[]> {
   const { models } = (await call(url, "/api/tags")) as { models: { name: string }[] };
   const all = await Promise.all(models.map(async ({ name }) => ({ id: name, can: await skills(url, name) })));
   return all.filter((m) => m.can.includes("completion")).map(({ id, can }) => ({ id, tools: can.includes("tools"), thinking: can.includes("thinking") }));
+}
+
+/** 짧게 한 번 불러 본다. 모델을 메모리에 올리는 시간과 글 쓰는 빠르기를 Ollama 가 알려 준다 */
+export async function testOllama({ url, model }: { url: string; model: string }): Promise<TestResult> {
+  const from = Date.now();
+  try {
+    const r = await fetch(`${url}/api/generate`, {
+      method: "POST", headers: { "content-type": "application/json" }, signal: AbortSignal.timeout(90_000),
+      body: JSON.stringify({ model, prompt: "안녕", stream: false, options: { num_predict: 16 } }),
+    });
+    const d = await r.json();
+    if (!r.ok) return { ok: false, text: `Ollama는 켜져 있지만 이 모델이 답하지 못했습니다. (받은 오류: ${String(d.error).slice(0, 120)})` };
+    const speed = d.eval_count / (d.eval_duration / 1e9), load = d.load_duration / 1e9, sec = (Date.now() - from) / 1000;
+    return {
+      ok: true, slow: speed < 10,
+      text: `${sec.toFixed(1)}초 만에 답했습니다${load > 1 ? ` (모델을 메모리에 올리는 데 ${load.toFixed(1)}초)` : ""}. 1초에 토큰 ${Math.round(speed)}개를 씁니다.` +
+        (speed < 10 ? " 고장이 아니라 느린 것입니다. 노트북이 다른 일로 바쁘거나 모델이 큽니다." : ""),
+    };
+  } catch (e) {
+    if ((e as Error).name === "TimeoutError") return { ok: false, text: "90초 동안 답이 없습니다. Ollama에는 닿았지만 노트북이 너무 바쁘거나 메모리가 모자랍니다. 더 작은 모델로 바꿔 보세요." };
+    return { ok: false, text: "Ollama에 연결하지 못했습니다. 아래 'Ollama 연결이 안 되나요?'를 눌러 보세요." };
+  }
 }
 
 const reader = (name: keyof Readers) => async ({ start, end }: Period) => {

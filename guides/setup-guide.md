@@ -1,15 +1,15 @@
 # 개발환경 세팅 가이드 (Windows 10·11 / macOS)
 
-1일차(12/28)에 함께 진행합니다. 집에서 미리 해 와도 좋습니다.
+설치는 모두 1일차(12/28) 수업에서 함께 합니다. 미리 해 올 것은 없습니다.
 막히면 손을 들고, 마지막에 `uv run check.py` 결과의 **요약 줄**을 과정 슬랙 채널에 붙여 넣어 주세요.
 
 | 단계 | 수업 | 내용 | 걸리는 시간(대략) | 끝났다는 표시 |
 |---|---|---|---|---|
-| 1단계 | 2교시 | 기본 환경: Windows는 WSL2(리눅스) 설치, 이어서 공통으로 터미널 설정(zsh·Oh My Zsh·Homebrew·플러그인) | Windows 60~90분 (재부팅 포함), macOS 30~40분 | `brew --version`에 버전이 나옴 |
+| 1단계 | 2교시 | 기본 환경: Windows는 WSL2(리눅스) 설치. 이어서 공통으로 **큰 파일 내려받기 걸어 두기**(`download.sh`), 터미널 설정(zsh·Oh My Zsh·Homebrew·플러그인) | Windows 60~90분 (재부팅 포함), macOS 30~40분 | `brew --version`에 버전이 나옴 |
 | 2단계 | 3교시 | Python(uv)과 실습 저장소 | 15~20분 | `✅ 실습 Python 환경 준비 끝` 줄이 나옴 |
 | 3단계 | 3교시 (MCP는 4·5교시) | Kiro IDE·CLI 설치와 로그인, MCP 연결(AWS 지식·브라우저) | 30~40분 | `kiro-cli whoami`에 로그인 정보가 나옴 |
-| 4단계 | 4교시 | LLM: Ollama(로컬)와 모델 받기, Gemini·Upstage API 키 만들기와 확인(노트북 1-4) | 30~45분 (인터넷 속도에 따라) | 노트북 1-4의 2절에서 `gemini`가 ✅ |
-| 5단계 | 4교시(Docker, 데이터 확인), 5교시(AWS CLI) | AWS CLI, Docker, 실습 데이터 | 20~30분 | `Hello from Docker!`가 나옴 |
+| 4단계 | 4교시 | LLM: 2교시에 걸어 둔 모델 확인, Gemini·Upstage API 키 만들기와 확인(노트북 1-4) | 20~30분 | 노트북 1-4의 2절에서 `gemini`가 ✅ |
+| 5단계 | 4교시(Docker, 데이터 확인), 5교시(AWS CLI, 4일차 준비) | AWS CLI, Docker, 실습 데이터, GitHub·Vercel 가입 | 40~50분 | `Hello from Docker!`가 나옴 |
 
 한 단계의 표시가 나오면 슬라이드로 돌아옵니다.
 
@@ -17,11 +17,11 @@
 
 | 언제 | 할 일 |
 |---|---|
-| 4교시에 꼭 | ① Ollama 설치하고 모델 받기 걸어 두기(4-1. 다 받을 때까지 기다리지 않습니다) ② Gemini 키와 노트북 1-4의 2절(4-2) ③ Docker(5단계) ④ Kiro에 `aws-knowledge` MCP 연결([Kiro 가이드 6-2](kiro-setup-guide.md#6-2-mcp-등록--kiro-cli)의 첫 줄) ⑤ 실습 데이터 확인(`ls data/power`) |
-| 5교시에 이어서 | AWS CLI(5단계), Node.js와 `playwright` MCP(Kiro 가이드 6-1 ~ 6-3) |
+| 4교시에 꼭 | ① 2교시에 걸어 둔 모델이 다 받아졌는지 보기(4-1. 아직이면 기다리지 않고 다음으로) ② Gemini 키와 노트북 1-4의 2절(4-2) ③ Docker(5단계) ④ Kiro에 `aws-knowledge` MCP 연결([Kiro 가이드 6-2](kiro-setup-guide.md#6-2-mcp-등록--kiro-cli)의 첫 줄) ⑤ 실습 데이터 확인(`ls data/power`) |
+| 5교시에 이어서 | ① AWS CLI(5단계) ② Node.js와 `playwright` MCP(Kiro 가이드 6-1 ~ 6-3) ③ `bash download.sh` 한 번 더(Docker 이미지와 화면 패키지) ④ GitHub·Vercel 가입([4일차 준비 ①](../labs/day4/README.md#4일차-준비-1일차에-함께)) |
 | 시간이 남으면 | Upstage 키(4-2의 ②) |
 
-교시 안에 못 끝난 단계는 붙잡고 있지 말고 **5교시(환경 점검)** 에 이어서 합니다. Windows는 **1단계의 WSL2 설치(재부팅 포함)까지 집에서 해 오면** 수업이 훨씬 수월합니다. 모델 내려받기(4단계, 약 4.5GB)가 느리면 건너뛰고 쉬는 시간이나 집에서 받아도 됩니다.
+교시 안에 못 끝난 단계는 붙잡고 있지 말고 **5교시(환경 점검)** 에 이어서 합니다. 내려받기는 점심시간과 쉬는 시간에도 이어지게 창을 열어 둡니다.
 
 오늘 다 못 끝냈으면 급한 것부터 이 순서로 합니다. Upstage 키는 없어도 수업을 모두 할 수 있습니다.
 
@@ -29,7 +29,7 @@
 |---|---|
 | 2일차(내일) | Kiro 로그인, Ollama와 `gemma3`, Gemini 키 |
 | 3일차 | `bge-m3`, Docker |
-| 연휴 숙제 전 | AWS CLI, Node.js |
+| 3일차 끝(12/30) | AWS CLI, Node.js, `bash download.sh` 두 번째, GitHub·Vercel 가입 |
 | 4일차 4교시 | MCP 연결 |
 
 > **Windows 사용자**: 2단계부터는 **모든 명령을 Ubuntu(WSL) 창에서** 실행합니다. PowerShell·명령 프롬프트가 아닙니다.
@@ -38,7 +38,7 @@
 ## 시작 전 확인
 
 - 충전기를 꼭 챙기세요. 저장 공간은 **20GB 이상** 비워 두세요.
-- **macOS는 Apple 칩(M1 이후) + macOS 14(Sonoma) 이상**이어야 합니다. 실습 패키지(torch)와 Ollama가 그 이상만 지원합니다. Intel 칩 맥이거나 macOS를 올릴 수 없으면 **수업 전에 강사에게 알려 주세요**.
+- **macOS는 Apple 칩(M1 이후) + macOS 14(Sonoma) 이상**이어야 합니다. 실습 패키지(torch)와 Ollama가 그 이상만 지원합니다. Intel 칩 맥이거나 macOS를 올릴 수 없으면 **강사에게 바로 알려 주세요**.
 - **Windows 11은 스마트 앱 컨트롤(Smart App Control)을 확인**하세요. 켜져 있으면 수업에서 쓰는 Kiro IDE가 열리지 않습니다. 확인하는 곳과 선택지는 [Kiro 가이드 3단계](kiro-setup-guide.md#windows-11-설치하기-전에-smart-app-control-확인)에 있습니다. Docker 같은 다른 도구는 막히지 않습니다.
 - 내 노트북 메모리 확인
   - Windows: `설정 → 시스템 → 정보 → 설치된 RAM`
@@ -113,7 +113,7 @@ wsl -l -v
 
 이후 Ubuntu 창은 **Windows Terminal**에서 탭 옆 `∨` → **Ubuntu-24.04**(또는 시작 메뉴의 Ubuntu 24.04)로 엽니다. 이 가이드에서 "Ubuntu 창"은 모두 이 창입니다.
 
-7. 이어서 [터미널 설정 가이드](terminal-guide.md)를 처음부터 따라 합니다(기본 도구, zsh, Oh My Zsh, Homebrew, 테마, 플러그인). **2단계(uv)보다 먼저** 해야 경로 설정이 꼬이지 않습니다.
+7. 이어서 [터미널 설정 가이드](terminal-guide.md)를 처음부터 따라 합니다(기본 도구, **큰 파일 내려받기 걸어 두기**, zsh, Oh My Zsh, Homebrew, 테마, 플러그인). **2단계(uv)보다 먼저** 해야 경로 설정이 꼬이지 않습니다.
 
 #### 이미 WSL을 쓰고 있다면 (수업용 Ubuntu 따로 만들기)
 
@@ -255,12 +255,14 @@ memory=6GB
 
 git 이름·이메일만 등록하고(아래 3번), 실습 저장소를 받아 `setup.sh`를 실행하면 2단계와 4단계(Ollama 모델), 실습 데이터까지 한 번에 준비됩니다. Windows는 Ubuntu 창, macOS는 터미널에서:
 
+2교시에 저장소를 이미 받았으니 폴더로 들어가 실행만 하면 됩니다.
+
 ```bash
-cd ~
-git clone https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student.git
-cd dongui-2026-winter-ai-camp-student/labs
+cd ~/dongui-2026-winter-ai-camp-student/labs
 bash setup.sh
 ```
+
+폴더가 없다고 나오면 먼저 받습니다: `cd ~ && git clone https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student.git`
 
 ![setup.sh를 실행한 화면. [1/7]부터 차례로 ✅가 붙으며 진행됩니다](img/setup-01-start.jpg)
 
@@ -284,7 +286,7 @@ bash setup.sh
 | 6/7 Ollama와 로컬 모델 | Ollama가 꺼져 있으면 켜고, **내 사양(GPU·메모리)에 맞는 모델을 추천**해 받기(보통 `gemma3:4b`·`bge-m3`, 약 4.5GB), 실제로 답을 받아 GPU·CPU 중 어디서 도는지와 속도 표시. Docker 확인. 모델과 GPU가 무엇인지는 4단계에서 설명합니다 |
 | 7/7 점검 | `uv run check.py --quick` 결과 출력 → JupyterLab 실행 |
 
-- 처음엔 5~30분 걸립니다(대부분 모델 내려받기). 인터넷이 느리면 `SKIP_MODELS=1 bash setup.sh`로 모델을 건너뛰고 나중에 다시 실행합니다.
+- 처음엔 5~10분 걸립니다. 다른 창에서 `download.sh`가 아직 모델을 받고 있으면 기다리지 않고 넘어갑니다.
 - 7/7 점검에서 Kiro·API 키·Docker가 `[실패]`로 나오는 건 3~5단계를 아직 안 해서입니다. 정상입니다.
 
 ![setup.sh가 끝난 화면. 3단계(Kiro)가 [실패], API 키가 [주의]나 [실패]인 것은 아직 안 한 단계라서 정상. 마지막 ✅ 줄이 나오면 성공](img/setup-02-end.jpg)
@@ -292,7 +294,7 @@ bash setup.sh
 ▲ **네모 1**: 요약 줄입니다. 이때는 `1단계 OK | 2단계 OK`면 되고, 아직 안 한 3~5단계의 `실패`·`주의`는 정상입니다. **네모 2**: 마지막에 `✅ 실습 Python 환경 준비 끝` 줄이 나오면 성공입니다.
 
 - 멈추면 화면의 `❌` 메시지와 같은 폴더의 **`setup.log`** 파일을 강사에게 보여 주세요.
-- Ollama가 없다면 setup.sh가 설치 방법을 알려 줍니다(4-1 참고). 설치 후 `bash setup.sh`를 다시 실행하면 모델을 받습니다. 다시 실행할 때 JupyterLab이 이미 켜져 있으면 **새로 띄우지 않고 쓰던 주소를 알려 줍니다**(브라우저에서 쓰던 창을 그대로 쓰면 됩니다).
+- Ollama가 없다고 나오면 `bash download.sh`를 실행합니다(4-1 참고). `setup.sh`를 다시 실행할 때 JupyterLab이 이미 켜져 있으면 **새로 띄우지 않고 쓰던 주소를 알려 줍니다**(브라우저에서 쓰던 창을 그대로 쓰면 됩니다).
 
 **setup.sh가 멈출 때**
 
@@ -423,7 +425,16 @@ LLM은 **어디서 계산하느냐**에 따라 둘로 나뉩니다. 이 과정�
 
 Ollama는 모델이 아니라, 모델 파일을 내려받아 내 노트북에서 돌려 주는 프로그램입니다. 동영상 재생 프로그램과 동영상 파일을 떠올리면 됩니다. 재생 프로그램이 Ollama이고, 파일이 `gemma3:4b`입니다. 그래서 Ollama를 먼저 설치하고, 그다음에 모델 파일을 받습니다. 한 번 받아 두면 인터넷·API 키 없이 씁니다.
 
-#### 설치
+#### 설치와 모델 받기
+
+**2교시에 `bash download.sh`를 걸어 두었다면 설치와 모델 받기가 함께 됩니다.** 그 창을 봅니다. 두 모델 줄이 모두 ✅면 아래 "모델 이름 읽는 법"으로 갑니다. 중간에 멈췄으면 한 번 더 실행합니다. 받던 데서 이어집니다.
+
+```bash
+cd ~/dongui-2026-winter-ai-camp-student/labs
+bash download.sh
+```
+
+스크립트로 설치가 안 될 때만 아래처럼 직접 설치합니다.
 
 | Windows (Ubuntu 창) | macOS |
 |---|---|
@@ -433,14 +444,7 @@ Ollama는 모델이 아니라, 모델 파일을 내려받아 내 노트북에서
 
 ▲ **빨간 네모**: macOS는 회색 명령 상자 아래의 **Download manually**를 눌러 앱(.dmg)을 받습니다.
 
-**설치했으면 실습 폴더에서 `bash setup.sh`를 다시 실행합니다.** 2단계에서 띄운 JupyterLab이 차지한 창이 아니라, 터미널 탭을 하나 더 열어 실행합니다.
-
-```bash
-cd ~/dongui-2026-winter-ai-camp-student/labs
-bash setup.sh
-```
-
-내 사양에 맞는 모델(보통 `gemma3:4b`)과 `bge-m3`를 받고(둘을 합쳐 약 4.5GB), 실제로 답을 받아 속도까지 재 줍니다. 받는 동안 아래 "모델 이름 읽는 법"을 읽습니다. 그 아래의 `--test`와 `ollama pull`은 따로 확인하거나 직접 받을 때 씁니다.
+직접 설치했으면 `bash download.sh`를 다시 실행해 모델을 받습니다. 내 사양에 맞는 모델(보통 `gemma3:4b`)과 `bge-m3`를 합쳐 약 4.5GB입니다. 받는 동안 아래 "모델 이름 읽는 법"을 읽습니다.
 
 #### 모델 이름 읽는 법 (`gemma3:4b`의 `4b`가 뭔가요?)
 

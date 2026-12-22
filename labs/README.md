@@ -16,7 +16,7 @@ bash setup.sh
 ```
 
 `setup.sh`가 컴퓨터·Python·pip를 확인하고, 실습용 Python 3.12와 패키지(남이 만들어 둔 코드 묶음), 실습 데이터, Ollama 모델(내 노트북에서 도는 AI 모델)까지 준비한 뒤 JupyterLab(실습 파일을 여는 화면)을 띄웁니다.
-처음엔 5~30분(대부분 모델 내려받기), 다음부터는 몇 초입니다. 자세한 내용과 문제 해결은 [세팅 가이드 2단계](../guides/setup-guide.md#빠른-길-setupsh-한-번-권장).
+수업에서는 모델(약 4.5GB)을 `bash download.sh`로 먼저 받습니다. 처음엔 5~10분, 다음부터는 몇 초입니다. 자세한 내용과 문제 해결은 [세팅 가이드 2단계](../guides/setup-guide.md#빠른-길-setupsh-한-번-권장).
 
 ![setup.sh가 끝난 화면. 1일차 첫 시간에는 Kiro·API 키 줄이 [실패]·[주의]로 나오는 게 정상](../guides/img/setup-02-end.jpg)
 
@@ -43,10 +43,10 @@ uv run jupyter lab
 
 | 언제까지 | 할 일 | 크기·시간 |
 |---|---|---|
-| 1일차(12/28) | 충전기, 저장 공간 20GB 비우기. **Windows는 WSL2(Ubuntu-24.04) 설치까지 집에서 해 오기** ([세팅 가이드 1단계](../guides/setup-guide.md)). Windows 11은 스마트 앱 컨트롤이 켜져 있는지도 확인([Kiro 가이드 3단계](../guides/kiro-setup-guide.md#windows-11-설치하기-전에-smart-app-control-확인). 켜져 있으면 Kiro IDE가 열리지 않습니다). 여유가 되면 Ollama 설치(가이드 4-1)와 `ollama pull bge-m3`(1.2GB, 누구나 필요)까지. 노트북 메모리가 16GB 이상이면 `ollama pull gemma3:4b`(3.3GB)도 미리. 그보다 작으면 대화 모델은 수업 때 내 사양에 맞는 것을 고릅니다. 강의실에서 모두가 한꺼번에 받으면 오래 걸립니다 | 재부팅 포함 30분, 모델 1.2~4.5GB |
+| 1일차(12/28) | 노트북, 충전기, 저장 공간 20GB 비우기. 설치는 모두 수업에서 함께 합니다([세팅 가이드](../guides/setup-guide.md)). Kiro 등록 메일이 오면 1시간 안에 비밀번호만 정해 둡니다 | 5분 |
 | 2일차(12/29) | `.env`에 Gemini API 키 넣기 (가이드 4-2)와 노트북 1-4로 확인하기 | 10분 |
-| 3일차(12/30) | Docker Desktop 실행, `bash setup.sh` 한 번 더(모델 `bge-m3` 확인), `cd day3 && docker compose up -d` | 이미지 약 1GB |
-| 4일차(1/4) | 연휴 동안: ① GitHub 가입 후 `brew install gh && gh auth login`, git 메일을 GitHub 가입 메일로 맞추기(`git config --global user.email "가입한 메일"`) ② Vercel 가입(GitHub 계정으로) ③ `git pull` 뒤 [`day4/README.md`](day4/README.md)의 "수업 전에 집에서 한 번"을 그대로 해 보기(Docker Desktop을 켜고 합니다. 1일차에 설치한 AWS CLI도 씁니다) | 30분, 처음엔 1GB 안팎 내려받기 |
+| 3일차(12/30) | Docker Desktop 실행, `cd day3 && docker compose up -d`. 이미지와 `bge-m3`는 1일차에 `bash download.sh`로 받아 둔 것 | 1분 |
+| 4일차(1/4) | 1일차 5교시에 [`day4/README.md`의 "4일차 준비"](day4/README.md#4일차-준비-1일차에-함께)를 함께 합니다(GitHub·Vercel 가입, `bash download.sh` 두 번째). 못 끝냈으면 3일차가 끝나기 전에 마칩니다 | 20분 |
 | 5일차(1/5) | 팀에서 해 보고 싶은 주제 생각해 오기 ([주제 10선](../guides/project-topics.md)) | |
 
 ## 실제로 돌려 본 결과 (강사 맥 M1, 로컬 `gemma3:4b`)
@@ -97,6 +97,7 @@ LLM 답 문장은 실행할 때마다, 그리고 모델(Gemini·Upstage·Ollama)
 
 | 폴더·파일 | 내용 |
 |---|---|
+| `download.sh` | 큰 파일 먼저 받기: Ollama와 모델(2교시), Docker 이미지와 화면 패키지(5교시) |
 | `setup.sh` | 실습 준비 한 번에 (여러 번 실행해도 됨, 기록은 `setup.log`) |
 | `check.py` | 개발환경 점검 `uv run check.py` — 맨 아래 요약 줄을 과정 슬랙 채널에 |
 | `common/` | 노트북이 같이 쓰는 함수: 데이터 읽기, 요금 계산, LLM, 임베딩, 벡터 DB, 에이전트, 증류, 내 사양에 맞는 로컬 모델 고르기(`hardware`) |

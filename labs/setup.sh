@@ -313,8 +313,8 @@ if ! command -v ollama >/dev/null 2>&1 && ! ollama_up; then
   if [ "${OS}" = mac ]; then
     warn "Ollama가 없습니다. https://ollama.com/download 에서 설치·실행한 뒤 bash setup.sh 를 다시 실행하세요"
   else
-    warn "Ollama가 없습니다. 아래 명령으로 설치한 뒤 bash setup.sh 를 다시 실행하세요 (sudo 비밀번호 = Ubuntu 처음 열 때 정한 것)"
-    info "sudo apt install -y zstd && curl -fsSL https://ollama.com/install.sh | sh"
+    warn "Ollama가 없습니다. 아래 명령으로 설치하고 모델까지 받으세요 (sudo 비밀번호 = Ubuntu 처음 열 때 정한 것)"
+    info "bash download.sh"
   fi
 else
   if ! ollama_up; then
@@ -341,7 +341,9 @@ else
     CHAT_MODEL="$("${VENV_PY}" -m common.hardware --model 2>>"${LOG}")"
     [ -n "${CHAT_MODEL}" ] || CHAT_MODEL="gemma3:4b"
     say ""
-    if [ -n "${SKIP_MODELS:-}" ]; then
+    if pgrep -f 'download\.sh' >/dev/null 2>&1; then
+      info "다른 창의 download.sh 가 모델을 받고 있어 기다리지 않고 넘어갑니다"
+    elif [ -n "${SKIP_MODELS:-}" ]; then
       warn "SKIP_MODELS=1 이라 모델 내려받기를 건너뜁니다 (필요: ${CHAT_MODEL}, bge-m3)"
     else
       for m in "${CHAT_MODEL}" bge-m3; do

@@ -39,6 +39,17 @@ function Clock() {
   return <>{sec < 10 ? sec.toFixed(1) : Math.round(sec)}초</>;
 }
 
+const SLOW_SECONDS = 20;
+/** 한 단계가 오래 걸리면, 느린 것인지 안 되는 것인지 알아보는 방법을 알려 준다 */
+function SlowHint() {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setSlow(true), SLOW_SECONDS * 1000);
+    return () => clearTimeout(timer);
+  }, []);
+  return slow && <p className="muted">{SLOW_SECONDS}초가 넘었습니다. 위의 <b>연결 테스트</b>를 누르면 느린 것인지 안 되는 것인지 알 수 있습니다. 기다리는 답은 그대로 이어집니다.</p>;
+}
+
 // 눌러서 바로 물을 수 있는 예시. 내 주제에 맞게 바꿔 보세요.
 const EXAMPLES = [
   "지난주 전기를 가장 많이 쓴 설비 3개와 역률이 낮은 설비를 알려 줘",
@@ -116,6 +127,7 @@ export default function ChatPanel({ period }: { period: Period }) {
             <i aria-hidden="true" />{nowDoing(last)} <span aria-hidden="true"><Clock key={`${messages.length}-${last?.parts.length}-${nowDoing(last)}`} />, 전체 <Clock /></span>
           </p>
         )}
+        {busy && <SlowHint key={`slow-${messages.length}-${last?.parts.length}`} />}
         {waiting && <p className="now"><i aria-hidden="true" />LLM 서버가 붐빕니다(503). {RETRY_SECONDS}초 뒤 저절로 다시 묻습니다 ({tries + 1}/{AUTO_RETRY})</p>}
         {((error && !waiting) || cut) && (
           <div className="trouble" role="alert">

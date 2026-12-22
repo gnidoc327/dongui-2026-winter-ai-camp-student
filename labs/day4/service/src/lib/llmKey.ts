@@ -24,20 +24,34 @@ export function readKeyText(): string {
   try { return localStorage.getItem(NAME) ?? ""; } catch { return ""; }
 }
 
-export function parseKey(text: string): LlmKey | null {
+/** 연결 테스트의 결과. slow = 되기는 하는데 느림 */
+export type TestResult = { ok: boolean; slow?: boolean; text: string };
+
+/** 저장해 둔 것 전부. LLM 마다 따로 기억해서, 바꿔도 키를 다시 넣지 않는다. now = 지금 쓰는 LLM */
+export type Saved = { now: Provider } & Partial<Record<Provider, LlmKey>>;
+
+export function parseSaved(text: string): Saved {
   try {
-    const v = JSON.parse(text) as Partial<LlmKey>;
-    if (v?.provider === "ollama") return v.model ? { provider: "ollama", key: "", model: v.model, effort: v.effort ?? "", url: v.url || OLLAMA_URL } : null;
-    if (!v?.key || (v.provider !== "gemini" && v.provider !== "upstage")) return null;
-    return { provider: v.provider, key: v.key, model: v.model || MODELS[v.provider][0], effort: v.effort ?? "", url: "" };
-  } catch { return null; }
+    const v = JSON.parse(text) as Partial<Saved> & Partial<LlmKey>;
+    // 예전에는 하나만 저장했다. 그때 넣은 키도 그대로 쓴다
+    if (v?.provider) return { now: v.provider, [v.provider]: { effort: "", url: OLLAMA_URL, ...v } };
+    return v?.now ? (v as Saved) : { now: "gemini" };
+  } catch { return { now: "gemini" }; }
 }
 
-export function saveKey(v: LlmKey | null) {
-  if (v) localStorage.setItem(NAME, JSON.stringify(v));
-  else localStorage.removeItem(NAME);
+/** 지금 쓰는 LLM. 키(Ollama 는 모델)를 아직 정하지 않았으면 null */
+export function parseKey(text: string): LlmKey | null {
+  const all = parseSaved(text), v = all[all.now];
+  return v && (v.key || (all.now === "ollama" && v.model)) ? v : null;
+}
+
+function write(all: Saved) {
+  localStorage.setItem(NAME, JSON.stringify(all));
   window.dispatchEvent(new Event(CHANGED));
 }
+export const saveKey = (v: LlmKey) => write({ ...parseSaved(readKeyText()), now: v.provider, [v.provider]: v });
+export const switchTo = (now: Provider) => write({ ...parseSaved(readKeyText()), now });
+export const forgetKey = (p: Provider) => write({ ...parseSaved(readKeyText()), [p]: undefined });
 
 // 고른 것이 바뀌면 화면에 알려 준다 (다른 탭에서 바꾼 것도)
 export function watchKey(onChange: () => void) {

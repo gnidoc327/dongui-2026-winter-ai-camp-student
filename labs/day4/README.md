@@ -6,7 +6,7 @@ React나 FastAPI를 배우는 시간이 아닙니다. **이미 돌아가는 서�
 
 | 교시 | 하는 일 | 이 문서 |
 |---|---|---|
-| 수업 전 | 가입과 내려받기 | [수업 전에 집에서 한 번](#수업-전에-집에서-한-번) |
+| 1일차 | 가입과 내려받기 | [4일차 준비](#4일차-준비-1일차에-함께) |
 | 1교시 | 서비스 구조와 Kiro Specs | [서비스 구조](#서비스-구조-3계층), [요구사항 한 줄](#1교시-끝에-할-일-요구사항-한-줄) |
 | 2교시 | 첫 배포 | 1절 |
 | 3교시 | 데이터 연결 | 2절 |
@@ -104,9 +104,9 @@ React나 FastAPI를 배우는 시간이 아닙니다. **이미 돌아가는 서�
 
 Neon은 쓰지 않을 때 자동으로 멈추고 요청이 오면 켜지는 **서버리스 PostgreSQL**입니다(오픈소스). Vercel 화면에서 만들면 Vercel 계정만으로 쓸 수 있습니다. AWS에서 가장 비슷한 것은 Aurora Serverless v2입니다.
 
-## 수업 전에 집에서 한 번
+## 4일차 준비 (1일차에 함께)
 
-연휴에 집에서 해 둡니다(30분쯤). 가입할 때 메일 확인을 기다리는 시간이 있고, 이미지와 패키지를 내려받는 데 오래 걸리기 때문입니다. 미리 해 두면 수업 때는 몇 초면 됩니다.
+1일차 5교시에 함께 합니다. 그날 못 끝냈으면 2·3일차 쉬는 시간에 이어서 하고, 늦어도 4일차 2교시 전에 끝냅니다. 가입할 때 메일 확인을 기다리는 시간이 있고, 이미지와 패키지를 내려받는 데 오래 걸려서 미리 해 둡니다.
 
 **① 계정 준비**
 
@@ -141,25 +141,17 @@ git config --global user.email "GitHub에 가입한 메일"
 
 Vercel은 https://vercel.com 에서 **GitHub 계정으로** 가입합니다(Hobby, 무료).
 
-**② 내려받는 것이 많은 명령을 한 번 돌리기**
+**② 이미지와 패키지 받기**
 
-1일차 세팅(Docker Desktop, Node.js, uv, AWS CLI)이 끝나 있어야 합니다. 건너뛰었다면 [세팅 가이드](../../guides/setup-guide.md) 5단계로 먼저 설치합니다. **Docker Desktop을 먼저 켜고**, 아래를 위에서부터 그대로 실행합니다. 처음에는 1GB 안팎을 내려받습니다(Lambda 기본 이미지, Python 패키지, `npm install`). 명령마다 무엇을 하는지는 3절에서 다시 봅니다.
+1일차 2교시에 모델을 받은 명령을 한 번 더 실행합니다. **Docker Desktop을 켜고**, Node.js까지 설치한 뒤에 합니다([세팅 가이드](../../guides/setup-guide.md) 5단계).
 
 ```bash
 cd ~/dongui-2026-winter-ai-camp-student/labs
-git pull                                    # 바뀐 자료 받기 (오류가 나면 맨 아래 '문제 해결')
-(cd day3 && docker compose down)            # 3일차 것을 끄기 (Floci 포트 4566이 겹침)
-(cd day4 && docker compose up -d --wait)    # PostgreSQL + Floci 실행 (준비될 때까지 기다림)
-uv run python day4/db/load_to_postgres.py   # DB에 넣기 → 완료: 46,813행
-bash day4/lambda/deploy_floci.sh            # 예측 서버를 가짜 AWS에 올리기 (처음 2~3분)
-uv run python day4/lambda/check_aws.py      # 예측 서버 검사 → "예측 서버 검사 통과"
-(cd day4/service && npm install)            # 화면·API에 쓰는 패키지 받기
-bash cleanup.sh                             # 끄기
+git pull                # 바뀐 자료 받기 (오류가 나면 맨 아래 '문제 해결')
+bash download.sh        # Docker 이미지와 화면 패키지 받기 (처음엔 1GB 안팎)
 ```
 
-줄 앞뒤의 괄호 `( )`는 그 폴더에 잠깐 들어가 실행하고 원래 폴더로 돌아온다는 표시입니다. `&&`는 앞의 명령이 잘 끝났을 때만 뒤의 것을 이어서 합니다. 괄호까지 그대로 복사합니다.
-
-`예측 서버 검사 통과`가 나왔고 `npm install`이 오류 없이 끝났으면 된 것입니다. 끝에 나오는 `PREDICT_URL=` 줄은 지금 쓰지 않습니다. `~/my-energy-service` 폴더는 수업 때 만드니 미리 만들지 않습니다. 화면은 아직 띄우지 않습니다. 끄면 가짜 AWS에 올린 것은 사라지지만, 내려받은 이미지와 DB에 넣은 데이터는 남습니다. 안 되는 단계가 있으면 화면 캡처와 함께 슬랙에 올려 주세요.
+`✅ 내려받기 끝`이 나오면 된 것입니다. `⏳`가 남아 있으면 그 줄에 적힌 것을 설치하고 다시 실행합니다. 예측 서버와 화면은 4일차 수업 때 띄웁니다. `~/my-energy-service` 폴더도 그때 만듭니다.
 
 ## 1. 첫 배포 (2교시)
 
@@ -171,7 +163,7 @@ bash cleanup.sh                             # 끄기
 
 `service` 폴더를 **내 프로젝트 폴더로 복사해** 나만의 비공개 저장소로 올립니다. 오늘 하루 종일 이 폴더(`~/my-energy-service`)에서 일합니다.
 
-먼저 두 가지를 확인합니다. 하나라도 안 되어 있으면 [수업 전에 집에서 한 번](#수업-전에-집에서-한-번)의 ①을 지금 합니다.
+먼저 두 가지를 확인합니다. 하나라도 안 되어 있으면 [4일차 준비](#4일차-준비-1일차에-함께)의 ①을 지금 합니다.
 
 ```bash
 gh auth status                    # Logged in to github.com 이 나오면 로그인된 것
@@ -189,7 +181,7 @@ gh repo create my-energy-service --private --source=. --push
 ```
 
 - 뒤의 두 줄이 하는 일: `git init`은 이 폴더를 저장소로 만들고, `git add .`은 올릴 파일을 고르고, `git commit`은 기록 하나를 남깁니다. `gh repo create`는 GitHub에 비공개(`--private`) 저장소를 만들고 그 기록을 보냅니다(`--push`).
-- 집에서 `npm install`을 해 두었다면 받은 패키지(`node_modules`)까지 함께 복사됩니다. 그래서 4교시에 다시 받지 않습니다.
+- `download.sh`로 받아 둔 패키지(`node_modules`)까지 함께 복사됩니다. 그래서 4교시에 다시 받지 않습니다.
 - `~/my-energy-service` 폴더가 이미 있으면 `cp`를 또 하지 않습니다. 그 안에 `service` 폴더가 하나 더 생깁니다.
 - `.env.local`, `node_modules`는 올라가지 않습니다(`.gitignore`). **키가 GitHub에 올라가면 바로 폐기(발급한 곳에서 그 키를 삭제)하고 새로 발급**하세요. 삭제하는 곳은 [정리 가이드](../../guides/cleanup-guide.md) 2절 ②에 있습니다.
 - Kiro에게 "이 폴더를 GitHub 비공개 저장소로 올려 줘"라고 시켜도 됩니다(`gh auth login`은 먼저 해 둡니다).
@@ -382,7 +374,7 @@ npm run check -- https://내-주소.vercel.app    # 내-주소 자리에 Domains
 |---|---|
 | 3-1 예측 서버 올리기 → 3-2 화면에서 예측 확인 → 3-3 모델 한 번 바꾸기(첫째 명령) → 3-4 배포한 사이트에서는 왜 안 되나 → 3-5 Kiro Powers(MCP)로 AWS 다루기 | 3-3 원래 모델로 되돌리기(둘째 명령), 3-5의 `aws` 명령을 손으로 해 보기 |
 
-집에서 미리 돌리지 않았다면 3-1절의 `deploy_floci.sh`에서 처음 2 ~ 3분을 기다립니다. 걸어 두고 강사의 설명을 듣습니다.
+`download.sh`를 돌려 두지 않았다면 3-1절의 `deploy_floci.sh`에서 처음 2 ~ 3분을 기다립니다. 걸어 두고 강사의 설명을 듣습니다.
 
 ### 3-1. 예측 서버 올리기 (Docker 이미지 → Lambda)
 
@@ -392,7 +384,7 @@ npm run check -- https://내-주소.vercel.app    # 내-주소 자리에 Domains
 cd ~/dongui-2026-winter-ai-camp-student/labs
 (cd day3 && docker compose down)            # 3일차 것을 끄기 (Floci 포트 4566이 겹침)
 (cd day4 && docker compose up -d --wait)    # PostgreSQL + Floci 실행 (준비될 때까지 기다림)
-uv run python day4/db/load_to_postgres.py   # 내 노트북의 DB에 넣기 (약 4초. 집에서 넣었어도 다시 돌려도 됩니다)
+uv run python day4/db/load_to_postgres.py   # 내 노트북의 DB에 넣기 (약 4초. 여러 번 돌려도 됩니다)
 ```
 
 ![DB와 가짜 AWS를 켠 터미널 화면](img/local-01-compose-up.jpg)
@@ -423,7 +415,7 @@ uv run python day4/lambda/check_aws.py      # 예측 서버 검사
 
 - `1 로그인`의 계정 `000000000000`은 가짜 AWS가 지어낸 번호입니다. 진짜 AWS 계정이 아니고, 로그인한 것도 없습니다.
 - `2`의 `x86_64`, `3`의 이미지 이름 끝, `6`의 학습 시각은 내 노트북과 실행한 시각에 따라 다르게 나옵니다. `7`과 마지막 줄의 주소는 가운데가 깁니다. `PREDICT_URL=`부터 끝의 `/`까지 그대로 복사합니다.
-- `~/my-energy-service/.env.local`은 3-2절에서 만듭니다. 집에서 미리 돌릴 때는 이 단계를 건너뜁니다.
+- `~/my-energy-service/.env.local`은 3-2절에서 만듭니다.
 - `5 역할 권한`은 늘 ⏭️입니다(가짜 AWS는 권한 검사를 하지 않습니다).
 - `8`의 '인터넷에서처럼'은 주소(함수 URL)로 불러 본다는 뜻입니다. 이 주소는 내 노트북 안에서만 통합니다.
 
@@ -443,7 +435,7 @@ uv run python day4/lambda/check_aws.py      # 예측 서버 검사
 ```bash
 cd ~/my-energy-service
 [ -f .env.local ] || cp .env.example .env.local    # 설정 파일이 없을 때만 만들기
-npm install                                        # 집에서 해 뒀으면 몇 초, 아니면 1분 안팎
+npm install                                        # 미리 받아 뒀으면 몇 초, 아니면 1분 안팎
 ```
 
 Kiro로 `~/my-energy-service` 폴더를 열고, `.env.local`에서 두 줄을 고쳐 저장합니다. 폴더 여는 법은 이렇습니다.
@@ -583,11 +575,26 @@ aws s3 ls s3://power-models/models/                             # S3의 모델 �
 
 ▲ **네모 1**: 쓸 LLM을 고릅니다(그대로 두면 Gemini). **네모 2**: 키를 붙여 넣습니다. 글자는 점으로 가려집니다. **네모 3**: **저장**을 누릅니다.
 
-저장하면 칸이 "🔑 Gemini 키 사용 중"으로 바뀌고, 그 아래에서 **모델**과 **노력치**를 고를 수 있습니다.
+저장하면 이름 옆에 ✓가 붙고, 그 아래에서 **모델**과 **노력치**를 고를 수 있습니다.
 
 ![모델과 노력치 고르기](img/vercel-21-model-effort.jpg)
 
-▲ **네모 1**: 모델을 고릅니다. 맨 위(`gemini-3.5-flash-lite`)가 수업에서 쓰는 기본입니다. **네모 2**: 노력치를 고릅니다.
+▲ **네모 1**: 모델을 고릅니다. 맨 위(`gemini-3.5-flash-lite`)가 수업에서 쓰는 기본입니다. **네모 2**: 노력치를 고릅니다. **네모 3**: **연결 테스트**를 누르면 지금 고른 모델을 짧게 한 번 불러 봅니다.
+
+**답이 안 나올 때는 연결 테스트부터 누릅니다.** 안 되는 것인지, 되는데 느린 것인지 알려 줍니다.
+
+![연결 테스트를 누른 화면](img/vercel-24-model-test.jpg)
+
+▲ **네모 1**: Gemini, Upstage, Ollama를 눌러 바꿉니다. 키는 저마다 따로 기억하므로 지우고 다시 넣지 않아도 됩니다. **네모 2**: **연결 테스트**를 누릅니다. **네모 3**: 결과가 나옵니다. (내 노트북의 Ollama로 찍은 화면입니다)
+
+| 결과 | 뜻 | 할 일 |
+|---|---|---|
+| ✅ 됩니다 | 키, 연결, 모델이 모두 정상 | 답이 늦으면 질문이 긴 것입니다. 기다립니다 |
+| 🐢 되지만 느립니다 | 고장이 아님 | 더 가벼운 모델로 바꿉니다 |
+| ❌ 안 됩니다 | 키가 틀림, 한도 초과, LLM 회사 서버가 붐빔(503), 20초 동안 답 없음 | 옆에 적힌 까닭을 보고 고칩니다 |
+
+테스트도 LLM을 한 번 부르는 것이라 무료 한도를 한 번 씁니다.
+
 
 - **모델**: 이름이 다르면 똑똑한 정도와 속도, 무료 한도가 다릅니다. 한 모델의 한도가 다 차면 다른 모델로 바꿔 볼 수 있습니다.
 - **노력치**(영어로 reasoning effort): 답을 쓰기 전에 속으로 얼마나 깊이 생각할지입니다. 높이면 복잡한 질문에 더 나은 답이 나올 수 있지만, 느려지고 토큰을 더 씁니다. 처음에는 **기본**으로 두고, "3월과 4월을 견줘 줘" 같은 질문에서 **높음**과 비교해 봅니다. 챗봇 칸의 "노력치가 뭔가요?"를 누르면 값마다 언제 쓰는지 나옵니다.
@@ -692,7 +699,7 @@ LLM의 문장은 물을 때마다 조금씩 다릅니다. **순위나 "가장 �
    ollama pull qwen3:4b
    ```
 
-2. 챗봇 위의 칸을 **Ollama (내 노트북)** 로 바꾸고 **연결**을 누릅니다. 키를 쓰고 있었다면 먼저 **키 지우기**를 누릅니다. 주소는 적혀 있는 `http://localhost:11434` 그대로 둡니다. 내 노트북에서 Ollama가 듣고 있는 주소입니다.
+2. 챗봇 위의 **Ollama**를 누르고 **연결**을 누릅니다. 넣어 둔 Gemini 키는 그대로 남아 있어 언제든 돌아갈 수 있습니다. 주소는 적혀 있는 `http://localhost:11434` 그대로 둡니다. 내 노트북에서 Ollama가 듣고 있는 주소입니다.
 3. 모델을 고릅니다. 내 노트북에 받아 둔 것만 나옵니다.
 
 | 모델 | 도구를 스스로 고르나 | 이 챗봇에서는 |
@@ -855,6 +862,7 @@ Specs를 처음 써 본다면 [`specs-example/`](specs-example/)의 예시(드�
 | 배포한 사이트의 예측 칸에 "예측 서버는 내 노트북에서만 동작합니다" | 고장이 아닙니다(3-4절). 예측은 내 노트북의 http://localhost:3000 에서 봅니다 |
 | 어디가 안 되는지 모르겠음 | 서비스는 `npm run check` 또는 `/check`, 예측 서버는 `check_aws.py`. **처음 나온 ❌부터** 고치기 |
 | 챗봇 "Ollama에 연결하지 못했습니다" | Ollama가 켜져 있는지 보고, 챗봇 칸의 **Ollama 연결이 안 되나요?** 를 차례로 따라 함 |
+| 챗봇이 오래 걸림 | **연결 테스트**를 눌러 안 되는 것인지 느린 것인지 봄(4-1절) |
 | 챗봇 "시간 초과" 또는 "(503)" | LLM 회사의 서버가 붐빔. **다시 묻기**, 또는 `gemini-3.5-flash-lite`로 바꿈 |
 | 챗봇 "API 키가 없습니다" | 챗봇 위의 칸에 내 키를 넣고 저장. 내 노트북에서는 `.env.local`에 `LLM_PROVIDER=ollama`를 적어도 됩니다 |
 | 챗봇 "키가 틀렸거나 지워진 키입니다" | **키 지우기**를 누르고 발급 화면에서 다시 복사해 넣기 |
@@ -862,8 +870,8 @@ Specs를 처음 써 본다면 [`specs-example/`](specs-example/)의 예시(드�
 | `git pull`이 `Your local changes ... would be overwritten`으로 멈춤 | 내가 고친 파일과 새 자료가 겹쳤습니다. `git stash` → `git pull` → `git stash pop` 순서로. 마지막에 `CONFLICT`가 나오면 강사에게 |
 | 첫 예측이 몇 초 걸림 | 고장이 아닙니다. 가짜 AWS는 5분쯤 안 부르면 예측 서버(Lambda)를 꺼 두었다가, 다음 요청이 올 때 다시 켭니다(콜드 스타트). 한 번 더 누르면 빠릅니다 |
 | `git push`에서 아이디·비밀번호를 물음 | `gh auth login`을 먼저 하고 다시 (GitHub 비밀번호로는 push가 안 됩니다) |
-| `git commit`이 `Author identity unknown`으로 멈춤 | git에 내 이름·메일이 없습니다. '수업 전에 집에서 한 번' ①의 `git config` 둘째·셋째 줄을 실행하고 `git commit -m "첫 배포"`부터 다시 |
-| `git push`는 됐는데 Vercel에 새 배포가 안 생기거나 막힘 | 커밋에 적힌 메일이 GitHub 계정 메일과 다른 경우입니다. `git config user.email`로 보고 '수업 전에 집에서 한 번' ①처럼 고친 뒤, 빈 커밋을 하나 더 올립니다: `git commit --allow-empty -m "배포" && git push` |
+| `git commit`이 `Author identity unknown`으로 멈춤 | git에 내 이름·메일이 없습니다. '4일차 준비' ①의 `git config` 둘째·셋째 줄을 실행하고 `git commit -m "첫 배포"`부터 다시 |
+| `git push`는 됐는데 Vercel에 새 배포가 안 생기거나 막힘 | 커밋에 적힌 메일이 GitHub 계정 메일과 다른 경우입니다. `git config user.email`로 보고 '4일차 준비' ①처럼 고친 뒤, 빈 커밋을 하나 더 올립니다: `git commit --allow-empty -m "배포" && git push` |
 | 예측 아래 "모델: image" | Lambda가 S3에서 모델을 못 받아 이미지 안의 모델을 쓰는 중(예측은 됨). labs 폴더에서 `bash day4/lambda/deploy_floci.sh`를 다시 실행 |
 | `docker push` 실패 (HTTPS 오류) | Floci 를 이 폴더의 docker-compose 로 띄웠는지 확인 (`FLOCI_SERVICES_ECR_URI_STYLE=path` 필요) |
 

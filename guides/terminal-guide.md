@@ -7,7 +7,7 @@ Windows와 macOS가 **같은 순서, 거의 같은 명령**으로 진행됩니�
 
 | 순서 | 내용 | 걸리는 시간 |
 |---|---|---|
-| 0 | 준비: 터미널 앱, 기본 도구 | Windows 5~10분, macOS 10~30분(개발 도구를 처음 받을 때) |
+| 0 | 준비: 터미널 앱, 기본 도구, **큰 파일 내려받기 걸어 두기** | Windows 5~10분, macOS 10~30분(개발 도구를 처음 받을 때) |
 | 1 | zsh | 1~3분 |
 | 2 | Oh My Zsh | 2분 |
 | 3 | Homebrew | 5~15분 |
@@ -28,7 +28,7 @@ Windows와 macOS가 **같은 순서, 거의 같은 명령**으로 진행됩니�
 
 5일 내내 명령을 칩니다. 지금 어느 폴더에 있는지 보이고(테마), 전에 친 명령을 추천받고(`zsh-autosuggestions`), 없는 명령이 빨갛게 보이면(`zsh-syntax-highlighting`) 오타로 막히는 일이 줄어듭니다. Oh My Zsh는 이런 테마와 플러그인을 쉽게 켜게 해 주는 도구이고, Homebrew는 프로그램을 한 줄로 설치하게 해 주는 도구입니다.
 
-2교시에는 **3번(Homebrew)까지** 되면 충분합니다(`brew --version`에 버전이 나오면 됨). 테마와 플러그인(4·5번)은 보기 좋고 편하게 꾸미는 것이라, 5교시나 집에서 해도 실습에 지장이 없습니다.
+2교시에는 **3번(Homebrew)까지** 되면 충분합니다(`brew --version`에 버전이 나오면 됨). 테마와 플러그인(4·5번)은 보기 좋고 편하게 꾸미는 것이라, 5교시나 나중에 해도 실습에 지장이 없습니다.
 
 ---
 
@@ -53,11 +53,31 @@ sudo apt update && sudo apt install -y git curl unzip zstd build-essential procp
 ```
 
 **macOS (터미널)** — git을 설치합니다. 창이 뜨면 **설치**를 누르고, "이미 설치되어 있다"고 나오면 넘어갑니다.
-처음이면 Apple 개발 도구(1GB 이상)를 내려받아 **10~30분** 걸립니다. 끝날 때까지 기다린 뒤 다음으로 넘어가고(3번 Homebrew도 이 도구가 필요합니다), 집에서 미리 해 오면 좋습니다.
+처음이면 Apple 개발 도구(1GB 이상)를 내려받아 **10~30분** 걸립니다. 3번 Homebrew도 이 도구가 필요하니 끝날 때까지 기다립니다. **기다리는 동안** https://ollama.com/download 에서 **Download manually**를 눌러 Ollama 앱을 설치하고 한 번 실행한 뒤, 터미널에서 `ollama pull bge-m3`를 쳐 둡니다.
 
 ```bash
 xcode-select --install
 ```
+
+### 큰 파일 내려받기 걸어 두기
+
+5일 동안 쓸 AI 모델과 그것을 돌리는 프로그램(Ollama)을 합쳐 6GB쯤입니다. 여러 명이 같이 받으면 오래 걸리므로 **다른 설치보다 먼저 걸어 둡니다.** Windows(Ubuntu 창)와 macOS가 같은 명령입니다.
+
+```bash
+cd ~
+git clone https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student.git
+cd dongui-2026-winter-ai-camp-student/labs
+bash download.sh
+```
+
+1. 비밀번호를 물으면 칩니다(Ollama를 설치할 때 한 번).
+2. `받는 중`이 나오면 **이 창은 그대로 두고**, 터미널 탭을 새로 열어 아래 1번(zsh)부터 이어서 합니다. Windows는 탭 옆 `∨` → **Ubuntu-24.04**입니다.
+3. 받는 동안 노트북 덮개를 닫거나 절전이 되면 멈춥니다. 점심시간에도 **충전기를 꽂고 덮개를 열어 둡니다.** 절전은 이렇게 끕니다.
+   - Windows: 설정 → 시스템 → 전원에서 절전 모드로 전환을 **안 함**으로
+   - macOS: 터미널 탭을 하나 더 열어 `caffeinate`를 쳐 둡니다(끄려면 `Ctrl + C`)
+4. 끊겼으면 같은 명령을 다시 칩니다. 받던 데서 이어집니다.
+
+`⏳ Docker 이미지`와 `⏳ 화면 패키지`가 남는 것은 정상입니다. Docker와 Node.js를 설치한 뒤 5교시에 한 번 더 실행합니다.
 
 ## 1. zsh
 
