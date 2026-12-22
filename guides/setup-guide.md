@@ -291,7 +291,7 @@ bash setup.sh
 
 ![setup.sh가 끝난 화면. 3단계(Kiro)가 [실패], API 키가 [주의]나 [실패]인 것은 아직 안 한 단계라서 정상. 마지막 ✅ 줄이 나오면 성공](img/setup-02-end.jpg)
 
-▲ **네모 1**: 요약 줄입니다. 이때는 `1단계 OK | 2단계 OK`면 되고, 아직 안 한 3~5단계의 `실패`·`주의`는 정상입니다. **네모 2**: 마지막에 `✅ 실습 Python 환경 준비 끝` 줄이 나오면 성공입니다.
+▲ **네모 1**: 요약 줄입니다. 이때는 `1단계 OK | 2단계 OK`면 되고, 아직 안 한 3~5단계의 `실패`·`주의`는 정상입니다. **네모 2**: 마지막에 `✅ 실습 Python 환경 준비 끝` 줄이 나오면 성공입니다. (그림의 4단계는 "주의"지만, 키를 넣기 전에는 "실패"로 나옵니다. 키는 4교시에 넣으니 지금은 정상입니다)
 
 - 멈추면 화면의 `❌` 메시지와 같은 폴더의 **`setup.log`** 파일을 강사에게 보여 주세요.
 - Ollama가 없다고 나오면 `bash download.sh`를 실행합니다(4-1 참고). `setup.sh`를 다시 실행할 때 JupyterLab이 이미 켜져 있으면 **새로 띄우지 않고 쓰던 주소를 알려 줍니다**(브라우저에서 쓰던 창을 그대로 쓰면 됩니다).
@@ -876,11 +876,11 @@ kiro --install-extension ms-toolsai.jupyter
 > macOS에서 `kiro: command not found`가 나오면 확장 메뉴에서 설치하면 됩니다(또는 Kiro에서 `Cmd + Shift + P` → `Shell Command: Install 'kiro' command in PATH` 후 터미널을 다시 엽니다).
 
 2. **Restricted Mode(제한 모드) 끄기** (처음 한 번): Kiro는 처음 여는 폴더를 제한 모드로 열어 Python·Jupyter 확장을 꺼 둡니다. 실습 중 계속 뜨지 않게 꺼 둡니다.
-   - `Cmd/Ctrl + ,` 로 설정 열기 → 검색창에 `workspace trust` → **Security › Workspace › Trust: Enabled** 체크 해제
+   - `Cmd/Ctrl + ,` 로 설정 열기 → 검색창에 `workspace trust enabled` → **Security › Workspace › Trust: Enabled** 체크 해제
 
      ![설정에서 workspace trust를 찾은 화면](img/setup-19-trust.jpg)
 
-     ▲ **네모 1**: 검색 칸에 `workspace trust`를 넣습니다. **네모 2**: 체크 칸이 비어 있으면 된 것입니다(그림은 끈 뒤의 모습).
+     ▲ **네모 1**: 검색 칸에 `workspace trust enabled`를 넣습니다. **네모 2**: 체크 칸이 비어 있으면 된 것입니다(그림은 끈 뒤의 모습).
    - 설정 파일로 하려면 Kiro 사용자 설정(`settings.json`)에 `"security.workspace.trust.enabled": false` 를 넣습니다.
    - 이 설정은 Kiro로 여는 **모든 폴더**에 적용됩니다. 출처를 모르는 저장소를 열 때는 조심하고, 발표(1/15)가 끝난 뒤 다시 켜도 됩니다([정리 가이드](cleanup-guide.md) 4절).
 3. Kiro에서 **`labs` 폴더**를 엽니다(File → Open Folder).
