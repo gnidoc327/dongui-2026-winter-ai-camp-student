@@ -18,7 +18,7 @@ WSL2가 뭔지, 멈췄을 때 어떻게 하는지는 [세팅 가이드](guides/s
 
 수업이 끝나면 `bash cleanup.sh`로 켜 둔 것을 끕니다. 무엇을 언제 끄고 지우는지는 [정리 가이드](guides/cleanup-guide.md)에 있습니다.
 
-수업 중에 자료가 바뀌면 `git pull`로 받습니다. `Your local changes ... would be overwritten`으로 멈추면 `git stash` → `git pull` → `git stash pop` 순서로 합니다.
+수업 중에 자료가 바뀌면 `git pull`로 받습니다. `Your local changes ... would be overwritten`으로 멈추면 `git stash`를 친 뒤 다시 `git pull` 합니다. 내가 고친 것은 따로 치워 둔 것이라 지워지지 않습니다. 꼭 되살려야 하면 강사와 함께 합니다.
 
 ## 구성
 
