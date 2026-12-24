@@ -229,7 +229,7 @@ IDE는 채팅 창에 "안녕하세요"를 보내 답이 오면 성공입니다.
 | CLI 업데이트 | `kiro-cli update` |
 | CLI 로그아웃 | `kiro-cli logout` |
 | 문제 진단 | `kiro-cli diagnostic` |
-| IDE 로그아웃 | 명령 팔레트 → `Kiro: Sign Out` |
+| IDE 로그아웃 | 왼쪽 맨 아래 톱니바퀴 위의 **계정 아이콘** → **Sign Out** → 확인 창에서 한 번 더 **Sign Out** |
 
 ## 6. Powers와 MCP 연결
 
