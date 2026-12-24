@@ -112,6 +112,7 @@ Windows 11에는 서명이 없는 프로그램을 막는 **스마트 앱 컨트�
 4. AWS **로그인** 화면이 나오면 **사용자 이름**에 등록한 이메일을 넣고 **다음**, 이어서 2단계에서 정한 비밀번호를 넣습니다.
 5. **"Kiro IDE이(가) 데이터에 액세스하도록 허용하시겠습니까?"** 에서 **액세스 허용**을 누릅니다.
 6. Kiro로 돌아와 로그인·구독 확인이 되면 끝입니다.
+7. 처음 한 번 **Import configuration** 화면이 나오면 맨 아래 **Skip All**을 누릅니다. VS Code라는 다른 편집기의 설정을 옮겨 오는 화면이라 우리는 쓰지 않습니다.
 
 ### Windows: Kiro가 Ubuntu(WSL2)를 쓰게 맞추기
 
@@ -279,6 +280,8 @@ node --version     # v20 이상이면 OK
 
 ### 6-2. MCP 등록 — Kiro CLI
 
+**먼저 4-3절의 로그인을 마쳐야 합니다.** 로그인 전에는 `You are not logged in`이라고 나오고 등록되지 않습니다.
+
 Windows는 Ubuntu 창, macOS는 터미널에서:
 
 ```bash
@@ -422,6 +425,7 @@ Kiro는 질문·작업마다 **크레딧**을 씁니다. 크레딧이 떨어지�
 | `kiro-cli: command not found` | 터미널 다시 열기 → 그래도 안 되면 4-2의 경로 추가 |
 | WSL에서 설치 중 glibc 관련 오류 | 옛 Ubuntu입니다. `lsb_release -d`가 24.04가 아니면 세팅 가이드의 [수업용 Ubuntu 따로 만들기](setup-guide.md#이미-wsl을-쓰고-있다면-수업용-ubuntu-따로-만들기) |
 | CLI 로그인 때 브라우저가 안 열림 | 화면의 URL·코드를 직접 브라우저에 입력, 또는 `kiro-cli login --use-device-flow` |
+| MCP를 등록하는데 `You are not logged in` | `kiro-cli login`으로 로그인한 뒤 같은 명령을 다시 칩니다. 계정 메일을 아직 못 받았으면 MCP 등록은 나중에 합니다 |
 | `Already logged in` 오류 | `kiro-cli logout` 후 다시 `kiro-cli login` |
 | 코드 방식 로그인이 안 됨 | 우리 과정 계정은 코드 방식으로 로그인됩니다. 코드는 시간이 지나면 못 쓰니 `kiro-cli login --use-device-flow`를 다시 실행해 새 코드로 합니다. 그래도 안 되면 Kiro IDE의 채팅으로 실습 |
 | `/mcp`에 playwright가 실패로 나옴 | `node --version`이 20 이상인지 확인(Windows는 IDE용·WSL용 각각), WSL은 6-2의 headless 등록과 브라우저 설치 |
