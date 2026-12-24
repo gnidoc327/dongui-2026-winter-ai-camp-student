@@ -2,6 +2,13 @@
 
 공장 전력 데이터로 머신러닝, LLM, RAG, 멀티에이전트를 실습하고 서비스로 배포까지 해 보는 5일 과정의 실습·강의 자료입니다.
 
+## 5일 뒤 여러분이 만들 것
+
+[![완성된 서비스 화면. 왼쪽은 공장 전력 그래프, 오른쪽은 AI 챗봇](slides/img/preview-site.jpg)](https://my-energy-service.vercel.app)
+
+- **[완성된 예 열어 보기](https://my-energy-service.vercel.app)**: 4일차에 한 사람이 하나씩, 자기 주소로 올립니다. 챗봇은 자기 API 키를 넣어야 답합니다.
+- **[팀 프로젝트 주제 10개 미리 보기](https://gnidoc327.github.io/dongui-2026-winter-ai-camp-student/slides/preview.html)**: 5일차에 하나를 골라 발표회(1/15)까지 만듭니다.
+
 ## 시작하기
 
 1. [개발환경 세팅 가이드](guides/setup-guide.md)를 처음부터 따라 합니다 (Windows는 WSL2, macOS는 터미널).
