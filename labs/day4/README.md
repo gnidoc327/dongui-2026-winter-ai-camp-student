@@ -174,7 +174,7 @@ git config --global user.email    # GitHub에 가입한 메일이 나오면 된 
 
 ```bash
 cd ~/dongui-2026-winter-ai-camp-student && git pull    # 바뀐 자료 받기
-cp -r ~/dongui-2026-winter-ai-camp-student/labs/day4/service ~/my-energy-service &&
+cp -R ~/dongui-2026-winter-ai-camp-student/labs/day4/service ~/my-energy-service &&
 cd ~/my-energy-service &&
 git init && git add . && git commit -m "첫 배포" &&
 gh repo create my-energy-service --private --source=. --push
@@ -891,6 +891,7 @@ Specs를 처음 써 본다면 [`specs-example/`](specs-example/)의 예시(드�
 | 챗봇 "키가 틀렸거나 지워진 키입니다" | **키 지우기**를 누르고 발급 화면에서 다시 복사해 넣기 |
 | `docker compose up -d`에서 `port is already allocated` | 3일차 것이 켜져 있습니다. labs 폴더에서 `(cd day3 && docker compose down)` 후 다시. 그래도 `5432`가 겹치면 내 노트북에 설치된 Postgres를 끄기(macOS: `brew services list`로 이름을 보고 `brew services stop postgresql@17`처럼 그 이름으로) |
 | `Port 3000 is in use` | 다른 창에서 켠 `npm run dev`를 `Ctrl + C`로 끄고 다시. 끄지 않고 쓰려면: `Another next dev server is already running`이 함께 나왔으면 먼저 켠 것이 돌고 있으니 http://localhost:3000 을 엽니다. 그 말이 없으면 새 창의 `Local:` 줄에 나온 주소(예: http://localhost:3001)를 엽니다 |
+| `Cannot find module '../server/require-hook'` (macOS) | 폴더를 `cp -r`(소문자)로 복사해 패키지의 바로 가기가 깨진 것입니다. `cd ~/my-energy-service && rm -rf node_modules && npm install` 뒤에 다시. 복사할 때는 1-1절처럼 `cp -R`(대문자)을 씁니다 |
 | `next: not found` | `cd ~/my-energy-service && npm install` 뒤에 다시 |
 | `ENOENT ... package.json` | 다른 폴더에서 친 것입니다. `cd ~/my-energy-service` 뒤에 다시 |
 | `Build error occurred`, `HTTP 500`, 또는 Vercel 배포가 **Error** | 코드가 깨진 것입니다(따옴표나 괄호를 지운 때가 많음). `npm run build`에 나온 `./src/lib/agent.ts:90:5`가 파일과 줄 번호입니다. 그 줄을 고치거나 오류를 Kiro에 붙여 고쳐 달라고 합니다. 안 되면 원본으로 되돌립니다: `cp ~/dongui-2026-winter-ai-camp-student/labs/day4/service/src/lib/agent.ts ~/my-energy-service/src/lib/agent.ts` (파일 이름은 오류에 나온 것으로. 그 파일에서 고친 것은 사라집니다) |

@@ -181,7 +181,7 @@ Kiro 활용의 Specs는 4일차에, Steering과 Hooks는 2일차에 `labs` 폴�
 화면과 API는 Vercel에, 데이터는 DB(Neon)에 올립니다. 4일차에 한 번 해 본 길입니다. 예측 서버는 올리지 않습니다. 4일차처럼 내 노트북 안에서만 돕니다.
 
 ```bash
-cp -r ~/dongui-2026-winter-ai-camp-student/labs/day4/service ~/team-service &&
+cp -R ~/dongui-2026-winter-ai-camp-student/labs/day4/service ~/team-service &&
 cd ~/team-service &&
 git init && git add . && git commit -m "시작" &&
 gh repo create 팀이름 --private --source=. --push
