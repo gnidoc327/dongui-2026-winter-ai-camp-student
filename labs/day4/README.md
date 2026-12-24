@@ -312,7 +312,7 @@ Neon을 연결하면 `DATABASE_URL`이라는 환경변수가 프로젝트에 저
 
 ![Redeploy 메뉴](img/vercel-11-redeploy-menu.jpg)
 
-▲ **네모 1**: 왼쪽 메뉴에서 **Deployments**를 누릅니다. **네모 2**: 맨 위 배포 줄 오른쪽 끝의 **⋯**를 누릅니다. **네모 3**: 메뉴에서 **Redeploy**를 누릅니다. 오른쪽 아래의 파란 알림은 변수를 넣은 바로 뒤에만 뜹니다. 지금은 없는 것이 정상입니다.
+▲ **네모 1**: 왼쪽 메뉴에서 **Deployments**를 누릅니다. **네모 2**: 맨 위 배포 줄 오른쪽 끝의 **⋯** 를 누릅니다. **네모 3**: 메뉴에서 **Redeploy**를 누릅니다. 오른쪽 아래의 파란 알림은 변수를 넣은 바로 뒤에만 뜹니다. 지금은 없는 것이 정상입니다.
 
 ![Redeploy 창. 아래쪽 Assigned domains에 나온 주소가 내 사이트 주소](img/vercel-12-redeploy.jpg)
 
@@ -555,7 +555,7 @@ Powers는 MCP 연결과 사용 요령을 한 묶음으로 만든 것입니다. M
 오늘은 1일차에 연결한 MCP 서버를 씁니다. 직접 만든 MCP 서버와 Power는 5일차 예제 08에서 봅니다. Kiro 채팅에 아래 두 가지를 차례로 시킵니다.
 
 1. **문서 찾기 (aws-knowledge MCP)**: "Lambda 함수 URL이 무엇인지 aws-knowledge로 찾아 설명해 줘"
-2. **일 시키기 (터미널 명령)**: "가짜 AWS(Floci, http://localhost:4566)에 있는 power-predict Lambda 함수의 상태와 S3 버킷 power-models 의 파일 목록을 aws 명령으로 확인해 줘. 키는 둘 다 test, 리전은 us-east-1 이야." Kiro가 터미널에서 `aws lambda ...`를 실행하려고 하면 명령을 읽어 보고 허락합니다. 함수 `power-predict`와 파일 `model.joblib`, `model_info.json`이 답에 나오면 된 것입니다. 결과가 `(END)`에서 멈춰 있으면 터미널을 누르고 `q`를 칩니다.
+2. **일 시키기 (터미널 명령)**: "가짜 AWS(Floci, http://localhost:4566)에 있는 power-predict Lambda 함수의 상태와 S3 버킷 power-models 의 파일 목록을 aws 명령으로 확인해 줘. 키는 둘 다 test, 리전은 us-east-1 이야. 먼저 export AWS_PAGER="" 를 실행해 줘." Kiro가 터미널에서 `aws lambda ...`를 실행하려고 하면 명령을 읽어 보고 허락합니다. 함수 `power-predict`와 파일 `model.joblib`, `model_info.json`이 답에 나오면 된 것입니다. `AWS_PAGER`는 긴 결과를 한 화면씩 끊어 보여 주는 기능이고, 빈칸으로 두면 꺼집니다. 끄지 않으면 Kiro가 뒷부분을 못 읽고 "버킷이 비어 있다"고 잘못 답할 때가 있습니다(점검할 때 실제로 그랬습니다). 결과가 `(END)`에서 멈춰 있으면 터미널을 누르고 `q`를 칩니다.
 
 - Windows는 1일차에 Kiro 터미널 기본값을 **Ubuntu-24.04 (WSL)** 로 맞춰 두었어야 Kiro가 `aws`·`npm`·`uv`를 Ubuntu에서 실행합니다([Kiro 가이드 3단계](../../guides/kiro-setup-guide.md#windows-kiro가-ubuntuwsl2를-쓰게-맞추기)). Kiro가 "`aws` 용어가 ... 인식되지 않습니다"라고 하면 그 설정이 빠진 것입니다(`Ctrl + Shift + P` → Terminal: Select Default Profile).
 
@@ -817,13 +817,15 @@ Kiro가 두 번 되묻습니다. 둘 다 **Recommended**(추천)라고 표시된
 
 ▲ **네모 1**: **Requirements**(요구사항부터)를 고릅니다. **네모 2**: **Submit answer**를 누릅니다.
 
-1분쯤 지나면 `requirements.md`가 만들어지고, 다음 단계로 갈지 묻습니다. **먼저 문서를 읽습니다.** 내가 적지 않은 요구사항이 더 들어가 있기도 합니다.
+30초에서 1분쯤 지나면 `requirements.md`가 만들어지고, 다음 단계로 갈지 묻습니다. **먼저 문서를 읽습니다.** 내가 적지 않은 요구사항이 더 들어가 있기도 합니다.
 
 ![요구사항 문서를 다 쓴 뒤 묻는 화면](img/kiro-04-review.jpg)
 
 ▲ **네모 1**: **View changes**로 만들어진 문서를 읽습니다. **네모 2**: 괜찮으면 설계 단계로 가는 답을 고릅니다. **네모 3**: 고칠 것이 있으면 이것을 고르고 말로 적습니다. **네모 4**: 고른 뒤 **Submit answer**를 누릅니다(고르기 전에는 흐리게 보입니다). 문장은 그때마다 조금씩 다르게 나옵니다.
 
 설계 문서도 같은 방법으로 읽고 넘어가면 작업 목록(`tasks.md`)이 만들어집니다. **여기까지는 글만 생겼고 화면은 아직 그대로입니다.** `tasks.md`를 열어 첫 작업 옆의 **Start task**를 누릅니다. 단추가 안 보이면 채팅에 "tasks.md 1번부터 차례로 해 줘"라고 적습니다. 작업이 끝나면 http://localhost:3000 에서 바뀐 것을 봅니다.
+
+점검할 때는 문서 세 개에 3분, 만드는 데 7분쯤 걸렸고 크레딧은 15쯤 들었습니다. 만드는 동안 명령을 실행해도 되는지 **열 번 넘게** 물었습니다. 멈춘 것처럼 보이면 채팅 아래쪽에 **Allow**가 있는지 봅니다. 작업 목록에 `*`가 붙은 것은 하지 않아도 되는 선택 작업입니다.
 
 **엉뚱하게 고쳤으면** 채팅 입력창 바로 위의 **Revert**를 누릅니다. 마지막에 시킨 일로 바뀐 파일이 되돌아갑니다. 더 앞으로 가려면 대화 중간의 **Restore**를 누릅니다. 단추가 안 보이면 터미널에서 `cd ~/my-energy-service && git restore .`를 칩니다. 마지막으로 커밋한 상태로 돌아가고, **그 뒤에 고친 것은 사라집니다**(새로 생긴 파일은 남습니다).
 

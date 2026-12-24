@@ -146,6 +146,11 @@ def _retry_seconds(err) -> float | None:
     return wait if wait <= 70 else None
 
 
+DAILY_LIMIT_HELP = ("{name} 무료 한도(하루에 보낼 수 있는 횟수)를 다 썼습니다. 기다려도 바로 풀리지 않습니다. "
+                    "labs/.env 를 LLM_PROVIDER=ollama 로 바꾸고 다시 켜면 로컬 모델로 이어서 할 수 있습니다. "
+                    "Gemini는 한국 시각 오후 5시에 다시 찹니다.")
+
+
 def _wait_on_rate_limit(client, name: str, tries: int = 4) -> None:
     """client.chat.completions.create 가 분당 한도(429)에 걸리면 안내를 찍고 기다렸다가 다시 보내게 한다."""
     from openai import APIConnectionError, InternalServerError, RateLimitError
@@ -161,6 +166,8 @@ def _wait_on_rate_limit(client, name: str, tries: int = 4) -> None:
                 except RateLimitError as e:
                     wait = _retry_seconds(e)
                     if n == tries or wait is None:
+                        if is_daily_limit(str(getattr(getattr(e, "response", None), "text", "")) + str(e)):
+                            raise LLMConfigError(DAILY_LIMIT_HELP.format(name=name)) from e
                         raise
                     print(f"[안내] {name} 무료 한도(1분에 보낼 수 있는 횟수)에 걸려 {wait:.0f}초 기다렸다가 이어서 합니다.",
                           file=sys.stderr)

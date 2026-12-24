@@ -57,6 +57,8 @@ def key_state(provider: str) -> tuple[str, int]:
 
 def why(err: Exception) -> str:
     """오류를 FIXES 의 이름 하나로 나눈다."""
+    if isinstance(err, llm.LLMConfigError) and err.__cause__:   # 하루 한도: llm.py 가 우리말 안내로 바꿔 올린 것
+        err = err.__cause__
     code = getattr(err, "status_code", None)
     text = (str(getattr(getattr(err, "response", None), "text", "")) + " " + str(err)).lower()
     if isinstance(err, llm.LLMConfigError):

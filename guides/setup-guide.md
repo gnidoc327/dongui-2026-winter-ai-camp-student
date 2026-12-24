@@ -868,7 +868,7 @@ uv run python -m common.keycheck
 | 걸린 한도 | 어떻게 되나 | 할 일 |
 |---|---|---|
 | 1분 한도 | 실습 코드가 `[안내] … 기다렸다가 이어서 합니다`를 찍고 알아서 기다립니다 | 그대로 둡니다. 길면 2분쯤 멈춥니다 |
-| 하루 한도 | 기다려도 풀리지 않아 `RateLimitError`로 멈춥니다 | `.env`를 `LLM_PROVIDER=ollama`로 바꾸고(`LLM_MODEL=` 뒤에 적은 것이 있으면 함께 지웁니다) 노트북 커널을 다시 시작해 로컬 모델로 합니다. 오후 5시가 지나면 되돌립니다 |
+| 하루 한도 | 기다려도 풀리지 않아 `하루에 보낼 수 있는 횟수를 다 썼습니다`라는 안내와 함께 멈춥니다 | `.env`를 `LLM_PROVIDER=ollama`로 바꾸고(`LLM_MODEL=` 뒤에 적은 것이 있으면 함께 지웁니다) 노트북 커널을 다시 시작해 로컬 모델로 합니다. 오후 5시가 지나면 되돌립니다 |
 
 > **API 키는 비밀번호와 같습니다.** 다른 사람에게 보내거나 GitHub에 올리지 마세요(`.env`는 git에 올라가지 않게 설정돼 있습니다).
 > 무료 등급은 보낸 내용이 서비스 개선에 쓰이니, 이름·연락처·원본 데이터는 보내지 않습니다. 실습 데이터는 **집계한 숫자만** 보냅니다.
@@ -926,12 +926,7 @@ Docker는 프로그램을 돌리는 데 필요한 것까지 한 상자에 담아
 
 ▲ **네모 1**: 오른쪽 위 톱니바퀴(Settings)를 누릅니다. **네모 2**: 오른쪽 목록에서 **WSL integration**을 누릅니다. **네모 3**: **Enable integration with additional distros** 칸에서 수업용 Ubuntu를 고릅니다(이 그림에는 `UBUNTU`로 보이고, 수업용은 `UBUNTU-24.04`입니다). **네모 4**: **Apply & Restart Engine**을 누릅니다.
 
-> **이미 Rancher Desktop을 쓰고 있으면** Docker Desktop을 새로 설치하지 않아도 됩니다. Rancher Desktop은 `docker` 명령을 쓰게 해 주는 다른 무료 프로그램입니다. 켜 두고 두 가지만 확인합니다.
->
-> 1. **Preferences → Container Engine → General**에서 **`dockerd (moby)`** 를 고르고 **Apply**를 누릅니다. `containerd`로 되어 있으면 `docker` 명령이 안 됩니다. 바꾸면 전에 받아 둔 이미지와 컨테이너가 안 보이는데, 되돌리면 다시 나옵니다([공식 설명(영어)](https://docs.rancherdesktop.io/ui/preferences/container-engine/general)).
-> 2. (Windows만) **Preferences → WSL → Integrations**에서 수업용 **`Ubuntu-24.04`** 를 켭니다.
->
-> Docker Desktop과 Rancher Desktop을 **함께 켜 두지 않습니다.** `docker` 명령이 어느 쪽으로 가는지 헷갈립니다. 확인하는 명령은 아래와 같고, 가이드에서 "Docker Desktop을 켭니다"라고 하면 Rancher Desktop을 켜면 됩니다. 4일차 실습은 맥(M1)의 Rancher Desktop에서 확인했고, Windows에서는 해 보지 않았습니다.
+> **이미 Rancher Desktop을 쓰고 있으면** Docker Desktop을 새로 설치하지 않아도 됩니다. 아래 [회사에서는 Rancher Desktop](#회사에서는-rancher-desktop-무엇이-다른가요)의 "설정 세 가지"만 확인합니다.
 
 설치 후 Docker Desktop을 실행해 두고, Ubuntu 창(Windows) 또는 터미널(macOS)에서 확인합니다.
 
@@ -953,6 +948,46 @@ docker run --rm hello-world      # "Hello from Docker!" 가 나오면 성공
 | (Windows) `explorer.exe .`·`powershell.exe` 등이 `MZ: not found` 또는 `Exec format error`로 안 됨 | WSL이 Windows 프로그램을 실행하는 설정이 풀린 것. PowerShell에서 `wsl --shutdown` 후 Ubuntu 다시 열기 |
 | (Windows) Ubuntu에서 `docker` 명령을 못 찾음 | 위 **WSL 연결 켜기**에서 Ubuntu가 골라져 있는지 확인 → Apply → Ubuntu 창 새로 열기 |
 | 노트북이 많이 느려짐 | 실습하지 않을 때는 `bash cleanup.sh`(labs 폴더)로 컨테이너를 끄고 Docker Desktop을 종료. 자세한 것은 [정리 가이드](cleanup-guide.md) 1절 |
+
+### 회사에서는 Rancher Desktop: 무엇이 다른가요
+
+수업에서는 **Docker Desktop**을 씁니다. 가장 널리 쓰여 설명과 오류 해결법을 찾기 쉽고, 교육용은 무료이기 때문입니다. 그런데 **회사에 가면 이야기가 달라집니다.** 회사 노트북에는 처음부터 **Rancher Desktop**을 설치하는 것을 권합니다.
+
+**왜 그런가요: 라이선스(사용 조건)**
+
+Docker 공식 문서에 적힌 Docker Desktop의 조건입니다([Docker Desktop 라이선스, 영어](https://docs.docker.com/subscription/desktop-license/), 2026-12-24 확인).
+
+| 무료 | 유료 구독이 필요 |
+|---|---|
+| 개인 사용, **교육**, 비상업 오픈소스 | **직원이 250명을 넘거나 1년 매출이 1,000만 달러를 넘는 회사**에서 업무에 쓸 때 |
+| 작은 회사(직원 250명 미만**이고** 1년 매출 1,000만 달러 미만) | 정부 기관 |
+
+- 매출 1,000만 달러는 100억 원이 조금 넘는 돈입니다. 이름을 들어 본 회사는 대부분 유료 쪽입니다.
+- **조건에 안 맞아도 설치는 그냥 됩니다.** 막는 화면이 없어서 모르고 쓰기 쉽습니다. 나중에 라이선스 위반으로 회사에 연락이 오면 회사 문제가 됩니다. 그래서 처음부터 조건이 없는 것을 씁니다.
+- 회사가 Docker 구독을 이미 샀다면 Docker Desktop을 써도 됩니다. 입사하면 "Docker Desktop을 써도 되나요?"를 먼저 물어봅니다.
+- 유료인 것은 **Docker Desktop이라는 앱**입니다. `docker` 명령과 이미지, Dockerfile이 유료라는 뜻이 아닙니다.
+
+**무엇이 다른가요**
+
+| | Docker Desktop | Rancher Desktop |
+|---|---|---|
+| 만든 곳 | Docker | SUSE (오픈소스, [Apache 2.0](https://github.com/rancher-sandbox/rancher-desktop)) |
+| 회사에서 쓸 때 | 위 조건을 넘으면 유료 | **회사 크기와 상관없이 무료** |
+| `docker build`, `docker run`, `docker compose` | 됨 | **똑같이 됨**(아래 설정 1번을 했을 때) |
+| Dockerfile, 이미지 | 그대로 | **그대로. 고칠 것 없음** |
+| Kubernetes(컨테이너 여러 개를 관리하는 도구) | 필요하면 켬 | 들어 있음. 안 쓰면 꺼야 가벼움 |
+| Windows | 10과 11 | **11만** ([설치 조건, 영어](https://docs.rancherdesktop.io/getting-started/installation)) |
+| 자료와 도움말 | 많음 | 적은 편 |
+
+둘 다 하는 일은 같습니다. Windows와 macOS에는 컨테이너를 바로 돌릴 수 없어서, 안에 작은 리눅스를 하나 켜고 그 위에서 Docker를 돌려 줍니다. 그래서 이 수업에서 배운 명령과 만든 이미지는 회사에서 Rancher Desktop으로 바꿔도 그대로 씁니다. 이 과정의 3일차 DB와 4일차 예측 서버 이미지도 맥의 Rancher Desktop에서 고치지 않고 돌려 확인했습니다. Windows의 Rancher Desktop에서는 해 보지 않았습니다.
+
+**Rancher Desktop을 쓸 때 설정 세 가지** (https://rancherdesktop.io 에서 설치)
+
+1. **Preferences → Container Engine → General**에서 **`dockerd (moby)`** 를 고르고 **Apply**를 누릅니다. `containerd`로 되어 있으면 `docker` 명령이 안 됩니다. 바꾸면 전에 받아 둔 이미지와 컨테이너가 안 보이는데, 되돌리면 다시 나옵니다([공식 설명(영어)](https://docs.rancherdesktop.io/ui/preferences/container-engine/general)).
+2. **Preferences → Kubernetes**에서 **Enable Kubernetes**를 끕니다. 이 수업에서는 쓰지 않고, 켜 두면 메모리를 더 씁니다.
+3. (Windows만) **Preferences → WSL → Integrations**에서 수업용 **`Ubuntu-24.04`** 를 켭니다.
+
+두 앱은 **함께 켜 둘 수 없습니다.** 하나를 끄고 다른 하나를 켭니다. 가이드에서 "Docker Desktop을 켭니다"라고 하면 Rancher Desktop을 켜면 됩니다.
 
 ### 실습 데이터
 
@@ -1017,7 +1052,7 @@ kiro --install-extension ms-toolsai.jupyter
      ▲ **네모 1**: 검색 칸에 `workspace trust enabled`를 넣습니다. **네모 2**: 체크 칸이 비어 있으면 된 것입니다(그림은 끈 뒤의 모습).
    - 설정 파일로 하려면 Kiro 사용자 설정(`settings.json`)에 `"security.workspace.trust.enabled": false` 를 넣습니다.
    - 이 설정은 Kiro로 여는 **모든 폴더**에 적용됩니다. 출처를 모르는 저장소를 열 때는 조심하고, 발표(1/15)가 끝난 뒤 다시 켜도 됩니다([정리 가이드](cleanup-guide.md) 4절).
-3. Kiro에서 **`labs` 폴더**를 엽니다(File → Open Folder).
+3. Kiro에서 **`labs` 폴더**를 엽니다(File → Open Folder). 오른쪽 아래에 `A git repository was found in the parent folders ...` 알림이 뜨면 **Never**를 누릅니다. 바깥 폴더의 변경 기록까지 보여 줄지 묻는 것이고, 수업에는 필요 없습니다.
 4. 확장을 방금 설치했다면 `Cmd/Ctrl + Shift + P` → **Developer: Reload Window** 로 창을 다시 불러옵니다.
 5. `00_check_notebook.ipynb`를 열고 오른쪽 위 **Select Kernel** → **Python Environments...** → **`.venv`** 를 고릅니다.
 6. 셀을 **Shift + Enter**로 실행해 `실습 환경(.venv) 사용: True`가 나오면 완료입니다. 막히면 같은 화면에서 Kiro 채팅으로 바로 질문할 수 있습니다.

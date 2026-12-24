@@ -270,7 +270,7 @@ node --version     # v20 이상이면 OK
 
 ![nodejs.org 첫 화면. Get Node.js®를 누르면 내려받기 화면으로 갑니다](img/kiro-07-node-home.jpg)
 
-▲ **빨간 네모**: 설치 파일(.pkg, .msi)은 https://nodejs.org 첫 화면의 **Get Node.js®**를 눌러 받으러 갑니다.
+▲ **빨간 네모**: 설치 파일(.pkg, .msi)은 https://nodejs.org 첫 화면의 **Get Node.js®** 를 눌러 받으러 갑니다.
 
 ![Node.js 내려받기 화면을 Windows에서 연 모습. 맨 아래에 Windows 설치 프로그램 (.msi) 단추가 있습니다](img/kiro-08-node-download.jpg)
 

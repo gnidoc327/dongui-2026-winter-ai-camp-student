@@ -63,5 +63,5 @@ def power(label: str, freq: str = "1h", **kwargs):
 
 
 def launch(demo) -> None:
-    demo.launch(server_name="127.0.0.1", inbrowser=True,
+    demo.launch(server_name="127.0.0.1", inbrowser=True, show_error=True,   # 멈춘 까닭을 화면에도 보여 준다
                 server_port=int(os.environ.get("GRADIO_SERVER_PORT", "7860")))
