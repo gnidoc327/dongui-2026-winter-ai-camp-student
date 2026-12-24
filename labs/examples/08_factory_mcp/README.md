@@ -61,7 +61,15 @@ kiro-cli --v3
 
 Kiro가 `factory-energy` Power를 켜고, 도구 다섯 개를 차례로 부른 뒤 `power/skills/factory-energy-report/SKILL.md`의 양식대로 보고서를 씁니다. 방법 1과 달리 **순서와 양식을 말하지 않아도** 됩니다.
 
-지울 때: `kiro-cli powers uninstall factory-energy`. 스킬 문서를 고쳤으면 지우고 다시 설치해야 반영됩니다.
+**맥은 Kiro IDE에서도 됩니다.** (Windows의 IDE는 Ubuntu 안의 서버를 켜지 못하니 위의 CLI로 합니다)
+
+1. 왼쪽 세로줄의 **Kiro Settings** 아이콘 → 맨 아래 **Powers** → **Add Custom Power** → **Import power from a folder**
+2. `labs/examples/08_factory_mcp/power` 폴더를 고릅니다. `Power "power" installed successfully`가 나오고, **MCP Servers**에 `power-data`가 `Connected (11 tools)`로 보이면 됩니다
+3. 채팅에 위의 보고서 문장을 넣습니다. 도구를 쓸 때마다 물으니 **Allow**를 열 번쯤 누릅니다. 30초쯤 걸립니다
+
+IDE에서 지울 때: **Powers**의 `factory-energy`를 누르고 **Uninstall**을 누릅니다.
+
+CLI에서 지울 때: `kiro-cli powers uninstall factory-energy`. 스킬 문서를 고쳤으면 지우고 다시 설치해야 반영됩니다.
 
 ## 코드 보는 법
 

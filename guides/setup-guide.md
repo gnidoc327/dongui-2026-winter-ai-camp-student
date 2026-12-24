@@ -979,7 +979,7 @@ Docker 공식 문서에 적힌 Docker Desktop의 조건입니다([Docker Desktop
 | Windows | 10과 11 | **11만** ([설치 조건, 영어](https://docs.rancherdesktop.io/getting-started/installation)) |
 | 자료와 도움말 | 많음 | 적은 편 |
 
-둘 다 하는 일은 같습니다. Windows와 macOS에는 컨테이너를 바로 돌릴 수 없어서, 안에 작은 리눅스를 하나 켜고 그 위에서 Docker를 돌려 줍니다. 그래서 이 수업에서 배운 명령과 만든 이미지는 회사에서 Rancher Desktop으로 바꿔도 그대로 씁니다. 이 과정의 3일차 DB와 4일차 예측 서버 이미지도 맥의 Rancher Desktop에서 고치지 않고 돌려 확인했습니다. Windows의 Rancher Desktop에서는 해 보지 않았습니다.
+둘 다 하는 일은 같습니다. Windows와 macOS에는 컨테이너를 바로 돌릴 수 없어서, 안에 작은 리눅스를 하나 켜고 그 위에서 Docker를 돌려 줍니다. 그래서 이 수업에서 배운 명령과 만든 이미지는 회사에서 Rancher Desktop으로 바꿔도 그대로 씁니다. 이 과정의 3일차 DB와 4일차 예측 서버 이미지도 맥의 Rancher Desktop에서 고치지 않고 돌려 확인했습니다. Windows의 Rancher Desktop은 직접 해 보지 않았고, 설정 이름과 하는 일만 공식 문서와 공개된 소스 코드로 확인했습니다.
 
 **Rancher Desktop을 쓸 때 설정 세 가지** (https://rancherdesktop.io 에서 설치)
 
