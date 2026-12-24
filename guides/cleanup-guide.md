@@ -166,7 +166,7 @@ rm -rf ~/team-project/labs/data/power_daton     # 팀 프로젝트 폴더에도 
 
 | | 로그아웃 |
 |---|---|
-| Kiro IDE | `Ctrl/Cmd + Shift + P` → **Kiro: Sign Out** |
+| Kiro IDE | 왼쪽 맨 아래 톱니바퀴 위의 **계정 아이콘** → **Sign Out** → 확인 창에서 한 번 더 **Sign Out** |
 | Kiro CLI | `kiro-cli logout` |
 
 ---
