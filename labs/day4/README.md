@@ -212,8 +212,10 @@ gh repo create my-energy-service --private --source=. --push
 
 ▲ **네모 1**: **Root Directory**는 `./` 그대로 둡니다. **네모 2**: **Application Preset**이 **Next.js**인지 봅니다. **네모 3**: **Environment Variables**는 접힌 채 그대로 둡니다. **네모 4**: **Deploy**를 누릅니다. (그림의 Project Name 끝에 붙은 `-htxy`는 강사가 같은 이름의 프로젝트를 이미 만들어 두어서 붙은 글자입니다)
 
-- 처음이면 **이메일 본인 확인**(6자리 코드)이나 **2FA(2단계 로그인) 안내** 창이 뜰 수 있습니다. 코드는 가입 메일에서 확인하고, 2FA 안내는 나중에 해도 됩니다(Remind Me).
-- 본인 확인을 마쳤는데 배포가 시작되지 않고 프로젝트 화면에 **No Production Deployment**가 나오면, 빈 커밋을 하나 올립니다. push하면 Vercel이 알아서 배포합니다.
+- 처음이면 **이메일 본인 확인**(6자리 코드)이나 **2FA(2단계 로그인) 안내** 창이 뜰 수 있습니다. 코드는 가입 메일에서 확인하고, 2FA 안내는 나중에 해도 됩니다(Remind Me). 2FA를 이미 켠 계정은 메일 대신 인증 앱의 코드나 패스키(지문, 얼굴)를 묻습니다.
+- 이 본인 확인(**Verify Your Identity**)은 오늘 **두 번 이상** 나올 수 있습니다. 지금 배포할 때와 2-2절에서 DB 주소를 볼 때입니다. 메일과 인증 앱을 바로 볼 수 있게 휴대폰을 곁에 둡니다.
+- **본인 확인에서 멈췄다면 Import를 처음부터 다시 하지 않습니다.** 배포만 멈췄을 뿐 프로젝트는 이미 만들어져 있어서, 다시 하면 `my-energy-service-nooj`처럼 이름 뒤에 글자가 붙은 프로젝트가 하나 더 생깁니다. Vercel 첫 화면에서 `my-energy-service`를 열어 봅니다.
+- 본인 확인을 마쳤는데 배포가 시작되지 않고 프로젝트 화면에 **No Production Deployment**가 나오면, 왼쪽 **Deployments**를 누르고 오른쪽 위의 점 세 개 메뉴에서 **Create Deployment**를 고릅니다. 칸에 `main`을 넣고 **Deploy to Production**을 누릅니다. 빈 커밋을 하나 올려도 됩니다. push하면 Vercel이 알아서 배포합니다.
 
   ```bash
   cd ~/my-energy-service
@@ -273,7 +275,7 @@ Vercel 프로젝트 화면에서 왼쪽 **Storage** → **Create Database** → 
 
 ![Neon 설정과 무료 플랜](img/vercel-05-neon-plan.jpg)
 
-▲ **네모 1**: **Region (required)** 칸은 **Washington, D.C., USA (East)** 그대로 둡니다. **네모 2**: **Managed Better Auth**는 처음에 켜져 있습니다. 눌러서 그림처럼 끕니다. **네모 3**: **Free**를 고릅니다.
+▲ **네모 1**: **Region (required)** 칸은 **Washington, D.C., USA (East)** 그대로 둡니다. **네모 2**: **Managed Better Auth**는 처음에 켜져 있습니다. 눌러서 그림처럼 끕니다. **네모 3**: **Free**를 고릅니다. 그림에 없는 **Realtime** 칸이 보이면 꺼진 채로 둡니다.
 
 ![DB 이름 넣고 만들기](img/vercel-23-neon-name.jpg)
 

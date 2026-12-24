@@ -415,13 +415,15 @@ Kiro는 질문·작업마다 **크레딧**을 씁니다. 크레딧이 떨어지�
 | 포털 로그인 시 비밀번호가 틀림 | 로그인 화면의 **Forgot password** → 안 되면 [Kiro 계정 문제](stuck-guide.md#kiro-계정-문제) |
 | (Windows 11) Kiro IDE가 열리지 않고 **"스마트 앱 컨트롤이 이 앱의 일부를 차단했습니다"** 알림이 뜸 | 3단계의 "Windows 11: 설치하기 전에 Smart App Control 확인". 끄거나, 켠 채로 Kiro CLI와 브라우저 JupyterLab으로 실습 |
 | (Windows) Kiro에게 명령을 시키면 `'uv' 용어가 ... 인식되지 않습니다` | Kiro가 PowerShell에서 실행한 것입니다. 3단계의 "Windows: Kiro가 Ubuntu(WSL2)를 쓰게 맞추기" 2번(터미널 기본값) |
+| IDE 로그인 화면에 `Authentication session timed out` | 브라우저에서 로그인을 마치기 전에 시간이 지난 것입니다. 예전 로그인 탭은 닫고 **Sign in**부터 다시 누릅니다. 이메일과 비밀번호를 준비해 두고 몇 분 안에 끝냅니다 |
+| IDE에 로그인했는데 곧바로 다시 **Sign in** 화면이 나옴 | **Sign in**부터 한 번 더 합니다. 왼쪽 맨 아래 계정 아이콘에 마우스를 올려 `Signed in with AWS IAM Identity Center`가 나오면 된 것입니다 |
 | IDE 로그인 중 **Local Host 오류** | 될 때까지 다시 시도. Kiro를 껐다 켜고 다시 로그인, 브라우저를 **시크릿 창**이나 다른 브라우저로 바꿔 보기 |
 | 로그인 화면에 "Sign in via IAM Identity Center" 같은 예전 안내와 다른 화면이 나옴 | Kiro 버전에 따라 화면이 다릅니다. **Your organization**을 고르고 Start URL(`<과정 Start URL — 강사가 슬랙으로 안내>`)을 넣는 것은 같습니다 |
 | `kiro-cli: command not found` | 터미널 다시 열기 → 그래도 안 되면 4-2의 경로 추가 |
 | WSL에서 설치 중 glibc 관련 오류 | 옛 Ubuntu입니다. `lsb_release -d`가 24.04가 아니면 세팅 가이드의 [수업용 Ubuntu 따로 만들기](setup-guide.md#이미-wsl을-쓰고-있다면-수업용-ubuntu-따로-만들기) |
 | CLI 로그인 때 브라우저가 안 열림 | 화면의 URL·코드를 직접 브라우저에 입력, 또는 `kiro-cli login --use-device-flow` |
 | `Already logged in` 오류 | `kiro-cli logout` 후 다시 `kiro-cli login` |
-| 코드 방식 로그인이 거부됨 | 조직 설정으로 막혔을 수 있습니다. `kiro-cli login`을 코드 방식 없이 다시. 그래도 안 되면 Kiro IDE의 채팅으로 실습 |
+| 코드 방식 로그인이 안 됨 | 우리 과정 계정은 코드 방식으로 로그인됩니다. 코드는 시간이 지나면 못 쓰니 `kiro-cli login --use-device-flow`를 다시 실행해 새 코드로 합니다. 그래도 안 되면 Kiro IDE의 채팅으로 실습 |
 | `/mcp`에 playwright가 실패로 나옴 | `node --version`이 20 이상인지 확인(Windows는 IDE용·WSL용 각각), WSL은 6-2의 headless 등록과 브라우저 설치 |
 | Windows IDE에서 playwright만 실패 (`spawn npx ENOENT` 등) | 6-3 파일의 playwright를 `"command": "cmd", "args": ["/c", "npx", "@playwright/mcp@latest"]`로 바꾸고 저장 |
 | IDE에서 MCP 서버가 안 보임 | 설정에서 MCP 지원 켜기, 6-3 파일 저장 확인, Kiro 패널 Output → "Kiro - MCP Logs" 확인 |

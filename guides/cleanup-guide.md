@@ -211,6 +211,7 @@ bash cleanup.sh --delete
 - 무엇을 지울지 먼저 보여 주고 `지울까요? [y/N]` 하고 묻습니다. `y`를 치고 Enter를 눌러야 지웁니다. 그냥 Enter를 누르면 아무것도 지우지 않습니다.
 - 지우는 것: **수업에서 만든** 볼륨(`day3_pgdata`, `day4_pgdata`, `floci-aws-ecr-registry-data`)과 이미지(`pgvector`, `floci`, `registry`, `power-predict`, Lambda 바탕 이미지, `hello-world`), 쓰는 곳이 없는 이름 없는 볼륨, 이미지를 만들 때 생긴 캐시.
 - 지우지 않는 것: 수업과 상관없는 내 Docker 이미지와 이름 있는 볼륨, 실습 폴더, 인터넷에 올린 것.
+- **수업 말고 다른 일에도 Docker를 쓰고 있다면 `--delete`를 쓰지 않습니다.** 위의 '쓰는 곳이 없는 이름 없는 볼륨'과 캐시는 수업 것만 골라내지 못해, 다른 프로젝트의 것까지 지웁니다. 그 안에 데이터를 둔 프로젝트가 있으면 되돌릴 수 없습니다. 대신 끄기만 하고(`bash cleanup.sh`), 위에 적은 수업용 볼륨과 이미지만 `docker volume rm 이름`, `docker rmi 이름`으로 지웁니다.
 - 끝에 `수업용 Docker 컨테이너·볼륨·이미지를 모두 지웠습니다`가 나오면 된 것입니다. 직접 확인하려면 `docker volume ls` 와 `docker images` 를 봅니다.
 
 > **Windows**: 지운 뒤에도 탐색기에 보이는 디스크 여유 공간은 바로 늘지 않습니다(Docker Desktop의 디스크 파일 크기가 그대로였습니다). Docker Desktop을 계속 쓸 거라면 그 공간은 다음에 받는 이미지가 다시 씁니다. 공간을 돌려받으려면 Docker Desktop을 제거합니다(3-4).
