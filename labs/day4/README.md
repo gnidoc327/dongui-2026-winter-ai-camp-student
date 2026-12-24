@@ -834,7 +834,7 @@ Kiro가 두 번 되묻습니다. 둘 다 **Recommended**(추천)라고 표시된
 
 바꾼 뒤에는 이 순서로 올립니다.
 
-1. `npm run build`가 통과하는지 봅니다.
+1. `npm run build`가 통과하는지 봅니다. `npm run dev` 화면이 잘 나와도 여기서 `error TS…`로 멈출 때가 있습니다. 흔한 일이고, 이대로 올리면 배포도 실패합니다. 오류 글을 그대로 복사해 Kiro에게 "npm run build를 하니 이 오류가 나. 고쳐 줘"라고 시킨 뒤 다시 해 봅니다.
 
    ![npm run build가 통과한 터미널 화면](img/local-09-build.jpg)
 

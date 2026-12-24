@@ -57,7 +57,7 @@ export default function Answer({ message, live, onRetry }: { message: UIMessage;
       {steps.length > 0 && (live
         ? <ol className="steps">{steps}</ol>
         : <details className="process"><summary>조회 과정 보기 (DB 조회 {reads}번)</summary><ol className="steps">{steps}</ol></details>)}
-      {text && <div className="markdown"><Markdown remarkPlugins={[remarkGfm]} disallowedElements={["img"]} components={show}>{text}</Markdown></div>}
+      {text && <div className="markdown"><Markdown remarkPlugins={[[remarkGfm, { singleTilde: false }]]} disallowedElements={["img"]} components={show}>{text}</Markdown></div>}
       {!live && times?.total !== undefined && (
         <footer>
           <span>⏱ 모두 {seconds(times.total)} (마지막 답 {seconds(times.said.at(-1))}, LLM {times.llm}번 부름, DB 읽기 {seconds(times.db)})</span>
