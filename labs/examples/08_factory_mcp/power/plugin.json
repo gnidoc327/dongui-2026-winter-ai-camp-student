@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "factory-energy",
+  "version": "1.0.0",
+  "description": "공장 전력 데이터를 조회하고, 정해진 양식의 에너지 점검 보고서를 쓴다",
+  "author": { "name": "우리 팀" },
+  "keywords": ["공장", "전력", "전기요금", "설비", "에너지", "역률", "factory", "energy"]
+}

@@ -89,7 +89,7 @@ LLM 답 문장은 실행할 때마다, 그리고 모델(Gemini·Upstage·Ollama)
 | 4일차 | `day4/` | 서비스 템플릿을 먼저 배포하고 데이터(DB), 예측 모델, LLM을 차례로 연결. 예측 서버와 S3는 가짜 AWS(Floci: 내 노트북 안에서 AWS를 흉내 내는 프로그램)에서 돌림. Kiro Specs 예시 — [`day4/README.md`](day4/README.md) |
 | 5일차 | `day5/mini_share.md` | 1교시 미니 프로젝트 마무리와 공유 글 틀 (4일차 끝에 채워 슬랙에) |
 | | `day5/5_02_mes_erp` | 전력 × 생산(MES) → 제품 원가(ERP) |
-| | `examples/` | 예제 프로젝트 6개 — [`examples/README.md`](examples/README.md) |
+| | `examples/` | 예제 프로젝트 8개(에이전트 팀, MCP 서버 포함) — [`examples/README.md`](examples/README.md) |
 
 3일차 전에는 `day3` 폴더에서 `docker compose up -d`를 실행해 둡니다(PostgreSQL과 가짜 AWS. 3일차에는 가짜 AWS의 S3만 씁니다).
 

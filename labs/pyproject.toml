@@ -21,6 +21,7 @@ dependencies = [
     "psycopg[binary]>=3.3.10",
     "pgvector>=0.5.1",
     "boto3>=1.44.23",
+    "mcp>=2.4.1",
 ]
 
 # Linux(WSL 포함)에서는 GPU용 torch(수 GB) 대신 CPU용을 받는다.

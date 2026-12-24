@@ -431,7 +431,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <div class="date"><b>5</b> / 5</div>
     <div class="datecap">교육 마지막 날</div>
     <h1>데이터를 돈으로 잇고,<br>프로젝트를 시작한다</h1>
-    <div class="sub">미니 프로젝트 공유, MES·ERP 연계와 원가 정산, 예제 프로젝트 6개 시연, 팀 구성과 프로젝트 OT</div>
+    <div class="sub">미니 프로젝트 공유, MES·ERP 연계와 원가 정산, 예제 프로젝트 8개 시연, 팀 구성과 프로젝트 OT</div>
   </div>
   <div class="bigribbon" aria-hidden="true"><i style="background:var(--hema-pale)"></i><i style="background:#C7D6F7"></i><i style="background:#8EA8EC"></i><i style="background:var(--eosin)"></i></div>
 </section>
@@ -442,7 +442,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <div><div class="n">10:00</div><b>미니 프로젝트 공유</b><span>마무리, 결과물 공유와 피드백</span></div>
     <div><div class="n">11:00</div><b>제조 데이터 연계</b><span>전력 × 생산(MES) → 원가(ERP)</span></div>
     <div><div class="n">13:00</div><b>예제 프로젝트 1</b><span>대시보드, 예측, 이상탐지 알리미</span></div>
-    <div><div class="n">14:00</div><b>예제 프로젝트 2</b><span>탄소 리포트, 원가 정산, AI 어시스턴트</span></div>
+    <div><div class="n">14:00</div><b>예제 프로젝트 2</b><span>AI 어시스턴트, 에이전트 팀, MCP 서버와 Kiro Power</span></div>
     <div><div class="n">15:00</div><b>팀 구성</b><span>팀, 주제 선정</span></div>
     <div><div class="n">16:00</div><b>프로젝트 OT</b><span>진행 방식과 일정, 피드백 방법, 발표 양식, Specs 시작</span></div>
   </div>
@@ -545,8 +545,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 
 <section class="slide divider">
   <div class="part">3·4교시</div>
-  <h2>예제 프로젝트 6개</h2>
-  <p class="lede">주제 10선 중 6개를 실제로 동작하는 화면으로 만들어 두었습니다. 새로 배우는 것이 아니라, 앞에서 한 노트북을 Gradio 화면으로 옮긴 것입니다(Gradio: 파이썬 함수를 웹 화면으로 바꿔 주는 도구. 노트북 1-5 미션 C와 3-5에서 써 봤습니다). 그대로 내는 게 아니라, 여기서 시작해 무엇을 키울지 고르는 시간입니다. 3교시는 01 ~ 03, 4교시는 04 ~ 06을 봅니다. 따라 할 문서: <code>labs/examples/README.md</code>.</p>
+  <h2>예제 프로젝트 8개</h2>
+  <p class="lede">주제 10선은 모두 이 예제들에서 시작합니다. 새로 배우는 것이 아니라, 앞에서 한 노트북을 바로 실행되게 옮긴 것입니다(Gradio: 파이썬 함수를 웹 화면으로 바꿔 주는 도구. 노트북 1-5 미션 C와 3-5에서 써 봤습니다). 그대로 내는 게 아니라, 여기서 시작해 무엇을 키울지 고르는 시간입니다. 3교시는 01 ~ 03, 4교시는 04 ~ 08을 봅니다. <b>04 ~ 08에는 LLM이나 에이전트가 들어갑니다</b>(05만 계산). 따라 할 문서: <code>labs/examples/README.md</code>.</p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
@@ -564,8 +564,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
       <ul class="plain" style="gap:12px; margin-top:16px">
         <li style="font-size:19px"><strong>01 대시보드</strong><span>설비 3대를 바꿔 최대부하 비중이 가장 높은 조합 찾기</span></li>
         <li style="font-size:19px"><strong>03 이상탐지 알리미</strong><span>3호기로 바꾸고 기준을 2 ~ 4.5로. 경보 수와 맞힌 구간은?</span></li>
-        <li style="font-size:19px"><strong>05 원가 정산</strong><span>배분 기준을 가동 시간으로. 어느 제품 원가가 내려가나요?</span></li>
         <li style="font-size:19px"><strong>06 어시스턴트</strong><span>날짜 없이 "3호기 역률이 낮았던 날은?"</span></li>
+        <li style="font-size:19px"><strong>07 에이전트 팀</strong><span>팀을 '절감 토론'으로. 반박을 듣고 제안이 바뀌나요?</span></li>
       </ul>
     </div>
   </div>
@@ -603,6 +603,22 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 </section>
 
 <section class="slide">
+  <h2>예제 프로젝트 2: 에이전트가 팀으로 일하기</h2>
+  <table class="tbl wide" style="margin-top:22px; font-size:17px">
+    <thead><tr><th>예제</th><th>누가 일하나</th><th>시연 결과</th></tr></thead>
+    <tbody>
+      <tr><td>07 에이전트 팀: 토론<br><small>주제 5</small></td><td>제안 담당 → 반박 담당 → 고친 제안 → 결정</td><td>PM-3을 밤으로 옮기자(49,566원) → "이미 하루 16시간 돌아 여유가 없다" → 6호기로 바꿔 다시 계산(36,103원)</td></tr>
+      <tr><td>07 에이전트 팀: 협상·분석<br><small>주제 7 · 10</small></td><td>에너지 담당과 생산 담당 / 지휘자와 전문가들</td><td>"분쇄기(1)이 이상한데?" → 설비 진단가와 문서 담당만 불러, 베어링 마모 의심과 조치 방법을 정리</td></tr>
+      <tr><td>08 MCP 서버<br><small>주제 4</small></td><td>Kiro가 우리가 만든 도구 11개를 골라 씀</td><td>"1월에 분쇄기(1) 전기를 절반만 밤으로 옮기면?" → 약 54,778원</td></tr>
+      <tr><td>08 Kiro Power<br><small>주제 9</small></td><td>MCP + 일하는 요령(스킬)을 묶은 플러그인</td><td>"3월 14일 점검 보고서 써 줘" 한마디 → 도구 다섯 개를 차례로 부르고 정해진 양식으로</td></tr>
+    </tbody>
+  </table>
+  <p class="mini" style="margin-top:14px">에이전트의 답은 할 때마다 조금 다릅니다. 07은 질문 하나에 LLM을 6~15번쯤 불러, Gemini 무료 한도(1분에 15번)에 걸리면 1분쯤 멈춥니다.</p>
+  <div class="punch" style="margin-top:18px; font-size:18px">07의 6호기 결정, 믿어도 될까요? 매뉴얼에는 <strong>6호기가 24시간 돈다</strong>고 적혀 있습니다. 에이전트가 여럿이어도 마지막 확인은 사람이 합니다.</div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
   <h2>예제를 만들며 실제로 겪은 일</h2>
   <ul class="events" style="margin-top:28px">
     <li><b>LLM이 숫자를 지어낸다</b><span>탄소 리포트에서 달 이름과 배출계수를 틀리게 썼습니다. 숫자·표는 코드가 만들고 LLM은 문장만 쓰게 바꿨습니다.</span></li>
@@ -625,14 +641,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <table class="tbl wide" style="margin-top:22px; font-size:17px">
     <thead><tr><th>3일차에 배운 것</th><th>이럴 때 붙입니다</th><th>어디에, 어떻게</th></tr></thead>
     <tbody>
-      <tr><td>RAG<br><small>노트북 3-2 · 3-3</small></td><td>답에 문서의 근거를 붙이고 싶을 때</td><td>주제 10(예제 06)에 문서 검색을 도구 하나로 더합니다. 주제 5·6의 리포트에 요금 규정·역률 지침의 근거를 붙입니다</td></tr>
-      <tr><td>에이전트 팀<br><small>노트북 3-4 · 3-5</small></td><td>도구가 많아져 LLM 하나가 헷갈릴 때</td><td>주제 10(예제 06)을 사용량·진단·문서 전문가로 나누고, 지휘자가 질문을 보고 누구에게 보낼지 고르게 합니다</td></tr>
+      <tr><td>RAG<br><small>노트북 3-2 · 3-3</small></td><td>답에 문서의 근거를 붙이고 싶을 때</td><td>주제 3·10의 문서 담당이 낱말이 아니라 뜻으로 찾게 바꿉니다. 주제 6의 리포트에 요금 규정의 근거를 붙입니다</td></tr>
+      <tr><td>에이전트 팀<br><small>노트북 3-4 · 3-5</small></td><td>역할을 나누거나 서로 검토하게 할 때</td><td>예제 07의 담당을 복사해 우리 주제의 담당으로 바꿉니다. 주제 2·3·5·6·7·10에 씁니다</td></tr>
       <tr><td>증류<br><small>노트북 3-6</small></td><td>같은 판단을 아주 많이 되풀이할 때만</td><td>예: 질문을 어느 전문가에게 보낼지 고르기. 그런 자리가 없으면 붙이지 않습니다</td></tr>
       <tr><td>딥러닝<br><small>노트북 3-1</small></td><td>트리 모델과 견줘 보고 싶을 때</td><td>주제 2(예제 02)에서 신경망으로도 예측해 오차(MAE)를 나란히 놓습니다</td></tr>
     </tbody>
   </table>
   <p class="mini" style="margin-top:14px">붙이는 곳은 Gradio 화면(예제)입니다. 문서 검색은 내 노트북 안(<code>localhost</code>)에서 돌아, 배포한 사이트에서는 그대로는 못 씁니다. 방법은 주제 10선의 '3일차에 배운 것을 붙이려면'.</p>
-  <div class="punch" style="margin-top:18px; font-size:18px">3일차의 RAG·전문가 팀·증류·신경망은 4일차 템플릿과 예제에 들어 있지 않습니다(도구를 골라 쓰는 에이전트 하나는 예제 06에 있습니다). <strong>전부 붙이는 것이 아니라, 주제에 필요한 것만 골라 붙입니다.</strong></div>
+  <div class="punch" style="margin-top:18px; font-size:18px">에이전트 하나는 예제 06, 에이전트 팀은 예제 07에 들어 있습니다. 벡터 DB로 찾는 RAG·증류·신경망은 없습니다. <strong>전부 붙이는 것이 아니라, 주제에 필요한 것만 골라 붙입니다.</strong></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
@@ -703,7 +719,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <h2>출처와 실습에 쓴 것</h2>
   <ul class="refs">
     <li>실습: labs/day5/5_02_mes_erp.ipynb</li>
-    <li>예제 프로젝트: labs/examples/ (01~06)</li>
+    <li>예제 프로젝트: labs/examples/ (01~08)</li>
     <li>프로젝트 안내: guides/project-guide.md, project-topics.md</li>
     <li>끄기와 지우기: guides/cleanup-guide.md</li>
     <li>증류 심화(선택): guides/distill-advanced.md</li>

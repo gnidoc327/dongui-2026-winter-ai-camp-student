@@ -195,8 +195,8 @@
 | **CSV** | 칸을 쉼표로 나눈 표 파일. 엑셀로 열 수 있음 | 뜻풀이는 노트북 5-2의 4절 |  |
 | **README** | 저장소 첫 화면에 보이는 설명 글. 무엇이고 어떻게 켜는지 적음 | 6교시·프로젝트 안내 | [더 보기](https://docs.github.com/ko/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) |
 | **충돌 (CONFLICT)** | 같은 파일의 같은 곳을 둘이 고쳐, git이 어느 쪽을 남길지 묻는 것 | 프로젝트 안내 | [더 보기](https://docs.github.com/ko/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-using-the-command-line) |
-| **가동률** | 전체 시간 가운데 설비가 실제로 돌아간 시간의 비율 | 주제 10선 4번 |  |
-| **군집화 (K-means)** | 비슷한 값끼리 자동으로 묶는 방법 | 주제 10선 4번 |  |
+| **가동률** | 전체 시간 가운데 설비가 실제로 돌아간 시간의 비율 | 주제 10선 1번 |  |
+| **플러그인 / Power** | 도구 연결과 일하는 요령을 묶어 한 번에 설치하는 것. Kiro에서는 Power라고 부름 | 주제 10선 9번, 예제 08 |  |
 | **양품** | 불량이 아닌 정상 제품 | 선택 과제(이미지) |  |
 | **사전학습 모델** | 많은 자료로 이미 배워 둔 모델. 받아서 내 일에 맞게 조금만 더 가르쳐 씀 | 선택 과제(이미지) |  |
 | **혼동 행렬** | 실제와 모델의 답이 맞은 수, 틀린 수를 네 칸에 나눠 세어 놓은 표 | 선택 과제(이미지) | [더 보기](https://developers.google.com/machine-learning/crash-course/classification/thresholding?hl=ko) |

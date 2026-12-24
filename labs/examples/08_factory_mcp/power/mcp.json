@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "data": {
+      "type": "stdio",
+      "command": "bash",
+      "args": ["-lc", "cd ~/dongui-2026-winter-ai-camp-student/labs && exec uv run python examples/08_factory_mcp/server.py"]
+    }
+  }
+}
