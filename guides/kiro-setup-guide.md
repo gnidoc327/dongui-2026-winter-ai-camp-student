@@ -44,7 +44,7 @@ Start URL은 우리 과정 전용 로그인 화면의 주소이고, Region은 �
 1. 데이톤(운영자)이 Kiro에 등록하면 `no-reply@login.awsapps.com`에서 **"Reset your password for AWS IAM Identity Center"** 메일이 옵니다. **안 보이면 스팸함을 꼭 확인**하세요.
 2. 메일의 **Reset password** 버튼을 눌러 새 비밀번호를 정합니다.
    - 8~64자, 대문자·소문자·숫자·기호를 모두 포함
-3. 메일 링크는 **1시간 뒤 만료**됩니다. 만료됐으면 강사(또는 데이톤)에게 재등록을 요청하세요.
+3. 메일 링크는 **1시간 뒤 만료**됩니다. 만료됐으면 [막혔을 때의 'Kiro 계정 문제'](stuck-guide.md#kiro-계정-문제)대로 과정 슬랙 채널에 글을 남깁니다.
 
 ## 2. Access Portal 로그인 확인
 
@@ -171,7 +171,7 @@ Windows(WSL)·macOS 공통:
 curl -fsSL https://cli.kiro.dev/install | bash
 ```
 
-설치가 끝나면 터미널을 **닫았다가 다시 열고** 확인합니다.
+설치가 끝나면 **탭을 하나 새로 열어** 확인합니다. 창을 통째로 닫으면 다른 탭의 JupyterLab과 내려받기도 꺼집니다.
 
 ```bash
 kiro-cli --version
@@ -304,6 +304,8 @@ npx -y playwright install --with-deps chrome       # playwright MCP가 기본으
 
 > macOS는 6-2에서 등록한 설정(`~/.kiro/settings/mcp.json`)을 IDE도 같이 씁니다. **6-3은 Windows만** 하면 됩니다.
 
+Node.js를 방금 설치했으면 Kiro를 완전히 껐다가 다시 켠 뒤에 합니다(켜 있던 Kiro는 새로 설치한 프로그램을 모릅니다).
+
 1. Kiro IDE에서 `Ctrl + Shift + P` → **Kiro: Open user MCP config (JSON)** 실행
 2. 열린 파일 내용을 아래로 바꾸고 저장(`Ctrl + S`):
 
@@ -352,7 +354,7 @@ npx -y playwright install --with-deps chrome       # playwright MCP가 기본으
 
 - **IDE**: Kiro 패널(왼쪽 세로줄의 **Kiro Settings** 아이콘) 아래쪽의 **Powers**를 눌러 펼칩니다 → **Available**에서 이름을 검색 → 고른 뒤 **+ Install** → **Try power**로 사용법 안내를 따라 해 봅니다. https://kiro.dev/powers 에서 **Add to Kiro**를 눌러 설치할 수도 있습니다.
 - **CLI**: `kiro-cli --v3`로 대화를 시작한 뒤 `/powers`(설치 목록), `/powers install <이름>`(설치).
-- 수업에서 꼭 설치할 Power는 없습니다. 4일차에 강사 화면으로 한 번 같이 살펴봅니다.
+- 4일차까지 설치할 Power는 없습니다. 4일차에 강사 화면으로 살펴보고, 5일차 예제 08에서 우리 공장 데이터로 만든 Power를 설치해 볼 수 있습니다.
 
 ### 6-6. 브라우저 MCP 하나 더: Aside (선택)
 
@@ -429,6 +431,6 @@ Kiro는 질문·작업마다 **크레딧**을 씁니다. 크레딧이 떨어지�
 | `Already logged in` 오류 | `kiro-cli logout` 후 다시 `kiro-cli login` |
 | 코드 방식 로그인이 안 됨 | 우리 과정 계정은 코드 방식으로 로그인됩니다. 코드는 시간이 지나면 못 쓰니 `kiro-cli login --use-device-flow`를 다시 실행해 새 코드로 합니다. 그래도 안 되면 Kiro IDE의 채팅으로 실습 |
 | `/mcp`에 playwright가 실패로 나옴 | `node --version`이 20 이상인지 확인(Windows는 IDE용·WSL용 각각), WSL은 6-2의 headless 등록과 브라우저 설치 |
-| Windows IDE에서 playwright만 실패 (`spawn npx ENOENT` 등) | 6-3 파일의 playwright를 `"command": "cmd", "args": ["/c", "npx", "@playwright/mcp@latest"]`로 바꾸고 저장 |
+| Windows IDE에서 playwright만 실패 (`spawn npx ENOENT` 등) | 먼저 Kiro를 껐다 켭니다. 그래도 같으면 6-3 파일의 playwright를 `"command": "cmd", "args": ["/c", "npx", "@playwright/mcp@latest"]`로 바꾸고 저장 |
 | IDE에서 MCP 서버가 안 보임 | 설정에서 MCP 지원 켜기, 6-3 파일 저장 확인, Kiro 패널 Output → "Kiro - MCP Logs" 확인 |
 

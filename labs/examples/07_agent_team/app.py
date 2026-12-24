@@ -47,7 +47,7 @@ DEBATES = {
               tools(T.production_schedule, T.read_docs)),
     ],
 }
-QUESTIONS = {
+QUESTIONS = {   # 팀을 고르면 채워지는 예시 질문
     "분석 팀 (주제 10)": "3월 14일 분쇄기(1)이 이상한데 원인과 조치 방법을 알려 줘.",
     "절감 토론 팀 (주제 5)": "2025-03 전기요금을 줄일 방법을 하나 정해 줘.",
     "피크 협상 팀 (주제 7)": "2025-01에 PM-3 전기를 밤으로 얼마나 옮길까?",
@@ -72,7 +72,7 @@ def check_numbers(report: str, evidence: str) -> str:
 
 def run(team_name: str, question: str):
     """에이전트가 한 명 끝날 때마다 화면을 새로 고친다."""
-    talk, log, facts = [{"role": "user", "content": question}], [], [question]   # facts: 숫자 확인에 쓰는, 줄이지 않은 도구 결과
+    talk, log, facts = [{"role": "user", "content": question}], [], [question, A.DATE_HINT]   # facts: 숫자 확인에 쓰는, 줄이지 않은 도구 결과
 
     def note(agent):
         log.extend(tool_lines(agent))
@@ -95,19 +95,21 @@ def run(team_name: str, question: str):
         closing = "당신은 지휘자입니다. 전문가들의 답을 모아 정리하세요."
         order = "한 줄 결론 -> 근거(전문가별 한 줄) -> 할 일 1~3개"
     else:
-        first, second = DEBATES[team_name]
+        first, *others = DEBATES[team_name]   # 맨 앞이 제안하고, 나머지가 차례로 의견을 낸다 (몇 명이든 된다)
         proposal = first.run(question, verbose=False)
         note(first)
         yield say(f"🙋 {first.name}", proposal)
-        objection = second.run(f"{question}\n{first.name}의 제안: {proposal}\n이 제안에 문제가 없는지 도구로 확인하고 의견을 말하세요.", verbose=False)
-        note(second)
-        yield say(f"🤔 {second.name}", objection)
-        revised = first.run(f"{question}\n내가 했던 제안: {proposal}\n{second.name}의 의견: {objection}\n"
+        opinions = {}
+        for agent in others:
+            opinions[agent.name] = agent.run(f"{question}\n{first.name}의 제안: {proposal}\n이 제안에 문제가 없는지 도구로 확인하고 의견을 말하세요.", verbose=False)
+            note(agent)
+            yield say(f"🤔 {agent.name}", opinions[agent.name])
+        revised = first.run(f"{question}\n내가 했던 제안: {proposal}\n다른 담당의 의견: {json.dumps(opinions, ensure_ascii=False)}\n"
                             "의견에서 맞는 점을 받아들여 제안을 고치세요. 설비나 비율을 바꾸면 아끼는 금액을 도구로 다시 계산하세요.", verbose=False)
         note(first)
         yield say(f"🙋 {first.name} (고친 제안)", revised)
-        answers = {first.name: proposal, second.name: objection, f"{first.name}의 고친 제안": revised}
-        closing = "당신은 어느 편도 아닌 조정자입니다. 두 사람의 말을 보고 결정하세요."
+        answers = {first.name: proposal, **opinions, f"{first.name}의 고친 제안": revised}
+        closing = "당신은 어느 편도 아닌 조정자입니다. 담당들의 말을 보고 결정하세요."
         order = "결정 한 줄 -> 그렇게 정한 까닭 -> 실행 전에 사람이 확인할 것 1~2개"
     report = chat(f"""{closing}
 질문: {question}
@@ -120,17 +122,18 @@ def run(team_name: str, question: str):
 
 
 with gr.Blocks(title="공장 에너지 에이전트 팀") as demo:
+    TEAMS = ["분석 팀 (주제 10)", *DEBATES]   # DEBATES 에 팀을 더하면 목록에도 나온다
     gr.Markdown(f"# 👥 공장 에너지 에이전트 팀\nLLM: `{get_provider().name}` · 데이터: 수업용 데이터 (2024-12 ~ 2025-04) · 답이 나올 때까지 10초~1분 걸립니다")
     with gr.Row():
-        team = gr.Dropdown(list(QUESTIONS), value=list(QUESTIONS)[0], label="팀", scale=1)
-        question = gr.Textbox(QUESTIONS[list(QUESTIONS)[0]], label="질문 (날짜나 달을 넣어서)", scale=3)
+        team = gr.Dropdown(TEAMS, value=TEAMS[0], label="팀", scale=1)
+        question = gr.Textbox(QUESTIONS[TEAMS[0]], label="질문 (날짜나 달을 넣어서)", scale=3)
         go = gr.Button("팀에게 맡기기", variant="primary", scale=1)
     with gr.Row():
         talk = gr.Chatbot(label="에이전트들이 주고받은 말", height=520, scale=3)
         with gr.Column(scale=2):
             result = gr.Markdown("여기에 마지막 정리가 나옵니다.", container=True, label="정리", show_label=True)
             tool_log = gr.Textbox(label="에이전트가 부른 도구와 결과", lines=12, max_lines=12)
-    team.change(lambda t: QUESTIONS[t], team, question, api_name=False)
+    team.change(lambda t: QUESTIONS.get(t, ""), team, question, api_name=False)
     go.click(run, [team, question], [talk, tool_log, result], api_name="run")
 
 if __name__ == "__main__":

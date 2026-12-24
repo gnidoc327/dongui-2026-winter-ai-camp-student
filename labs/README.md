@@ -116,13 +116,12 @@ LLM 답 문장은 실행할 때마다, 그리고 모델(Gemini·Upstage·Ollama)
 | `NameError: name '...' is not defined` | 위쪽 셀을 아직 실행하지 않았습니다(커널을 다시 시작한 뒤에도 그렇습니다). 지금 셀을 고르고 메뉴 **Run → Run All Above Selected Cell**을 누른 뒤 다시 실행 |
 | `setup.sh`가 `❌`로 멈춤 | 메시지대로 고친 뒤 `bash setup.sh` 다시. 안 되면 [막혔을 때](../guides/stuck-guide.md)의 순서대로 |
 | `SyntaxError`, `No module named ...`, `externally-managed-environment` | `python3`·`pip`로 실행한 것입니다. `uv run ...`으로 실행하거나 노트북은 `.venv` 커널로 |
-| `[안내] ... 로컬 ollama(...)로 대신 답합니다` | 오류가 아닙니다. `.env`에 키가 아직 없어 로컬 모델이 대신 답하는 중. 키를 넣으면(가이드 4-2) 사라집니다 |
+| `[안내] ... 로컬 ollama(...)로 대신 답합니다` | 오류가 아닙니다. `.env`에 키가 아직 없어 로컬 모델이 대신 답하는 중. 키를 넣으면(가이드 4-2) 사라집니다. Upstage로 하려면 `.env`를 `LLM_PROVIDER=upstage`로 바꿉니다(크레딧이 있을 때만) |
 | 그 안내 뒤 `model "gemma3:4b" not found` | 로컬 모델을 아직 안 받았습니다. `bash download.sh` 다시(또는 `ollama pull gemma3:4b`) |
 | API 키가 되는지 모르겠음, `400`·`401`·`403`·`429` 오류 | `uv run python -m common.keycheck` 또는 노트북 `day1/1_04_api_keys`. 까닭과 할 일이 나옵니다 |
 | `.env`에 키를 넣었는데 반영이 안 됨 | 노트북 메뉴 Kernel → Restart Kernel 후 다시 실행 |
 | 그 안내 뒤 `Connection error` | Ollama가 꺼져 있습니다. macOS는 Ollama 앱 실행, Windows는 Ubuntu 창에서 `sudo systemctl start ollama`(`System has not been booted with systemd`가 나오면 창을 하나 더 열어 `ollama serve`). 또는 키를 넣기 |
 | `LLMConfigError: GEMINI_API_KEY ...` | `provider="gemini"`처럼 직접 고른 셀입니다. `.env`에 그 키를 넣기(가이드 4-2) |
-| `[안내] ... 로컬 ollama(...)로 대신 답합니다` | Gemini 키가 비어 있어 로컬 모델이 답하는 중입니다. 키를 넣으면 사라집니다. Upstage로 하려면 `.env`를 `LLM_PROVIDER=upstage`로 바꿉니다(크레딧이 있을 때만) |
 | 노트북 셀이 `[*]`에서 오래 멈춤 | 로컬 모델을 처음 부르는 중입니다. 1~2분 기다리기 |
 | `connection refused` (3일차) | `day3` 폴더에서 `docker compose up -d` (Docker Desktop이 켜져 있어야 함) |
 | 그래프 한글이 네모(□)로 나옴 | 셀 맨 위의 `import koreanize_matplotlib`을 먼저 실행 |

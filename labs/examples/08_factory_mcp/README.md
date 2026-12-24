@@ -41,6 +41,8 @@ kiro-cli
 
 `shift_saving` 도구를 부르고 **약 54,778원(671kWh)**이라고 답하면 성공입니다.
 
+**팀 폴더에서 할 때**는 위 명령의 `~/dongui-2026-winter-ai-camp-student/labs`를 팀 폴더의 `labs`(예: `~/team-project/labs`)로 바꿔 등록합니다. 그대로 두면 수업 폴더의 서버가 켜져, 더한 도구가 보이지 않습니다. `server.py`를 고친 뒤에는 Kiro CLI를 끄고 다시 켭니다.
+
 끊을 때: `kiro-cli mcp remove --name factory-energy --scope global`
 
 ## 방법 2: Kiro Power로 설치 (주제 9)

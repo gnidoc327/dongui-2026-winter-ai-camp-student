@@ -463,8 +463,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <a href="https://my-energy-service.vercel.app" target="_blank" rel="noopener"><img src="../img/preview-site.jpg" alt="완성된 서비스 화면. 왼쪽은 공장 전력 그래프와 설비별 표, 오른쪽은 AI 챗봇의 답" style="display:block; width:690px; border-radius:8px; box-shadow:0 0 0 1px var(--rule)"></a>
     <ul class="plain" style="gap:13px">
       <li style="font-size:19px"><strong>그래프와 설비별 표</strong><span>2일차에 읽는 데이터를 4일차에 연결</span></li>
-      <li style="font-size:19px"><strong>물으면 답하는 챗봇</strong><span>2일차의 LLM 리포트, 3일차의 에이전트</span></li>
-      <li style="font-size:19px"><strong>설비 고르기</strong><span>4일차에 Kiro에게 말로 시켜 붙이는 기능</span></li>
+      <li style="font-size:19px"><strong>물으면 답하는 챗봇</strong><span>2일차의 LLM(글 쓰는 AI), 3일차의 에이전트(도구 쓰는 AI)</span></li>
+      <li style="font-size:19px"><strong>설비 고르기</strong><span>4일차에 Kiro(AI 코딩 도구)에게 말로 시킴</span></li>
       <li style="font-size:19px"><strong>전력 예측</strong><span>2일차에 만든 모델. 내 노트북에서만</span></li>
       <li style="font-size:19px"><strong>그다음은 팀 프로젝트</strong><span>주제 10개 가운데 하나를 골라 1/15에 발표</span></li>
     </ul>
@@ -890,7 +890,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <div><h3>머신러닝 = 데이터에서 배우기</h3><p>모델은 입력을 넣으면 답이 나오는 계산식입니다. 학습은 오차가 줄도록 모델 속 숫자(파라미터)를 고치는 일입니다. <code>gemma3:4b</code>는 그 숫자가 약 40억 개입니다.</p></div>
     <div><h3>평가는 처음 보는 데이터로</h3><p>학습 오차가 작아도 평가 오차가 크면 과적합입니다.</p></div>
   </div>
-  <div class="aws" style="margin-top:36px"><b>내일</b><span>오늘 만든 공장 전력 데이터를 읽는 것부터 시작합니다. 예측과 LLM 리포트의 재료가 이 데이터이기 때문입니다. 이어서 1시간 앞 사용량을 예측하고, 평소와 다른 때를 찾고, LLM으로 리포트를 씁니다. 첫 시간에 본 흐름(데이터 → 예측 → 판단)을 한 번 끝까지 가 봅니다.<br><b>내일까지</b> <code>uv run check.py</code>에 [실패]가 없는지 확인하세요(5단계의 [주의]는 정상입니다. 'AWS CLI 없음'만 세팅 가이드 5단계대로 설치합니다). 실패가 남으면 슬랙에 화면을 올려 주세요. 자율 미션(노트북 1-5)을 해 보면 내일이 수월합니다.</span></div>
+  <div class="aws" style="margin-top:36px"><b>내일</b><span>오늘 만든 공장 전력 데이터를 읽는 것부터 시작합니다. 예측과 LLM 리포트의 재료가 이 데이터이기 때문입니다. 이어서 1시간 앞 사용량을 예측하고, 평소와 다른 때를 찾고, LLM으로 리포트를 씁니다. 첫 시간에 본 흐름(데이터 → 예측 → 판단)을 한 번 끝까지 가 봅니다.<br><b>내일까지</b> <code>uv run check.py</code>의 Kiro 로그인, Ollama, Gemini 키에 [실패]가 없으면 됩니다. Docker는 3일차 전까지, Node.js와 MCP는 세팅 가이드 맨 앞 표의 날짜까지 끝냅니다(5단계의 [주의]는 정상입니다. 'AWS CLI 없음'만 세팅 가이드 5단계대로 설치합니다). 막히면 슬랙에 화면을 올려 주세요. 자율 미션(노트북 1-5)을 해 보면 내일이 수월합니다.</span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 

@@ -12,7 +12,7 @@ const MAX_STEPS = 6; // 질문 하나에 LLM 을 부르는 횟수의 한도
 // LLM 이 멈춘 채로 있으면 끊는다. Vercel 은 5분이 되면 말없이 끊으므로 그 전에. 내 노트북의 모델은 느리니 더 기다린다.
 const LIMIT = { cloud: { stepMs: 60_000, totalMs: 180_000 }, ollama: { stepMs: 300_000, totalMs: 900_000 } };
 
-type Reader = (p: Period) => Promise<{ 읽은기간: string; 자료: object[] }>;
+type Reader = (p: Period) => Promise<{ 읽은기간: string; 전체: object; 자료: object[] }>;
 export type Readers = { usageByEquipment: Reader; usageByDay: Reader };
 
 /** 도구가 LLM 과 화면에 그대로 보여 줄 오류 */
@@ -89,11 +89,12 @@ export async function runChat({ name, model, tools, effort, messages, has, perio
   const instructions =
     "당신은 공장 에너지 관리 도우미입니다. 항상 한국어로, 도구로 찾은 숫자만 근거로 짧게 답하세요. " +
     "숫자는 이 대화의 도구 결과에 있는 값을 그대로 옮기세요. 필요한 값이 도구 결과에 없으면 도구를 다시 부르고, 그래도 없으면 모른다고 답하세요. 기억이나 짐작으로 숫자를 만들지 마세요. " +
+    "기간의 합계와 하루 평균은 도구 결과의 '전체'에 있는 값을 쓰고, 직접 더하지 마세요. " +
     "답은 마크다운으로 씁니다. 결론을 첫 문장에 쓰고, 셋 이상을 견주거나 늘어놓을 때는 표로, 중요한 값은 굵게 쓰세요. " +
     `데이터는 ${has.start} ~ ${has.end} 에 있습니다. '지난주'는 2025-04-07 ~ 2025-04-13 을 뜻합니다. '4월'처럼 달을 말하면 그 달에서 데이터가 있는 날 전부를 봅니다. ` +
     `사용자가 화면에서 보고 있는 기간은 ${period.start} ~ ${period.end} 입니다. 질문에 기간이 없으면 이 기간으로 답하고, 기간이 있으면 질문의 기간을 따르세요. ` +
     "주말에는 공장이 쉬어 사용량이 적은 것이 보통입니다. " +
-    "날수가 다른 두 기간을 견줄 때는 사용량(kWh) 말고 평균kW 로 견주세요. ";
+    "날수가 다른 두 기간을 견줄 때는 사용량(kWh) 말고 하루평균kWh 나 평균kW 로 견주세요. ";
   // 도구를 못 부르는 모델에게는 도구 결과를 빼고 글만 준다
   const history = await convertToModelMessages(tools ? messages : messages.map((m) => ({ ...m, parts: m.parts.filter((p) => p.type === "text") })).filter((m) => m.parts.length > 0));
   const onError = (e: unknown) => e instanceof ToolProblem ? e.message : llmHint(e instanceof Error ? `${(e as { statusCode?: number }).statusCode ?? ""} ${e.message}` : String(e));
@@ -102,6 +103,7 @@ export async function runChat({ name, model, tools, effort, messages, has, perio
 
   // 길 1. 도구를 부를 줄 아는 모델: 생각 → 도구 → 결과 보기를 스스로 되풀이한다 (ReAct 방식). 최대 6번.
   if (tools) {
+    const hasNumbers = messages.some((m) => m.parts.some((p) => isToolUIPart(p)));
     const result = streamText({
       model: model,
       instructions: instructions + "숫자가 필요하면 먼저 도구를 부르세요. 도구가 여러 번 필요하면 한꺼번에 부르세요. " +
@@ -110,8 +112,10 @@ export async function runChat({ name, model, tools, effort, messages, has, perio
       messages: history,
       tools: chatTools(read),
       stopWhen: isStepCount(MAX_STEPS),
+      // 아직 읽은 숫자가 없으면 처음에는 꼭 도구를 부르게 한다. 맡겨 두면 가끔 도구 없이 숫자를 지어낸다 (Upstage 는 이 설정을 받는지 확인하지 못해 뺐다)
       // 마지막 번에는 도구를 못 부르게 한다. 조회만 하다 답 없이 끝나지 않게
-      prepareStep: ({ stepNumber }) => (stepNumber === MAX_STEPS - 1 ? { toolChoice: "none" } : {}),
+      prepareStep: ({ stepNumber }) =>
+        stepNumber === MAX_STEPS - 1 ? { toolChoice: "none" } : stepNumber === 0 && !hasNumbers && name !== "upstage" ? { toolChoice: "required" } : {},
       experimental_transform: smooth,
       ...effortOptions(effort),
       timeout: LIMIT[name === "ollama" ? "ollama" : "cloud"],
@@ -130,7 +134,7 @@ export async function runChat({ name, model, tools, effort, messages, has, perio
         try {
           const output = await run(period);
           writer.write({ type: "tool-output-available", toolCallId: toolName, output });
-          found.push(output.자료.map((row, i) => `${i + 1}. ` + Object.entries(row).map(([k, v]) => (typeof v === "number" ? `${k}=${v}` : v)).join(" ")).join("\n"));
+          found.push(`전체: ${JSON.stringify(output.전체)}\n` + output.자료.map((row, i) => `${i + 1}. ` + Object.entries(row).map(([k, v]) => (typeof v === "number" ? `${k}=${v}` : v)).join(" ")).join("\n"));
         } catch (e) {
           writer.write({ type: "tool-output-error", toolCallId: toolName, errorText: e instanceof Error ? e.message : String(e) });
           return;

@@ -13,24 +13,32 @@ async function clip({ start, end }: Period): Promise<Period> {
   return { start: start < has.start ? has.start : start, end: end > has.end ? has.end : end };
 }
 
+// 합계와 평균은 여기서 계산해 준다. LLM 에게 숫자 수십 개를 더하게 하면 틀린다
+function total(days: { kwh: number }[]) {
+  const kwh = days.reduce((sum, d) => sum + d.kwh, 0);
+  return { 날수: days.length, 합계kWh: Math.round(kwh), 하루평균kWh: Math.round(kwh / days.length) };
+}
+
 export async function usageByEquipment(asked: Period) {
   const p = await clip(asked);
   const { byEquipment } = await getUsage(p.start, addDays(p.end, 1));
-  return { 읽은기간: `${p.start} ~ ${p.end}`, 자료: byEquipment.map((e) => ({ 설비: e.equipment, 사용량kWh: e.kwh, 평균kW: e.avg_kw, 역률: e.power_factor })) };
+  const 전체 = total(await getDailyUsage(p.start, addDays(p.end, 1)));
+  return { 읽은기간: `${p.start} ~ ${p.end}`, 전체, 자료: byEquipment.map((e) => ({ 설비: e.equipment, 사용량kWh: e.kwh, 평균kW: e.avg_kw, 역률: e.power_factor })) };
 }
 
 export async function usageByDay(asked: Period) {
   const p = await clip(asked);
   const days = await getDailyUsage(p.start, addDays(p.end, 1));
   const 읽은기간 = `${p.start} ~ ${p.end}`;
-  if (days.length <= 62) return { 읽은기간, 자료: days.map((d) => ({ 날짜: d.day, 요일: d.dow, 사용량kWh: d.kwh, 최대kW: d.max_kw })) };
+  const 전체 = total(days);
+  if (days.length <= 62) return { 읽은기간, 전체, 자료: days.map((d) => ({ 날짜: d.day, 요일: d.dow, 사용량kWh: d.kwh, 최대kW: d.max_kw })) };
   // 두 달이 넘으면 월별로 묶는다. 한 번에 너무 많이 주면 LLM 이 앞부분을 놓친다
   const 자료 = [...new Set(days.map((d) => d.day.slice(0, 7)))].map((month) => {
     const ds = days.filter((d) => d.day.startsWith(month));
-    const kwh = ds.reduce((sum, d) => sum + d.kwh, 0);
-    return { 월: month, 날수: ds.length, 사용량kWh: Math.round(kwh), 하루평균kWh: Math.round(kwh / ds.length), 최대kW: Math.max(...ds.map((d) => d.max_kw)) };
+    const { 날수, 합계kWh, 하루평균kWh } = total(ds);
+    return { 월: month, 날수, 사용량kWh: 합계kWh, 하루평균kWh, 최대kW: Math.max(...ds.map((d) => d.max_kw)) };
   });
-  return { 읽은기간, 자료 };
+  return { 읽은기간, 전체, 자료 };
 }
 
 export const readers: Readers = { usageByEquipment, usageByDay };

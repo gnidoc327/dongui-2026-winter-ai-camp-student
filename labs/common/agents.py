@@ -271,7 +271,7 @@ class Orchestrator:
 
     def route(self, question: str) -> list[str]:
         """질문을 보고 필요한 전문가 이름 목록을 고른다 (지휘자의 판단 — 3-6에서 증류할 대상)."""
-        guide = "\n".join(f"- {k}: {v}" for k, v in EXPERT_GUIDE.items())
+        guide = "\n".join(f"- {k}: {EXPERT_GUIDE.get(k, a.role)}" for k, a in self.experts.items())   # 새로 더한 전문가는 역할 설명으로 소개
         out = _ask_json(
             f"""당신은 공장 에너지 팀의 지휘자입니다. 질문에 답하는 데 필요한 전문가를 1~3명 고르세요.
 전문가:

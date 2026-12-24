@@ -549,7 +549,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
       <tr><td>임베딩 모델</td><td>Ollama bge-m3</td><td>클라우드 임베딩 서비스로 바꿀 수 있음</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px">DB는 자료를 보관하고 꺼내 주는 프로그램입니다. 벡터를 넣어 두고 가까운 것을 찾아 주는 DB를 <b>벡터 DB</b>라고 부릅니다. 조각(청크)은 문서를 한 이야기씩 자른 덩어리입니다(2일차의 토큰과 다른 것).<br>'배포' 칸은 수업에서 하지 않는 참고입니다. 팀 프로젝트에서는 문서 검색을 내 노트북에서 띄우는 Gradio 화면(시연하는 길)에 붙입니다.</p>
+  <p class="mini" style="margin-top:14px">DB는 자료를 보관하고 꺼내 주는 프로그램입니다. 벡터를 넣어 두고 가까운 것을 찾아 주는 DB를 <b>벡터 DB</b>라고 부릅니다. 조각(청크)은 문서를 한 이야기씩 자른 덩어리입니다(2일차의 토큰과 다른 것).<br>'배포' 칸은 수업에서 하지 않는 참고입니다. 팀 프로젝트에서는 문서 검색을 내 노트북에서 띄우는 채팅 화면(5교시에 써 볼 Gradio)에 붙입니다.</p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -715,7 +715,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 <section class="slide divider">
   <div class="part">6교시</div>
   <h2>증류: 큰 모델의 판단을 작은 모델에</h2>
-  <p class="lede">5교시의 지휘자는 질문마다 LLM을 불러 '누구에게 보낼지'를 골랐습니다. 이 고르기는 답이 보기 중 하나인 단순한 판단입니다. 이런 판단은 LLM(스승)의 답을 모아 훨씬 작은 모델(제자)에게 가르칠 수 있습니다. 이 방법이 증류(distillation)입니다. 제자는 고르기 한 번을 수십 배 빨리 끝냅니다.<span style="display:block; margin-top:22px; padding:14px 20px; background:var(--hema-pale); color:var(--ink); font-size:18px; line-height:1.65"><b>실습</b>: 다음 두 장(왜 고르기인가, 네 단계)까지 보고 노트북 3-6(<code>day3/3_06_distill.ipynb</code>)을 엽니다. 1~5절을 합니다.<br><b>성공</b>: 3절에 제자 점수 표가, 5절에 스승과 제자가 고른 전문가가 나옵니다. 그다음 슬라이드로 돌아와 점수를 같이 읽습니다.</span></p>
+  <p class="lede">5교시의 지휘자는 질문마다 LLM을 불러 '누구에게 보낼지'를 골랐습니다. 이 고르기는 답이 보기 중 하나인 단순한 판단입니다. 이런 판단은 LLM(스승)의 답을 모아 훨씬 작은 모델(제자)에게 가르칠 수 있습니다. 이 방법이 증류(distillation)입니다. 제자는 고르기 한 번을 열 배 넘게 빨리 끝냅니다.<span style="display:block; margin-top:22px; padding:14px 20px; background:var(--hema-pale); color:var(--ink); font-size:18px; line-height:1.65"><b>실습</b>: 다음 두 장(왜 고르기인가, 네 단계)까지 보고 노트북 3-6(<code>day3/3_06_distill.ipynb</code>)을 엽니다. 1~5절을 합니다.<br><b>성공</b>: 3절에 제자 점수 표가, 5절에 스승과 제자가 고른 전문가가 나옵니다. 그다음 슬라이드로 돌아와 점수를 같이 읽습니다.</span></p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -810,9 +810,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
   <div class="cols3" style="margin-top:40px">
     <div><h3>임베딩으로 찾고, RAG로 답한다</h3><p>뜻으로 찾은 문서를 함께 주면 LLM이 근거를 대며 답합니다. 없으면 없다고.</p></div>
     <div><h3>에이전트는 팀으로</h3><p>지휘자가 전문가를 고르고, 전문가가 도구로 답합니다. 숫자는 도구 결과만.</p></div>
-    <div><h3>단순한 판단은 증류로</h3><p>보기 중 하나를 고르는 판단(지휘자의 고르기)은 작은 모델에 옮길 수 있습니다. 그 한 번은 수십 배 빨라지지만 팀 전체 시간은 거의 그대로입니다.</p></div>
+    <div><h3>단순한 판단은 증류로</h3><p>보기 중 하나를 고르는 판단(지휘자의 고르기)은 작은 모델에 옮길 수 있습니다. 그 한 번은 열 배 넘게 빨라지지만 팀 전체 시간은 거의 그대로입니다.</p></div>
   </div>
-  <div class="aws" style="margin-top:36px"><b>4일차 준비 확인</b><span>지금까지 만든 것은 내 노트북 안에서만 돕니다. 1/4(4일차)에는 2일차에 만든 데이터·예측 모델·LLM 답변을 서비스 하나로 묶고, 남이 인터넷 주소로 열 수 있게 올립니다(예측은 내 노트북에서만). 오늘의 RAG·에이전트·증류는 4일차 템플릿에는 없고, 팀 프로젝트에서 골라 붙입니다.<br><b>돌아가기 전에 확인</b>(1일차에 한 것): ① <code>gh auth status</code>에 내 GitHub 아이디, <code>git config --global user.email</code>에 GitHub 가입 메일 ② Vercel 가입(GitHub 계정으로) ③ Docker Desktop을 켜고 <code>cd ~/dongui-2026-winter-ai-camp-student/labs</code>, <code>git pull</code>, <code>bash download.sh</code>를 한 줄씩 → <code>✅ 내려받기 끝</code>. (<code>git pull</code>이 <code>Aborting</code>으로 멈추면 <code>git stash</code> 뒤 다시) 환경을 못 끝낸 사람은 슬랙으로 연락 주세요.</span></div>
+  <div class="aws" style="margin-top:36px"><b>4일차 준비 확인</b><span>지금까지 만든 것은 내 노트북 안에서만 돕니다. 1/4(4일차)에는 2일차에 만든 데이터·예측 모델·LLM 답변을 서비스 하나로 묶고, 남이 인터넷 주소로 열 수 있게 올립니다(예측은 내 노트북에서만). 4일차의 챗봇은 도구를 쓰는 에이전트 하나입니다. 오늘의 RAG·에이전트 팀·증류는 4일차 템플릿에는 없고, 팀 프로젝트에서 골라 붙입니다.<br><b>돌아가기 전에 확인</b>(1일차에 한 것): ① <code>gh auth status</code>에 내 GitHub 아이디, <code>git config --global user.email</code>에 GitHub 가입 메일 ② Vercel 가입(GitHub 계정으로) ③ Docker Desktop을 켜고 <code>cd ~/dongui-2026-winter-ai-camp-student/labs</code>, <code>git pull</code>, <code>bash download.sh</code>를 한 줄씩 → <code>✅ 내려받기 끝</code>. (<code>git pull</code>이 <code>Aborting</code>으로 멈추면 <code>git stash</code> 뒤 다시) 환경을 못 끝낸 사람은 슬랙으로 연락 주세요.</span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 

@@ -39,12 +39,12 @@ export default function Answer({ message, live, onRetry }: { message: UIMessage;
     if (p.state === "output-error") return <li key={i} className="error">⚠️ {name}{when}: {p.errorText} {took}</li>;
     if (p.state !== "output-available") return <li key={i}>🔧 {name}{when}</li>;
     // 도구가 돌려준 표. 눌러서 펼치면 LLM 이 본 숫자를 그대로 볼 수 있다
-    const { 읽은기간, 자료 = [] } = (p.output ?? {}) as { 읽은기간?: string; 자료?: object[] };
+    const { 읽은기간, 전체, 자료 = [] } = (p.output ?? {}) as { 읽은기간?: string; 전체?: object; 자료?: object[] };
     return (
       <li key={i}>
         <details>
           <summary>✅ {name} ({읽은기간}), {자료.length}줄 {took}</summary>
-          <pre>{자료.map((row) => Object.entries(row).map(([k, v]) => (typeof v === "number" ? `${k} ${v}` : v)).join(", ")).join("\n")}</pre>
+          <pre>{(전체 ? [전체, ...자료] : 자료).map((row) => Object.entries(row).map(([k, v]) => (typeof v === "number" ? `${k} ${v}` : v)).join(", ")).join("\n")}</pre>
         </details>
       </li>
     );
