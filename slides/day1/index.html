@@ -221,10 +221,12 @@ ol.rank li.dim::before { content: "·"; }
 .loopx p { font-size: 17px; line-height: 1.55; }
 
 /* agenda */
-.agenda { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 28px; }
+.agenda { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 28px; }
 .agenda > div { background: var(--hema-pale); padding: 20px 24px 22px; display: flex; flex-direction: column; gap: 8px; }
 .agenda > div:last-child { background: var(--eosin-pale); }
-.agenda .n { font-family: var(--display); font-weight: 900; font-size: 34px; color: var(--hema); line-height: 1; }
+.agenda > .lunch { grid-column: span 2; background: #F4F6F9; }
+.agenda .lunch .n, .agenda .lunch b { color: var(--muted); }
+.agenda .n { font-family: var(--display); font-weight: 900; font-size: 30px; white-space: nowrap; color: var(--hema); line-height: 1; }
 .agenda b { font-family: var(--display); font-size: 25px; font-weight: 700; color: var(--ink); }
 .agenda span { font-size: 16px; color: var(--muted); line-height: 1.45; }
 .divider .lede { color: var(--muted); margin-top: 24px; max-width: 44em; font-size: 23px; }
@@ -447,8 +449,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
     <div>
       <h3 style="font-size:21px; color:var(--ink)">연락처</h3>
       <ul class="plain" style="gap:12px; margin-top:16px">
-        <li style="font-size:19px"><strong>Email</strong><span>gnidoc327@gmail.com</span></li>
-        <li style="font-size:19px"><strong>LinkedIn</strong><span>linkedin.com/in/gnidoc327</span></li>
+        <li style="font-size:19px"><strong>Email</strong><span><a href="mailto:gnidoc327@gmail.com">gnidoc327@gmail.com</a></span></li>
+        <li style="font-size:19px"><strong>LinkedIn</strong><span><a href="https://www.linkedin.com/in/gnidoc327" target="_blank" rel="noopener">linkedin.com/in/gnidoc327</a></span></li>
         <li style="font-size:19px"><strong>과정 중 질문</strong><span>과정 슬랙 채널</span></li>
       </ul>
     </div>
@@ -514,12 +516,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 <section class="slide">
   <h2>오늘 6교시 순서</h2>
   <div class="agenda">
-    <div><div class="n">10:00</div><b>오리엔테이션</b><span>강사·과정 소개, 제조 AI 사례</span></div>
-    <div><div class="n">11:00</div><b>개발환경 구축 1</b><span>Windows: WSL2 / 공통: 큰 파일 내려받기 걸기, zsh·Homebrew</span></div>
-    <div><div class="n">13:00</div><b>개발환경 구축 2</b><span>bash setup.sh (Python·패키지·데이터), Kiro 로그인, Windows는 Kiro를 Ubuntu에 맞추기</span></div>
-    <div><div class="n">14:00</div><b>개발환경 구축 3</b><span>받아 둔 모델 확인, Gemini API 키, Docker, Kiro Powers(MCP) 연결, 실습 데이터 확인</span></div>
-    <div><div class="n">15:00</div><b>환경 점검</b><span>남은 설치(AWS CLI, Node.js), GitHub·Vercel 가입, check.py 통과, 먼저 끝나면 자율 미션(노트북 1-5)</span></div>
-    <div><div class="n">16:00</div><b>AI·머신러닝 기초</b><span>모델·학습·평가, 과적합 (손 멈추고 듣기, 노트북 1-6)</span></div>
+    <div><div class="n">10:00~11:00</div><b>오리엔테이션</b><span>강사·과정 소개, 제조 AI 사례</span></div>
+    <div><div class="n">11:00~12:00</div><b>개발환경 구축 1</b><span>Windows: WSL2 / 공통: 큰 파일 내려받기 걸기, zsh·Homebrew</span></div>
+    <div class="lunch"><div class="n rest">12:00~13:00</div><b>점심시간</b></div>
+    <div><div class="n">13:00~14:00</div><b>개발환경 구축 2</b><span>bash setup.sh (Python·패키지·데이터), Kiro 로그인, Windows는 Kiro를 Ubuntu에 맞추기</span></div>
+    <div><div class="n">14:00~15:00</div><b>개발환경 구축 3</b><span>받아 둔 모델 확인, Gemini API 키, Docker, Kiro Powers(MCP) 연결, 실습 데이터 확인</span></div>
+    <div><div class="n">15:00~16:00</div><b>환경 점검</b><span>남은 설치(AWS CLI, Node.js), GitHub·Vercel 가입, check.py 통과, 먼저 끝나면 자율 미션(노트북 1-5)</span></div>
+    <div><div class="n">16:00~17:00</div><b>AI·머신러닝 기초</b><span>모델·학습·평가, 과적합 (손 멈추고 듣기, 노트북 1-6)</span></div>
   </div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>

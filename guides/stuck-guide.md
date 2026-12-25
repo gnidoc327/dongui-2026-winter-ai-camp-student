@@ -76,22 +76,51 @@
 
 내 노트북에 아무것도 설치하지 않고, GitHub이 빌려 주는 리눅스 컴퓨터를 브라우저로 쓰는 방법입니다. GitHub 무료 계정은 한 달에 120코어시간(2코어로 60시간)과 저장 공간 15GB가 무료입니다(2026년 12월 기준). 카드를 등록하지 않으면 한도를 넘어도 요금이 나오지 않고 멈춥니다.
 
+### 처음 한 번
+
 1. https://github.com 에 가입하고 로그인합니다.
-2. https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student 에서 초록색 **Code → Codespaces → Create codespace on main**을 누릅니다. 몇 분 뒤 브라우저에 편집기와 터미널이 나옵니다.
-3. 아래쪽 터미널에 칩니다. 1~3분 걸립니다. 첫 줄은 수업 자료의 폴더 이름(`~/dongui-…`)을 그대로 쓸 수 있게 이어 주는 명령이고, 마지막 줄은 방금 설치한 `uv` 명령을 이 창에서 바로 쓰게 합니다.
+2. https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student 에서 초록색 **Code → Codespaces → Create codespace on main**을 누릅니다. 3~5분 뒤 브라우저에 편집기와 터미널이 나옵니다. 이 폴더를 믿느냐고 물으면 믿는다(**Trust**)고 답합니다. Docker, Node.js, `gh`, AWS CLI는 이미 들어 있습니다.
+3. 아래쪽 터미널에 칩니다. 3~5분 걸립니다. 첫 줄은 수업 자료의 폴더 이름(`~/dongui-…`)을 그대로 쓸 수 있게 이어 주고, 둘째 줄은 4일차에 내 저장소로 올릴 수 있게 해 줍니다. 마지막 줄은 방금 설치한 `uv` 명령을 이 창에서 바로 쓰게 합니다.
 
    ```bash
    ln -sfn /workspaces/dongui-2026-winter-ai-camp-student ~/dongui-2026-winter-ai-camp-student
+   echo 'unset GITHUB_TOKEN' >> ~/.bashrc
    cd ~/dongui-2026-winter-ai-camp-student/labs
    NO_LAUNCH=1 SKIP_MODELS=1 bash setup.sh
    exec bash -l
    ```
 
-4. 왼쪽 파일 목록에서 `labs/.env`를 열어 Gemini 키를 넣습니다. 빌린 컴퓨터에는 그래픽카드가 없어 로컬 모델 대신 Gemini를 씁니다.
-5. 노트북(`.ipynb`)을 열고 오른쪽 위 **Select Kernel → Python Environments → .venv**를 고릅니다. `.venv`가 안 보이면 브라우저를 새로고침합니다.
-6. **쉴 때는 멈춥니다.** https://github.com/codespaces 에서 내 것의 `…` → **Stop codespace**. 켜 두면 무료 시간이 줄어듭니다. 과정이 끝나면 같은 메뉴의 **Delete**로 지웁니다(안의 파일이 모두 지워집니다).
+   점검에서 3단계(Kiro)와 4단계(Ollama, 키)가 `[실패]`로 나오는 것은 정상입니다.
 
-3일차에 임베딩이 필요하면 `bash download.sh`로 Ollama와 모델을 받습니다. CPU로만 돌아 답이 느립니다.
+4. 왼쪽 파일 목록에서 `labs/.env`를 열어 Gemini 키를 넣습니다. 빌린 컴퓨터에는 그래픽카드가 없어 로컬 모델 대신 Gemini를 씁니다.
+5. `labs/00_check_notebook.ipynb`를 열고 오른쪽 위 **Select Kernel → Python Environments → dongui-winter-ai-labs (3.12.x)**를 고릅니다. 이름 옆에 `labs/.venv/bin/python`이 붙어 있는 것입니다. 안 보이면 브라우저를 새로고침합니다. **Run All**을 눌러 `실습 환경(.venv) 사용: True`가 나오면 준비가 끝났습니다.
+
+### 수업 자료와 다른 점
+
+| 수업 자료에 나오는 것 | Codespaces에서는 |
+|---|---|
+| WSL, zsh, Homebrew, Docker, Node.js, AWS CLI, `gh` 설치 | 하지 않습니다 |
+| Kiro IDE로 폴더 열기 | 지금 보는 브라우저 편집기를 씁니다. Kiro에게 시키는 실습은 위 표의 'Kiro 로그인이 안 됨' 줄대로 합니다 |
+| `bash download.sh` | 치지 않습니다. 빌린 컴퓨터의 저장 공간(32GB)이 거의 다 찹니다 |
+| `http://localhost:3000`, `http://127.0.0.1:7860` 열기 | 편집기 아래쪽 **포트(PORTS)** 탭에서 그 번호 줄의 주소를 누릅니다. 처음에는 확인 화면이 나옵니다. **Continue**를 누릅니다. 이 주소는 나만 열 수 있습니다 |
+| 4일차 `.env.local`의 `LLM_PROVIDER=ollama` | 그대로 두고, 챗봇 칸에서 **Gemini**를 골라 내 키를 넣습니다 |
+
+**3일차 2·3·6교시**(노트북 3-2, 3-3, 3-6)에는 임베딩 모델이 필요합니다. 그 전에 한 번 칩니다(3분쯤). 큰 대화 모델은 받지 않습니다.
+
+```bash
+sudo apt-get update -q && sudo apt-get install -y -q zstd
+curl -fsSL https://ollama.com/install.sh | sh
+nohup ollama serve > ~/.ollama-serve.log 2>&1 &
+sleep 5; ollama pull bge-m3
+```
+
+**4일차**에는 README의 '4일차 준비' 가운데 `gh auth login`부터 합니다. `The value of the GITHUB_TOKEN environment variable is being used`가 나오거나 push가 `403`으로 막히면, 위 3번의 `unset GITHUB_TOKEN` 줄이 빠진 것입니다. 그 줄을 치고 터미널을 새로 엽니다.
+
+### 쉴 때와 다시 켤 때
+
+- **쉴 때는 멈춥니다.** https://github.com/codespaces 에서 내 것의 `…` → **Stop codespace**. 켜 두면 무료 시간이 줄어듭니다. 30분 동안 쓰지 않으면 저절로 멈추고, 파일은 남습니다.
+- **다시 켤 때**는 같은 화면에서 이름을 누릅니다. 새로 만들지 않습니다. 켜 둔 프로그램은 꺼져 있으니 그날 쓰는 것만 다시 켭니다: Ollama는 `nohup ollama serve > ~/.ollama-serve.log 2>&1 &`, 3·4일차 Docker는 `labs/day3`이나 `labs/day4` 폴더에서 `docker compose up -d`, 4일차 예측 서버는 labs 폴더에서 `bash day4/lambda/deploy_floci.sh`(가짜 AWS는 꺼지면 비므로 다시 올립니다. 1분쯤), 서비스 화면은 `~/my-energy-service`에서 `npm run dev`.
+- **과정이 끝나면** 같은 메뉴의 **Delete**로 지웁니다. 안의 파일과 키가 모두 지워집니다. 남길 것은 먼저 내 GitHub 저장소에 올립니다.
 
 ## Kiro 계정 문제
 

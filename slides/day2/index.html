@@ -221,10 +221,12 @@ ol.rank li.dim::before { content: "·"; }
 .loopx p { font-size: 17px; line-height: 1.55; }
 
 /* agenda */
-.agenda { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 28px; }
+.agenda { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 28px; }
 .agenda > div { background: var(--hema-pale); padding: 20px 24px 22px; display: flex; flex-direction: column; gap: 8px; }
 .agenda > div:last-child { background: var(--eosin-pale); }
-.agenda .n { font-family: var(--display); font-weight: 900; font-size: 34px; color: var(--hema); line-height: 1; }
+.agenda > .lunch { grid-column: span 2; background: #F4F6F9; }
+.agenda .lunch .n, .agenda .lunch b { color: var(--muted); }
+.agenda .n { font-family: var(--display); font-weight: 900; font-size: 30px; white-space: nowrap; color: var(--hema); line-height: 1; }
 .agenda b { font-family: var(--display); font-size: 25px; font-weight: 700; color: var(--ink); }
 .agenda span { font-size: 16px; color: var(--muted); line-height: 1.45; }
 .divider .lede { color: var(--muted); margin-top: 24px; max-width: 44em; font-size: 23px; }
@@ -439,12 +441,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 <section class="slide">
   <h2>오늘 6교시 순서</h2>
   <div class="agenda">
-    <div><div class="n">10:00</div><b>센서 데이터 다루기</b><span>5초 → 1분 → 1시간, Kiro Steering</span></div>
-    <div><div class="n">11:00</div><b>전력 데이터 탐색</b><span>설비·시간대 패턴, 전기요금·탄소</span></div>
-    <div><div class="n">13:00</div><b>LLM 활용</b><span>토큰·프롬프트, 데이터 넣기, 그래프 읽히기</span></div>
-    <div><div class="n">14:00</div><b>사용량 예측</b><span>회귀, 시간순 분할, Kiro Hooks</span></div>
-    <div><div class="n">15:00</div><b>이상탐지</b><span>비지도 학습, 정답으로 채점</span></div>
-    <div><div class="n">16:00</div><b>LLM 리포트 자동화</b><span>JSON 출력, 도구 호출</span></div>
+    <div><div class="n">10:00~11:00</div><b>센서 데이터 다루기</b><span>5초 → 1분 → 1시간, Kiro Steering</span></div>
+    <div><div class="n">11:00~12:00</div><b>전력 데이터 탐색</b><span>설비·시간대 패턴, 전기요금·탄소</span></div>
+    <div class="lunch"><div class="n rest">12:00~13:00</div><b>점심시간</b></div>
+    <div><div class="n">13:00~14:00</div><b>LLM 활용</b><span>토큰·프롬프트, 데이터 넣기, 그래프 읽히기</span></div>
+    <div><div class="n">14:00~15:00</div><b>사용량 예측</b><span>회귀, 시간순 분할, Kiro Hooks</span></div>
+    <div><div class="n">15:00~16:00</div><b>이상탐지</b><span>비지도 학습, 정답으로 채점</span></div>
+    <div><div class="n">16:00~17:00</div><b>LLM 리포트 자동화</b><span>JSON 출력, 도구 호출</span></div>
   </div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>

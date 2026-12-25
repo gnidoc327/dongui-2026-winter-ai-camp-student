@@ -221,10 +221,12 @@ ol.rank li.dim::before { content: "·"; }
 .loopx p { font-size: 17px; line-height: 1.55; }
 
 /* agenda */
-.agenda { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 28px; }
+.agenda { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 28px; }
 .agenda > div { background: var(--hema-pale); padding: 20px 24px 22px; display: flex; flex-direction: column; gap: 8px; }
 .agenda > div:last-child { background: var(--eosin-pale); }
-.agenda .n { font-family: var(--display); font-weight: 900; font-size: 34px; color: var(--hema); line-height: 1; }
+.agenda > .lunch { grid-column: span 2; background: #F4F6F9; }
+.agenda .lunch .n, .agenda .lunch b { color: var(--muted); }
+.agenda .n { font-family: var(--display); font-weight: 900; font-size: 30px; white-space: nowrap; color: var(--hema); line-height: 1; }
 .agenda b { font-family: var(--display); font-size: 25px; font-weight: 700; color: var(--ink); }
 .agenda span { font-size: 16px; color: var(--muted); line-height: 1.45; }
 .divider .lede { color: var(--muted); margin-top: 24px; max-width: 44em; font-size: 23px; }
@@ -439,12 +441,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 <section class="slide">
   <h2>오늘 6교시 순서</h2>
   <div class="agenda">
-    <div><div class="n">10:00</div><b>서비스 구조와 Kiro Specs</b><span>3계층 구조, 예제 서비스 시연, 만들 기능 설계</span></div>
-    <div><div class="n">11:00</div><b>첫 배포</b><span>템플릿으로 내 저장소 만들기, GitHub + Vercel 배포</span></div>
-    <div><div class="n">13:00</div><b>데이터 연결</b><span>집계 데이터를 DB(Neon)에 넣고 화면에 표시</span></div>
-    <div><div class="n">14:00</div><b>모델 연결</b><span>Docker 이미지로 Lambda 예측 서버, S3 연동, Kiro로 가짜 AWS 다루기</span></div>
-    <div><div class="n">15:00</div><b>LLM 기능과 키 관리</b><span>챗봇에게 리포트 쓰게 하기, API 키·환경변수 관리</span></div>
-    <div><div class="n">16:00</div><b>개인 미니 프로젝트</b><span>템플릿을 내 주제로 바꿔 배포</span></div>
+    <div><div class="n">10:00~11:00</div><b>서비스 구조와 Kiro Specs</b><span>3계층 구조, 예제 서비스 시연, 만들 기능 설계</span></div>
+    <div><div class="n">11:00~12:00</div><b>첫 배포</b><span>템플릿으로 내 저장소 만들기, GitHub + Vercel 배포</span></div>
+    <div class="lunch"><div class="n rest">12:00~13:00</div><b>점심시간</b></div>
+    <div><div class="n">13:00~14:00</div><b>데이터 연결</b><span>집계 데이터를 DB(Neon)에 넣고 화면에 표시</span></div>
+    <div><div class="n">14:00~15:00</div><b>모델 연결</b><span>Docker 이미지로 Lambda 예측 서버, S3 연동, Kiro로 가짜 AWS 다루기</span></div>
+    <div><div class="n">15:00~16:00</div><b>LLM 기능과 키 관리</b><span>챗봇에게 리포트 쓰게 하기, API 키·환경변수 관리</span></div>
+    <div><div class="n">16:00~17:00</div><b>개인 미니 프로젝트</b><span>템플릿을 내 주제로 바꿔 배포</span></div>
   </div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 4일차</span><span class="pg"></span></footer>
 </section>
