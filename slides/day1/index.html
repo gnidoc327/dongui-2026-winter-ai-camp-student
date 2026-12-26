@@ -673,7 +673,7 @@ i.osw { font-style: normal; white-space: nowrap; }
   <p class="lede">Windows는 WSL2(윈도우 안의 리눅스)로 macOS와 같은 터미널을 만듭니다.</p>
   <dl class="todo">
     <dt>지금 바로</dt><dd><ul><li><span><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows:</i> PowerShell(<b>관리자 권한</b>)에서 <code>wsl --install -d Ubuntu-24.04</code> 치고 재부팅</span></li><li><span><i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg>macOS:</i> 터미널에서 <code>xcode-select --install</code></span></li></ul></dd>
-    <dt>터미널이 준비되면</dt><dd><ul><li><i>1</i><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/terminal-guide.md#0-준비" target="_blank" rel="noopener">터미널 가이드 0번</a>대로 실습 저장소(실습 파일 폴더)를 받습니다</span></li><li><i>2</i><span><code>bash download.sh</code>로 AI 모델(약 4.5GB) 받기<br>점심에도 <b>노트북을 열고 충전기</b>를 꽂아 둡니다</span></li><li><i>3</i><span>새 탭에서 나머지를 설치합니다 <small>테마와 플러그인은 5교시에 해도 됨</small></span></li></ul></dd>
+    <dt>터미널이 준비되면</dt><dd><ul><li><i>1</i><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/terminal-guide.md#0-준비" target="_blank" rel="noopener">터미널 가이드 0번</a>대로 실습 저장소(실습 파일 폴더)를 받습니다</span></li><li><i>2</i><span><code>bash download.sh</code>로 AI 모델(약 4.5GB) 받기<br>점심에도 <b>노트북을 열고 충전기</b>를 꽂아 둡니다</span></li><li><i>3</i><span>새 탭에서 나머지를 설치합니다 <small>기다리다 심심하면: 터미널 꾸미기 (38번 장)</small></span></li></ul></dd>
     <dt>따라 할 문서</dt><dd><ul><li><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md#1단계-기본-환경" target="_blank" rel="noopener">세팅 가이드 1단계</a> → <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/terminal-guide.md" target="_blank" rel="noopener">터미널 가이드</a></span></li><li><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student" target="_blank" rel="noopener"><code>github.com/gnidoc327/dongui-2026-winter-ai-camp-student</code></a>의 <b>guides</b> 폴더</span></li></ul></dd>
     <dt>끝났다는 표시</dt><dd><ul><li><span><code>brew --version</code>에 버전이 나옵니다</span></li></ul></dd>
   </dl>
@@ -1082,7 +1082,7 @@ python3 check.py
   <dl class="todo">
     <dt>먼저 이어서</dt><dd><ul><li><span>AWS CLI</span></li><li><span>Node.js와 <code>playwright</code> MCP(Kiro가 브라우저를 여는 도구)</span></li><li><span>그 밖에 못 끝낸 단계</span></li></ul></dd>
     <dt>4일차 준비</dt><dd><ul><li><i>1</i><span>Docker를 켜고 labs 폴더에서 <code>bash download.sh</code> 한 번 더 (4일차에 쓸 파일 미리 받기)</span></li><li><i>2</i><span><a href="https://github.com" target="_blank" rel="noopener">GitHub</a>(코드를 올려 두는 곳)와 <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a>(사이트를 인터넷에 올려 주는 곳) 가입</span></li><li><i>3</i><span><code>brew install gh</code> → <code>gh auth login</code>으로 GitHub에 로그인 <small><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#4일차-준비-1일차에-함께" target="_blank" rel="noopener">4일차 README '4일차 준비'</a></small></span></li></ul></dd>
-    <dt>먼저 끝났으면</dt><dd><ul><li><span>자율 미션(<a href="http://localhost:8888/lab/tree/day1/1_05_missions.ipynb" target="_blank" rel="noopener" title="labs/day1/1_05_missions.ipynb">노트북 1-5</a>)으로 LLM과 Kiro를 미리 써 봅니다</span></li></ul></dd>
+    <dt>먼저 끝났으면</dt><dd><ul><li><span>자율 미션(<a href="http://localhost:8888/lab/tree/day1/1_05_missions.ipynb" target="_blank" rel="noopener" title="labs/day1/1_05_missions.ipynb">노트북 1-5</a>)으로 LLM과 Kiro를 미리 써 봅니다</span></li><li><span>심심하면 터미널 꾸미기 (38번 장)</span></li></ul></dd>
   </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 1-5: <a href="http://localhost:8888/lab/tree/day1/1_05_missions.ipynb" target="_blank" rel="noopener" title="labs/day1/1_05_missions.ipynb">labs/day1/1_05_missions.ipynb</a></span><span class="pg"></span></footer>
 </section>
@@ -1158,6 +1158,32 @@ exec bash -l
 <span class="c"># [실패]로 나오는 것은 정상입니다</span></pre>
   </div>
   <div class="punch" style="margin-top:20px; font-size:18px"><span class="bl"><span><strong>WSL이나 설치가 끝내 안 될 때</strong> 씁니다 (Intel 칩 맥, 설치 권한이 없는 PC도)</span><span>GPU 없이 노트북과 4일차 배포까지 됩니다 (LLM은 Gemini로)</span><span>날마다 다른 점: <a href='https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/stuck-guide.md#브라우저에서-실습하기-github-codespaces' target='_blank' rel='noopener'>막혔을 때 가이드 '브라우저에서 실습하기'</a></span></span></div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide" style="--z:1.04">
+  <div class="crumb"><b>Day 1</b> - 5교시 : 환경 점검</div>
+  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
+  <h2>심심하면: 터미널을 보기 좋고 편하게</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
+    <div class="steps" style="gap:18px">
+      <div><div class="n">1</div><div><b>powerlevel10k</b><span>지금 폴더와 git 상태가 보이는 테마<br>모양은 질문에 답하며 고릅니다</span></div></div>
+      <div><div class="n">2</div><div><b>zsh-autosuggestions</b><span>전에 친 명령을 회색으로 추천<br><b>→</b> 키를 누르면 완성</span></div></div>
+      <div><div class="n">3</div><div><b>zsh-syntax-highlighting</b><span>맞는 명령은 초록, 없는 명령은 빨강</span></div></div>
+      <div><div class="n">4</div><div><b>autojump</b><span>갔던 폴더는 이름 일부만 치면 이동</span></div></div>
+    </div>
+    <pre class="code" style="font-size:16px"><span class="c"># 회색 추천: → 키로 완성</span>
+<span style="color:#7EE08A">uv</span> run <span style="color:#8A94A0">check.py</span>
+
+<span class="c"># Enter를 치기 전에 오타가 보임</span>
+<span style="color:#FF7B7B"><b>breww</b></span> install gh
+<span style="color:#7EE08A">brew</span> install gh
+
+<span class="c"># 긴 경로를 안 쳐도 됨</span>
+<span style="color:#7EE08A">j</span> labs
+~/dongui-2026-winter-ai-camp-student/labs</pre>
+  </div>
+  <div class="punch" style="margin-top:20px; font-size:18px"><span class="bl"><span>강사도 이 네 가지를 씁니다. <strong>안 해도 실습에는 지장이 없습니다</strong></span><span><b>조건</b>: <code>brew --version</code>에 버전이 나온 뒤</span><span><b>따라 하기</b>: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/terminal-guide.md#4-테마-powerlevel10k" target="_blank" rel="noopener">터미널 가이드 4번(테마)</a> → <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/terminal-guide.md#5-플러그인" target="_blank" rel="noopener">5번(플러그인)</a></span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
