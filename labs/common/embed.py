@@ -39,6 +39,8 @@ def embed(texts: list[str] | str, batch: int = 32) -> np.ndarray:
             with urllib.request.urlopen(req, timeout=300) as r:
                 out.extend(json.load(r)["embeddings"])
         except urllib.error.HTTPError as e:
+            if e.code == 413:   # 모델이 한 번에 읽는 길이(2,048토큰)를 넘은 글
+                raise EmbedError("글이 너무 깁니다. 3,000자보다 짧게 나눠 넣으세요 (load_chunks 처럼 조각으로)") from e
             raise EmbedError(f"임베딩 모델 '{EMBED_MODEL}'을 쓸 수 없습니다. 터미널에서 `ollama pull {EMBED_MODEL}` 실행 ({e})") from e
         except (urllib.error.URLError, OSError) as e:
             raise EmbedError("Ollama에 연결할 수 없습니다. Ollama 앱(macOS)이나 `sudo systemctl start ollama`(WSL)로 켜 주세요.") from e
