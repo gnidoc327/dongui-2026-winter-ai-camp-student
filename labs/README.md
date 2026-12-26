@@ -86,7 +86,7 @@ LLM 답 문장은 실행할 때마다, 그리고 모델(Gemini·Upstage·Ollama)
 | | `day3/3_04_multi_agent` | 에이전트 = LLM + 도구(예측·이상탐지·검색) + 반복, 전문가 세 명 |
 | | `day3/3_05_multi_agent_team` | Orchestrator(지휘자)와 전문가 팀, 채팅 화면 |
 | | `day3/3_06_distill` | 증류: 큰 모델의 판단을 작은 모델에게 |
-| 4일차 | `day4/` | 서비스 템플릿을 먼저 배포하고 데이터(DB), 예측 모델, LLM을 차례로 연결. 예측 서버와 S3는 가짜 AWS(Floci: 내 노트북 안에서 AWS를 흉내 내는 프로그램)에서 돌림. Kiro Specs 예시 — [`day4/README.md`](day4/README.md) |
+| 4일차 | `day4/` | 서비스 템플릿을 먼저 배포하고 데이터(DB), 예측 모델, LLM을 차례로 연결. 예측 서버와 S3는 가짜 AWS(Floci: AWS와 같은 API를 내 노트북에서 받아 처리하는 오픈소스 에뮬레이터)에서 돌림. Kiro Specs 예시 — [`day4/README.md`](day4/README.md) |
 | 5일차 | `day5/mini_share.md` | 1교시 미니 프로젝트 마무리와 공유 글 틀 (4일차 끝에 채워 슬랙에) |
 | | `day5/5_02_mes_erp` | 전력 × 생산(MES) → 제품 원가(ERP) |
 | | `examples/` | 예제 프로젝트 8개(에이전트 팀, MCP 서버 포함)와 웹 검색 도구 — [`examples/README.md`](examples/README.md) |

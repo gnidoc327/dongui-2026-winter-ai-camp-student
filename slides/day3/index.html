@@ -702,15 +702,54 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
     <div><b>PostgreSQL + pgvector</b>DB에 벡터 저장과 가까운 순 검색을 더한 것</div>
   </div>
   <table class="tbl compact fix" style="margin-top:24px; font-size:17px">
-    <colgroup><col style="width:11.3%"><col style="width:55.9%"><col style="width:32.9%"></colgroup><thead><tr><th>무엇</th><th>수업(로컬)</th><th>배포</th></tr></thead>
+    <colgroup><col style="width:11.3%"><col style="width:46.1%"><col style="width:42.7%"></colgroup><thead><tr><th>무엇</th><th>수업(로컬)</th><th>배포</th></tr></thead>
     <tbody>
-      <tr><td>원본 파일</td><td><span class="bl"><span><b>Floci</b>(내 컴퓨터에서 AWS를 흉내 내는 프로그램)의 S3</span></span></td><td><span class="bl"><span>AWS의 S3</span></span></td></tr>
-      <tr><td>벡터</td><td><span class="bl"><span>Docker로 켠 PostgreSQL + pgvector</span></span></td><td><span class="bl"><span>Neon (4일차 서비스의 DB)</span></span></td></tr>
+      <tr><td>원본 파일</td><td><span class="bl"><span><b>Floci</b>(오픈소스 AWS Emulator, 다음 장)의 S3</span></span></td><td><span class="bl"><span>AWS의 S3</span></span></td></tr>
+      <tr><td>벡터</td><td><span class="bl"><span>Docker로 켠 PostgreSQL + pgvector</span></span></td><td><span class="bl"><span>Neon(4일차 서비스의 DB) 또는 <b>S3 Vectors</b></span></span></td></tr>
       <tr><td>임베딩 모델</td><td><span class="bl"><span>Ollama의 bge-m3</span></span></td><td><span class="bl"><span>클라우드 임베딩 서비스도 가능</span></span></td></tr>
     </tbody>
   </table>
   <p class="mini" style="margin-top:14px"><span class="bl"><span><b>Vector DB(벡터 DB)</b>: 벡터를 넣어 두고 가까운 것을 찾아 주는 DB(자료 보관 프로그램)</span><span><b>Chunk(조각)</b>: 문서를 한 이야기씩 자른 덩어리 (2일차의 토큰과 다른 것)</span><span><b>'배포' 칸</b>은 참고. 팀 프로젝트에서는 문서 검색을 내 노트북의 채팅 화면(Gradio, 5교시)에 붙입니다</span></span></p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2>Floci: 내 컴퓨터에서 돌리는 AWS 에뮬레이터</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
+    <div class="steps" style="gap:16px">
+      <div><div class="n">1</div><div><b>무엇</b><span><span class="bl"><span>오픈소스 AWS <b>Emulator(에뮬레이터)</b>, MIT 라이선스</span><span>AWS와 <b>같은 API</b>를 내 컴퓨터에서 받아 처리</span></span></span></div></div>
+      <div><div class="n">2</div><div><b>왜 쓰나</b><span><span class="bl"><span>AWS 계정, 카드, 요금 없이 개발하고 시험</span><span>망가뜨려도 지우고 다시 켜면 됨</span></span></span></div></div>
+      <div><div class="n">3</div><div><b>코드는 그대로, 주소만 다름</b><span><span class="bl"><span>Floci: <code>http://localhost:4566</code></span><span>진짜 AWS: 이 주소 줄을 빼고 내 계정으로 로그인</span></span></span></div></div>
+      <div><div class="n">4</div><div><b>진짜 AWS와 다른 점</b><span><span class="bl"><span>AWS의 코드가 아니라 <b>API를 맞춰 새로 만든 것</b></span><span>속도, 한도, 권한 검사는 진짜에서 다시 확인</span></span></span></div></div>
+    </div>
+    <div>
+      <h3 style="font-size:21px; color:var(--ink)">Floci 안에서 무엇이 도나</h3>
+      <ul class="plain" style="gap:12px; margin-top:16px">
+        <li style="font-size:19px"><strong>S3, S3 Vectors</strong><span><span class="bl"><span>Floci가 직접 처리</span><span>오늘 <a href="http://localhost:8888/lab/tree/day3/3_02_embedding.ipynb" target="_blank" rel="noopener" title="labs/day3/3_02_embedding.ipynb">노트북 3-2</a>에서 원본 문서를 넣음</span></span></span></li>
+        <li style="font-size:19px"><strong>Lambda, RDS</strong><span><span class="bl"><span>진짜 Docker 컨테이너를 띄워 실행</span><span>4일차에 예측 서버를 Lambda로 올림</span></span></span></li>
+        <li style="font-size:19px"><strong>더 보기</strong><span><a href="https://github.com/floci-io/floci" target="_blank" rel="noopener">github.com/floci-io/floci</a></span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="punch" style="margin-top:22px; font-size:18px"><span class="bl"><span>연습은 Floci에서, 실제 서비스는 AWS에서. <strong>같은 명령</strong>을 씁니다</span><span>이 자료에서 <strong>'가짜 AWS'</strong>라고 부르는 것이 Floci입니다</span></span></div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 3-2: <a href="http://localhost:8888/lab/tree/day3/3_02_embedding.ipynb" target="_blank" rel="noopener" title="labs/day3/3_02_embedding.ipynb">labs/day3/3_02_embedding.ipynb</a></span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2>S3에도 벡터를 넣을 수 있습니다: S3 Vectors</h2>
+  <dl class="same"><dt>같은 점</dt><dd><span class="bl"><span>벡터를 넣어 두고 가까운 것부터 찾아 줍니다</span></span></dd></dl>
+  <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
+    <colgroup><col style="width:17.1%"><col style="width:42.2%"><col style="width:40.7%"></colgroup><thead><tr><th></th><th>PostgreSQL + pgvector (수업)</th><th>Amazon S3 Vectors</th></tr></thead>
+    <tbody>
+      <tr><td>무엇</td><td>DB에 벡터 칸을 더한 것</td><td>S3에 벡터 저장과 검색을 더한 것</td></tr>
+      <tr><td>찾는 속도</td><td>DB가 켜져 있어 빠름</td><td><span class="bl"><span>가끔 찾으면 1초 안쪽</span><span>자주 찾으면 0.1초쯤</span></span></td></tr>
+      <tr><td>서버</td><td>DB를 켜 두고 관리</td><td>켜 둘 서버 없음. 쓴 만큼 요금</td></tr>
+      <tr><td>벡터 말고 다른 표</td><td><strong>한 DB에서 같이 조회</strong>(전력, 설비)</td><td>벡터와 짧은 꼬리표(Metadata)만</td></tr>
+      <tr><td>어울리는 곳</td><td>이미 DB가 있는 서비스, 수업 규모</td><td><strong>양이 아주 많고 가끔 찾는</strong> 문서</td></tr>
+    </tbody>
+  </table>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>수업은 <strong>pgvector</strong>: 4일차 서비스의 DB도 PostgreSQL이라 그대로 이어집니다</span><span>S3 Vectors도 Floci에서 됩니다. 코드는 <a href="http://localhost:8888/lab/tree/day3/3_02_embedding.ipynb" target="_blank" rel="noopener" title="labs/day3/3_02_embedding.ipynb">노트북 3-2</a> '더 해 보기'</span></span></div>
+  <footer class="foot"><div class="src">출처: <a href="https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-s3-vectors-generally-available/" target="_blank" rel="noopener">AWS 발표 (2025-12-02)</a></div><span>동의대 동계 AI 교육 · 3일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 3-2: <a href="http://localhost:8888/lab/tree/day3/3_02_embedding.ipynb" target="_blank" rel="noopener" title="labs/day3/3_02_embedding.ipynb">labs/day3/3_02_embedding.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
@@ -733,7 +772,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
   <h2>RAG: 찾아서 보여 주고 답하게</h2>
   <p class="lede">질문과 비슷한 문서 조각을 찾아, LLM에게 같이 보여 주고 답하게 합니다.</p>
   <dl class="todo">
-    <dt>RAG란</dt><dd><ul><li><span>Retrieval(찾기) + Augmented(보여 주기) + Generation(답하기). 검색 증강 생성</span></li><li><span>LLM은 우리 공장 문서를 모릅니다. 어제는 사람이 골라 준 자료를 오늘은 검색이 골라 줍니다</span></li></ul></dd>
+    <dt>RAG란</dt><dd><ul><li><span>Retrieval(찾기) + Augmented(보여 주기) + Generation(답하기). 검색 증강 생성</span></li><li><span>읽는 법은 여러 가지: 래그, 라그, 알에이지. 정해진 것은 없고 다 알아듣습니다</span></li><li><span>LLM은 우리 공장 문서를 모릅니다. 어제는 사람이 골라 준 자료를 오늘은 검색이 골라 줍니다</span></li></ul></dd>
     <dt>실습</dt><dd><ul><li><i>1</i><span>다음 장(RAG 세 단계)까지 봅니다</span></li><li><i>2</i><span><a href="http://localhost:8888/lab/tree/day3/3_03_rag.ipynb" target="_blank" rel="noopener" title="labs/day3/3_03_rag.ipynb">노트북 3-3</a>을 엽니다 <a href="http://localhost:8888/lab/tree/day3/3_03_rag.ipynb" target="_blank" rel="noopener" title="labs/day3/3_03_rag.ipynb"><code>labs/day3/3_03_rag.ipynb</code></a></span></li><li><i>3</i><span>1~4절을 합니다</span></li></ul></dd>
     <dt>성공</dt><dd><ul><li><span>3절의 'RAG로' 답에 우리 문서의 숫자와 근거 번호가 있습니다</span></li><li><span>4절의 점심 메뉴 질문에는 '자료에 없습니다'가 나옵니다</span></li></ul></dd>
     <dt>그다음</dt><dd><ul><li><span>슬라이드로 돌아와 두 답을 견줍니다</span></li></ul></dd>

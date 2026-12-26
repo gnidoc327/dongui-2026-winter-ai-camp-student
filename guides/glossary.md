@@ -46,7 +46,7 @@
 | **크레딧** | 미리 채워 두고 쓸 때마다 줄어드는 사용량 | 3교시 |  |
 | **Docker(이미지 Image·컨테이너 Container)** | 프로그램을 필요한 것까지 한 상자에 담아 돌리는 도구. 이미지: 담아 둔 상자. 컨테이너: 돌고 있는 상자 | 3교시 | [더 보기](https://aws.amazon.com/ko/docker/) |
 | **AWS·AWS CLI** | AWS: 아마존의 클라우드 서비스. AWS CLI: 거기에 터미널로 명령을 보내는 도구 | 3교시 |  |
-| **가짜 AWS(Floci)** | 내 노트북 안에서 AWS를 흉내 내는 프로그램 | 4교시(4일차에 씀) |  |
+| **가짜 AWS(Floci)** | 오픈소스 AWS 에뮬레이터. AWS와 같은 API를 내 노트북에서 받아 처리해, 계정과 요금 없이 연습하게 해 줌 | 4교시(3, 4일차에 씀) | [더 보기(영어)](https://github.com/floci-io/floci) |
 | **Gradio** | 파이썬 함수 하나를 웹 화면으로 바꿔 주는 도구 | 5교시, 노트북 1-5 | [더 보기(영어)](https://www.gradio.app/guides/quickstart) |
 | **머신러닝(Machine Learning, ML)** | 규칙을 사람이 짜지 않고 데이터에서 배우는 방법 | 6교시 | [더 보기](https://developers.google.com/machine-learning/intro-to-ml/what-is-ml?hl=ko) |
 | **모델(Model)·학습(Training)** | 모델: 입력을 넣으면 답이 나오는 계산식. 학습: 오차가 줄도록 그 속의 숫자를 고치는 일 | 6교시 |  |
@@ -142,7 +142,7 @@
 | **S3 · 버킷** | AWS의 파일 보관 창고와, 그 안에 만드는 큰 보관함 | 2교시 · 3-2 |  |
 | **boto3** | 파이썬에서 AWS에 일을 시킬 때 쓰는 라이브러리 | 2교시 · 3-2 |  |
 | **CLIP류 모델** | 그림과 글을 서로 견줄 수 있게 벡터로 바꾸는 모델 | 2교시 · 3-2의 5절 |  |
-| **RAG** | 질문과 비슷한 문서 조각을 찾아 LLM에게 보여 주고 답하게 하는 방법 | 3교시 · 3-3 | [더 보기](https://aws.amazon.com/ko/what-is/retrieval-augmented-generation/) |
+| **RAG**(래그, 라그, 알에이지. 정해진 발음은 없음) | 질문과 비슷한 문서 조각을 찾아 LLM에게 보여 주고 답하게 하는 방법 | 3교시 · 3-3 | [더 보기](https://aws.amazon.com/ko/what-is/retrieval-augmented-generation/) |
 | **파인튜닝(Fine-tuning)** | 이미 배운 모델을 내 자료로 조금 더 학습시키는 일 | 3교시 · 3-3 | [더 보기](https://www.ibm.com/kr-ko/think/topics/rag-vs-fine-tuning) |
 | **에이전틱 RAG** | 에이전트가 필요할 때 스스로 문서를 검색해 답하는 방식 | 3교시 · 3-3 정리 |  |
 | **에이전트** | 도구를 스스로 골라 여러 단계로 일을 끝내는 LLM 프로그램 | 4교시 · 3-4 (2-6에서 한 줄) | [더 보기](https://aws.amazon.com/ko/what-is/ai-agents/) |

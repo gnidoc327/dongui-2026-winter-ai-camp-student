@@ -987,6 +987,37 @@ bash day4/lambda/update_model.sh</pre>
   <footer class="foot"><span>동의대 동계 AI 교육 · 4일차</span><span class="pg"></span></footer>
 </section>
 
+<section class="slide">
+  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="Kiro"><use href="#app-kiro"/></svg>Kiro</span></div>
+  <h2>Aside MCP 설치 (선택)</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
+    <div class="steps" style="gap:18px">
+      <div><div class="n">1</div><div><b>Aside 앱 설치</b><span><span class="bl"><span><a href="https://aside.com/download" target="_blank" rel="noopener">aside.com/download</a>에서 받아 로그인</span><span>카드는 등록하지 않음</span></span></span></div></div>
+      <div><div class="n">2</div><div><b>터미널에 <code>aside</code> 명령 설치</b><span>오른쪽 첫 줄</span></div></div>
+      <div><div class="n">3</div><div><b>Kiro에 등록</b><span>오른쪽 둘째 줄. Kiro CLI를 다시 켬</span></div></div>
+      <div><div class="n">4</div><div><b>확인</b><span><span class="bl"><span>Kiro CLI에서 <code>/mcp</code>를 치면 목록에 aside가 보임</span><span>Aside 앱이 켜져 있어야 움직임</span></span></span></div></div>
+    </div>
+    <pre class="code" style="font-size:15px"><span class="c"># 2. aside 명령 설치</span>
+curl -fsSL https://releases.aside.com/install.sh | bash
+
+<span class="c"># 3. Kiro CLI에 등록</span>
+kiro-cli mcp add --name aside \
+  --command aside --args mcp --scope global
+
+<span class="c"># 4. 이렇게 시켜 봅니다</span>
+"aside로 내 Vercel 대시보드를 열어
+ 최근 배포 상태만 알려 줘.
+ 아무것도 바꾸지 마"
+
+<span class="c"># 견주기: Playwright는 1일차에 이 한 줄로 등록</span>
+kiro-cli mcp add --name playwright \
+  --command npx --args "@playwright/mcp@latest" \
+  --scope global</pre>
+  </div>
+  <div class="punch" style="margin-top:20px; font-size:18px"><span class="bl"><span><strong>맥에서만 확인했습니다.</strong> Windows는 강사 화면으로 봅니다</span><span>내 계정으로 움직입니다. 삭제, 결제, 키 보기는 시키지 않습니다</span></span></div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 4일차</span><span class="pg"></span></footer>
+</section>
+
 <section class="slide divider">
   <div class="part">6교시</div>
   <div class="where"><span><svg class="os" role="img" aria-label="Kiro"><use href="#app-kiro"/></svg>Kiro</span></div>
