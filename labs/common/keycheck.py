@@ -94,13 +94,13 @@ def check_key(provider: str) -> dict:
     row = {"서비스": provider, "키 길이": length, "결과": "", "뜻": "", "할 일": ""}
     code = None
     if state == "ok":
-        t0 = time.time()
+        t0 = time.perf_counter()
         try:
             client, model = llm.get_client(provider)
             # with_options 로 만든 새 연결은 llm.py 의 "기다렸다 다시 보내기"를 거치지 않는다. 한도 오류를 그대로 보려고
             client.with_options(max_retries=0, timeout=60).chat.completions.create(
                 model=model, messages=[{"role": "user", "content": "한 문장으로 인사해 줘"}], max_tokens=60)
-            row["뜻"] = f"{model}, {time.time() - t0:.1f}초"
+            row["뜻"] = f"{model}, {time.perf_counter() - t0:.1f}초"
         except Exception as e:  # noqa: BLE001 — 어떤 오류든 까닭으로 바꿔 보여 준다
             state, code = why(e), getattr(e, "status_code", None)
     meaning, fix = FIXES[state]
@@ -120,7 +120,7 @@ def ask(provider: str, question: str, image: str | Path | None = None, max_token
     content = [{"type": "text", "text": question}, llm._image_part(image)] if image else question
     try:
         client, model = llm.get_client(provider)
-        t0 = time.time()
+        t0 = time.perf_counter()
         res = client.chat.completions.create(
             model=model, max_tokens=max_tokens, temperature=0.3,
             messages=[{"role": "system", "content": llm.DEFAULT_SYSTEM}, {"role": "user", "content": content}])
@@ -130,7 +130,7 @@ def ask(provider: str, question: str, image: str | Path | None = None, max_token
             return row | {"답": "(건너뜀: 로컬 모델을 아직 받지 않았거나 그림을 못 읽는 모델입니다)"}
         return row | {"답": f"(건너뜀: {FIXES[kind][0]})"}
     used = res.usage
-    return row | {"모델": f"{provider} ({model})", "초": round(time.time() - t0, 1),
+    return row | {"모델": f"{provider} ({model})", "초": round(time.perf_counter() - t0, 1),
                   "보낸 토큰": getattr(used, "prompt_tokens", 0) or 0, "받은 토큰": getattr(used, "completion_tokens", 0) or 0,
                   "답": (res.choices[0].message.content or "").strip(), "ok": True}
 

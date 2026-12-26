@@ -333,7 +333,7 @@ gh repo create my-energy-service --private --source=. --push
 
 ▲ **빨간 네모**: 내 저장소 줄 오른쪽의 **Import**를 누릅니다.
 
-- **목록에 내 저장소가 없으면** 아래 **Adjust GitHub App Permissions**를 누릅니다.
+- **목록에 내 저장소가 없으면** 아래 **Configure GitHub App**(또는 **Adjust GitHub App Permissions**)을 누릅니다.
   - GitHub 화면에서 **Only select repositories**에 내 저장소를 추가하고 **Save**.
 
   ![Vercel이 볼 수 있는 저장소를 고르는 GitHub 화면](img/github-05-vercel-repos.jpg)
@@ -380,8 +380,7 @@ gh repo create my-energy-service --private --source=. --push
 
 1. 프로젝트 화면 왼쪽 **Deployments**를 누릅니다.
 2. 오른쪽 위의 점 세 개 메뉴에서 **Create Deployment**를 고릅니다.
-3. 칸에 `main`을 넣고 **Deploy to Production**을 누릅니다.  
-   `main`이 없다고 나오면 `cd ~/my-energy-service && git branch --show-current`에 나온 이름을 넣습니다.
+3. 칸에 `main`을 넣고 **Deploy to Production**을 누릅니다.
 
 빈 커밋을 하나 올려도 됩니다.  
 push하면 Vercel이 알아서 배포합니다.

@@ -152,9 +152,9 @@
 | **에이전틱 RAG** | 에이전트가 필요할 때 스스로 문서를 검색해 답하는 방식 | 3교시 · 3-3 정리 |  |
 | **에이전트** | 도구를 스스로 골라 여러 단계로 일을 끝내는 LLM 프로그램 | 4교시 · 3-4 (2-6에서 한 줄) | [더 보기](https://aws.amazon.com/ko/what-is/ai-agents/) |
 | **docstring** | 함수가 무엇을 하는지 맨 앞에 적어 둔 글<br>LLM이 이것을 보고 도구를 고름 | 4교시 · 3-4 |  |
-| **멀티에이전트(Multi-agent)** | 역할이 다른 에이전트 여럿이 나눠 일하는 방식 | 5교시 · 3-5 | [더 보기](https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system?hl=ko) |
-| **Orchestrator(오케스트레이터, 지휘자)** | 질문을 어느 전문가에게 보낼지 고르고 답을 모아 리포트를 쓰는 에이전트 | 5교시 · 3-5 |  |
-| **라우팅(Routing)** | 질문을 누구에게 보낼지 고르는 일 | 5교시 · 3-5 |  |
+| **멀티에이전트(Multi-agent)** | 역할이 다른 에이전트 여럿이 나눠 일하는 방식 | 4교시 · 3-5 | [더 보기](https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system?hl=ko) |
+| **Orchestrator(오케스트레이터, 지휘자)** | 질문을 어느 전문가에게 보낼지 고르고 답을 모아 리포트를 쓰는 에이전트 | 4교시 · 3-5 |  |
+| **라우팅(Routing)** | 질문을 누구에게 보낼지 고르는 일 | 4교시 · 3-5 |  |
 | **Distillation(증류)** | 큰 모델(Teacher)의 답을 모아 작은 모델(Student)에게 가르치는 방법 | 6교시 · 3-6 | [더 보기](https://www.ibm.com/kr-ko/think/topics/knowledge-distillation) |
 | **분류기(Classifier)** | 보기 중 하나를 고르는 모델 | 6교시 · 3-6 |  |
 | **로지스틱 회귀** | 숫자에 가중치를 곱해 더한 값이 기준을 넘는지로 고르는 작은 분류기 | 6교시 · 3-6 |  |

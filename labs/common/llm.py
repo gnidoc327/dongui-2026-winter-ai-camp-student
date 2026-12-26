@@ -259,7 +259,7 @@ def main() -> int:
 
     try:
         p = get_provider(args.provider)
-        t0 = time.time()
+        t0 = time.perf_counter()
         answer = chat(args.prompt, images=args.image, provider=args.provider, model=args.model)
     except LLMConfigError as e:
         print(f"[설정 오류] {e}", file=sys.stderr)
@@ -267,7 +267,7 @@ def main() -> int:
     except Exception as e:  # noqa: BLE001 — 네트워크·인증 오류를 그대로 보여준다
         print(f"[호출 실패] {type(e).__name__}: {e}", file=sys.stderr)
         return 1
-    print(f"[{p.name} · {args.model or get_client(args.provider)[1]} · {time.time() - t0:.1f}초]")
+    print(f"[{p.name} · {args.model or get_client(args.provider)[1]} · {time.perf_counter() - t0:.1f}초]")
     print(answer)
     return 0
 
