@@ -121,6 +121,8 @@ wsl --shutdown
 1. **DB 지우기**
    - https://vercel.com 에서 **Storage** → 내 DB(예: `energy-db`) → **Settings** → **Delete Database**를 누릅니다.
    - DB 이름과 팀 이름을 적고 체크한 뒤 **Delete Database**.
+   - **`Database deleted`가 나올 때까지 창을 옮기지 않습니다.**  
+     먼저 옮기면 연결만 끊기고 DB가 남을 수 있습니다. **Storage** 목록에 아직 있으면 한 번 더 지웁니다.
 
    ![Storage에서 지울 DB 고르기](img/crop-cleanup-05-vercel-storage.jpg)
 
