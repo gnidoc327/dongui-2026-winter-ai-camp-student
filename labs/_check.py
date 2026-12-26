@@ -556,9 +556,9 @@ def check_cp4(rep: Report, ram_gb: float | None, quick: bool, kind: str = "") ->
     }
     try:
         http_json(f"{OLLAMA_URL}/api/generate", {"model": model}, timeout=300)  # 모델을 먼저 올려 둔다. 올리는 시간이 속도에 섞이지 않게
-        t0 = time.time()
+        t0 = time.perf_counter()
         res = http_json(f"{OLLAMA_URL}/v1/chat/completions", payload, timeout=180)
-        sec = time.time() - t0
+        sec = time.perf_counter() - t0
         text = res["choices"][0]["message"]["content"].strip().replace("\n", " ")
         toks = res.get("usage", {}).get("completion_tokens") or 0
         speed = f", 초당 약 {toks / sec:.1f}토큰" if toks and sec else ""
@@ -602,10 +602,10 @@ def check_llm_api(rep: Report, quick: bool) -> None:
             rep.item(WARN, label, "키 있음, --quick 이라 호출 생략")
             working += 1
             continue
-        t0 = time.time()
+        t0 = time.perf_counter()
         try:
             text = llm.chat("공장 전력 데이터를 분석할 때 먼저 볼 것을 한 문장으로 알려 줘.", provider=name, max_tokens=60).replace("\n", " ")
-            rep.item(OK, label, f"{p.default_model} · {time.time() - t0:.1f}초 · \"{text[:40]}\"")
+            rep.item(OK, label, f"{p.default_model} · {time.perf_counter() - t0:.1f}초 · \"{text[:40]}\"")
             working += 1
         except Exception as e:  # noqa: BLE001 — 인증·네트워크·크레딧 오류를 그대로 보여준다
             kind = keycheck.why(e)
