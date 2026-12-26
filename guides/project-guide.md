@@ -458,7 +458,7 @@ uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
    - Kiro에게 "충돌을 풀어 줘. 이 부분은 ○○ 것을 남겨 줘"라고 시킨 뒤 다시 커밋하고 올립니다.
    - 어려우면 화면 캡처와 함께 슬랙에 올립니다.
 
-   더 보기: [병합 충돌 해결 (GitHub 문서)](https://docs.github.com/ko/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-using-the-command-line)
+   더 보기: [병합 충돌 해결 (GitHub 문서)](https://docs.github.com/ko/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-using-the-command-line)
 6. 같은 파일을 동시에 고치지 않게, 역할별로 맡을 파일을 나눠 둡니다.
 
 ## 발표 양식 (참고)

@@ -107,7 +107,7 @@ WSL2와 Docker가 씁니다.
 6. **F10**(Save and Exit)으로 저장하고 나옵니다.  
    Windows가 켜지면 하던 명령을 다시 칩니다.
 
-노트북 회사별 공식 순서입니다([Microsoft 안내](https://support.microsoft.com/ko-kr/windows/enable-virtualization-on-windows-c5578302-6e43-4b4b-a449-8ced115f58e1)에 모아 둔 것).
+노트북 회사별 공식 순서입니다([Microsoft 안내](https://support.microsoft.com/ko-kr/windows/experience/enable-virtualization-on-windows)에 모아 둔 것).
 
 [ASUS](https://www.asus.com/support/FAQ/1043181) · [Dell](https://www.dell.com/support/kbdoc/000195978/) · [HP](https://support.hp.com/us-en/document/ish_5637142-5637191-16) · [Lenovo](https://support.lenovo.com/solutions/ht500006) · [Acer](https://community.acer.com/kb/articles/14750)
 

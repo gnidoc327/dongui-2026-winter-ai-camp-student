@@ -503,7 +503,7 @@ WSL 2로 둡니다.
 - Microsoft
   - [WSL 수동 설치(기능 켜는 명령)](https://learn.microsoft.com/ko-kr/windows/wsl/install-manual)
   - [WSL 문제 해결](https://learn.microsoft.com/ko-kr/windows/wsl/troubleshooting)
-  - [Windows 10·11에서 가상화 켜기(BIOS)](https://support.microsoft.com/ko-kr/windows/enable-virtualization-on-windows-c5578302-6e43-4b4b-a449-8ced115f58e1)
+  - [Windows 10·11에서 가상화 켜기(BIOS)](https://support.microsoft.com/ko-kr/windows/experience/enable-virtualization-on-windows)
   - [Hyper-V 켜기(Pro 이상, 수업에는 필요 없음)](https://learn.microsoft.com/ko-kr/windows-server/virtualization/hyper-v/get-started/install-hyper-v)
 - Docker(영어)
   - [Windows 설치와 필요한 사양](https://docs.docker.com/desktop/setup/install/windows-install/)
@@ -1436,7 +1436,7 @@ docker run --rm hello-world      # "Hello from Docker!" 가 나오면 성공
 
 **왜 그런가요: 라이선스(사용 조건)**
 
-Docker 공식 문서에 적힌 Docker Desktop의 조건입니다([Docker Desktop 라이선스, 영어](https://docs.docker.com/subscription/desktop-license/), 2026-12-24 확인).
+Docker 공식 문서에 적힌 Docker Desktop의 조건입니다([Docker Desktop 라이선스, 영어](https://docs.docker.com/subscription-billing/desktop-license/), 2026-12-24 확인).
 
 | 무료 | 유료 구독이 필요 |
 |---|---|
