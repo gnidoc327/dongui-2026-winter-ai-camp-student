@@ -694,6 +694,17 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
+<section class="slide">
+  <div class="crumb"><b>Day 3</b> - 2교시 : 임베딩과 벡터 검색</div>
+  <h2>쉬어 가기: 왕 - 남자 + 여자 = ?</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1fr; gap:48px; margin-top:24px; flex:none">
+    <div><h3 style="font-size:22px; margin-bottom:12px">낱말로 하는 덧셈과 뺄셈 (2013년)</h3><svg viewBox="0 0 520 290" width="100%" role="img" aria-label="남자에서 여자로 가는 화살표와 왕에서 여왕으로 가는 화살표가 같은 방향인 그림" style="font-family:var(--body)"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0E8A74"/></marker></defs><path d="M100 235L298 205" stroke="#0E8A74" stroke-width="3" marker-end="url(#ah)"/><path d="M190 95L388 65" stroke="#0E8A74" stroke-width="3" marker-end="url(#ah)"/><circle cx="90" cy="236" r="8" fill="#1F4ED8"/><text x="90" y="272" text-anchor="middle" font-size="22" font-weight="700" fill="#1d232b">남자</text><circle cx="310" cy="203" r="8" fill="#1F4ED8"/><text x="310" y="239" text-anchor="middle" font-size="22" font-weight="700" fill="#1d232b">여자</text><circle cx="180" cy="97" r="8" fill="#1F4ED8"/><text x="180" y="81" text-anchor="middle" font-size="22" font-weight="700" fill="#1d232b">왕</text><circle cx="400" cy="63" r="8" fill="#C2362B"/><text x="400" y="47" text-anchor="middle" font-size="22" font-weight="700" fill="#1d232b">여왕</text><text x="205" y="196" text-anchor="middle" font-size="18" fill="#0E8A74">같은 방향</text><text x="285" y="112" text-anchor="middle" font-size="18" fill="#0E8A74">같은 방향</text></svg></div>
+    <div style="display:flex; gap:26px; align-items:flex-start"><img src="../img/meme-vector.jpg" alt="포스트잇 두 장. 노란색: 인생은 속도가 아닌 방향이다. 초록색: 속도는 속력과 방향을 합친 벡터값입니다. 방향을 이미 내포하고 있죠. 속력으로 고쳐야 합니다" style="height:360px; border-radius:8px; box-shadow:0 0 0 1px var(--rule)"><div><div class="big" style="font-size:36px; white-space:nowrap">답은 여왕</div><p style="font-size:19px; margin:10px 0 0">낱말을 숫자로<br>바꿨더니<br><b>방향에도 뜻</b>이<br>생겼습니다</p></div></div>
+  </div>
+  <div class="punch" style="margin-top:20px; font-size:19px"><span class="bl"><span>Embedding도 <b>방향을 가진 숫자 묶음(Vector)</b>입니다</span><span>비슷한 글 찾기 = <b>같은 쪽을 가리키는 화살표</b> 찾기</span></span></div>
+  <footer class="foot"><div class="src">출처: <a href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">Word2Vec 논문 (Mikolov 외, 2013)</a> · 그림은 설명용. 실제는 수백 차원 · 사진: 인터넷 유머(원출처 미상)</div><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
+</section>
+
 <section class="slide" style="--z:1.18">
   <div class="crumb"><b>Day 3</b> - 2교시 : 임베딩과 벡터 검색</div>
   <h2>큰 파일을 통째로 넣으면?</h2>
@@ -708,17 +719,6 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
   </table>
   <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>순서: <strong>글자 뽑기 → Chunk로 나누기 → 조각마다 임베딩 → Vector DB</strong>(벡터를 넣어 두고 찾는 DB)</span><span>오늘 실습은 문서 4개, 조각 27개라 0.7초면 끝납니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
-</section>
-
-<section class="slide">
-  <div class="crumb"><b>Day 3</b> - 2교시 : 임베딩과 벡터 검색</div>
-  <h2>쉬어 가기: 왕 - 남자 + 여자 = ?</h2>
-  <div class="cols" style="grid-template-columns: 1fr 1fr; gap:48px; margin-top:24px; flex:none">
-    <div><h3 style="font-size:22px; margin-bottom:12px">낱말로 하는 덧셈과 뺄셈 (2013년)</h3><svg viewBox="0 0 520 290" width="100%" role="img" aria-label="남자에서 여자로 가는 화살표와 왕에서 여왕으로 가는 화살표가 같은 방향인 그림" style="font-family:var(--body)"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0E8A74"/></marker></defs><path d="M100 235L298 205" stroke="#0E8A74" stroke-width="3" marker-end="url(#ah)"/><path d="M190 95L388 65" stroke="#0E8A74" stroke-width="3" marker-end="url(#ah)"/><circle cx="90" cy="236" r="8" fill="#1F4ED8"/><text x="90" y="272" text-anchor="middle" font-size="22" font-weight="700" fill="#1d232b">남자</text><circle cx="310" cy="203" r="8" fill="#1F4ED8"/><text x="310" y="239" text-anchor="middle" font-size="22" font-weight="700" fill="#1d232b">여자</text><circle cx="180" cy="97" r="8" fill="#1F4ED8"/><text x="180" y="81" text-anchor="middle" font-size="22" font-weight="700" fill="#1d232b">왕</text><circle cx="400" cy="63" r="8" fill="#C2362B"/><text x="400" y="47" text-anchor="middle" font-size="22" font-weight="700" fill="#1d232b">여왕</text><text x="205" y="196" text-anchor="middle" font-size="18" fill="#0E8A74">같은 방향</text><text x="285" y="112" text-anchor="middle" font-size="18" fill="#0E8A74">같은 방향</text></svg></div>
-    <div style="display:flex; gap:26px; align-items:flex-start"><img src="../img/meme-vector.jpg" alt="포스트잇 두 장. 노란색: 인생은 속도가 아닌 방향이다. 초록색: 속도는 속력과 방향을 합친 벡터값입니다. 방향을 이미 내포하고 있죠. 속력으로 고쳐야 합니다" style="height:360px; border-radius:8px; box-shadow:0 0 0 1px var(--rule)"><div><div class="big" style="font-size:36px; white-space:nowrap">답은 여왕</div><p style="font-size:19px; margin:10px 0 0">낱말을 숫자로<br>바꿨더니<br><b>방향에도 뜻</b>이<br>생겼습니다</p></div></div>
-  </div>
-  <div class="punch" style="margin-top:20px; font-size:19px"><span class="bl"><span>Embedding도 <b>방향을 가진 숫자 묶음(Vector)</b>입니다</span><span>비슷한 글 찾기 = <b>같은 쪽을 가리키는 화살표</b> 찾기</span></span></div>
-  <footer class="foot"><div class="src">출처: <a href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">Word2Vec 논문 (Mikolov 외, 2013)</a> · 그림은 설명용. 실제는 수백 차원 · 사진: 인터넷 유머(원출처 미상)</div><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
@@ -867,7 +867,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
   <p class="lede">문서에 없는 답은 데이터에 있습니다.<br>도구를 골라 쓰는 LLM에게 맡깁니다.</p>
   <dl class="todo">
     <dt>Agent란</dt><dd><ul><li><span>도구를 스스로 골라 여러 단계로 일을 끝내는 LLM 프로그램(LLM + 도구 + 반복)</span></li></ul></dd>
-    <dt>4·5·6교시</dt><dd><ul><li><span>4교시 에이전트 한 명 → 5교시 Orchestrator가 이끄는 팀 → 6교시 한 자리를 작은 모델로</span></li></ul></dd>
+    <dt>4·5·6교시</dt><dd><ul><li><span>4교시 에이전트 한 명씩 → 5교시 Orchestrator가 이끄는 팀 → 6교시 한 자리를 작은 모델로</span></li></ul></dd>
     <dt>실습</dt><dd><ul><li><i>1</i><span>다음 두 장(나오는 말, 에이전트)까지 봅니다</span></li><li><i>2</i><span><a href="http://localhost:8888/lab/tree/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener" title="labs/day3/3_04_multi_agent.ipynb">노트북 3-4</a>를 엽니다 <a href="http://localhost:8888/lab/tree/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener" title="labs/day3/3_04_multi_agent.ipynb"><code>labs/day3/3_04_multi_agent.ipynb</code></a></span></li><li><i>3</i><span>1~3절을 합니다</span></li></ul></dd>
     <dt>성공</dt><dd><ul><li><span>2절에 🔧 줄과 답이, 3절에 전문가 세 명의 답이 나옵니다</span></li></ul></dd>
     <dt>그다음</dt><dd><ul><li><span>슬라이드로 돌아와 '예측도 도구로' 장을 봅니다</span></li></ul></dd>
@@ -1019,7 +1019,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide" style="--z:1.08">
+<section class="slide">
   <div class="crumb"><b>Day 3</b> - 6교시 : 증류</div>
   <h2>Distillation(증류)이란</h2>
   <div class="pipe" style="margin-top:20px">
@@ -1037,33 +1037,11 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
       <tr><td>TF-IDF</td><td><span class="bl"><span>글자 묶음이 몇 번 나오는지 세는 방법</span><span>뜻은 모름</span></span></td><td>임베딩과 견줄 상대</td></tr>
     </tbody>
   </table>
-  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>오늘 Student가 배우는 일은 하나, <strong>질문을 누구에게 보낼지 고르기(Routing)</strong>입니다</span><span>큰 모델 전체를 작게 줄이는 것이 아닙니다</span></span></div>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>오늘 Student가 배우는 일은 하나, <strong>질문을 누구에게 보낼지 고르기(Routing)</strong>입니다</span><span>큰 모델 전체를 작게 줄이는 것이 아닙니다</span><span>작은 로컬 모델 <code>gemma3:4b</code>도 Student에 견주면 훨씬 큽니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide" style="--z:1.04">
-  <div class="crumb"><b>Day 3</b> - 6교시 : 증류</div>
-  <h2>쉬어 가기: 남의 AI로 내 AI를 가르치면?</h2>
-  <div class="cols" style="grid-template-columns: 1fr 1fr; gap:48px; margin-top:24px; flex:none">
-    <div><h3 style="font-size:22px; margin-bottom:12px">2026년 2월, 한 AI 회사의 발표</h3><div class="big">1,600만 번</div><p style="font-size:20px; margin:8px 0 20px">경쟁사들이 이 회사 모델에 묻고 답을 모아 간 횟수</p><div class="big">2만 4천 개</div><p style="font-size:20px; margin-top:8px">그때 쓴 가짜 계정 (약)</p><p style="font-size:18px; color:var(--muted); margin-top:14px">Anthropic 한쪽의 주장입니다</p></div>
-    <div><h3 style="font-size:22px; margin-bottom:12px">증류 자체는 나쁜 기술이 아닙니다</h3><div class="cases"><div><b>괜찮은 증류</b><span>자기 모델이나 허락된 모델로 작은 모델 만들기(흔한 일)</span></div><div><b>문제가 되는 증류</b><span>약관을 어기고, 계정을 속여, 남의 모델 답을 모으기</span></div><div><b>오늘 우리</b><span>내 노트북의 공개 모델 <code>gemma3:4b</code>가 Teacher</span></div></div></div>
-  </div>
-  <div class="punch" style="margin-top:20px; font-size:19px"><span class="bl"><span>큰 모델의 <b>답</b>만 모아도 작은 모델을 가르칠 수 있습니다</span><span>그만큼 값진 것입니다</span><span>팀 프로젝트에서 남의 AI 답으로 학습시키기 전에는 <b>약관부터</b> 봅니다</span></span></div>
-  <footer class="foot"><div class="src">출처: <a href="https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks" target="_blank" rel="noopener">Anthropic, 증류 공격 탐지와 방지 (2026-02-23)</a></div><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
-</section>
-
-<section class="slide">
-  <div class="crumb"><b>Day 3</b> - 6교시 : 증류</div>
-  <h2>쉬어 가기: 최신 AI의 문이 좁아지면?</h2>
-  <div class="cols" style="grid-template-columns: 1fr 1fr; gap:48px; margin-top:14px; flex:none">
-    <div><h3 style="font-size:22px; margin-bottom:8px">2026년에 있던 일</h3><div class="cases" style="gap:8px"><div style="padding:7px 18px"><b>6월: 새 모델을 일부에게만</b><span>OpenAI GPT-5.6 Sol, Anthropic Mythos 5.<br>미국 정부의 보안 검토로 승인된 곳만 먼저 씀</span></div><div style="padding:7px 18px"><b>12월 18일: 연구 도움을 막음</b><span>Anthropic, 다음 Opus부터 LLM을 만드는 연구를 막겠다고 발표.<br>일반 코딩은 대상이 아님</span></div><div style="padding:7px 18px"><b>그 뒤: DeClaude(디클로드)</b><span>"Claude를 끊자"는 온라인 불매 운동</span></div></div></div>
-    <div><h3 style="font-size:22px; margin-bottom:8px">양쪽의 말</h3><div class="cases" style="gap:8px"><div style="padding:7px 18px"><b>회사</b><span>위험한 모델이 퍼지는 속도를 늦추려는 것.<br>정당한 연구도 일부 막힐 것이라고 인정</span></div><div style="padding:7px 18px"><b>비판</b><span>"봉쇄는 과학 정신에 어긋난다".<br>기술이 몇몇 회사에 몰린다는 걱정</span></div><div style="padding:7px 18px"><b>증류와는 다른 이야기</b><span>답을 베끼는 증류는 전부터 막았고,<br>이번에는 새 LLM을 만드는 연구를 막음</span></div></div></div>
-  </div>
-  <div class="punch" style="margin-top:12px; font-size:19px"><span class="bl"><span>남의 모델은 <b>규칙이 바뀔 수 있습니다</b></span><span>내려받은 공개 모델과 내가 가르친 Student는 내 컴퓨터에 남습니다</span><span><b>한 회사에만 기대지 않게</b> 실습 코드는 <code>.env</code>의 <code>LLM_PROVIDER</code> 한 줄로 모델을 바꿉니다</span></span></div>
-  <footer class="foot"><div class="src">출처: <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Anthropic 발표 (2026-12-18)</a> · <a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/24/anthropics-claude-research-ban-goes-against-the-spirit-of-science-chinese-expert" target="_blank" rel="noopener">The Star/SCMP (12-24)</a> · <a href="https://www.wgal.com/article/openai-anthropic-limit-new-ai-models-trump-approved-customers/71750949" target="_blank" rel="noopener">AP (06-26)</a></div><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
-</section>
-
-<section class="slide" style="--z:1.12">
   <div class="crumb"><b>Day 3</b> - 6교시 : 증류</div>
   <h2>왜 하필 Orchestrator의 "고르기"를 증류하나</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
@@ -1082,7 +1060,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
       </ul>
     </div>
   </div>
-  <div class="punch" style="margin-top:22px; font-size:18px">증류는 가장 느린 곳이 아니라 <strong>답이 보기 중 하나인 한 자리</strong>를 작은 모델로 바꾸는 일입니다.</div>
+  <div class="punch" style="margin-top:22px; font-size:18px"><span class="bl"><span>오늘의 증류는 가장 느린 곳을 바꾸는 것이 아닙니다</span><span><strong>답이 보기 중 하나인 한 자리</strong>를 작은 모델로 바꿉니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -1160,12 +1138,35 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
+<section class="slide" style="--z:1.04">
+  <div class="crumb"><b>Day 3</b> - 6교시 : 증류</div>
+  <h2>쉬어 가기: 남의 AI로 내 AI를 가르치면?</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1fr; gap:48px; margin-top:24px; flex:none">
+    <div><h3 style="font-size:22px; margin-bottom:12px">2026년 2월, 한 AI 회사의 발표</h3><div class="big">1,600만 번</div><p style="font-size:20px; margin:8px 0 20px">경쟁사들이 이 회사 모델에 묻고 답을 모아 간 횟수</p><div class="big">2만 4천 개</div><p style="font-size:20px; margin-top:8px">그때 쓴 가짜 계정 (약)</p><p style="font-size:18px; color:var(--muted); margin-top:14px">Anthropic 한쪽의 주장입니다</p></div>
+    <div><h3 style="font-size:22px; margin-bottom:12px">증류 자체는 나쁜 기술이 아닙니다</h3><div class="cases"><div><b>괜찮은 증류</b><span>자기 모델이나 허락된 모델로 작은 모델 만들기(흔한 일)</span></div><div><b>문제가 되는 증류</b><span>약관을 어기고, 계정을 속여, 남의 모델 답을 모으기</span></div><div><b>오늘 우리</b><span>내 노트북의 공개 모델 <code>gemma3:4b</code>가 Teacher</span></div></div></div>
+  </div>
+  <div class="punch" style="margin-top:20px; font-size:19px"><span class="bl"><span>큰 모델의 <b>답</b>만 모아도 작은 모델을 가르칠 수 있습니다</span><span>그만큼 값진 것입니다</span><span>팀 프로젝트에서 남의 AI 답으로 학습시키기 전에는 <b>약관부터</b> 봅니다</span></span></div>
+  <footer class="foot"><div class="src">출처: <a href="https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks" target="_blank" rel="noopener">Anthropic, 증류 공격 탐지와 방지 (2026-02-23)</a></div><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <div class="crumb"><b>Day 3</b> - 6교시 : 증류</div>
+  <h2>쉬어 가기: 최신 AI의 문이 좁아지면?</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1fr; gap:48px; margin-top:14px; flex:none">
+    <div><h3 style="font-size:22px; margin-bottom:8px">2026년에 있던 일</h3><div class="cases" style="gap:8px"><div style="padding:7px 18px"><b>6월: 새 모델을 일부에게만</b><span>OpenAI GPT-5.6 Sol, Anthropic Mythos 5.<br>미국 정부의 보안 검토로 승인된 곳만 먼저 씀</span></div><div style="padding:7px 18px"><b>12월 18일: 연구 도움을 막음</b><span>Anthropic, 다음 Opus부터 LLM을 만드는 연구를 막겠다고 발표.<br>일반 코딩은 대상이 아님</span></div><div style="padding:7px 18px"><b>그 뒤: DeClaude(디클로드)</b><span>"Claude를 끊자"는 온라인 불매 운동</span></div></div></div>
+    <div><h3 style="font-size:22px; margin-bottom:8px">양쪽의 말</h3><div class="cases" style="gap:8px"><div style="padding:7px 18px"><b>회사</b><span>위험한 모델이 퍼지는 속도를 늦추려는 것.<br>정당한 연구도 일부 막힐 것이라고 인정</span></div><div style="padding:7px 18px"><b>비판</b><span>"봉쇄는 과학 정신에 어긋난다".<br>기술이 몇몇 회사에 몰린다는 걱정</span></div><div style="padding:7px 18px"><b>증류와는 다른 이야기</b><span>답을 베끼는 증류는 전부터 막았고,<br>이번에는 새 LLM을 만드는 연구를 막음</span></div></div></div>
+  </div>
+  <div class="punch" style="margin-top:12px; font-size:19px"><span class="bl"><span>남의 모델은 <b>규칙이 바뀔 수 있습니다</b></span><span>내려받은 공개 모델과 내가 가르친 Student는 내 컴퓨터에 남습니다</span><span><b>한 회사에만 기대지 않게</b> 실습 코드는 <code>.env</code>의 <code>LLM_PROVIDER</code> 한 줄로 모델을 바꿉니다</span></span></div>
+  <footer class="foot"><div class="src">출처: <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Anthropic 발표 (2026-12-18)</a> · <a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/24/anthropics-claude-research-ban-goes-against-the-spirit-of-science-chinese-expert" target="_blank" rel="noopener">The Star/SCMP (12-24)</a> · <a href="https://www.wgal.com/article/openai-anthropic-limit-new-ai-models-trump-approved-customers/71750949" target="_blank" rel="noopener">AP (06-26)</a></div><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
+</section>
+
 <section class="slide" style="--z:1.08">
   <div class="crumb"><b>Day 3</b> - 6교시 : 증류</div>
   <h2>오늘 배운 기술, 왜 나왔고 어디에 쓰이나</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
     <colgroup><col style="width:16.5%"><col style="width:42.9%"><col style="width:40.6%"></colgroup><thead><tr><th>기술</th><th>왜 나왔나</th><th>요즘 쓰이는 곳</th></tr></thead>
     <tbody>
+      <tr><td>딥러닝(신경망)</td><td>글과 사진은 규칙을 사람이 다 적기 어려워서</td><td>전력 예측, 비전 검사, 임베딩 모델과 LLM</td></tr>
       <tr><td>임베딩 · 벡터 DB</td><td>글자가 달라도 뜻으로 찾고 싶어서</td><td>검색, 비슷한 상품·글 추천, RAG의 찾기 단계</td></tr>
       <tr><td>RAG</td><td>모델이 모르는 우리 문서와 새 소식으로 답하게 하려고</td><td>사내 규정·매뉴얼 챗봇, 출처를 달아 답하는 AI 검색</td></tr>
       <tr><td>에이전트 · MCP</td><td>답만 하지 않고 도구를 써서 일을 끝내게</td><td>Kiro 같은 코딩 도우미, 고객 문의 처리</td></tr>
@@ -1182,7 +1183,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
   <h2>오늘 기억할 세 가지</h2>
   <div class="cols3" style="margin-top:40px">
     <div><h3>임베딩으로 찾고, RAG로 답한다</h3><p><span class="bl"><span>찾은 문서를 주면 근거를 대며 답함</span><span>없으면 없다고 말함</span></span></p></div>
-    <div><h3>에이전트는 팀으로</h3><p><span class="bl"><span>Orchestrator가 고르고 전문가가 답함</span><span>숫자는 도구 결과만 씀</span></span></p></div>
+    <div><h3>할 일이 많으면<br>에이전트 팀으로</h3><p><span class="bl"><span>Orchestrator가 고르고 전문가가 답함</span><span>답의 숫자는 도구 결과와 견줌</span></span></p></div>
     <div><h3>단순한 판단은 증류로</h3><p><span class="bl"><span>보기 고르기는 작은 모델로</span><span>고르기 한 번은 열 배 넘게 빨라짐</span><span>팀 전체 시간은 거의 그대로</span></span></p></div>
   </div>
   <div class="aws" style="margin-top:36px"><b>4일차 준비 확인</b><span><span class="bl"><span><b>1/4(4일차)</b>: 2일차에 만든 것을 서비스로 묶어 인터넷에 올립니다</span><span>3일차 것은 팀 프로젝트에서 붙입니다</span><span class="no"><i>1</i><b>GitHub</b>: <code>gh auth status</code>에 내 아이디, <code>git config --global user.email</code>에 GitHub 가입 메일</span><span class="no"><i>2</i><b>Vercel</b>: GitHub 계정으로 가입</span><span class="no"><i>3</i><b>Docker Desktop</b>을 켜고 <code>cd ~/dongui-2026-winter-ai-camp-student/labs</code></span><span class="no"><i>4</i><code>git pull</code> 뒤 <code>bash download.sh</code> → <code>✅ 내려받기 끝</code>이 나오면 끝</span><span><b>막히면</b>: <code>git pull</code>이 <code>Aborting</code>이면 <code>git stash</code> 뒤 다시</span><span>못 끝낸 사람은 슬랙으로</span></span></span></div>

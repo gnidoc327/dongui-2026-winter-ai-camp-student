@@ -580,7 +580,7 @@ i.osw { font-style: normal; white-space: nowrap; }
       <tr><td>사용량 예측 모델 (Decision Tree)</td><td><a href="http://localhost:8888/lab/tree/day2/2_04_forecast.ipynb" target="_blank" rel="noopener" title="labs/day2/2_04_forecast.ipynb">노트북 2-4</a></td><td><span class="bl"><span><b>모델</b>: 다시 학습해 파일로 저장</span><span>가짜 AWS의 예측 서버로 올림</span></span></td></tr>
       <tr><td>LLM과 도구 (에이전트)</td><td><a href="http://localhost:8888/lab/tree/day2/2_06_llm_report.ipynb" target="_blank" rel="noopener" title="labs/day2/2_06_llm_report.ipynb">노트북 2-6</a> · <a href="http://localhost:8888/lab/tree/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener" title="labs/day3/3_04_multi_agent.ipynb">노트북 3-4</a></td><td><span class="bl"><span><b>API</b>: 챗봇이 곧 에이전트</span><span>도구로 DB의 집계를 읽어 답함</span></span></td></tr>
       <tr><td>Kiro Steering · Hooks</td><td><a href="http://localhost:8888/lab/tree/day2/2_01_sensor_data.ipynb" target="_blank" rel="noopener" title="labs/day2/2_01_sensor_data.ipynb">노트북 2-1</a> · <a href="http://localhost:8888/lab/tree/day2/2_04_forecast.ipynb" target="_blank" rel="noopener" title="labs/day2/2_04_forecast.ipynb">노트북 2-4</a></td><td><span class="bl"><span>오늘은 <b>Specs</b>로 만들 기능을 먼저 적음</span><span>2일차의 규칙과 Hook은 따라오지 않음</span></span></td></tr>
-      <tr><td>RAG · 에이전트 팀 · 증류</td><td>3일차</td><td>팀 프로젝트에서 골라 붙임(템플릿에는 없음)</td></tr>
+      <tr><td>RAG · 에이전트 팀 · 증류</td><td>3일차</td><td>팀 프로젝트에서 골라 붙임(오늘 서비스에는 없음)</td></tr>
     </tbody>
   </table>
   <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>오늘은 새 모델을 만들지 않습니다</span><span><strong>이미 만든 것을 남이 쓸 수 있게 올리는 날</strong>입니다</span></span></div>
@@ -831,37 +831,6 @@ npm run check -- \
 
 <section class="slide">
   <div class="crumb"><b>Day 4</b> - 4교시 : 모델 연결</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="Kiro"><use href="#app-kiro"/></svg>Kiro</span></div>
-  <h2>내 노트북에서 예측 서버 올리고 화면 띄우기</h2>
-  <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:16px; flex:none">
-    <div class="steps" style="gap:18px">
-      <div><div class="n">1</div><div><b>DB와 가짜 AWS 켜기</b><span>3일차 것을 끄고 4일차 것을 켭니다</span></div></div>
-      <div><div class="n">2</div><div><b>예측 서버 올리기</b><span><span class="bl"><span>30초 안팎, 처음이면 2~3분</span><span>끝에 나온 <code>PREDICT_URL</code> 줄을 복사</span></span></span></div></div>
-      <div><div class="n">3</div><div><b>주소 넣기</b><span><span class="bl"><span>내 서비스 폴더의 <code>.env.local</code>에 붙여 넣기</span><span><code>LLM_PROVIDER=ollama</code>는 그대로</span></span></span></div></div>
-      <div><div class="n">4</div><div><b>화면에서 예측하기</b><span><span class="bl"><span><a href="http://localhost:3000" target="_blank" rel="noopener">localhost:3000</a> → <b>예측하기</b></span><span>예측 121.8 / 실제 126.8 kW면 성공</span></span></span></div></div>
-    </div>
-    <pre class="code" style="font-size:17px"><span class="c"># labs 폴더에서</span>
-(cd day3 &amp;&amp; docker compose down)
-(cd day4 &amp;&amp; docker compose up -d --wait)
-uv run python day4/db/load_to_postgres.py
-bash day4/lambda/deploy_floci.sh
-uv run python day4/lambda/check_aws.py
-
-<span class="c"># 내 서비스 폴더에서</span>
-cd ~/my-energy-service
-[ -f .env.local ] || \
-  cp .env.example .env.local
-npm install
-<span class="c"># 여기서 .env.local 채우기</span>
-npm run dev
-<span class="c"># 터미널을 하나 더 열어 검사 (✅ 8)</span>
-cd ~/my-energy-service &amp;&amp; npm run check</pre>
-  </div>
-  <footer class="foot"><div class="src">따라 할 문서: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#3-1-예측-서버-올리기-docker-이미지--lambda" target="_blank" rel="noopener">4일차 README 3-1절</a>, <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#3-2-내-노트북의-화면에서-예측-확인하기" target="_blank" rel="noopener">4일차 README 3-2절</a></div><span>동의대 동계 AI 교육 · 4일차</span><span class="pg"></span></footer>
-</section>
-
-<section class="slide">
-  <div class="crumb"><b>Day 4</b> - 4교시 : 모델 연결</div>
   <h2>Docker 이미지로 예측 서버 만들기</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
@@ -884,8 +853,39 @@ COPY app.py model.joblib ...
 <span class="c"># ④ 요청이 오면 실행할 것</span>
 CMD [<span class="k">"app.handler"</span>]</pre>
   </div>
-  <div class="punch" style="margin-top:20px; font-size:18px"><span class="bl"><span><strong>따로 할 것은 없습니다</strong>(방금 돌린 <code>deploy_floci.sh</code>가 한 일)</span><span>이미지는 <strong>내 노트북에서 돌던 그대로</strong> 서버에서 돕니다</span></span></div>
+  <div class="punch" style="margin-top:20px; font-size:18px"><span class="bl"><span><strong>따로 할 것은 없습니다</strong>(17번 장에서 실행한 <code>deploy_floci.sh</code>가 하는 일)</span><span>이미지는 <strong>내 노트북에서 돌던 그대로</strong> 서버에서 돕니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 4일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <div class="crumb"><b>Day 4</b> - 4교시 : 모델 연결</div>
+  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="Kiro"><use href="#app-kiro"/></svg>Kiro</span></div>
+  <h2>내 노트북에서 예측 서버 올리고 화면 띄우기</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:16px; flex:none">
+    <div class="steps" style="gap:18px">
+      <div><div class="n">1</div><div><b>DB와 가짜 AWS 켜기 (17번 장에서 함)</b><span>3일차 것을 끄고 4일차 것을 켭니다</span></div></div>
+      <div><div class="n">2</div><div><b>예측 서버 올리기 (17번 장에서 함)</b><span><span class="bl"><span>30초 안팎, 처음이면 2~3분</span><span>끝에 나온 <code>PREDICT_URL</code> 줄을 복사</span></span></span></div></div>
+      <div><div class="n">3</div><div><b>주소 넣기</b><span><span class="bl"><span>내 서비스 폴더의 <code>.env.local</code>에 붙여 넣기</span><span><code>LLM_PROVIDER=ollama</code>는 그대로</span></span></span></div></div>
+      <div><div class="n">4</div><div><b>화면에서 예측하기</b><span><span class="bl"><span><a href="http://localhost:3000" target="_blank" rel="noopener">localhost:3000</a> → <b>예측하기</b></span><span>예측 121.8 / 실제 126.8 kW면 성공</span></span></span></div></div>
+    </div>
+    <pre class="code" style="font-size:17px"><span class="c"># labs 폴더에서</span>
+(cd day3 &amp;&amp; docker compose down)
+(cd day4 &amp;&amp; docker compose up -d --wait)
+uv run python day4/db/load_to_postgres.py
+bash day4/lambda/deploy_floci.sh
+uv run python day4/lambda/check_aws.py
+
+<span class="c"># 내 서비스 폴더에서</span>
+cd ~/my-energy-service
+[ -f .env.local ] || \
+  cp .env.example .env.local
+npm install
+<span class="c"># 여기서 .env.local 채우기</span>
+npm run dev
+<span class="c"># 터미널을 하나 더 열어 검사 (✅ 8)</span>
+cd ~/my-energy-service &amp;&amp; npm run check</pre>
+  </div>
+  <footer class="foot"><div class="src">따라 할 문서: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#3-1-예측-서버-올리기-docker-이미지--lambda" target="_blank" rel="noopener">4일차 README 3-1절</a>, <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#3-2-내-노트북의-화면에서-예측-확인하기" target="_blank" rel="noopener">4일차 README 3-2절</a></div><span>동의대 동계 AI 교육 · 4일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide" style="--z:1.18">
@@ -1015,7 +1015,7 @@ bash day4/lambda/update_model.sh</pre>
 <section class="slide">
   <div class="crumb"><b>Day 4</b> - 5교시 : LLM 기능과 키 관리</div>
   <h2>브라우저 MCP 두 가지: Playwright vs Aside <span style="font-size:26px; color:var(--muted); font-weight:500">시간이 남으면</span></h2>
-  <dl class="same"><dt>같은 점</dt><dd><span class="bl"><span>Kiro가 브라우저를 열어 보고 누르게 해 주는 MCP</span></span></dd></dl>
+  <dl class="same"><dt>같은 점</dt><dd><span class="bl"><span>Kiro가 브라우저를 열어 보고 누르게 해 주는 MCP(시킬 문장: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#4-6-시간이-남으면-kiro에게-브라우저로-확인시키기-playwright--aside-mcp" target="_blank" rel="noopener">4일차 README 4-6절</a>)</span></span></dd></dl>
   <table class="tbl wide fix calm" style="margin-top:14px; font-size:19px">
     <colgroup><col style="width:14.1%"><col style="width:34.6%"><col style="width:51.3%"></colgroup><thead><tr><th></th><th>Playwright MCP</th><th>Aside MCP (선택)</th></tr></thead>
     <tbody>
