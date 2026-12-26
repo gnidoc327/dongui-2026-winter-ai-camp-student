@@ -571,8 +571,8 @@ i.osw { font-style: normal; white-space: nowrap; }
     <colgroup><col style="width:26.3%"><col style="width:27.3%"><col style="width:46.4%"></colgroup><thead><tr><th>3일차까지 만든 것</th><th>어디서</th><th>오늘 서비스의 어디에</th></tr></thead>
     <tbody>
       <tr><td>1시간 단위로 묶은 전력·역률</td><td><a href="http://localhost:8888/lab/tree/day2/2_01_sensor_data.ipynb" target="_blank" rel="noopener" title="labs/day2/2_01_sensor_data.ipynb">노트북 2-1</a> · <a href="http://localhost:8888/lab/tree/day2/2_02_eda_cost.ipynb" target="_blank" rel="noopener" title="labs/day2/2_02_eda_cost.ipynb">노트북 2-2</a></td><td><span class="bl"><span><b>데이터</b>: DB에 넣고 화면이 꺼내 봄</span><span>요금 계산은 없음(6교시에 붙여 볼 수 있음)</span></span></td></tr>
-      <tr><td>사용량 예측 모델 (Decision Tree)</td><td><a href="http://localhost:8888/lab/tree/day2/2_04_forecast.ipynb" target="_blank" rel="noopener" title="labs/day2/2_04_forecast.ipynb">노트북 2-4</a></td><td><span class="bl"><span><b>모델</b>: 다시 학습해 파일로</span><span>가짜 AWS의 예측 서버로 올림</span></span></td></tr>
-      <tr><td>LLM과 도구 (에이전트)</td><td><a href="http://localhost:8888/lab/tree/day2/2_06_llm_report.ipynb" target="_blank" rel="noopener" title="labs/day2/2_06_llm_report.ipynb">노트북 2-6</a> · <a href="http://localhost:8888/lab/tree/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener" title="labs/day3/3_04_multi_agent.ipynb">노트북 3-4</a></td><td><span class="bl"><span><b>API</b>: 챗봇이 에이전트 하나</span><span>도구로 DB의 집계를 읽어 답함</span></span></td></tr>
+      <tr><td>사용량 예측 모델 (Decision Tree)</td><td><a href="http://localhost:8888/lab/tree/day2/2_04_forecast.ipynb" target="_blank" rel="noopener" title="labs/day2/2_04_forecast.ipynb">노트북 2-4</a></td><td><span class="bl"><span><b>모델</b>: 다시 학습해 파일로 저장</span><span>가짜 AWS의 예측 서버로 올림</span></span></td></tr>
+      <tr><td>LLM과 도구 (에이전트)</td><td><a href="http://localhost:8888/lab/tree/day2/2_06_llm_report.ipynb" target="_blank" rel="noopener" title="labs/day2/2_06_llm_report.ipynb">노트북 2-6</a> · <a href="http://localhost:8888/lab/tree/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener" title="labs/day3/3_04_multi_agent.ipynb">노트북 3-4</a></td><td><span class="bl"><span><b>API</b>: 챗봇이 곧 에이전트</span><span>도구로 DB의 집계를 읽어 답함</span></span></td></tr>
       <tr><td>Kiro Steering · Hooks</td><td><a href="http://localhost:8888/lab/tree/day2/2_01_sensor_data.ipynb" target="_blank" rel="noopener" title="labs/day2/2_01_sensor_data.ipynb">노트북 2-1</a> · <a href="http://localhost:8888/lab/tree/day2/2_04_forecast.ipynb" target="_blank" rel="noopener" title="labs/day2/2_04_forecast.ipynb">노트북 2-4</a></td><td><span class="bl"><span>오늘은 <b>Specs</b>로 만들 기능을 먼저 적음</span><span>2일차의 규칙과 Hook은 따라오지 않음</span></span></td></tr>
       <tr><td>RAG · 에이전트 팀 · 증류</td><td>3일차</td><td>팀 프로젝트에서 골라 붙임(템플릿에는 없음)</td></tr>
     </tbody>
@@ -723,7 +723,7 @@ i.osw { font-style: normal; white-space: nowrap; }
     <div><div class="big">7.86초</div>
       <div style="margin-top:12px; font-size:19px"><span class="bl"><span>연구자들이 AWS 키를 <b>일부러 공개</b>해 봄</span><span>넣은 곳: 누구나 받는 소프트웨어 패키지</span><span>가장 빠른 봇이 <b>8초도 안 돼</b> 그 키를 써 봄</span></span></div></div>
     <div><div class="big">$82,314</div>
-      <div style="margin-top:12px; font-size:19px"><span class="bl"><span>키가 샌 개발자 세 명짜리 회사의 <b>이틀치</b> Gemini 요금</span><span>평소에는 한 달 180달러</span><span>키가 어디서 샜는지는 알려지지 않음</span></span></div></div>
+      <div style="margin-top:12px; font-size:19px"><span class="bl"><span>개발자 세 명짜리 회사의 <b>이틀치</b> Gemini 요금</span><span>평소에는 한 달 180달러</span><span>키가 어디서 샜는지는 알려지지 않음</span></span></div></div>
   </div>
   <div class="punch" style="margin-top:26px; font-size:19px"><span class="bl"><span><b>봇</b>이 키를 찾아다녀서, '잠깐 올렸다 지우기'는 늦습니다</span><span>샜다면 가장 먼저 할 일: <b>발급한 곳에서 키 삭제</b></span><span>무료 키도 새면 내 한도를 남이 다 씁니다</span></span></div>
   <footer class="foot"><div class="src">출처: <a href='https://www.malwarebytes.com/blog/ai/2026/11/a-bot-tested-an-aws-key-within-8-seconds-of-exposure' target='_blank' rel='noopener'>Malwarebytes, 2026-11 (영어)</a> · <a href='https://www.theregister.com/2026/03/03/gemini_api_key_82314_dollar_charge/' target='_blank' rel='noopener'>The Register, 2026-03 (영어)</a></div><span>동의대 동계 AI 교육 · 4일차</span><span class="pg"></span></footer>
@@ -803,7 +803,7 @@ npm run check -- \
       <tr><td>Container (컨테이너)</td><td>그 상자를 켜서 돌고 있는 것</td><td>예측 서버, DB, 가짜 AWS가 모두 컨테이너</td></tr>
       <tr><td>Dockerfile</td><td>이미지를 조립하는 순서를 적은 파일</td><td><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/lambda/Dockerfile" target="_blank" rel="noopener"><code>labs/day4/lambda/Dockerfile</code></a></td></tr>
       <tr><td>Registry (레지스트리)</td><td>이미지를 올려 두는 보관소</td><td><b>ECR</b>: AWS의 Registry</td></tr>
-      <tr><td>Lambda (람다)</td><td>요청이 올 때만 프로그램을 켜 주는 AWS 서비스</td><td>예측 서버가 여기서 돎</td></tr>
+      <tr><td>Lambda (람다)</td><td>요청이 올 때만 프로그램을 켜 주는 AWS 서비스</td><td>여기에 올린 예측 서버를 <b>함수</b>라고 부름</td></tr>
       <tr><td>S3</td><td>AWS의 파일 보관 창고</td><td>학습한 모델 파일을 둠</td></tr>
       <tr><td>Endpoint (엔드포인트)</td><td>프로그램을 부르는 주소</td><td><code>PREDICT_URL</code>에 넣는 함수 URL</td></tr>
     </tbody>
@@ -915,7 +915,7 @@ bash day4/lambda/update_model.sh</pre>
   <h2>Kiro Powers(MCP)로 AWS 다루기 (가짜 AWS)</h2>
   <div class="cols3" style="margin-top:34px">
     <div><h3>문서 찾기</h3><p><span class="bl"><span><code>aws-knowledge</code> MCP</span><span>AWS 공식 문서를 찾아 답함</span><span><b>물어보기</b><br>"Lambda 함수 URL이 무엇인지"</span></span></p></div>
-    <div><h3>가짜 AWS 작업</h3><p><span class="bl"><span>터미널에서 <code>aws</code> 명령 실행</span><span><b>시키기</b><br>"power-predict 함수 상태를 확인해 줘"</span><span>전체 문장은 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#3-5-kiro-powersmcp로-aws-다루기-약-5분-가짜-aws" target="_blank" rel="noopener">4일차 README 3-5절</a></span></span></p></div>
+    <div><h3>가짜 AWS 작업</h3><p><span class="bl"><span>터미널에서 <code>aws</code> 명령 실행</span><span><code>power-predict</code>: 방금 올린 예측 서버</span><span><b>시키기</b><br>"power-predict 함수 상태를 확인해 줘"</span><span>전체 문장은 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#3-5-kiro-powersmcp로-aws-다루기-약-5분-가짜-aws" target="_blank" rel="noopener">4일차 README 3-5절</a></span></span></p></div>
     <div><h3>화면 확인</h3><p><span class="bl"><span><code>playwright</code> MCP</span><span>브라우저를 열어 동작을 확인</span><span><b>지금</b>: <a href="http://localhost:3000" target="_blank" rel="noopener">localhost:3000</a></span><span><b>5교시</b>: 배포한 화면</span></span></p></div>
   </div>
   <div class="punch"><span class="bl"><span><b>MCP</b>: AI가 바깥 도구를 쓰게 꽂아 주는 공통 규격</span><span><b>Powers</b>: MCP와 사용 요령을 묶은 것</span><span>Kiro가 실행하려는 명령은 <strong>읽어 보고</strong> 허락합니다</span></span></div>
@@ -944,7 +944,7 @@ bash day4/lambda/update_model.sh</pre>
       <div><div class="n">2</div><div><b>LLM까지 검사</b><span><code>/check</code> → <strong>LLM까지 검사</strong> → "모두 통과"</span></div></div>
       <div><div class="n">3</div><div><b>리포트 쓰게 하기</b><span>"지난주 전력 사용을 세 줄 리포트로 써 줘"</span></div></div>
       <div><div class="n">4</div><div><b>표와 견주기</b><span>1위는 6호기, 역률이 낮은 것은 주황색 네 대</span></div></div>
-      <div><div class="n">5</div><div><b>답의 모양 정하기</b><span><span class="bl"><span><b>System Prompt</b>(챗봇에게 미리 주는 지시)를 "세 줄로만"으로</span><span>고칠 파일: <code>src/lib/agent.ts</code>(바꿀 문장: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#4-4-리포트-형식을-서비스에-붙이기" target="_blank" rel="noopener">4일차 README 4-4절</a>)</span><span>push → "지난주 어땠어?"</span></span></span></div></div>
+      <div><div class="n">5</div><div><b>답의 모양 정하기</b><span><span class="bl"><span><b>System Prompt</b>(챗봇에게 미리 주는 지시)를 "세 줄로만"으로 바꾸기</span><span>고칠 파일: <code>src/lib/agent.ts</code>(바꿀 문장: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#4-4-리포트-형식을-서비스에-붙이기" target="_blank" rel="noopener">4일차 README 4-4절</a>)</span><span>push하고 다시 배포되면 "지난주 어땠어?"라고 묻기</span></span></span></div></div>
     </div>
     <div>
       <img class="shot" src="../img/d4-key-panel.jpg" alt="챗봇 위의 키 넣는 칸" style="max-height:340px">
@@ -1031,7 +1031,7 @@ kiro-cli mcp add --name playwright \
   --command npx --args "@playwright/mcp@latest" \
   --scope global</pre>
   </div>
-  <div class="punch" style="margin-top:14px; font-size:18px"><span class="bl"><span><i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg></i><strong>맥에서만 확인했습니다</strong>(<i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows는</i> 강사 화면으로)</span><span>내 계정으로 움직이니 삭제, 결제, 키 보기는 시키지 않습니다</span></span></div>
+  <div class="punch" style="margin-top:14px; font-size:18px"><span class="bl"><span><i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg></i><strong>맥에서만 확인했습니다</strong>(<i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows는</i> 강사 화면으로 봅니다)</span><span>내 계정으로 움직이니 삭제, 결제, 키 보기는 시키지 않습니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 4일차</span><span class="pg"></span></footer>
 </section>
 
@@ -1086,7 +1086,7 @@ kiro-cli mcp add --name playwright \
   <h2>수업이 끝나면: 끄기 (지우기는 발표 뒤)</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
-      <div><div class="n">1</div><div><b><code>bash cleanup.sh</code></b><span><span class="bl"><span>labs 폴더에서 실행합니다</span><span>3·4일차 Docker를 끕니다</span><span>지우는 것은 없습니다</span></span></span></div></div>
+      <div><div class="n">1</div><div><b><code>bash cleanup.sh</code></b><span><span class="bl"><span>labs 폴더에서 실행합니다</span><span>3·4일차 Docker를 끕니다</span><span>DB 데이터는 지우지 않습니다</span></span></span></div></div>
       <div><div class="n">2</div><div><b><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/cleanup.sh" target="_blank" rel="noopener"><code>cleanup.sh</code></a>가 알려 준 것 끄기</b><span><span class="bl"><span><code>npm run dev</code>: 그 창에서 Ctrl+C</span><span>JupyterLab: Ctrl+C 두 번</span><span>Docker Desktop: 고래 아이콘 → Quit</span></span></span></div></div>
       <div><div class="n">3</div><div><b><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows만</i></b><span><span class="bl"><span>PowerShell에서 <code>wsl --shutdown</code></span><span>WSL2(Ubuntu) 터미널이 모두 닫히니 <b>저장 먼저</b></span></span></span></div></div>
     </div>
@@ -1103,11 +1103,11 @@ kiro-cli mcp add --name playwright \
   <footer class="foot"><span>동의대 동계 AI 교육 · 4일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide" style="--z:1.1">
+<section class="slide" style="--z:1.08">
   <h2>오늘 기억할 세 가지</h2>
   <div class="cols3" style="margin-top:40px">
-    <div><h3>역할을 나눈다</h3><p><span class="bl"><span>화면·API·데이터를 나누면</span><span>따로 고치고, 따로 늘릴 수 있음</span></span></p></div>
-    <div><h3>Docker 이미지로 옮긴다</h3><p><span class="bl"><span>내 노트북에서 돌던 그대로 서버에서</span><span>서버리스는 쓴 만큼만</span></span></p></div>
+    <div><h3>역할을 나눈다</h3><p><span class="bl"><span>화면·API·데이터로 나눔</span><span>따로 고치고, 따로 늘릴 수 있음</span></span></p></div>
+    <div><h3>Docker 이미지로 옮긴다</h3><p><span class="bl"><span>내 노트북에서 돌던 대로 서버에서 돎</span><span>서버리스는 쓴 만큼만 냄</span></span></p></div>
     <div><h3>키는 코드 밖에</h3><p><span class="bl"><span>LLM 키는 내 브라우저에</span><span>DB 주소는 환경변수에</span><span>GitHub에 올라가면 즉시 폐기</span></span></p></div>
   </div>
   <div class="aws" style="margin-top:36px"><b>내일</b><span><span class="bl"><span><b>1교시</b>: 오늘 못 끝낸 것을 마저 하고, 슬랙에 올린 글을 서로 열어 봅니다</span><span><b>2교시</b>: 전력 데이터에 생산 기록을 이어 붙여, 전기요금을 제품 한 개의 원가로 바꿉니다</span><span><b>오후</b>: 예제 프로젝트 8개를 보고 직접 돌려 본 뒤, 팀과 주제를 정합니다</span></span></span></div>
