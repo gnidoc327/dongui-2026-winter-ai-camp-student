@@ -1261,18 +1261,19 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
   } catch (e) { return 0; } };
   function remember() {
     try { localStorage.setItem('dongui-last-' + DAY, i + 1); localStorage.setItem('dongui-last-title-' + DAY, titleOf(slides[i])); } catch (e) {}
+    markSeen();
   }
 
-  // 읽은 장: 화면에 1초 넘게 떠 있던 장의 제목을 이 브라우저에만 적어 둔다. 일차 목록에 "읽음"으로 나온다 (2026-12-26 강사 요청)
-  let stay = -1;
-  setInterval(() => {
-    if (document.visibilityState !== 'visible' || document.prerendering || ov) { stay = -1; return; }
-    if (stay !== i) { stay = i; return; }
+  // 읽은 장: 연 장의 제목을 이 브라우저에만 적어 둔다. 일차 목록에 "읽음"으로 나온다 (2026-12-26 강사 요청: 보면 바로 읽은 것)
+  function markSeen() {
+    if (document.prerendering || document.visibilityState !== 'visible') return;   // 미리 불러만 둔 화면은 아직 본 것이 아니다
     try {
       const k = 'dongui-seen-' + DAY, seen = JSON.parse(localStorage.getItem(k) || '[]'), t = titleOf(slides[i]).replace(/\s+/g, '');
       if (t && !seen.includes(t)) { seen.push(t); localStorage.setItem(k, JSON.stringify(seen)); }
     } catch (e) {}
-  }, 1000);
+  }
+  document.addEventListener('prerenderingchange', markSeen);
+  document.addEventListener('visibilitychange', markSeen);
 
   // 마지막 장에 오거나, 거기서 더 넘기려 하면 알린다. 8초 뒤 사라지고 앞 장으로 가면 바로 사라진다
   const last = document.getElementById('lastmsg');
@@ -1303,7 +1304,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
     firstToast(false);
     i = Math.max(0, Math.min(total - 1, n));
     lastToast(i === total - 1);
-    if (!first) remember();
+    if (!first) remember(); else markSeen();
     slides.forEach((s, k) => s.classList.toggle('active', k === i));
     pane.textContent = slides[i].dataset.notes || '';
     paint();
