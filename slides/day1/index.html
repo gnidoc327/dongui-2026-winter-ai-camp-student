@@ -708,6 +708,22 @@ i.osw { font-style: normal; white-space: nowrap; }
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
+<section class="slide" style="--z:1.08">
+  <div class="crumb"><b>Day 1</b> - 2교시 : 개발환경 구축 1</div>
+  <h2>WSL2, 듀얼 부팅, 가상 머신은 뭐가 다른가요?</h2>
+  <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
+    <colgroup><col style="width:11.8%"><col style="width:26.8%"><col style="width:31.9%"><col style="width:29.5%"></colgroup><thead><tr><th></th><th>WSL2 (수업)</th><th>듀얼 부팅</th><th>가상 머신 (VMware 등)</th></tr></thead>
+    <tbody>
+      <tr><td>무엇</td><td>Windows 안에서 리눅스를 같이 켬</td><td>켤 때 Windows와 리눅스 중 하나를 고름</td><td>프로그램 안에 컴퓨터를 하나 더 만듦</td></tr>
+      <tr><td>장점</td><td><span class="bl"><span>명령 한 줄로 설치</span><span>Windows와 동시에 씀</span></span></td><td><span class="bl"><span>가장 빠름</span><span>컴퓨터 전체를 리눅스가 씀</span></span></td><td><span class="bl"><span>바탕화면까지 갖춘 리눅스</span><span>망가지면 지우고 다시 만듦</span></span></td></tr>
+      <tr><td>단점</td><td><span class="bl"><span>리눅스 바탕화면은 없음</span><span>일부 장치는 바로 못 씀</span></span></td><td><span class="bl"><span>바꿀 때마다 다시 켜야 함</span><span>디스크를 잘못 나누면 자료가 지워짐</span></span></td><td><span class="bl"><span>메모리를 따로 떼어 줘야 함</span><span>셋 중 가장 무거움</span></span></td></tr>
+      <tr><td>어울리는 때</td><td><strong>개발, 이 수업</strong></td><td>리눅스만 오래 쓸 때</td><td>여러 운영체제를 시험할 때</td></tr>
+    </tbody>
+  </table>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>WSL2도 속은 가상 머신입니다</span><span>Windows가 알아서 켜고 끄는 <strong>가벼운</strong> 가상 머신입니다</span><span><i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg>macOS는</i> 셋 다 필요 없습니다</span></span></div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
+</section>
+
 <section class="slide">
   <div class="crumb"><b>Day 1</b> - 2교시 : 개발환경 구축 1</div>
   <h2><span style="font-size:46px">Windows와 macOS, 처음만 다르고 나머지는 같습니다</span></h2>
@@ -1051,7 +1067,7 @@ python3 check.py
   <h2>Docker 설치: 받아서 켜고, 한 줄로 확인</h2>
   <div class="pics" style="grid-template-columns:1fr 1fr">
     <div><h3>1. 내 컴퓨터에 맞는 것 받기</h3><img src="../img/setup-14-docker-download.jpg" alt="1. 내 컴퓨터에 맞는 것 받기"><span class="bl"><span><a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener">docker.com/products/docker-desktop</a>에서 받습니다</span><span><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows:</i> <b>Windows – AMD64</b> (대부분)</span><span><i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg>Apple</i> 칩 맥: <b>Mac – Apple Silicon</b></span><span>설치한 뒤 <b>켜 두어야</b> 명령이 됩니다</span></span></div>
-    <div><h3>2. 새 터미널에서 확인</h3><img src="../img/setup-07-docker.jpg" alt="2. 새 터미널에서 확인"><span class="bl"><span><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows:</i> 먼저 맨 아래의 연결을 켭니다</span><span><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>WSL2(Ubuntu)</i> 터미널을 <b>모두 닫고</b> 새로 엽니다</span><span><code>docker run --rm hello-world</code></span><span><b>Hello from Docker!</b> 가 나오면 끝</span><span><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>JupyterLab도</i> 꺼지니 17번 장대로 다시 켭니다</span></span></div>
+    <div><h3>2. 새 터미널에서 확인</h3><img src="../img/setup-07-docker.jpg" alt="2. 새 터미널에서 확인"><span class="bl"><span><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows:</i> 먼저 맨 아래의 연결을 켭니다</span><span><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>WSL2(Ubuntu)</i> 터미널을 <b>모두 닫고</b> 새로 엽니다</span><span><code>docker run --rm hello-world</code></span><span><b>Hello from Docker!</b> 가 나오면 끝</span><span><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>JupyterLab도</i> 꺼지니 18번 장대로 다시 켭니다</span></span></div>
   </div>
   <div class="punch" style="margin-top:18px; font-size:19px"><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows:</i> Docker Desktop 설정에서 <strong>Ubuntu-24.04 연결</strong>을 켭니다 (<a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md#5단계-aws-cli-docker-실습-데이터" target="_blank" rel="noopener">세팅 가이드 5단계</a>)</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
