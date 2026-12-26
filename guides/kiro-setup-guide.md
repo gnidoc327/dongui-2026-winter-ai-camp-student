@@ -385,7 +385,7 @@ kiro-cli mcp add --name playwright --command npx --args "@playwright/mcp@latest"
 
 ```bash
 kiro-cli mcp add --name playwright --command npx --args '["@playwright/mcp@latest","--headless"]' --scope global --force
-npx -y playwright install --with-deps chrome       # playwright MCP가 기본으로 쓰는 Chrome과 필요한 라이브러리 설치 (Ubuntu 비밀번호, 약 1~2분)
+npx -y playwright install --with-deps chrome       # playwright MCP가 기본으로 쓰는 Chrome과 필요한 라이브러리 설치 (Ubuntu 비밀번호, 2~3분. 멈춘 것처럼 보여도 기다림)
 ```
 
 > playwright MCP는 **Google Chrome**을 씁니다.  
