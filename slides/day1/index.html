@@ -303,8 +303,8 @@ ol.rank li.dim::before { content: "·"; }
 .tbl.compact td { padding: 8px 14px 8px 0; }
 .tbl.compact td:first-child { width: auto; color: var(--hema); font-weight: 700; }
 .tbl.compact td:nth-child(2) { width: auto; font-weight: 400; color: var(--ink); }
-.tbl.wide td:first-child { width: 160px; }
-.tbl.wide td:nth-child(2) { width: 300px; font-weight: 700; color: var(--hema); }
+.tbl.wide td:first-child { width: 160px; color: var(--hema); font-weight: 700; }   /* 강조색은 항목 이름에만 */
+.tbl.wide td:nth-child(2) { width: 300px; font-weight: 400; color: var(--ink); }
 
 /* ReAct trace */
 .trace { background: var(--ink); color: var(--paper); padding: 22px 26px; display: grid; gap: 9px; align-self: start; }
@@ -498,7 +498,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 /* 운영체제 로고: 글자 크기를 따라간다 */
 svg.os { width: .95em; height: .95em; vertical-align: -.12em; margin-right: .28em; }
 /* 여기서 하는 곳: 장 오른쪽 위 (tools/slides/where.py) */
-.where { position: absolute; top: 14px; right: 88px; display: flex; gap: 8px; font-size: 16px; font-weight: 700; color: var(--ink); }
+.where { position: absolute; top: 8px; right: 88px; display: flex; gap: 8px; font-size: 16px; font-weight: 700; color: var(--ink); }
 .where span { display: inline-flex; align-items: center; padding: 4px 12px 4px 10px; border-radius: 999px; background: #F1F3F6; }
 .where svg.os { width: 1.2em; height: 1.2em; margin-right: .4em; }
 i.osw { font-style: normal; white-space: nowrap; }
@@ -522,6 +522,8 @@ i.osw { font-style: normal; white-space: nowrap; }
 .cases { display: grid; gap: 14px; } .cases > div { padding: 12px 18px; background: var(--hema-pale); border-radius: 8px; }
 .cases b { display: block; font-size: 20px; } .cases span { font-size: 18px; color: var(--ink); }
 .big { font-family: var(--display); font-weight: 900; font-size: 56px; line-height: 1; color: var(--hema); }
+.tbl th code { font-size: 16px; }
+.tbl .pl { font-weight: 400; color: var(--ink); }
 .tbl .ok { color: var(--eosin); }
 .tbl .no { color: #C2362B; }
 .todo { row-gap: 6px; margin-top: 18px; padding: 12px 24px; }
@@ -580,7 +582,7 @@ i.osw { font-style: normal; white-space: nowrap; }
   <div class="crumb"><b>Day 1</b> - 1교시 : 오리엔테이션</div>
   <h2>5일 뒤 여러분이 만들 것</h2>
   <div style="display:grid; grid-template-columns:640px 1fr; gap:40px; margin-top:18px; align-items:start">
-    <a href="https://my-energy-service.vercel.app" target="_blank" rel="noopener"><img src="../img/preview-site.jpg" alt="완성된 서비스 화면. 왼쪽은 공장 전력 그래프와 설비별 표, 오른쪽은 AI 챗봇의 답" style="display:block; width:640px; border-radius:8px; box-shadow:0 0 0 1px var(--rule)"></a>
+    <a href="https://my-energy-service.vercel.app" target="_blank" rel="noopener"><img src="../img/crop-site-chart.jpg" alt="완성된 서비스의 공장 전력 그래프" style="display:block; width:640px; border-radius:8px; box-shadow:0 0 0 1px var(--rule)"><img src="../img/crop-site-table.jpg" alt="설비별 사용량 표" style="display:block; width:640px; border-radius:8px; box-shadow:0 0 0 1px var(--rule); margin-top:9px"><span style="display:flex; align-items:center; gap:14px; margin-top:9px"><b style="flex:none; font-size:18px; color:var(--ink)">챗봇의 답</b><img src="../img/crop-site-answer.jpg" alt="AI 챗봇의 답: 설비별로는 6호기가 2,160.4kWh로 가장 많이 썼다" style="display:block; flex:1; min-width:0; border-radius:8px; box-shadow:0 0 0 1px var(--rule)"></span></a>
     <ul class="plain" style="gap:13px">
       <li style="font-size:19px"><strong>그래프와 설비별 표</strong><span>2일차에 읽는 데이터를 4일차에 연결</span></li>
       <li style="font-size:19px"><strong>물으면 답하는 챗봇</strong><span>2일차의 LLM(글 쓰는 AI)<br>3일차의 에이전트(도구 쓰는 AI)</span></li>
@@ -612,12 +614,12 @@ i.osw { font-style: normal; white-space: nowrap; }
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide">
+<section class="slide" style="--z:1.1">
   <div class="crumb"><b>Day 1</b> - 1교시 : 오리엔테이션</div>
   <h2>제조 현장의 AI: 데이터 → 예측 → 판단 → 행동</h2>
   <div class="pipe" style="margin-top:20px">
     <div class="lab">공장</div>
-    <div><b>센서 데이터</b>설비마다 5초 단위로 기록<br>전력, 전류, 역률<br>(전기가 실제 일에 쓰인 비율)</div>
+    <div><b>센서 데이터</b>설비마다 5초 단위로 기록<br>전력, 전류, 역률<br>역률 = 실제 일에 쓴 비율</div>
     <div><b>예측·이상탐지</b>1시간 앞 사용량<br>평소와 다른 순간</div>
     <div><b>LLM 판단</b>숫자를 읽고<br>원인·조치를 문장으로</div>
     <div><b>행동: 서비스</b>화면과 알림을 보고<br>관리자가 조치</div>
@@ -639,11 +641,11 @@ i.osw { font-style: normal; white-space: nowrap; }
   <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
     <colgroup><col style="width:20.5%"><col style="width:33.4%"><col style="width:25.5%"><col style="width:20.7%"></colgroup><thead><tr><th>무엇을</th><th>해외</th><th>국내</th><th>배우는 때</th></tr></thead>
     <tbody>
-      <tr><td>이상탐지, 예지보전<br><small style="font-size:18px">고장 나기 전에 찾기</small></td><td><a href="https://www.siemens.com/en-us/products/industrial-digitalization-services/senseye-predictive-maintenance/" target="_blank" rel="noopener">Senseye</a>(Siemens)<br><a href="https://www.augury.com/" target="_blank" rel="noopener">Augury</a></td><td><a href="https://www.makinarocks.ai/" target="_blank" rel="noopener">마키나락스</a></td><td>2일차 5교시</td></tr>
-      <tr><td>에너지 관리(FEMS)<br><small style="font-size:18px">공장의 전기, 가스</small></td><td>EcoStruxure<br>(Schneider Electric)</td><td><a href="https://www.hellot.net/news/article.html?no=110436" target="_blank" rel="noopener">FEMS</a>(LS ELECTRIC)<br><a href="https://www.mt.co.kr/stock/2025/08/31/2025082514172091029" target="_blank" rel="noopener">그린OS</a>(한국그린데이터)</td><td>2일차 2교시, 4교시</td></tr>
-      <tr><td>생산 기록(MES)<br><small style="font-size:18px">무엇을 몇 개 만들었나</small></td><td><a href="https://www.siemens.com/en-us/products/opcenter/" target="_blank" rel="noopener">Opcenter</a>(Siemens)</td><td><a href="https://www.samsungsds.com/kr/mes/nexplant-mes.html" target="_blank" rel="noopener">Nexplant MES</a>(삼성SDS)</td><td>5일차 2교시</td></tr>
-      <tr><td>비전 검사<br><small style="font-size:18px">사진으로 불량 찾기</small></td><td>Cognex</td><td><a href="https://www.neuro-cle.com/" target="_blank" rel="noopener">뉴로클</a></td><td>선택 과제</td></tr>
-      <tr><td>현장 문서, 에이전트<br><small style="font-size:18px">묻고 맡기기</small></td><td><a href="https://press.siemens.com/global/en/pressrelease/siemens-expands-industrial-copilot-new-generative-ai-powered-maintenance-offering" target="_blank" rel="noopener">Industrial Copilot</a>(Siemens)</td><td><a href="https://zdnet.co.kr/view/?no=20260723105644" target="_blank" rel="noopener">솔트룩스</a></td><td>3일차</td></tr>
+      <tr><td>이상탐지, 예지보전<br><small style="font-size:18px">고장 나기 전에 찾기</small></td><td><span class='pl'><a href="https://www.siemens.com/en-us/products/industrial-digitalization-services/senseye-predictive-maintenance/" target="_blank" rel="noopener">Senseye</a>(Siemens)<br><a href="https://www.augury.com/" target="_blank" rel="noopener">Augury</a></span></td><td><a href="https://www.makinarocks.ai/" target="_blank" rel="noopener">마키나락스</a></td><td>2일차 5교시</td></tr>
+      <tr><td>에너지 관리(FEMS)<br><small style="font-size:18px">공장의 전기, 가스</small></td><td><span class='pl'>EcoStruxure<br>(Schneider Electric)</span></td><td><a href="https://www.hellot.net/news/article.html?no=110436" target="_blank" rel="noopener">FEMS</a>(LS ELECTRIC)<br><a href="https://www.mt.co.kr/stock/2025/08/31/2025082514172091029" target="_blank" rel="noopener">그린OS</a>(한국그린데이터)</td><td>2일차 2교시, 4교시</td></tr>
+      <tr><td>생산 기록(MES)<br><small style="font-size:18px">무엇을 몇 개 만들었나</small></td><td><span class='pl'><a href="https://www.siemens.com/en-us/products/opcenter/" target="_blank" rel="noopener">Opcenter</a>(Siemens)</span></td><td><a href="https://www.samsungsds.com/kr/mes/nexplant-mes.html" target="_blank" rel="noopener">Nexplant MES</a>(삼성SDS)</td><td>5일차 2교시</td></tr>
+      <tr><td>비전 검사<br><small style="font-size:18px">사진으로 불량 찾기</small></td><td><span class='pl'>Cognex</span></td><td><a href="https://www.neuro-cle.com/" target="_blank" rel="noopener">뉴로클</a></td><td>선택 과제</td></tr>
+      <tr><td>현장 문서, 에이전트<br><small style="font-size:18px">묻고 맡기기</small></td><td><span class='pl'><a href="https://press.siemens.com/global/en/pressrelease/siemens-expands-industrial-copilot-new-generative-ai-powered-maintenance-offering" target="_blank" rel="noopener">Industrial Copilot</a>(Siemens)</span></td><td><a href="https://zdnet.co.kr/view/?no=20260723105644" target="_blank" rel="noopener">솔트룩스</a></td><td>3일차</td></tr>
     </tbody>
   </table>
   <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>5일 동안 배우는 것이 <strong>그대로 회사의 제품</strong>입니다</span><span>공장이 아니라 서버와 앱의 이상을 찾는 회사도 있습니다: <a href="https://docs.datadoghq.com/ko/watchdog/" target="_blank" rel="noopener">Datadog</a></span></span></div>
@@ -708,7 +710,7 @@ i.osw { font-style: normal; white-space: nowrap; }
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide" style="--z:1.08">
+<section class="slide" style="--z:1.1">
   <div class="crumb"><b>Day 1</b> - 2교시 : 개발환경 구축 1</div>
   <h2>WSL2, 듀얼 부팅, 가상 머신은 뭐가 다른가요?</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
@@ -1138,11 +1140,11 @@ python3 check.py
   <table class="tbl wide fix" style="margin-top:22px; font-size:16.5px">
     <colgroup><col style="width:11%"><col style="width:21%"><col style="width:27%"><col style="width:23%"><col style="width:18%"></colgroup><thead><tr><th>GPU 메모리</th><th>3000번대</th><th>4000번대</th><th>5000번대</th><th>돌릴 수 있는 모델</th></tr></thead>
     <tbody>
-      <tr><td>8GB</td><td>3050, 3060 Ti, 3070</td><td>4060, 4060 Ti</td><td>5060, 5060 Ti</td><td><code>gemma3:4b</code></td></tr>
-      <tr><td>10GB</td><td>3080</td><td>-</td><td>-</td><td><code>gemma3:4b</code></td></tr>
-      <tr><td>12GB</td><td>3060, <b>3080 Ti (강사 PC)</b></td><td>4070, 4070 SUPER, 4070 Ti</td><td>5070</td><td><code>gemma3:12b</code></td></tr>
-      <tr><td>16GB</td><td>-</td><td>4060 Ti 16GB, 4070 Ti SUPER, 4080</td><td>5060 Ti 16GB, 5070 Ti, 5080</td><td><code>gemma3:12b</code></td></tr>
-      <tr><td>24GB 이상</td><td>3090</td><td>4090</td><td>5090 (32GB)</td><td><code>gemma3:27b</code></td></tr>
+      <tr><td>8GB</td><td><span class='pl'>3050, 3060 Ti, 3070</span></td><td>4060, 4060 Ti</td><td>5060, 5060 Ti</td><td><code>gemma3:4b</code></td></tr>
+      <tr><td>10GB</td><td><span class='pl'>3080</span></td><td>-</td><td>-</td><td><code>gemma3:4b</code></td></tr>
+      <tr><td>12GB</td><td><span class='pl'>3060, <b>3080 Ti (강사 PC)</b></span></td><td>4070, 4070 SUPER, 4070 Ti</td><td>5070</td><td><code>gemma3:12b</code></td></tr>
+      <tr><td>16GB</td><td><span class='pl'>-</span></td><td>4060 Ti 16GB, 4070 Ti SUPER, 4080</td><td>5060 Ti 16GB, 5070 Ti, 5080</td><td><code>gemma3:12b</code></td></tr>
+      <tr><td>24GB 이상</td><td><span class='pl'>3090</span></td><td>4090</td><td>5090 (32GB)</td><td><code>gemma3:27b</code></td></tr>
     </tbody>
   </table>
   <p class="mini" style="margin-top:14px"><span class="bl"><span><b>3000번대 중고</b>: 3060 약 380달러 · 3090 약 1,650달러 (<a href="https://www.pcprice.watch/gpu-prices" target="_blank" rel="noopener">해외 중고 중간값</a>)</span><span><b>4000번대 중고</b>: 4060 약 400달러 · 4090 약 3,300달러 (<a href="https://www.pcprice.watch/gpu-prices" target="_blank" rel="noopener">해외 중고 중간값</a>)</span><span><b>5000번대 새 제품</b>: 5060 70만 원 안팎 · 5090 1,100만~1,400만 원 (<a href="https://prod.danawa.com/list/?cate=112753" target="_blank" rel="noopener">다나와</a>, 2026-12-22)</span><span>노트북용은 이름이 같아도 메모리가 다릅니다 (3080 Ti: 데스크톱 12GB, 노트북 16GB)</span></span></p>
@@ -1156,11 +1158,11 @@ python3 check.py
   <table class="tbl wide fix" style="margin-top:22px; font-size:19px">
     <colgroup><col style="width:26%"><col style="width:18%"><col style="width:17%"><col style="width:17%"><col style="width:22%"></colgroup><thead><tr><th>카드</th><th>최대 소비전력</th><th>하루 전기</th><th>하루 요금</th><th>한 달 더 나오는 돈</th></tr></thead>
     <tbody>
-      <tr><td>RTX 4060</td><td>115W</td><td>2.8kWh</td><td>약 700원</td><td>약 2만 1천 원</td></tr>
-      <tr><td>RTX 3060</td><td>170W</td><td>4.1kWh</td><td>약 1,300원</td><td>약 4만 원</td></tr>
-      <tr><td><b>RTX 3080 Ti (강사 PC)</b></td><td>350W</td><td>8.4kWh</td><td>약 2,900원</td><td><b>약 8만 7천 원</b></td></tr>
-      <tr><td>RTX 4090</td><td>450W</td><td>10.8kWh</td><td>약 3,800원</td><td>약 11만 3천 원</td></tr>
-      <tr><td>RTX 5090</td><td>575W</td><td>13.8kWh</td><td>약 4,900원</td><td>약 14만 6천 원</td></tr>
+      <tr><td>RTX 4060</td><td><span class='pl'>115W</span></td><td>2.8kWh</td><td>약 700원</td><td>약 2만 1천 원</td></tr>
+      <tr><td>RTX 3060</td><td><span class='pl'>170W</span></td><td>4.1kWh</td><td>약 1,300원</td><td>약 4만 원</td></tr>
+      <tr><td><b>RTX 3080 Ti (강사 PC)</b></td><td><span class='pl'>350W</span></td><td>8.4kWh</td><td>약 2,900원</td><td><b>약 8만 7천 원</b></td></tr>
+      <tr><td>RTX 4090</td><td><span class='pl'>450W</span></td><td>10.8kWh</td><td>약 3,800원</td><td>약 11만 3천 원</td></tr>
+      <tr><td>RTX 5090</td><td><span class='pl'>575W</span></td><td>13.8kWh</td><td>약 4,900원</td><td>약 14만 6천 원</td></tr>
     </tbody>
   </table>
   <p class="mini" style="margin-top:14px"><span class="bl"><span>한 달 300kWh 쓰는 집(57,760원)에서 30일 내내 최대로 돌릴 때입니다</span><span>GPU만의 전력이고, 실제로는 덜 쓸 수 있습니다</span><span>주택용 저압, 2026년 12월 요금 (<a href="https://pricebeyond.kr/residential-electricity-bill-calculation-2026/" target="_blank" rel="noopener">요금표와 계산</a>)</span></span></p>
@@ -1282,7 +1284,7 @@ python3 check.py
     <div><h3 style="font-size:23px">max_depth = 1 <span style="color:var(--muted); font-size:19px; font-weight:500">질문을 한 번만</span></h3>
       <svg viewBox="0 0 500 240" width="100%" role="img" aria-label="질문 하나, 답 둘인 Decision Tree" style="font-family:var(--body);margin-top:6px; max-height:205px"><path d="M250 52L120 140" stroke="#9AA6B8" stroke-width="2"/><path d="M250 52L380 140" stroke="#9AA6B8" stroke-width="2"/><rect x="140" y="10" width="220" height="42" rx="7" fill="#EAF0FF"/><text x="250" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#1F4ED8">오전 8시 전인가?</text><rect x="40" y="140" width="160" height="42" rx="7" fill="#E1F2EC"/><text x="120" y="168" text-anchor="middle" font-size="19" font-weight="700" fill="#1d232b">2 kW</text><rect x="300" y="140" width="160" height="42" rx="7" fill="#E1F2EC"/><text x="380" y="168" text-anchor="middle" font-size="19" font-weight="700" fill="#1d232b">20.7 kW</text><text x="160" y="96" font-size="24" font-weight="700" fill="#1d232b" text-anchor="end">예</text><text x="340" y="96" font-size="24" font-weight="700" fill="#1d232b">아니요</text></svg></div>
     <div><h3 style="font-size:23px">max_depth 제한 없음 <span style="color:var(--muted); font-size:19px; font-weight:500">끝까지 질문</span></h3>
-      <svg viewBox="0 0 500 240" width="100%" role="img" aria-label="질문이 계속 갈라지는 Decision Tree" style="font-family:var(--body);margin-top:6px; max-height:205px"><path d="M250 52L130 82" stroke="#9AA6B8" stroke-width="2"/><path d="M250 52L370 82" stroke="#9AA6B8" stroke-width="2"/><rect x="140" y="10" width="220" height="42" rx="7" fill="#EAF0FF"/><text x="250" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#1F4ED8">오전 8시 전인가?</text><path d="M130 118L70 146" stroke="#9AA6B8" stroke-width="2"/><path d="M130 118L190 146" stroke="#9AA6B8" stroke-width="2"/><rect x="60" y="80" width="140" height="38" rx="7" fill="#EAF0FF"/><text x="130" y="105" text-anchor="middle" font-size="17" font-weight="700" fill="#1F4ED8">또 질문</text><path d="M70 178L44 206" stroke="#9AA6B8" stroke-width="2"/><path d="M70 178L96 206" stroke="#9AA6B8" stroke-width="2"/><rect x="25" y="144" width="90" height="34" rx="7" fill="#EAF0FF"/><text x="70" y="166" text-anchor="middle" font-size="15" font-weight="700" fill="#1F4ED8">또 질문</text><path d="M190 178L164 206" stroke="#9AA6B8" stroke-width="2"/><path d="M190 178L216 206" stroke="#9AA6B8" stroke-width="2"/><rect x="145" y="144" width="90" height="34" rx="7" fill="#EAF0FF"/><text x="190" y="166" text-anchor="middle" font-size="15" font-weight="700" fill="#1F4ED8">또 질문</text><path d="M370 118L310 146" stroke="#9AA6B8" stroke-width="2"/><path d="M370 118L430 146" stroke="#9AA6B8" stroke-width="2"/><rect x="300" y="80" width="140" height="38" rx="7" fill="#EAF0FF"/><text x="370" y="105" text-anchor="middle" font-size="17" font-weight="700" fill="#1F4ED8">또 질문</text><path d="M310 178L284 206" stroke="#9AA6B8" stroke-width="2"/><path d="M310 178L336 206" stroke="#9AA6B8" stroke-width="2"/><rect x="265" y="144" width="90" height="34" rx="7" fill="#EAF0FF"/><text x="310" y="166" text-anchor="middle" font-size="15" font-weight="700" fill="#1F4ED8">또 질문</text><path d="M430 178L404 206" stroke="#9AA6B8" stroke-width="2"/><path d="M430 178L456 206" stroke="#9AA6B8" stroke-width="2"/><rect x="385" y="144" width="90" height="34" rx="7" fill="#EAF0FF"/><text x="430" y="166" text-anchor="middle" font-size="15" font-weight="700" fill="#1F4ED8">또 질문</text><text x="250" y="232" text-anchor="middle" font-size="19" font-weight="700" fill="#5b6573">... 답이 961개가 될 때까지</text></svg></div>
+      <svg viewBox="0 0 500 240" width="100%" role="img" aria-label="질문이 계속 갈라지는 Decision Tree" style="font-family:var(--body);margin-top:6px; max-height:205px"><path d="M250 52L130 82" stroke="#9AA6B8" stroke-width="2"/><path d="M250 52L370 82" stroke="#9AA6B8" stroke-width="2"/><rect x="140" y="10" width="220" height="42" rx="7" fill="#EAF0FF"/><text x="250" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#1F4ED8">오전 8시 전인가?</text><path d="M130 118L70 146" stroke="#9AA6B8" stroke-width="2"/><path d="M130 118L190 146" stroke="#9AA6B8" stroke-width="2"/><rect x="60" y="80" width="140" height="38" rx="7" fill="#EAF0FF"/><text x="130" y="105" text-anchor="middle" font-size="18" font-weight="700" fill="#1F4ED8">또 질문</text><path d="M70 178L44 206" stroke="#9AA6B8" stroke-width="2"/><path d="M70 178L96 206" stroke="#9AA6B8" stroke-width="2"/><rect x="25" y="144" width="90" height="34" rx="7" fill="#EAF0FF"/><text x="70" y="166" text-anchor="middle" font-size="18" font-weight="700" fill="#1F4ED8">또 질문</text><path d="M190 178L164 206" stroke="#9AA6B8" stroke-width="2"/><path d="M190 178L216 206" stroke="#9AA6B8" stroke-width="2"/><rect x="145" y="144" width="90" height="34" rx="7" fill="#EAF0FF"/><text x="190" y="166" text-anchor="middle" font-size="18" font-weight="700" fill="#1F4ED8">또 질문</text><path d="M370 118L310 146" stroke="#9AA6B8" stroke-width="2"/><path d="M370 118L430 146" stroke="#9AA6B8" stroke-width="2"/><rect x="300" y="80" width="140" height="38" rx="7" fill="#EAF0FF"/><text x="370" y="105" text-anchor="middle" font-size="18" font-weight="700" fill="#1F4ED8">또 질문</text><path d="M310 178L284 206" stroke="#9AA6B8" stroke-width="2"/><path d="M310 178L336 206" stroke="#9AA6B8" stroke-width="2"/><rect x="265" y="144" width="90" height="34" rx="7" fill="#EAF0FF"/><text x="310" y="166" text-anchor="middle" font-size="18" font-weight="700" fill="#1F4ED8">또 질문</text><path d="M430 178L404 206" stroke="#9AA6B8" stroke-width="2"/><path d="M430 178L456 206" stroke="#9AA6B8" stroke-width="2"/><rect x="385" y="144" width="90" height="34" rx="7" fill="#EAF0FF"/><text x="430" y="166" text-anchor="middle" font-size="18" font-weight="700" fill="#1F4ED8">또 질문</text><text x="250" y="232" text-anchor="middle" font-size="19" font-weight="700" fill="#5b6573">... 답이 961개가 될 때까지</text></svg></div>
   </div>
   <div class="punch" style="margin-top:12px; font-size:19px"><span class="bl"><span><b>max_depth</b> = 질문을 이어서 몇 번까지 하나</span><span><b>1이면</b> 큰 흐름만 배웁니다</span><span><b>제한이 없으면</b> 1분 1분의 값까지 외웁니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>

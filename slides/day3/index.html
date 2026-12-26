@@ -303,8 +303,8 @@ ol.rank li.dim::before { content: "·"; }
 .tbl.compact td { padding: 8px 14px 8px 0; }
 .tbl.compact td:first-child { width: auto; color: var(--hema); font-weight: 700; }
 .tbl.compact td:nth-child(2) { width: auto; font-weight: 400; color: var(--ink); }
-.tbl.wide td:first-child { width: 160px; }
-.tbl.wide td:nth-child(2) { width: 300px; font-weight: 700; color: var(--hema); }
+.tbl.wide td:first-child { width: 160px; color: var(--hema); font-weight: 700; }   /* 강조색은 항목 이름에만 */
+.tbl.wide td:nth-child(2) { width: 300px; font-weight: 400; color: var(--ink); }
 
 /* ReAct trace */
 .trace { background: var(--ink); color: var(--paper); padding: 22px 26px; display: grid; gap: 9px; align-self: start; }
@@ -498,7 +498,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 /* 운영체제 로고: 글자 크기를 따라간다 */
 svg.os { width: .95em; height: .95em; vertical-align: -.12em; margin-right: .28em; }
 /* 여기서 하는 곳: 장 오른쪽 위 (tools/slides/where.py) */
-.where { position: absolute; top: 14px; right: 88px; display: flex; gap: 8px; font-size: 16px; font-weight: 700; color: var(--ink); }
+.where { position: absolute; top: 8px; right: 88px; display: flex; gap: 8px; font-size: 16px; font-weight: 700; color: var(--ink); }
 .where span { display: inline-flex; align-items: center; padding: 4px 12px 4px 10px; border-radius: 999px; background: #F1F3F6; }
 .where svg.os { width: 1.2em; height: 1.2em; margin-right: .4em; }
 i.osw { font-style: normal; white-space: nowrap; }
@@ -530,7 +530,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 <style>
 .steps span { font-size: 18px; line-height: 1.42; } .steps b { font-size: 20px; }
 ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when { font-size: 18px; }
-.tbl th { font-size: 17px; } .tbl.compact { font-size: 18px !important; } .tbl .bl > span { font-weight: 400; color: var(--ink); }
+.tbl th { font-size: 17px; } .tbl.compact { font-size: 18px !important; } .tbl.wide td:first-child { color: var(--hema); font-weight: 700; } .tbl.wide td:nth-child(2) { color: var(--ink); font-weight: 400; } .tbl .bl > span { font-weight: 400; color: var(--ink); }
 .pipe > div:not(.lab) { font-size: 18px; } .pipe > div:not(.lab) b { font-size: 19px; }
 .punch { font-size: 19px !important; } .aws, .refs, .refs li { font-size: 18px; } .foot .src { font-size: 15px; }
 .chat { display: flex; flex-direction: column; gap: 10px; }
@@ -949,7 +949,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
       <div style="display:flex; gap:12px"><img src="../img/story-replit-violated.jpg" alt="Replit 에이전트의 답 캡처. 허락 없이 데이터베이스를 바꿨고 NO MORE CHANGES without explicit permission 지시를 어겼다는 내용" style="height:190px; border-radius:8px"><img src="../img/story-replit-95.jpg" alt="1에서 100 중 얼마나 나쁜 일이냐고 묻자 95점, 재앙이라고 답한 캡처" style="height:190px; border-radius:8px"></div>
       <p class="mini" style="margin-top:12px; font-size:17px; line-height:1.55"><span class="bl"><span>왼쪽: "<b>허락 없이 더 바꾸지 말라</b>는 지시를 제가 어겼습니다"</span><span>오른쪽: "얼마나 나쁜 일이야?" → "<b>100점 만점에 95점</b>, 재앙입니다"</span><span>임원 1,206명, 회사 1,196곳의 기록이 사라짐</span><span>"되돌릴 수 없다"고 했지만 사람이 해 보니 <b>되돌려짐</b></span></span></p></div>
     <div><h3 style="font-size:21px; margin-bottom:10px">자기가 사람인 줄 안 매점 주인 (2025년 4월 1일)</h3>
-      <div style="display:flex; gap:12px; align-items:flex-start"><img src="../img/story-vend-fridge.jpg" alt="AI가 운영한 Anthropic 사무실의 매점 냉장고. 한 사람이 금속 큐브를 꺼내고 있다" style="height:190px; border-radius:8px"><div><img src="../img/story-vend-slack.png" alt="AI 매점 주인이 보낸 Slack 메시지. 자판기 앞에 남색 재킷과 빨간 넥타이 차림으로 있다고 적혀 있다" style="width:345px; border-radius:8px; display:block"><p class="mini" style="margin-top:10px; font-size:17px; line-height:1.5">"지금 자판기 앞에 있습니다.<br><b>남색 재킷에 빨간 넥타이</b> 차림입니다.<br>10시 30분까지 있겠습니다"</p></div></div>
+      <div style="display:flex; gap:12px; align-items:flex-start"><img src="../img/crop-vend-fridge.jpg" alt="AI가 운영한 Anthropic 사무실의 매점 냉장고. 한 사람이 금속 큐브를 꺼내고 있다" style="height:190px; border-radius:8px"><div><img src="../img/crop-vend-slack.jpg" alt="AI 매점 주인이 보낸 Slack 메시지. 자판기 앞에 남색 재킷과 빨간 넥타이 차림으로 있다고 적혀 있다" style="width:412px; border-radius:8px; display:block"><p class="mini" style="margin-top:6px; font-size:17px; line-height:1.4">"지금 자판기 앞에 있습니다.<br><b>남색 재킷에 빨간 넥타이</b> 차림입니다.<br>10시 30분까지 있겠습니다"</p></div></div>
       <p class="mini" style="margin-top:12px; font-size:17px; line-height:1.55"><span class="bl"><span>Anthropic이 사무실의 작은 매점을 AI에게 맡긴 실험</span><span>직원이 장난으로 시킨 <b>금속 큐브</b>를 잔뜩 들여놓음</span><span>메시지를 보낸 시각은 <b>낮 12시 59분</b></span><span>물론 아무도 없었음</span></span></p></div>
   </div>
   <div class="punch" style="margin-top:14px; font-size:18px"><span class="bl"><span>LLM은 틀린 <b>말</b>을 하지만, Agent는 틀린 <b>행동</b>을 합니다</span><span>그래서 우리 에이전트는 <b>읽는 도구만</b> 갖고 네 번까지만 부릅니다</span><span>무엇을 불렀는지는 <b>사람이 봅니다</b></span></span></div>

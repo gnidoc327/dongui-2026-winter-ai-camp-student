@@ -18,7 +18,7 @@ img{display:block;width:100%;height:auto;border:1px solid var(--line);border-rad
 .parts b{color:var(--hema)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px;margin-top:28px}
 .cards article{display:flex;flex-direction:column}
-.shot img{aspect-ratio:900/560;object-fit:cover;object-position:top}
+.shot img{aspect-ratio:900/560;object-fit:contain;background:#fff}
 .badge{display:inline-block;align-self:flex-start;margin:14px 0 8px;padding:3px 10px;border-radius:6px;font-size:14px!important;font-weight:700}
 .full .badge{background:var(--hema);color:#fff} .base .badge{background:#e7ecf3;color:#36414f}
 .cards p{font-size:16px} .cards h3{font-size:20px}
@@ -32,10 +32,10 @@ img{display:block;width:100%;height:auto;border:1px solid var(--line);border-rad
 </style></head><body><main>
 <p class="muted"><a href="index.html">강의 슬라이드 목록</a></p>
 <h1>5일 뒤 여러분이 만들 것</h1>
-<p>코딩을 해 본 적이 없어도 됩니다. 코드는 AI(Kiro)에게 시키고, 여러분은 무엇을 만들지 정하고 결과가 맞는지 확인합니다.</p>
+<p>코딩을 해 본 적이 없어도 됩니다.<br>코드는 AI(Kiro)에게 시키고, 여러분은 무엇을 만들지 정하고 결과가 맞는지 확인합니다.</p>
 
 <h2>4일차: 인터넷에서 열리는 내 서비스</h2>
-<p>공장 설비 13대의 전력 데이터를 보여 주고, 물어보면 답하는 사이트입니다. 한 사람이 하나씩, 자기 주소로 올립니다.</p>
+<p>공장 설비 13대의 전력 데이터를 보여 주고, 물어보면 답하는 사이트입니다.<br>한 사람이 하나씩, 자기 주소로 올립니다.</p>
 <a class="go" href="https://my-energy-service.vercel.app" target="_blank" rel="noopener">완성된 예 열어 보기</a>
 <div class="site"><a href="https://my-energy-service.vercel.app" target="_blank" rel="noopener"><img src="img/preview-site.jpg" width="1360" height="880" alt="완성된 서비스 화면. 왼쪽은 공장 전력 그래프와 설비별 표, 오른쪽은 지난주 전력 사용을 정리해 답한 AI 챗봇"></a></div>
 <ul class="parts">
@@ -44,18 +44,18 @@ img{display:block;width:100%;height:auto;border:1px solid var(--line);border-rad
 <li><b>설비 고르기</b><br>4일차 마지막 시간에 Kiro에게 말로 시켜 새로 붙이는 기능의 예입니다.</li>
 <li><b>전력 예측</b><br>2일차에 만든 예측 모델을 붙입니다. 예측은 내 노트북에서만 돌아서, 이 사이트에서는 안내 글만 나옵니다.</li>
 </ul>
-<p class="muted">그래프는 바로 눌러 볼 수 있습니다. 챗봇은 자기 API 키를 넣어야 답합니다. 키는 1일차 4교시에 만듭니다.</p>
+<p class="muted">그래프는 바로 눌러 볼 수 있습니다.<br>챗봇은 자기 API 키를 넣어야 답합니다.<br>키는 1일차 4교시에 만듭니다.</p>
 
 <h2>팀 프로젝트: 주제 10개</h2>
-<p>역할이 다른 AI 에이전트들이 도구를 쓰고, 서로 따지고, 결과를 하나로 모으는 서비스를 만듭니다. 5일차에 팀을 짜고 하나를 골라 1월 15일 발표회까지 만듭니다.</p>
-<p>10개 모두 <b>내 노트북에서 바로 실행되는 예제</b>에서 시작합니다. 예제가 어디까지 되어 있는지는 두 가지입니다.</p>
+<p>역할이 다른 AI 에이전트들이 도구를 쓰고, 서로 따지고, 결과를 하나로 모으는 서비스를 만듭니다.<br>5일차에 팀을 짜고 하나를 골라 1월 15일 발표회까지 만듭니다.</p>
+<p>10개 모두 <b>내 노트북에서 바로 실행되는 예제</b>에서 시작합니다.<br>예제가 어디까지 되어 있는지는 두 가지입니다.</p>
 <ul class="legend">
 <li class="full"><span class="badge">바로 실행됨: 에이전트까지</span> 켜면 에이전트가 일합니다. 역할과 도구를 우리 팀 것으로 바꿔 키웁니다.</li>
 <li class="base"><span class="badge">바로 실행됨: 화면까지</span> 계산과 화면이 되어 있습니다. 설명에 나온 에이전트는 팀이 붙입니다.</li>
 </ul>
 <div class="cards">
 <article class="base">
-<a class="shot" href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/01_dashboard/README.md" target="_blank" rel="noopener"><img src="img/preview-ex1.jpg" loading="lazy" alt="설비별 전력 대시보드 예제 화면"></a>
+<a class="shot" href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/01_dashboard/README.md" target="_blank" rel="noopener"><img src="img/crop-ex1.jpg" loading="lazy" alt="설비별 전력 대시보드 예제 화면"></a>
 <p class="badge">바로 실행됨: 화면까지</p>
 <h3>1. 말로 묻는 전력 대시보드</h3>
 <p>그래프를 보다가 "3호기는 왜 이래?"라고 물으면 데이터를 찾아 답하고 그래프도 바꿔 줍니다.</p>
@@ -64,7 +64,7 @@ img{display:block;width:100%;height:auto;border:1px solid var(--line);border-rad
 <p class="link"><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/01_dashboard/README.md" target="_blank" rel="noopener">예제 01 실행 방법과 코드</a></p>
 </article>
 <article class="base">
-<a class="shot" href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/02_forecast/README.md" target="_blank" rel="noopener"><img src="img/preview-ex2.jpg" loading="lazy" alt="다음 달 전력 예측 예제 화면"></a>
+<a class="shot" href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/02_forecast/README.md" target="_blank" rel="noopener"><img src="img/crop-ex2.jpg" loading="lazy" alt="다음 달 전력 예측 예제 화면"></a>
 <p class="badge">바로 실행됨: 화면까지</p>
 <h3>2. 다음 달 요금 예측 회의</h3>
 <p>예측한 요금을 믿어도 되는지 에이전트들이 회의하고 예산안을 만듭니다.</p>
@@ -73,7 +73,7 @@ img{display:block;width:100%;height:auto;border:1px solid var(--line);border-rad
 <p class="link"><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/02_forecast/README.md" target="_blank" rel="noopener">예제 02 실행 방법과 코드</a></p>
 </article>
 <article class="base">
-<a class="shot" href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/03_anomaly/README.md" target="_blank" rel="noopener"><img src="img/preview-ex3.jpg" loading="lazy" alt="설비 이상탐지 예제 화면"></a>
+<a class="shot" href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/03_anomaly/README.md" target="_blank" rel="noopener"><img src="img/crop-ex3.jpg" loading="lazy" alt="설비 이상탐지 예제 화면"></a>
 <p class="badge">바로 실행됨: 화면까지</p>
 <h3>3. 설비 이상 출동 팀</h3>
 <p>이상이 잡히면 차례로 출동해 원인을 찾고 작업 지시서 초안까지 씁니다.</p>
@@ -85,31 +85,31 @@ img{display:block;width:100%;height:auto;border:1px solid var(--line);border-rad
 <a class="shot" href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/08_factory_mcp/README.md" target="_blank" rel="noopener"><img src="img/preview-t4.jpg" loading="lazy" alt="Kiro가 공장 도구를 불러 아끼는 요금 54,778원을 답한 내용"></a>
 <p class="badge">바로 실행됨: 에이전트까지</p>
 <h3>4. 공장 데이터 MCP 서버</h3>
-<p>우리 공장 데이터를 AI에 꽂는 단자를 만듭니다. Kiro에게 묻기만 하면 우리 도구를 불러 답합니다.</p>
+<p>우리 공장 데이터를 AI에 꽂는 단자를 만듭니다.<br>Kiro에게 묻기만 하면 우리 도구를 불러 답합니다.</p>
 <ol class="flow"><li>Kiro</li><li>우리가 만든 도구</li><li>답</li></ol>
 <p class="tags"><span>MCP</span></p>
 <p class="link"><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/08_factory_mcp/README.md" target="_blank" rel="noopener">예제 08 실행 방법과 코드</a></p>
 </article>
 <article class="full">
-<a class="shot" href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/07_agent_team/README.md" target="_blank" rel="noopener"><img src="img/preview-t5.jpg" loading="lazy" alt="제안 담당과 반박 담당이 토론하고 결정을 낸 예제 화면"></a>
+<a class="shot" href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/07_agent_team/README.md" target="_blank" rel="noopener"><img src="img/crop-t5.jpg" loading="lazy" alt="제안 담당과 반박 담당이 토론하고 결정을 낸 예제 화면"></a>
 <p class="badge">바로 실행됨: 에이전트까지</p>
 <h3>5. 전기요금 절감 토론 팀</h3>
-<p>한 명은 제안하고 한 명은 안 되는 이유를 찾습니다. 조정자가 결론을 냅니다.</p>
+<p>한 명은 제안하고 한 명은 안 되는 이유를 찾습니다.<br>조정자가 결론을 냅니다.</p>
 <ol class="flow"><li>제안</li><li>반박</li><li>고친 제안</li><li>결정</li></ol>
 <p class="tags"><span>멀티 에이전트</span></p>
 <p class="link"><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/07_agent_team/README.md" target="_blank" rel="noopener">예제 07 실행 방법과 코드</a></p>
 </article>
 <article class="base">
-<a class="shot" href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/04_carbon_report/README.md" target="_blank" rel="noopener"><img src="img/preview-ex4.jpg" loading="lazy" alt="탄소배출 리포트 예제 화면"></a>
+<a class="shot" href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/04_carbon_report/README.md" target="_blank" rel="noopener"><img src="img/crop-ex4.jpg" loading="lazy" alt="탄소배출 리포트 예제 화면"></a>
 <p class="badge">바로 실행됨: 화면까지</p>
 <h3>6. 탄소 리포트 편집부</h3>
-<p>신문사처럼 쓰고, 검수하고, 다듬어 월간 리포트를 완성합니다. 틀리면 돌려보냅니다.</p>
+<p>신문사처럼 쓰고, 검수하고, 다듬어 월간 리포트를 완성합니다.<br>틀리면 돌려보냅니다.</p>
 <ol class="flow"><li>작성</li><li>검수</li><li>편집</li></ol>
 <p class="tags"><span>멀티 에이전트</span></p>
 <p class="link"><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/04_carbon_report/README.md" target="_blank" rel="noopener">예제 04 실행 방법과 코드</a></p>
 </article>
 <article class="full">
-<a class="shot" href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/07_agent_team/README.md" target="_blank" rel="noopener"><img src="img/preview-t7.jpg" loading="lazy" alt="에너지 담당과 생산 담당이 협상한 예제 화면"></a>
+<a class="shot" href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/07_agent_team/README.md" target="_blank" rel="noopener"><img src="img/crop-t7.jpg" loading="lazy" alt="에너지 담당과 생산 담당이 협상한 예제 화면"></a>
 <p class="badge">바로 실행됨: 에이전트까지</p>
 <h3>7. 피크 전력 협상 팀</h3>
 <p>"밤으로 옮기자"는 에너지 담당과 "생산이 밀린다"는 생산 담당이 협상해 가동 계획을 정합니다.</p>
@@ -118,7 +118,7 @@ img{display:block;width:100%;height:auto;border:1px solid var(--line);border-rad
 <p class="link"><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/07_agent_team/README.md" target="_blank" rel="noopener">예제 07 실행 방법과 코드</a></p>
 </article>
 <article class="base">
-<a class="shot" href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/05_unit_cost/README.md" target="_blank" rel="noopener"><img src="img/preview-ex5.jpg" loading="lazy" alt="제품별 전기 원가 정산 예제 화면"></a>
+<a class="shot" href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/05_unit_cost/README.md" target="_blank" rel="noopener"><img src="img/crop-ex5.jpg" loading="lazy" alt="제품별 전기 원가 정산 예제 화면"></a>
 <p class="badge">바로 실행됨: 화면까지</p>
 <h3>8. 제품별 전기 원가 정산과 감사 에이전트</h3>
 <p>제품 하나에 전기료가 얼마인지 구하고, 감사 에이전트가 이상한 숫자의 원인을 캐묻습니다.</p>
@@ -130,13 +130,13 @@ img{display:block;width:100%;height:auto;border:1px solid var(--line);border-rad
 <a class="shot" href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/08_factory_mcp/README.md" target="_blank" rel="noopener"><img src="img/preview-t9.jpg" loading="lazy" alt="Kiro Power를 설치하고 점검 보고서를 시킨 결과"></a>
 <p class="badge">바로 실행됨: 에이전트까지</p>
 <h3>9. 우리 공장 Kiro Power</h3>
-<p>도구에 일하는 요령까지 묶은 플러그인입니다. 설치하면 Kiro가 공장 에너지 담당자처럼 일합니다.</p>
+<p>도구에 일하는 요령까지 묶은 플러그인입니다.<br>설치하면 Kiro가 공장 에너지 담당자처럼 일합니다.</p>
 <ol class="flow"><li>플러그인 설치</li><li>한마디 요청</li><li>점검 보고서</li></ol>
 <p class="tags"><span>MCP</span><span>플러그인</span></p>
 <p class="link"><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/08_factory_mcp/README.md" target="_blank" rel="noopener">예제 08 실행 방법과 코드</a></p>
 </article>
 <article class="full">
-<a class="shot" href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/07_agent_team/README.md" target="_blank" rel="noopener"><img src="img/preview-t10.jpg" loading="lazy" alt="지휘자가 전문가 두 명에게 일을 맡기고 답을 모은 예제 화면"></a>
+<a class="shot" href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/07_agent_team/README.md" target="_blank" rel="noopener"><img src="img/crop-t10.jpg" loading="lazy" alt="지휘자가 전문가 두 명에게 일을 맡기고 답을 모은 예제 화면"></a>
 <p class="badge">바로 실행됨: 에이전트까지</p>
 <h3>10. 공장 에너지 전문가 팀</h3>
 <p>지휘자가 질문을 보고 필요한 전문가만 불러 답을 모읍니다.</p>
@@ -145,7 +145,7 @@ img{display:block;width:100%;height:auto;border:1px solid var(--line);border-rad
 <p class="link"><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/07_agent_team/README.md" target="_blank" rel="noopener">예제 07 실행 방법과 코드</a></p>
 </article>
 </div>
-<p class="muted" style="margin-top:32px">4번과 9번 그림은 Kiro CLI가 실제로 답한 내용의 일부를 보기 좋게 옮긴 것입니다. 나머지는 예제 화면 그대로입니다. AI의 답은 할 때마다 조금씩 다릅니다.</p>
+<p class="muted" style="margin-top:32px">4번과 9번 그림은 Kiro CLI가 실제로 답한 내용의 일부를 보기 좋게 옮긴 것입니다.<br>나머지는 예제 화면 그대로입니다.<br>AI의 답은 할 때마다 조금씩 다릅니다.</p>
 <ul class="words">
 <li><b>에이전트</b>: 필요한 도구를 스스로 골라 쓰며 일을 끝내는 AI. 여럿이 나눠 하면 멀티 에이전트입니다.</li>
 <li><b>MCP</b>: 내가 만든 도구를 여러 AI에 꽂는 공통 단자. USB와 비슷합니다.</li>

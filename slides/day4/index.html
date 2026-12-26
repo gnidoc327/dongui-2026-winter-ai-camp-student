@@ -303,8 +303,8 @@ ol.rank li.dim::before { content: "·"; }
 .tbl.compact td { padding: 8px 14px 8px 0; }
 .tbl.compact td:first-child { width: auto; color: var(--hema); font-weight: 700; }
 .tbl.compact td:nth-child(2) { width: auto; font-weight: 400; color: var(--ink); }
-.tbl.wide td:first-child { width: 160px; }
-.tbl.wide td:nth-child(2) { width: 300px; font-weight: 700; color: var(--hema); }
+.tbl.wide td:first-child { width: 160px; color: var(--hema); font-weight: 700; }   /* 강조색은 항목 이름에만 */
+.tbl.wide td:nth-child(2) { width: 300px; font-weight: 400; color: var(--ink); }
 
 /* ReAct trace */
 .trace { background: var(--ink); color: var(--paper); padding: 22px 26px; display: grid; gap: 9px; align-self: start; }
@@ -498,7 +498,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 /* 운영체제 로고: 글자 크기를 따라간다 */
 svg.os { width: .95em; height: .95em; vertical-align: -.12em; margin-right: .28em; }
 /* 여기서 하는 곳: 장 오른쪽 위 (tools/slides/where.py) */
-.where { position: absolute; top: 14px; right: 88px; display: flex; gap: 8px; font-size: 16px; font-weight: 700; color: var(--ink); }
+.where { position: absolute; top: 8px; right: 88px; display: flex; gap: 8px; font-size: 16px; font-weight: 700; color: var(--ink); }
 .where span { display: inline-flex; align-items: center; padding: 4px 12px 4px 10px; border-radius: 999px; background: #F1F3F6; }
 .where svg.os { width: 1.2em; height: 1.2em; margin-right: .4em; }
 i.osw { font-style: normal; white-space: nowrap; }
@@ -545,10 +545,10 @@ i.osw { font-style: normal; white-space: nowrap; }
 </section>
 
 <section class="slide">
-  <div class="crumb"><b>Day 4</b> - 1교시 : 서비스 구조와 Kiro Specs</div>
+  <div class="crumb"><b>Day 4</b> - 1교시 : 서비스 구조와 Kiro&nbsp;Specs</div>
   <h2>오늘 6교시 순서</h2>
   <div class="agenda">
-    <div><div class="n">10:00~11:00</div><b>서비스 구조와 Kiro Specs</b><span>3계층 구조, 예제 시연<br>만들 기능 정하기</span><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 요구사항 쓰기</em></div></div>
+    <div><div class="n">10:00~11:00</div><b>서비스 구조와 Kiro&nbsp;Specs</b><span>3계층 구조, 예제 시연<br>만들 기능 정하기</span><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 요구사항 쓰기</em></div></div>
     <div><div class="n">11:00~12:00</div><b>첫 배포</b><span>템플릿으로 내 저장소 만들기<br>GitHub + Vercel 배포</span><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 배포</em></div></div>
     <div class="lunch"><div class="n rest">12:00~13:00</div><b>점심시간</b></div>
     <div><div class="n">13:00~14:00</div><b>데이터 연결</b><span>DB(Neon)에 집계 데이터 넣기<br>내 화면에 표시</span><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: DB</em></div></div>
@@ -571,7 +571,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 </section>
 
 <section class="slide">
-  <div class="crumb"><b>Day 4</b> - 1교시 : 서비스 구조와 Kiro Specs</div>
+  <div class="crumb"><b>Day 4</b> - 1교시 : 서비스 구조와 Kiro&nbsp;Specs</div>
   <h2>지금까지 만든 것이 오늘 서비스가 됩니다</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:18.5px">
     <colgroup><col style="width:26.3%"><col style="width:27.3%"><col style="width:46.4%"></colgroup><thead><tr><th>3일차까지 만든 것</th><th>어디서</th><th>오늘 서비스의 어디에</th></tr></thead>
@@ -588,9 +588,9 @@ i.osw { font-style: normal; white-space: nowrap; }
 </section>
 
 <section class="slide" style="--z:1.16">
-  <div class="crumb"><b>Day 4</b> - 1교시 : 서비스 구조와 Kiro Specs</div>
+  <div class="crumb"><b>Day 4</b> - 1교시 : 서비스 구조와 Kiro&nbsp;Specs</div>
   <h2>오늘 나오는 말 여섯 개 <span style="font-size:26px; color:var(--muted); font-weight:500">나머지는 <a href='https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#오늘-나오는-말-한-줄-설명' target='_blank' rel='noopener'>4일차 README의 '오늘 나오는 말'</a></span></h2>
-  <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
+  <table class="tbl wide fix calm" style="margin-top:22px; font-size:18px">
     <colgroup><col style="width:21.3%"><col style="width:30.2%"><col style="width:48.5%"></colgroup><thead><tr><th>말</th><th>한 줄 뜻</th><th>오늘은</th></tr></thead>
     <tbody>
       <tr><td>Frontend / Backend</td><td>눈에 보이는 화면 / 뒤에서 일하는 쪽</td><td><span class="bl"><span>Backend = API와 DB</span><span>화면은 브라우저에서 돎</span></span></td></tr>
@@ -605,7 +605,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 </section>
 
 <section class="slide">
-  <div class="crumb"><b>Day 4</b> - 1교시 : 서비스 구조와 Kiro Specs</div>
+  <div class="crumb"><b>Day 4</b> - 1교시 : 서비스 구조와 Kiro&nbsp;Specs</div>
   <h2>3계층 구조: 화면 · API · 데이터</h2>
   <div class="pipe" style="margin-top:20px">
     <div class="lab">서비스</div>
@@ -628,7 +628,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 </section>
 
 <section class="slide" style="--z:1.1">
-  <div class="crumb"><b>Day 4</b> - 1교시 : 서비스 구조와 Kiro Specs</div>
+  <div class="crumb"><b>Day 4</b> - 1교시 : 서비스 구조와 Kiro&nbsp;Specs</div>
   <h2>왜 나눠서 만들까</h2>
   <div class="cols3" style="margin-top:34px">
     <div><h3>각자 따로 바꾼다</h3><p><span class="bl"><span>화면을 고쳐도 모델은 그대로</span><span>모델을 새로 학습해도 화면은 그대로</span></span></p></div>
@@ -641,7 +641,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 </section>
 
 <section class="slide" style="--z:1.04">
-  <div class="crumb"><b>Day 4</b> - 1교시 : 서비스 구조와 Kiro Specs</div>
+  <div class="crumb"><b>Day 4</b> - 1교시 : 서비스 구조와 Kiro&nbsp;Specs</div>
   <div class="where"><span><svg class="os" role="img" aria-label="Kiro"><use href="#app-kiro"/></svg>Kiro</span></div>
   <h2>Kiro Specs: 만들기 전에 적는다</h2>
   <div class="cols" style="grid-template-columns:1fr 1fr; gap:44px; margin-top:24px; flex:none">
@@ -651,8 +651,8 @@ i.osw { font-style: normal; white-space: nowrap; }
       <div><div class="n">3</div><div><b>작업 목록 (tasks.md)</b><span>Kiro가 하나씩 실행할 작은 작업</span></div></div>
     </div>
     <div>
-      <img class="shot" src="../img/d4-spec.jpg" alt="Kiro 채팅을 Spec으로 두고 WHEN 문장을 넣은 화면">
-      <p class="mini"><span class="bl"><span>▲ 채팅을 <b>Spec</b>으로 바꾸고, 한 줄 넣고(<b>2</b>), 보내기(<b>3</b>)</span><span>뜻: 설비를 고르면 시간별 그래프를 보여 준다</span></span></p>
+      <img class="shot" src="../img/crop-spec.jpg" alt="Kiro 채팅을 Spec으로 두고 WHEN 문장을 넣은 화면">
+      <p class="mini"><span class="bl"><span>▲ <b>1</b> 채팅을 <b>Spec</b>으로 바꾸기</span><span><b>2</b> 한 줄 넣기</span><span><b>3</b> 보내기</span><span>뜻: 설비를 고르면 시간별 그래프를 보여 준다</span></span></p>
     </div>
   </div>
   <div class="punch" style="margin-top:20px; font-size:19px"><span class="bl"><span><b>말로 바로 시키면</b>: 빠르지만 AI가 내 뜻을 짐작해서 만듦(바이브 코딩)</span><span><b>글로 먼저 정하면</b>: 엉뚱한 곳을 고치지 않음(스펙 기반 개발)</span></span></div>
@@ -704,7 +704,7 @@ i.osw { font-style: normal; white-space: nowrap; }
     </div>
     <div>
       <img class="shot" src="../img/crop-deployed.jpg" alt="Vercel의 Deployed to Production 화면" style="max-height:345px">
-      <p class="mini">▲ <b>1</b> 이 글이 나오면 성공 <b>2</b> 눌러서 프로젝트 화면으로</p>
+      <p class="mini">▲ <b>1</b> 이 글이 나오면 성공<br><b>2</b> 눌러서 프로젝트 화면으로</p>
     </div>
   </div>
   <div class="punch" style="margin-top:14px; font-size:19px"><span class="bl"><span>"DB에 연결하지 못했습니다"와 ❌ 2개가 보이면 <strong>정상</strong>입니다</span><span>명령은 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#1-첫-배포-2교시" target="_blank" rel="noopener">4일차 README 1절</a>에 있습니다</span><span><a href="https://my-energy-service.vercel.app" target="_blank" rel="noopener"><code>my-energy-service.vercel.app</code></a>을 그대로 치면 강사의 완성된 예가 열립니다</span></span></div>
@@ -781,10 +781,10 @@ npm run check -- \
   <footer class="foot"><div class="src">따라 할 문서: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#2-데이터-연결-3교시" target="_blank" rel="noopener">4일차 README 2절</a></div><span>동의대 동계 AI 교육 · 4일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide" style="--z:1.08">
+<section class="slide" style="--z:1.04">
   <div class="crumb"><b>Day 4</b> - 3교시 : 데이터 연결</div>
   <h2>Vercel 검사에서 자주 나오는 ❌ (⏭️는 정상)</h2>
-  <table class="tbl wide fix" style="margin-top:22px; font-size:19px">
+  <table class="tbl wide fix calm" style="margin-top:22px; font-size:19px">
     <colgroup><col style="width:18.4%"><col style="width:38.1%"><col style="width:43.5%"></colgroup><thead><tr><th>검사 결과 (번호)</th><th>흔한 원인</th><th>고치는 법</th></tr></thead>
     <tbody>
       <tr><td>예측 네 줄이 ⏭️</td><td>예측 서버는 내 노트북에만 있음</td><td><b>고칠 것 없음</b></td></tr>
@@ -924,7 +924,7 @@ bash day4/lambda/update_model.sh</pre>
     </div>
     <div>
       <img class="shot" src="../img/crop-predict.jpg" alt="배포한 사이트에서 예측하기를 누르면 나오는 안내">
-      <p class="mini">▲ <b>1</b> 예측하기를 누르면 <b>2</b> 안내가 나옵니다<br><b>실제 서비스라면</b><span class="bl"><span>예측 서버도 인터넷에 올립니다(AWS Lambda 등)</span><span>같은 이미지, 같은 종류의 명령을 씁니다</span><span>이 과정에서는 올리지 않고, 내 노트북에서 시연합니다</span></span></p>
+      <p class="mini">▲ <b>1</b> 예측하기를 누르면<br><b>2</b> 안내가 나옵니다<br><b style="display:inline-block; margin-top:16px">실제 서비스라면</b><span class="bl"><span>예측 서버도 인터넷에 올립니다(AWS Lambda 등)</span><span>같은 이미지, 같은 종류의 명령을 씁니다</span><span>이 과정에서는 올리지 않고, 내 노트북에서 시연합니다</span></span></p>
     </div>
   </div>
   <div class="punch" style="margin-top:20px; font-size:19px"><span class="bl"><span>배포한 사이트에서 예측이 안 되는 것은 <strong>고장이 아닙니다</strong></span><span>예측은 내 노트북의 <a href="http://localhost:3000" target="_blank" rel="noopener">http://localhost:3000</a>에서 보여 줍니다</span></span></div>
@@ -971,7 +971,7 @@ bash day4/lambda/update_model.sh</pre>
     </div>
     <div>
       <img class="shot" src="../img/crop-key-panel.jpg" alt="챗봇 위의 키 넣는 칸" style="max-height:340px">
-      <p class="mini">▲ <b>1</b> Gemini 고르기 <b>2</b> 키 붙여 넣기 <b>3</b> 저장</p>
+      <p class="mini">▲ <b>1</b> Gemini 고르기<br><b>2</b> 키 붙여 넣기<br><b>3</b> 저장</p>
     </div>
   </div>
   <div class="punch" style="margin-top:14px; font-size:19px"><span class="bl"><span>키는 <strong>내 브라우저에만</strong> 저장됩니다(서버는 저장하지 않음)</span><span>LLM에는 <strong>원본이 아니라 집계한 숫자만</strong> 줍니다</span></span></div>
@@ -1016,7 +1016,7 @@ bash day4/lambda/update_model.sh</pre>
   <div class="crumb"><b>Day 4</b> - 5교시 : LLM 기능과 키 관리</div>
   <h2>브라우저 MCP 두 가지: Playwright vs Aside <span style="font-size:26px; color:var(--muted); font-weight:500">시간이 남으면</span></h2>
   <dl class="same"><dt>같은 점</dt><dd><span class="bl"><span>Kiro가 브라우저를 열어 보고 누르게 해 주는 MCP</span></span></dd></dl>
-  <table class="tbl wide fix" style="margin-top:14px; font-size:19px">
+  <table class="tbl wide fix calm" style="margin-top:14px; font-size:19px">
     <colgroup><col style="width:14.1%"><col style="width:34.6%"><col style="width:51.3%"></colgroup><thead><tr><th></th><th>Playwright MCP</th><th>Aside MCP (선택)</th></tr></thead>
     <tbody>
       <tr><td>어떤 브라우저</td><td>매번 새로 뜨는 빈 브라우저</td><td><strong>내가 로그인해 둔</strong> AI 브라우저 앱 Aside</td></tr>
@@ -1078,7 +1078,7 @@ kiro-cli mcp add --name playwright \
   <div class="crumb"><b>Day 4</b> - 6교시 : 개인 미니 프로젝트</div>
   <div class="where"><span><svg class="os" role="img" aria-label="Kiro"><use href="#app-kiro"/></svg>Kiro</span></div>
   <h2>Kiro로 바꿔 보기: 이렇게 시킵니다</h2>
-  <table class="tbl wide fix" style="margin-top:14px; font-size:18px">
+  <table class="tbl wide fix calm" style="margin-top:14px; font-size:18px">
     <colgroup><col style="width:14.4%"><col style="width:85.6%"></colgroup><thead><tr><th>바꾸고 싶은 것</th><th>Kiro에게 이렇게 (전체 문장은 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#5-개인-미니-프로젝트-6교시" target="_blank" rel="noopener">4일차 README 5절</a>)</th></tr></thead>
     <tbody>
       <tr><td>그래프</td><td>"공장 전체 대신 설비를 골라 볼 수 있게 드롭다운을 추가해 줘"</td></tr>
@@ -1093,7 +1093,7 @@ kiro-cli mcp add --name playwright \
   <footer class="foot"><span>동의대 동계 AI 교육 · 4일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide" style="--z:1.22">
+<section class="slide" style="--z:1.18">
   <div class="crumb"><b>Day 4</b> - 6교시 : 개인 미니 프로젝트</div>
   <h2>참고: 같은 역할, 다른 선택지 (오픈소스와 AWS)</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:19px">
