@@ -27,6 +27,7 @@ ol.pd .k,ol.pd .at,ol.pd .pg{color:var(--muted);font-size:14px;font-variant-nume
 ol.pd .pg{text-align:right}
 ol.pd .th{color:var(--muted);font-size:14px}
 ol.pd .rd{color:var(--muted);font-size:13px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+ol.pd .rd.no{color:#a9b1bd}
 ol.pd .rd.ok{color:var(--hema);font-weight:700}
 ol.pd li.read a>span:nth-child(3){color:var(--muted)}
 ol.pd .pr{color:#0B6E5C;font-size:14px;font-weight:600}
@@ -89,13 +90,14 @@ function seen() {
     const on = JSON.parse(a.dataset.heads).map(h => s.includes(h.replace(/\s+/g, '')));
     r.querySelectorAll('.rd').forEach(x => {
       const from = +x.dataset.a, to = +x.dataset.e, all = to - from + 1, n = on.slice(from - 1, to).filter(Boolean).length;
-      x.textContent = n === all ? '✓ 읽음' : n ? n + '/' + all : '';
+      x.textContent = n === all ? '✓ 읽음' : n + '/' + all;
       x.classList.toggle('ok', n === all);
+      x.classList.toggle('no', n === 0);
       x.closest('li').classList.toggle('read', n === all);
     });
     const c = on.filter(Boolean).length, n = r.querySelector('a.day .n');
     any = any || c > 0;
-    n.textContent = c === on.length ? '✓ 모두 읽음' : c ? '읽음 ' + c + '/' + on.length + '장' : on.length + '장';
+    n.textContent = c === on.length ? '✓ 모두 읽음' : '읽음 ' + c + '/' + on.length + '장';
   });
   document.getElementById('reset').hidden = !any;
 }
