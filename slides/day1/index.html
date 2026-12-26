@@ -471,6 +471,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 .tbl.wide td:nth-child(3) { font-weight: 400; }
 /* 운영체제 로고: 글자 크기를 따라간다 */
 svg.os { width: .95em; height: .95em; vertical-align: -.12em; margin-right: .28em; }
+/* 여기서 하는 곳: 장 오른쪽 위 (tools/slides/where.py) */
+.where { position: absolute; top: 20px; right: 88px; display: flex; gap: 8px; font-size: 16px; font-weight: 700; color: var(--ink); }
+.where span { display: inline-flex; align-items: center; padding: 4px 12px 4px 10px; border-radius: 999px; background: #F1F3F6; }
+.where svg.os { width: 1.2em; height: 1.2em; margin-right: .4em; }
 i.osw { font-style: normal; white-space: nowrap; }
 </style>
 <style>
@@ -482,6 +486,16 @@ i.osw { font-style: normal; white-space: nowrap; }
 .pics img { max-height: 275px; width: auto; max-width: 100%; }
 .plain li:has(> strong > img) { padding-left: 0; }
 .plain li:has(> strong > img)::before { display: none; }
+.foot .src { font-size: 15px; }
+.chat { display: flex; flex-direction: column; gap: 10px; }
+.chat > div { max-width: 92%; padding: 12px 18px; border-radius: 16px; font-size: 19px; line-height: 1.5; }
+.chat .q { align-self: flex-end; background: var(--hema); color: #fff; border-bottom-right-radius: 4px; }
+.chat .a { align-self: flex-start; background: #F1F3F6; color: var(--ink); border-bottom-left-radius: 4px; }
+.chat .a b { color: #C2362B; } .chat .a.good b { color: var(--eosin); }
+.chat small { font-size: 16px; color: var(--muted); }
+.cases { display: grid; gap: 14px; } .cases > div { padding: 12px 18px; background: var(--hema-pale); border-radius: 8px; }
+.cases b { display: block; font-size: 20px; } .cases span { font-size: 18px; color: var(--ink); }
+.big { font-family: var(--display); font-weight: 900; font-size: 56px; line-height: 1; color: var(--hema); }
 .tbl .ok { color: var(--eosin); }
 .tbl .no { color: #C2362B; }
 </style>
@@ -491,6 +505,10 @@ i.osw { font-style: normal; white-space: nowrap; }
 <symbol id="os-win" viewBox="0 0 24 24"><path fill="#0078D4" d="M1 1h10.5v10.5H1zM12.5 1H23v10.5H12.5zM1 12.5h10.5V23H1zM12.5 12.5H23V23H12.5z"/></symbol>
 <symbol id="os-mac" viewBox="0 0 24 24"><path fill="#1D1D1F" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
 <symbol id="os-linux" viewBox="0 0 24 24"><path fill="#1D1D1F" d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></symbol>
+<symbol id="app-jup" viewBox="0 0 24 24"><path fill="#F37726" d="M7.157 22.201A1.784 1.799 0 0 1 5.374 24a1.784 1.799 0 0 1-1.784-1.799 1.784 1.799 0 0 1 1.784-1.799 1.784 1.799 0 0 1 1.783 1.799zM20.582 1.427a1.415 1.427 0 0 1-1.415 1.428 1.415 1.427 0 0 1-1.416-1.428A1.415 1.427 0 0 1 19.167 0a1.415 1.427 0 0 1 1.415 1.427zM4.992 3.336A1.047 1.056 0 0 1 3.946 4.39a1.047 1.056 0 0 1-1.047-1.055A1.047 1.056 0 0 1 3.946 2.28a1.047 1.056 0 0 1 1.046 1.056zm7.336 1.517c3.769 0 7.06 1.38 8.768 3.424a9.363 9.363 0 0 0-3.393-4.547 9.238 9.238 0 0 0-5.377-1.728A9.238 9.238 0 0 0 6.95 3.73a9.363 9.363 0 0 0-3.394 4.547c1.713-2.04 5.004-3.424 8.772-3.424zm.001 13.295c-3.768 0-7.06-1.381-8.768-3.425a9.363 9.363 0 0 0 3.394 4.547A9.238 9.238 0 0 0 12.33 21a9.238 9.238 0 0 0 5.377-1.729 9.363 9.363 0 0 0 3.393-4.547c-1.712 2.044-5.003 3.425-8.772 3.425Z"/></symbol>
+<symbol id="app-kiro" viewBox="0 0 1200 1200"><rect width="1200" height="1200" rx="260" fill="#9046FF"/><mask id="kiroM" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="272" y="202" width="655" height="796"><path d="M926.578 202.793H272.637V997.857H926.578V202.793Z" fill="white"/></mask><g mask="url(#kiroM)"><path d="M398.554 818.914C316.315 1001.03 491.477 1046.74 620.672 940.156C658.687 1059.66 801.052 970.473 852.234 877.795C964.787 673.567 919.318 465.357 907.64 422.374C827.637 129.443 427.623 128.946 358.8 423.865C342.651 475.544 342.402 534.18 333.458 595.051C328.986 625.86 325.507 645.488 313.83 677.785C306.873 696.424 297.68 712.819 282.773 740.645C259.915 783.881 269.604 867.113 387.87 823.883L399.051 818.914H398.554Z" fill="white"/><path d="M636.123 549.353C603.328 549.353 598.359 510.097 598.359 486.742C598.359 465.623 602.086 448.977 609.293 438.293C615.504 428.852 624.697 424.131 636.123 424.131C647.555 424.131 657.492 428.852 664.447 438.541C672.398 449.474 676.623 466.12 676.623 486.742C676.623 525.998 661.471 549.353 636.375 549.353H636.123Z" fill="black"/><path d="M771.24 549.353C738.445 549.353 733.477 510.097 733.477 486.742C733.477 465.623 737.203 448.977 744.41 438.293C750.621 428.852 759.814 424.131 771.24 424.131C782.672 424.131 792.609 428.852 799.564 438.541C807.516 449.474 811.74 466.12 811.74 486.742C811.74 525.998 796.588 549.353 771.492 549.353H771.24Z" fill="black"/></g></symbol>
+<symbol id="app-term" viewBox="0 0 24 24"><rect x="1" y="3" width="22" height="18" rx="3" fill="#1D232B"/><path d="M5.5 8.5l4 3.5l-4 3.5M12 16h6" fill="none" stroke="#fff" stroke-width="2"/></symbol>
+<symbol id="app-web" viewBox="0 0 24 24"><g fill="none" stroke="#1F4ED8" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c6 6 6 14 0 20c-6-6-6-14 0-20"/></g></symbol>
 </svg>
 
 <div class="stage" id="stage">
@@ -592,7 +610,7 @@ i.osw { font-style: normal; white-space: nowrap; }
     <div><div class="n">15:00~16:00</div><b>환경 점검</b><span>남은 설치(AWS CLI, Node.js), GitHub·Vercel 가입, check.py 통과, 먼저 끝나면 자율 미션(노트북&nbsp;1-5)</span></div>
     <div><div class="n">16:00~17:00</div><b>AI·머신러닝 기초</b><span>모델·학습·평가, 과적합 (손 멈추고 듣기, <a href="http://localhost:8888/lab/tree/day1/1_06_ml_basics.ipynb" target="_blank" rel="noopener" title="labs/day1/1_06_ml_basics.ipynb">노트북 1-6</a>)</span></div>
   </div>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="nbpath">노트북 1-6: <a href="http://localhost:8888/lab/tree/day1/1_06_ml_basics.ipynb" target="_blank" rel="noopener" title="labs/day1/1_06_ml_basics.ipynb">labs/day1/1_06_ml_basics.ipynb</a></span><span class="pg"></span></footer>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 1-6: <a href="http://localhost:8888/lab/tree/day1/1_06_ml_basics.ipynb" target="_blank" rel="noopener" title="labs/day1/1_06_ml_basics.ipynb">labs/day1/1_06_ml_basics.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide divider">
@@ -711,6 +729,7 @@ python3 check.py
 </section>
 
 <section class="slide">
+  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
   <h2>실습 준비는 한 줄: <code>bash setup.sh</code></h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
@@ -745,6 +764,7 @@ python3 check.py
 </section>
 
 <section class="slide">
+  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>JupyterLab 켜고 끄기</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
@@ -761,7 +781,7 @@ python3 check.py
     </div>
   </div>
   <div class="punch" style="margin-top:22px; font-size:18px"><span class="bl"><span>첫날은 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/setup.sh" target="_blank" rel="noopener"><code>setup.sh</code></a>가 끝나면 저절로 켜집니다. <strong>내일부터는 이 순서로 직접 켭니다</strong></span><span>켜 두고 슬라이드의 <b>노트북 링크</b>(예: <a href="http://localhost:8888/lab/tree/day1/1_04_api_keys.ipynb" target="_blank" rel="noopener" title="labs/day1/1_04_api_keys.ipynb">노트북 1-4</a>)를 누르면 여기서 바로 열립니다</span></span></div>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="nbpath">노트북 1-4: <a href="http://localhost:8888/lab/tree/day1/1_04_api_keys.ipynb" target="_blank" rel="noopener" title="labs/day1/1_04_api_keys.ipynb">labs/day1/1_04_api_keys.ipynb</a></span><span class="pg"></span></footer>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 1-4: <a href="http://localhost:8888/lab/tree/day1/1_04_api_keys.ipynb" target="_blank" rel="noopener" title="labs/day1/1_04_api_keys.ipynb">labs/day1/1_04_api_keys.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
@@ -776,6 +796,22 @@ python3 check.py
 </section>
 
 <section class="slide">
+  <h2>언제 JupyterLab, 언제 Kiro?</h2>
+  <table class="tbl wide fix" style="margin-top:22px; font-size:19px">
+    <colgroup><col style="width:26.3%"><col style="width:27.3%"><col style="width:46.4%"></colgroup><thead><tr><th>하는 일</th><th>여는 곳</th><th>5일 가운데 언제</th></tr></thead>
+    <tbody>
+      <tr><td>노트북(<code>.ipynb</code>) 읽고 실행하기</td><td><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg></i><strong>JupyterLab</strong></td><td>1일차 6교시, 2일차, 3일차, 5일차 2교시</td></tr>
+      <tr><td>AI에게 시키기, 코드 고치기</td><td><i class="osw"><svg class="os" role="img" aria-label="Kiro"><use href="#app-kiro"/></svg></i><strong>Kiro</strong></td><td><span class="bl"><span>2일차 1교시 Steering, 4교시 Hook</span><span>4일차 4교시, 6교시 / 5일차와 팀 프로젝트</span></span></td></tr>
+      <tr><td>명령 치기(설치, 켜기, 끄기)</td><td><i class="osw"><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg></i><strong>터미널</strong></td><td><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows는</i> WSL2(Ubuntu) 터미널</td></tr>
+      <tr><td>사이트 열기(키 만들기, 배포, 결과)</td><td><i class="osw"><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg></i><strong>브라우저</strong></td><td>1일차 가입, 4일차 Vercel</td></tr>
+    </tbody>
+  </table>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><strong><code>.ipynb</code>는 JupyterLab, AI에게 시키거나 코드를 고칠 때는 Kiro</strong></span><span>실습하는 장의 <b>오른쪽 위 로고</b>가 여는 곳입니다</span><span>Kiro가 편하면 노트북도 Kiro에서 열어도 됩니다 (<a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md" target="_blank" rel="noopener">세팅 가이드</a> '실습 노트북 여는 법')</span></span></div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <div class="where"><span><svg class="os" role="img" aria-label="Kiro"><use href="#app-kiro"/></svg>Kiro</span></div>
   <h2>Kiro 로그인: 두 화면만 지나면 됩니다</h2>
   <div class="pics" style="grid-template-columns:400px 480px">
     <div><h3>1. Your organization</h3><img src="../img/kiro-03-choose.jpg" alt="1. Your organization"><span class="bl"><span>Kiro에서 <b>Sign in</b> → 이 화면</span><span>맨 아래 <b>Your organization</b></span><span>Google, GitHub, Builder ID가 <b>아닙니다</b></span></span></div>
@@ -786,6 +822,7 @@ python3 check.py
 </section>
 
 <section class="slide">
+  <div class="where"><span><svg class="os" role="img" aria-label="Kiro"><use href="#app-kiro"/></svg>Kiro</span></div>
   <h2><span style="font-size:46px"><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows:</i> Kiro가 Ubuntu(WSL2)를 쓰게 맞추기</span></h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
@@ -816,7 +853,7 @@ python3 check.py
     <dt>시간이 남으면</dt><dd><ul><li><span>Upstage 키</span></li></ul></dd>
     <dt>끝났다는 표시</dt><dd><ul><li><span><a href="http://localhost:8888/lab/tree/day1/1_04_api_keys.ipynb" target="_blank" rel="noopener" title="labs/day1/1_04_api_keys.ipynb">노트북 1-4</a>에서 gemini가 ✅</span></li><li><span>Docker가 <code>Hello from Docker!</code></span></li><li><span><code>kiro-cli mcp list</code>에 <code>aws-knowledge</code></span></li></ul></dd>
   </dl>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="nbpath">노트북 1-4: <a href="http://localhost:8888/lab/tree/day1/1_04_api_keys.ipynb" target="_blank" rel="noopener" title="labs/day1/1_04_api_keys.ipynb">labs/day1/1_04_api_keys.ipynb</a></span><span class="pg"></span></footer>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 1-4: <a href="http://localhost:8888/lab/tree/day1/1_04_api_keys.ipynb" target="_blank" rel="noopener" title="labs/day1/1_04_api_keys.ipynb">labs/day1/1_04_api_keys.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
@@ -828,6 +865,16 @@ python3 check.py
   </div>
   <div class="punch"><span class="bl"><span><strong>Ollama는 모델이 아니라</strong> 모델 파일을 받아 내 노트북에서 돌려 주는 프로그램입니다. 받는 모델은 둘입니다</span><span><code>gemma3:4b</code>: 답을 쓰는 LLM</span><span><code>bge-m3</code>: 답을 쓰지 않고 글을 숫자 묶음으로 바꾸는 모델 (3일차 문서 찾기용)</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2>쉬어 가기: 1억 명이 쓰기까지 걸린 시간</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1fr; gap:48px; margin-top:24px; flex:none">
+    <div><h3 style="font-size:22px; margin-bottom:12px">월 사용자 1억 명까지</h3><div style="display:grid; grid-template-columns:130px 1fr; align-items:center; margin-top:14px; font-size:20px"><span>Instagram</span><span style="display:flex; align-items:center; gap:12px"><i style="display:block; width:300px; height:34px; border-radius:4px; background:var(--rule)"></i><b>약 30개월</b></span></div><div style="display:grid; grid-template-columns:130px 1fr; align-items:center; margin-top:14px; font-size:20px"><span>TikTok</span><span style="display:flex; align-items:center; gap:12px"><i style="display:block; width:90px; height:34px; border-radius:4px; background:var(--rule)"></i><b>약 9개월</b></span></div><div style="display:grid; grid-template-columns:130px 1fr; align-items:center; margin-top:14px; font-size:20px"><span>ChatGPT</span><span style="display:flex; align-items:center; gap:12px"><i style="display:block; width:20px; height:34px; border-radius:4px; background:var(--hema)"></i><b>약 2개월</b></span></div></div>
+    <div><div class="big">5일</div><p style="font-size:20px; margin-top:10px">2022년 11월 공개 뒤 <b>100만 명</b>이 쓰기까지</p><p style="font-size:20px; margin-top:28px"><b>영상 (2분 25초, 영어)</b><br><a href="https://www.youtube.com/watch?v=1uM8jhcqDP0" target="_blank" rel="noopener">AI와 말로 대화하는 시연 (OpenAI 공식)</a></p><p style="font-size:18px; color:var(--muted); margin-top:6px">글만 주고받던 AI가 1년 반 뒤 이렇게 됐습니다</p></div>
+  </div>
+  <div class="punch" style="margin-top:20px; font-size:19px"><span class="bl"><span>처음에는 글만 다루고 인터넷 검색도 못 했습니다</span><span><b>누구나 말로 시킬 수 있어서</b> 퍼졌습니다. 오늘 만드는 키가 그 입구입니다</span></span></div>
+  <footer class="foot"><div class="src">출처: <a href="https://fortune.com/2023/02/02/chatgpt-fastest-growing-app-in-history-could-revolutionize-trading/" target="_blank" rel="noopener">Fortune (2023-02)</a> · <a href="https://www.theregister.com/2023/02/03/chatgpt_most_popular_apps/" target="_blank" rel="noopener">The Register (2023-02)</a>. 1억 명은 투자은행 UBS의 추정</div><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
@@ -879,7 +926,7 @@ python3 check.py
   </table>
   <p class="mini" style="margin-top:14px"><span class="bl"><span>질문마다 3번씩, 강사 맥(M1 Max 32GB)에서 잰 값입니다. 27b는 이 맥에서도 메모리가 모자라 멈췄습니다</span><span>메모리는 GPU로 돌릴 때의 값이라 앞 장(CPU 기준)과 다릅니다. 직접 해 보기: <a href="http://localhost:8888/lab/tree/day1/1_05_missions.ipynb" target="_blank" rel="noopener" title="labs/day1/1_05_missions.ipynb">노트북 1-5</a> 미션 D(선택)</span></span></p>
   <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><strong>커질수록 덜 틀리지만, 느리고 무겁습니다</strong></span><span>그래서 <strong>계산은 코드로</strong> 하고, <strong>사실은 문서를 찾아서</strong> 줍니다</span></span></div>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="nbpath">노트북 1-5: <a href="http://localhost:8888/lab/tree/day1/1_05_missions.ipynb" target="_blank" rel="noopener" title="labs/day1/1_05_missions.ipynb">labs/day1/1_05_missions.ipynb</a></span><span class="pg"></span></footer>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 1-5: <a href="http://localhost:8888/lab/tree/day1/1_05_missions.ipynb" target="_blank" rel="noopener" title="labs/day1/1_05_missions.ipynb">labs/day1/1_05_missions.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
@@ -900,13 +947,14 @@ python3 check.py
 </section>
 
 <section class="slide">
+  <div class="where"><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span><span><svg class="os" role="img" aria-label="Kiro"><use href="#app-kiro"/></svg>Kiro</span></div>
   <h2>Gemini 키: 만들고, 복사하고, 붙여 넣기</h2>
   <div class="pics" style="grid-template-columns:600px 270px">
     <div><h3>1. API 키 만들기</h3><img src="../img/setup-05-gemini-apikey.jpg" alt="1. API 키 만들기"><span class="bl"><span><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><code>aistudio.google.com/apikey</code></a> 에 개인 구글 계정으로 로그인</span><span>오른쪽 위 <b>API 키 만들기</b></span></span></div>
     <div><h3>2. 키 복사</h3><img src="../img/setup-20-gemini-copy.jpg" alt="2. 키 복사"><span class="bl"><span>키는 비밀번호와 같습니다</span><span>슬랙이나 캡처에 남기지 않습니다</span></span></div>
   </div>
   <div class="punch" style="margin-top:18px; font-size:19px"><span class="bl"><span class="no"><i>3</i><b>붙여 넣기</b>: <code>labs/.env</code> 파일의 <code>GEMINI_API_KEY=</code> 뒤에 넣고 저장 (여는 법: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md#4-2-클라우드-llm-api-키-gemini-upstage" target="_blank" rel="noopener">세팅 가이드 4-2</a>)</span><span class="no"><i>4</i><b>확인</b>: <a href="http://localhost:8888/lab/tree/day1/1_04_api_keys.ipynb" target="_blank" rel="noopener" title="labs/day1/1_04_api_keys.ipynb">노트북 1-4</a>를 2절까지. gemini가 ✅면 끝</span></span></div>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="nbpath">노트북 1-4: <a href="http://localhost:8888/lab/tree/day1/1_04_api_keys.ipynb" target="_blank" rel="noopener" title="labs/day1/1_04_api_keys.ipynb">labs/day1/1_04_api_keys.ipynb</a></span><span class="pg"></span></footer>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 1-4: <a href="http://localhost:8888/lab/tree/day1/1_04_api_keys.ipynb" target="_blank" rel="noopener" title="labs/day1/1_04_api_keys.ipynb">labs/day1/1_04_api_keys.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
@@ -926,6 +974,7 @@ python3 check.py
 </section>
 
 <section class="slide">
+  <div class="where"><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
   <h2>Docker 설치: 받아서 켜고, 한 줄로 확인</h2>
   <div class="pics" style="grid-template-columns:1fr 1fr">
     <div><h3>1. 내 컴퓨터에 맞는 것 받기</h3><img src="../img/setup-14-docker-download.jpg" alt="1. 내 컴퓨터에 맞는 것 받기"><span class="bl"><span><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows:</i> <b>Windows – AMD64</b> (대부분)</span><span><i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg>Apple</i> 칩 맥: <b>Mac – Apple Silicon</b></span><span>설치한 뒤 한 번 켭니다. 켜 두어야 명령이 됩니다</span></span></div>
@@ -944,10 +993,11 @@ python3 check.py
     <dt>4일차 준비</dt><dd><ul><li><i>1</i><span>Docker를 켜고 <code>bash download.sh</code> 한 번 더</span></li><li><i>2</i><span>GitHub(코드를 올려 두는 곳)와 Vercel(사이트를 인터넷에 올려 주는 곳) 가입</span></li><li><i>3</i><span><code>gh auth login</code>으로 GitHub에 로그인 <small><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md" target="_blank" rel="noopener"><code>labs/day4/README.md</code></a>의 '4일차 준비'</small></span></li></ul></dd>
     <dt>먼저 끝났으면</dt><dd><ul><li><span>자율 미션으로 LLM과 Kiro를 미리 써 봅니다. 실습 <a href="http://localhost:8888/lab/tree/day1/1_05_missions.ipynb" target="_blank" rel="noopener" title="labs/day1/1_05_missions.ipynb">노트북 1-5</a></span></li></ul></dd>
   </dl>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="nbpath">노트북 1-5: <a href="http://localhost:8888/lab/tree/day1/1_05_missions.ipynb" target="_blank" rel="noopener" title="labs/day1/1_05_missions.ipynb">labs/day1/1_05_missions.ipynb</a></span><span class="pg"></span></footer>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 1-5: <a href="http://localhost:8888/lab/tree/day1/1_05_missions.ipynb" target="_blank" rel="noopener" title="labs/day1/1_05_missions.ipynb">labs/day1/1_05_missions.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
+  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
   <h2>점검은 명령 하나로: <code>uv run check.py</code></h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
@@ -1032,7 +1082,7 @@ python3 check.py
     <dt>지금은</dt><dd><ul><li><span>설치를 다 못 끝냈어도 괜찮으니 손을 멈추고 들어 주세요</span></li></ul></dd>
     <dt>순서</dt><dd><ul><li><i>1</i><span>용어부터 풀고, 개념 장을 같이 봅니다</span></li><li><i>2</i><span>실습 <a href="http://localhost:8888/lab/tree/day1/1_06_ml_basics.ipynb" target="_blank" rel="noopener" title="labs/day1/1_06_ml_basics.ipynb">노트북 1-6</a>을 4절까지 합니다</span></li><li><i>3</i><span>정리 장으로 돌아옵니다</span></li></ul></dd>
   </dl>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="nbpath">노트북 1-6: <a href="http://localhost:8888/lab/tree/day1/1_06_ml_basics.ipynb" target="_blank" rel="noopener" title="labs/day1/1_06_ml_basics.ipynb">labs/day1/1_06_ml_basics.ipynb</a></span><span class="pg"></span></footer>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 1-6: <a href="http://localhost:8888/lab/tree/day1/1_06_ml_basics.ipynb" target="_blank" rel="noopener" title="labs/day1/1_06_ml_basics.ipynb">labs/day1/1_06_ml_basics.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
@@ -1156,10 +1206,11 @@ python3 check.py
     </div>
   </div>
   <div class="punch" style="margin-top:22px; font-size:18px"><span class="bl"><span><strong>채점할 데이터로 배우면 답을 외운 것</strong>이라, 새 데이터에서 잘할지 알 수 없습니다</span><span>이 과정의 실습은 대부분 학습과 평가 둘로만 나눕니다. 검증은 <a href="http://localhost:8888/lab/tree/day1/1_06_ml_basics.ipynb" target="_blank" rel="noopener" title="labs/day1/1_06_ml_basics.ipynb">노트북 1-6</a>의 '더 해 보기'에서 써 봅니다</span></span></div>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="nbpath">노트북 1-6: <a href="http://localhost:8888/lab/tree/day1/1_06_ml_basics.ipynb" target="_blank" rel="noopener" title="labs/day1/1_06_ml_basics.ipynb">labs/day1/1_06_ml_basics.ipynb</a></span><span class="pg"></span></footer>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 1-6: <a href="http://localhost:8888/lab/tree/day1/1_06_ml_basics.ipynb" target="_blank" rel="noopener" title="labs/day1/1_06_ml_basics.ipynb">labs/day1/1_06_ml_basics.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
+  <div class="where"><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>Overfitting(과적합): 외우면 새 데이터에서 틀립니다 <span style="font-size:26px; color:var(--muted); font-weight:500">노트북 1-6</span></h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px">
     <div class="steps" style="gap:16px">
@@ -1179,7 +1230,7 @@ python3 check.py
       <div class="punch" style="margin-top:16px; font-size:17.5px"><span class="bl"><span>볼 것은 <strong>회색(Train)과 파랑(Test)의 차이</strong>. depth 1은 거의 같고, 제한 없음은 크게 벌어집니다</span><span>이 벌어짐이 <strong>과적합</strong>입니다(우연한 흔들림, 잡음까지 외움)</span></span></div>
     </div>
   </div>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="nbpath">노트북 1-6: <a href="http://localhost:8888/lab/tree/day1/1_06_ml_basics.ipynb" target="_blank" rel="noopener" title="labs/day1/1_06_ml_basics.ipynb">labs/day1/1_06_ml_basics.ipynb</a></span><span class="pg"></span></footer>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 1-6: <a href="http://localhost:8888/lab/tree/day1/1_06_ml_basics.ipynb" target="_blank" rel="noopener" title="labs/day1/1_06_ml_basics.ipynb">labs/day1/1_06_ml_basics.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
@@ -1190,7 +1241,7 @@ python3 check.py
     <div><h3>평가는 처음 보는 데이터로</h3><p><span class="bl"><span>Train 오차가 작아도 Test 오차가 크면 <b>Overfitting(과적합)</b></span></span></p></div>
   </div>
   <div class="aws" style="margin-top:36px"><b>내일</b><span><span class="bl"><span><b>내일 하는 일</b>: 오늘 만든 전력 데이터 읽기 → 1시간 앞 예측 → 평소와 다른 때 찾기 → LLM으로 리포트</span><span><b>내일까지</b>: <code>uv run check.py</code>의 Kiro 로그인, Ollama, Gemini 키에 [실패]가 없으면 됩니다</span><span><b>3일차 전까지</b>: Docker. Node.js와 MCP는 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md" target="_blank" rel="noopener">세팅 가이드</a> 맨 앞 표의 날짜까지</span><span>5단계의 [주의]는 정상. 'AWS CLI 없음'만 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md#5단계-aws-cli-docker-실습-데이터" target="_blank" rel="noopener">세팅 가이드 5단계</a>대로 설치</span><span>막히면 슬랙에 화면을 올려 주세요. 자율 미션(<a href="http://localhost:8888/lab/tree/day1/1_05_missions.ipynb" target="_blank" rel="noopener" title="labs/day1/1_05_missions.ipynb">노트북 1-5</a>)을 해 보면 내일이 수월합니다</span></span></span></div>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="nbpath">노트북 1-5: <a href="http://localhost:8888/lab/tree/day1/1_05_missions.ipynb" target="_blank" rel="noopener" title="labs/day1/1_05_missions.ipynb">labs/day1/1_05_missions.ipynb</a></span><span class="pg"></span></footer>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 1-5: <a href="http://localhost:8888/lab/tree/day1/1_05_missions.ipynb" target="_blank" rel="noopener" title="labs/day1/1_05_missions.ipynb">labs/day1/1_05_missions.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">

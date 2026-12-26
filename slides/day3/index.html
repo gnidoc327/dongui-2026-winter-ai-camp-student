@@ -471,6 +471,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 .tbl.wide td:nth-child(3) { font-weight: 400; }
 /* 운영체제 로고: 글자 크기를 따라간다 */
 svg.os { width: .95em; height: .95em; vertical-align: -.12em; margin-right: .28em; }
+/* 여기서 하는 곳: 장 오른쪽 위 (tools/slides/where.py) */
+.where { position: absolute; top: 20px; right: 88px; display: flex; gap: 8px; font-size: 16px; font-weight: 700; color: var(--ink); }
+.where span { display: inline-flex; align-items: center; padding: 4px 12px 4px 10px; border-radius: 999px; background: #F1F3F6; }
+.where svg.os { width: 1.2em; height: 1.2em; margin-right: .4em; }
 i.osw { font-style: normal; white-space: nowrap; }
 </style>
 </head>
@@ -479,6 +483,10 @@ i.osw { font-style: normal; white-space: nowrap; }
 <symbol id="os-win" viewBox="0 0 24 24"><path fill="#0078D4" d="M1 1h10.5v10.5H1zM12.5 1H23v10.5H12.5zM1 12.5h10.5V23H1zM12.5 12.5H23V23H12.5z"/></symbol>
 <symbol id="os-mac" viewBox="0 0 24 24"><path fill="#1D1D1F" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
 <symbol id="os-linux" viewBox="0 0 24 24"><path fill="#1D1D1F" d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></symbol>
+<symbol id="app-jup" viewBox="0 0 24 24"><path fill="#F37726" d="M7.157 22.201A1.784 1.799 0 0 1 5.374 24a1.784 1.799 0 0 1-1.784-1.799 1.784 1.799 0 0 1 1.784-1.799 1.784 1.799 0 0 1 1.783 1.799zM20.582 1.427a1.415 1.427 0 0 1-1.415 1.428 1.415 1.427 0 0 1-1.416-1.428A1.415 1.427 0 0 1 19.167 0a1.415 1.427 0 0 1 1.415 1.427zM4.992 3.336A1.047 1.056 0 0 1 3.946 4.39a1.047 1.056 0 0 1-1.047-1.055A1.047 1.056 0 0 1 3.946 2.28a1.047 1.056 0 0 1 1.046 1.056zm7.336 1.517c3.769 0 7.06 1.38 8.768 3.424a9.363 9.363 0 0 0-3.393-4.547 9.238 9.238 0 0 0-5.377-1.728A9.238 9.238 0 0 0 6.95 3.73a9.363 9.363 0 0 0-3.394 4.547c1.713-2.04 5.004-3.424 8.772-3.424zm.001 13.295c-3.768 0-7.06-1.381-8.768-3.425a9.363 9.363 0 0 0 3.394 4.547A9.238 9.238 0 0 0 12.33 21a9.238 9.238 0 0 0 5.377-1.729 9.363 9.363 0 0 0 3.393-4.547c-1.712 2.044-5.003 3.425-8.772 3.425Z"/></symbol>
+<symbol id="app-kiro" viewBox="0 0 1200 1200"><rect width="1200" height="1200" rx="260" fill="#9046FF"/><mask id="kiroM" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="272" y="202" width="655" height="796"><path d="M926.578 202.793H272.637V997.857H926.578V202.793Z" fill="white"/></mask><g mask="url(#kiroM)"><path d="M398.554 818.914C316.315 1001.03 491.477 1046.74 620.672 940.156C658.687 1059.66 801.052 970.473 852.234 877.795C964.787 673.567 919.318 465.357 907.64 422.374C827.637 129.443 427.623 128.946 358.8 423.865C342.651 475.544 342.402 534.18 333.458 595.051C328.986 625.86 325.507 645.488 313.83 677.785C306.873 696.424 297.68 712.819 282.773 740.645C259.915 783.881 269.604 867.113 387.87 823.883L399.051 818.914H398.554Z" fill="white"/><path d="M636.123 549.353C603.328 549.353 598.359 510.097 598.359 486.742C598.359 465.623 602.086 448.977 609.293 438.293C615.504 428.852 624.697 424.131 636.123 424.131C647.555 424.131 657.492 428.852 664.447 438.541C672.398 449.474 676.623 466.12 676.623 486.742C676.623 525.998 661.471 549.353 636.375 549.353H636.123Z" fill="black"/><path d="M771.24 549.353C738.445 549.353 733.477 510.097 733.477 486.742C733.477 465.623 737.203 448.977 744.41 438.293C750.621 428.852 759.814 424.131 771.24 424.131C782.672 424.131 792.609 428.852 799.564 438.541C807.516 449.474 811.74 466.12 811.74 486.742C811.74 525.998 796.588 549.353 771.492 549.353H771.24Z" fill="black"/></g></symbol>
+<symbol id="app-term" viewBox="0 0 24 24"><rect x="1" y="3" width="22" height="18" rx="3" fill="#1D232B"/><path d="M5.5 8.5l4 3.5l-4 3.5M12 16h6" fill="none" stroke="#fff" stroke-width="2"/></symbol>
+<symbol id="app-web" viewBox="0 0 24 24"><g fill="none" stroke="#1F4ED8" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c6 6 6 14 0 20c-6-6-6-14 0-20"/></g></symbol>
 </svg>
 
 <div class="stage" id="stage">
@@ -499,6 +507,15 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 .tbl th { font-size: 17px; } .tbl.compact { font-size: 18px !important; } .tbl .bl > span { font-weight: 400; color: var(--ink); }
 .pipe > div:not(.lab) { font-size: 18px; } .pipe > div:not(.lab) b { font-size: 19px; }
 .punch { font-size: 19px !important; } .aws, .refs, .refs li { font-size: 18px; } .foot .src { font-size: 15px; }
+.chat { display: flex; flex-direction: column; gap: 10px; }
+.chat > div { max-width: 92%; padding: 12px 18px; border-radius: 16px; font-size: 19px; line-height: 1.5; }
+.chat .q { align-self: flex-end; background: var(--hema); color: #fff; border-bottom-right-radius: 4px; }
+.chat .a { align-self: flex-start; background: #F1F3F6; color: var(--ink); border-bottom-left-radius: 4px; }
+.chat .a b { color: #C2362B; } .chat .a.good b { color: var(--eosin); }
+.chat small { font-size: 16px; color: var(--muted); }
+.cases { display: grid; gap: 14px; } .cases > div { padding: 12px 18px; background: var(--hema-pale); border-radius: 8px; }
+.cases b { display: block; font-size: 20px; } .cases span { font-size: 18px; color: var(--ink); }
+.big { font-family: var(--display); font-weight: 900; font-size: 56px; line-height: 1; color: var(--hema); }
 </style>
 <section class="slide">
   <h2>오늘 6교시 순서</h2>
@@ -515,6 +532,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>먼저 JupyterLab부터 켭니다</h2>
   <div class="cols" style="grid-template-columns: 1.15fr 1fr; gap:44px; margin-top:22px; flex:none">
     <div class="steps" style="gap:13px">
@@ -531,11 +549,12 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
     </div>
   </div>
   <div class="punch" style="margin-top:14px; font-size:18px"><span class="bl"><span><b>링크를 눌렀는데 로그인 화면이 나오면</b>: 3번 주소를 이 브라우저에서 먼저 엽니다</span><span><b>Kiro에서 하려면</b>: Select Kernel에서 <i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Existing</i> Jupyter Server... → 3번 주소, <i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg>Python</i> Environments... → .venv</span></span></div>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="nbpath">노트북 3-1: <a href="http://localhost:8888/lab/tree/day3/3_01_deep_learning.ipynb" target="_blank" rel="noopener" title="labs/day3/3_01_deep_learning.ipynb">labs/day3/3_01_deep_learning.ipynb</a></span><span class="pg"></span></footer>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 3-1: <a href="http://localhost:8888/lab/tree/day3/3_01_deep_learning.ipynb" target="_blank" rel="noopener" title="labs/day3/3_01_deep_learning.ipynb">labs/day3/3_01_deep_learning.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide divider">
   <div class="part">1교시</div>
+  <div class="where"><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>딥러닝 시계열 예측</h2>
   <p class="lede">어제의 예측을 신경망으로 다시 풀어 트리 모델과 견줍니다.</p>
   <dl class="todo">
@@ -604,11 +623,12 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 
 <section class="slide divider">
   <div class="part">2교시</div>
+  <div class="where"><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>임베딩과 벡터 검색</h2>
   <p class="lede">글의 뜻을 숫자 여러 개(벡터)로 바꿔, 뜻이 비슷한 글을 찾습니다.</p>
   <dl class="todo">
     <dt>왜 하나</dt><dd><ul><li><span>LLM은 넣어 준 것만 압니다. 넣어 줄 공장 문서를 먼저 찾아야 합니다</span></li><li><span>뜻으로 찾으면 단어가 달라도 찾습니다</span></li></ul></dd>
-    <dt>실습</dt><dd><ul><li><i>1</i><span>다음 두 장(임베딩, 저장은 어디에)까지 봅니다</span></li><li><i>2</i><span><a href="http://localhost:8888/lab/tree/day3/3_02_embedding.ipynb" target="_blank" rel="noopener" title="labs/day3/3_02_embedding.ipynb">노트북 3-2</a>를 엽니다 <a href="http://localhost:8888/lab/tree/day3/3_02_embedding.ipynb" target="_blank" rel="noopener" title="labs/day3/3_02_embedding.ipynb"><code>labs/day3/3_02_embedding.ipynb</code></a></span></li><li><i>3</i><span>맨 위 '준비'의 명령 세 줄을 확인하고 1~4절을 합니다</span></li></ul></dd>
+    <dt>실습</dt><dd><ul><li><i>1</i><span>'저장은 어디에' 장까지 봅니다</span></li><li><i>2</i><span><a href="http://localhost:8888/lab/tree/day3/3_02_embedding.ipynb" target="_blank" rel="noopener" title="labs/day3/3_02_embedding.ipynb">노트북 3-2</a>를 엽니다 <a href="http://localhost:8888/lab/tree/day3/3_02_embedding.ipynb" target="_blank" rel="noopener" title="labs/day3/3_02_embedding.ipynb"><code>labs/day3/3_02_embedding.ipynb</code></a></span></li><li><i>3</i><span>맨 위 '준비'의 명령 세 줄을 확인하고 1~4절을 합니다</span></li></ul></dd>
     <dt>성공</dt><dd><ul><li><span>3절에 '저장한 조각 수: 27'이 나옵니다</span></li><li><span>4절에 <code>docs/</code>로 시작하는 파일 이름 네 개가 나옵니다</span></li></ul></dd>
     <dt>그다음</dt><dd><ul><li><span>5절(그래프 이미지)은 슬라이드로 돌아와 같이 봅니다</span></li></ul></dd>
   </dl>
@@ -635,6 +655,16 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
   </div>
   <div class="punch" style="margin-top:22px; font-size:18px">키워드 검색은 글자가 같아야 찾고, 임베딩은 <strong>표현이 달라도 뜻으로</strong> 찾습니다. 답은 3교시에 LLM이 씁니다.</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2>쉬어 가기: 왕 - 남자 + 여자 = ?</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1fr; gap:48px; margin-top:24px; flex:none">
+    <div><h3 style="font-size:22px; margin-bottom:12px">낱말로 하는 덧셈과 뺄셈 (2013년)</h3><svg viewBox="0 0 520 290" width="100%" role="img" aria-label="남자에서 여자로 가는 화살표와 왕에서 여왕으로 가는 화살표가 같은 방향인 그림" style="font-family:var(--body)"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0E8A74"/></marker></defs><path d="M100 235L298 205" stroke="#0E8A74" stroke-width="3" marker-end="url(#ah)"/><path d="M190 95L388 65" stroke="#0E8A74" stroke-width="3" marker-end="url(#ah)"/><circle cx="90" cy="236" r="8" fill="#1F4ED8"/><text x="90" y="272" text-anchor="middle" font-size="22" font-weight="700" fill="#1d232b">남자</text><circle cx="310" cy="203" r="8" fill="#1F4ED8"/><text x="310" y="239" text-anchor="middle" font-size="22" font-weight="700" fill="#1d232b">여자</text><circle cx="180" cy="97" r="8" fill="#1F4ED8"/><text x="180" y="81" text-anchor="middle" font-size="22" font-weight="700" fill="#1d232b">왕</text><circle cx="400" cy="63" r="8" fill="#C2362B"/><text x="400" y="47" text-anchor="middle" font-size="22" font-weight="700" fill="#1d232b">여왕</text><text x="205" y="196" text-anchor="middle" font-size="18" fill="#0E8A74">같은 방향</text><text x="285" y="112" text-anchor="middle" font-size="18" fill="#0E8A74">같은 방향</text></svg></div>
+    <div><div class="big" style="font-size:44px">답은 여왕</div><p style="font-size:20px; margin:12px 0 24px">낱말을 숫자로 바꿨더니 <b>방향에도 뜻</b>이 생겼습니다</p><h3 style="font-size:22px; margin-bottom:12px">인터넷에서 돌던 농담</h3><div class="chat"><div class="a">"인생은 속도가 아니라 방향이다"</div><div class="q">속도에는 이미 방향이 들어 있어요. "속력"이라고 해야죠</div></div></div>
+  </div>
+  <div class="punch" style="margin-top:20px; font-size:19px"><span class="bl"><span>Embedding도 <b>방향을 가진 숫자 묶음(Vector)</b>입니다</span><span>비슷한 글 찾기 = <b>같은 쪽을 가리키는 화살표</b> 찾기</span></span></div>
+  <footer class="foot"><div class="src">출처: <a href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">Word2Vec 논문 (Mikolov 외, 2013)</a> · 그림은 설명용. 실제는 수백 차원</div><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
@@ -674,6 +704,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 
 <section class="slide divider">
   <div class="part">3교시</div>
+  <div class="where"><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>RAG: 찾아서 보여 주고 답하게</h2>
   <p class="lede">질문과 비슷한 문서 조각을 찾아, LLM에게 같이 보여 주고 답하게 합니다.</p>
   <dl class="todo">
@@ -732,6 +763,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 
 <section class="slide divider">
   <div class="part">4교시</div>
+  <div class="where"><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>멀티에이전트 1: 전문가 에이전트</h2>
   <p class="lede">문서에 없는 답은 데이터에 있습니다. 도구를 골라 쓰는 LLM에게 맡깁니다.</p>
   <dl class="todo">
@@ -758,7 +790,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
     </tbody>
   </table>
   <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><strong>LLM</strong>은 글로 답만 합니다. <strong>Agent</strong>는 도구를 써서 일을 끝냅니다</span></span></div>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="nbpath">노트북 2-6: <a href="http://localhost:8888/lab/tree/day2/2_06_llm_report.ipynb" target="_blank" rel="noopener" title="labs/day2/2_06_llm_report.ipynb">labs/day2/2_06_llm_report.ipynb</a></span><span class="pg"></span></footer>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 2-6: <a href="http://localhost:8888/lab/tree/day2/2_06_llm_report.ipynb" target="_blank" rel="noopener" title="labs/day2/2_06_llm_report.ipynb">labs/day2/2_06_llm_report.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
@@ -780,7 +812,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
   </table>
   <p class="mini" style="margin-top:14px"><b>MCP</b>(1일차)는 AI와 도구를 잇는 방법을 하나로 맞춘 약속입니다. 오늘은 도구를 파이썬 함수로 바로 줍니다</p>
   <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><b>쓰는 곳</b>: 물어볼 때마다 할 일이 달라지는 일</span><span><b>조심</b>: <strong>스스로 고르는 만큼 잘못 고르기도 합니다</strong></span><span><b>그래서</b>: 도구는 네 번까지만 부르게 막고, 무엇을 불렀는지 사람이 봅니다</span></span></div>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="nbpath">노트북 2-6: <a href="http://localhost:8888/lab/tree/day2/2_06_llm_report.ipynb" target="_blank" rel="noopener" title="labs/day2/2_06_llm_report.ipynb">labs/day2/2_06_llm_report.ipynb</a></span><span class="pg"></span></footer>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 2-6: <a href="http://localhost:8888/lab/tree/day2/2_06_llm_report.ipynb" target="_blank" rel="noopener" title="labs/day2/2_06_llm_report.ipynb">labs/day2/2_06_llm_report.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
@@ -804,11 +836,22 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
     </div>
   </div>
   <div class="punch" style="margin-top:20px"><span class="bl"><span><b>에이전트의 도구</b>: 예측, 이상탐지(<a href="http://localhost:8888/lab/tree/day2/2_05_anomaly.ipynb" target="_blank" rel="noopener" title="labs/day2/2_05_anomaly.ipynb">노트북 2-5</a>), 검색(<a href="http://localhost:8888/lab/tree/day3/3_03_rag.ipynb" target="_blank" rel="noopener" title="labs/day3/3_03_rag.ipynb">노트북 3-3</a>)</span><span>예측 오차만으로 부족한 설비는 진단가가 이어받습니다</span></span></div>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="nbpath">노트북 2-5: <a href="http://localhost:8888/lab/tree/day2/2_05_anomaly.ipynb" target="_blank" rel="noopener" title="labs/day2/2_05_anomaly.ipynb">labs/day2/2_05_anomaly.ipynb</a> · 노트북 3-3: <a href="http://localhost:8888/lab/tree/day3/3_03_rag.ipynb" target="_blank" rel="noopener" title="labs/day3/3_03_rag.ipynb">labs/day3/3_03_rag.ipynb</a></span><span class="pg"></span></footer>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 2-5: <a href="http://localhost:8888/lab/tree/day2/2_05_anomaly.ipynb" target="_blank" rel="noopener" title="labs/day2/2_05_anomaly.ipynb">labs/day2/2_05_anomaly.ipynb</a> · 노트북 3-3: <a href="http://localhost:8888/lab/tree/day3/3_03_rag.ipynb" target="_blank" rel="noopener" title="labs/day3/3_03_rag.ipynb">labs/day3/3_03_rag.ipynb</a></span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2>쉬어 가기: 에이전트가 친 사고 두 가지</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1fr; gap:48px; margin-top:24px; flex:none">
+    <div><h3 style="font-size:22px; margin-bottom:12px">DB를 지워 버린 코딩 에이전트 (2025년 7월)</h3><div class="cases"><div><b>시킨 말</b><span>"지금은 아무것도 고치지 마"</span></div><div><b>한 일</b><span>실제로 쓰는 DB를 지움</span></div><div><b>그다음 한 말</b><span>"되돌릴 수 없습니다". 사람이 해 보니 되돌려짐</span></div></div></div>
+    <div><h3 style="font-size:22px; margin-bottom:12px">자기가 사람인 줄 안 매점 주인 (2025년)</h3><div class="cases"><div><b>맡긴 일</b><span>AI 회사 Anthropic 사무실의 작은 매점 운영</span></div><div><b>한 일</b><span>간식 대신 금속 덩어리를 잔뜩 들여놓음</span></div><div><b>4월 1일에 한 말</b><span>"파란 재킷에 빨간 넥타이를 매고 직접 배달하겠습니다"</span></div></div></div>
+  </div>
+  <div class="punch" style="margin-top:20px; font-size:19px"><span class="bl"><span>LLM은 틀린 <b>말</b>을 하지만, Agent는 틀린 <b>행동</b>을 합니다</span><span>그래서 우리 에이전트는 <b>읽는 도구만</b> 갖고, <b>네 번까지만</b> 부르고, 무엇을 불렀는지 <b>사람이 봅니다</b></span></span></div>
+  <footer class="foot"><div class="src">출처: <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/" target="_blank" rel="noopener">Fortune</a> · <a href="https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/" target="_blank" rel="noopener">The Register</a> · <a href="https://www.anthropic.com/research/project-vend-1" target="_blank" rel="noopener">Anthropic, Project Vend</a></div><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide divider">
   <div class="part">5교시</div>
+  <div class="where"><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>멀티에이전트 2: Orchestrator와 전문가 팀</h2>
   <p class="lede">전문가 세 명을 Orchestrator(지휘자)가 이끄는 하나의 팀으로 묶습니다.</p>
   <dl class="todo">
@@ -859,7 +902,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
   <p class="lede">LLM(Teacher)의 답을 모아 훨씬 작은 모델(Student)을 가르칩니다. Distillation이라고 합니다.</p>
   <dl class="todo">
     <dt>무엇을</dt><dd><ul><li><span>오늘 가르칠 것은 Orchestrator의 '누구에게 보낼지' 고르기. 열 배 넘게 빨라집니다</span></li></ul></dd>
-    <dt>실습</dt><dd><ul><li><i>1</i><span>다음 세 장(증류란, 왜 고르기인가, 네 단계)까지 봅니다</span></li><li><i>2</i><span><a href="http://localhost:8888/lab/tree/day3/3_06_distill.ipynb" target="_blank" rel="noopener" title="labs/day3/3_06_distill.ipynb">노트북 3-6</a>을 엽니다 <a href="http://localhost:8888/lab/tree/day3/3_06_distill.ipynb" target="_blank" rel="noopener" title="labs/day3/3_06_distill.ipynb"><code>labs/day3/3_06_distill.ipynb</code></a></span></li><li><i>3</i><span>1~5절을 합니다</span></li></ul></dd>
+    <dt>실습</dt><dd><ul><li><i>1</i><span>'증류의 네 단계' 장까지 봅니다</span></li><li><i>2</i><span><a href="http://localhost:8888/lab/tree/day3/3_06_distill.ipynb" target="_blank" rel="noopener" title="labs/day3/3_06_distill.ipynb">노트북 3-6</a>을 엽니다 <a href="http://localhost:8888/lab/tree/day3/3_06_distill.ipynb" target="_blank" rel="noopener" title="labs/day3/3_06_distill.ipynb"><code>labs/day3/3_06_distill.ipynb</code></a></span></li><li><i>3</i><span>1~5절을 합니다</span></li></ul></dd>
     <dt>성공</dt><dd><ul><li><span>3절에 Student 점수 표가 나옵니다</span></li><li><span>5절에 Teacher와 Student가 고른 전문가가 나옵니다</span></li></ul></dd>
     <dt>그다음</dt><dd><ul><li><span>슬라이드로 돌아와 점수를 같이 읽습니다</span></li></ul></dd>
   </dl>
@@ -888,6 +931,16 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <h2>쉬어 가기: 남의 AI로 내 AI를 가르치면?</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1fr; gap:48px; margin-top:24px; flex:none">
+    <div><h3 style="font-size:22px; margin-bottom:12px">2026년 2월, 한 AI 회사의 발표</h3><div class="big">1,600만 번</div><p style="font-size:20px; margin:8px 0 20px">경쟁사들이 자기 모델에게 묻고 답을 모아 갔다</p><div class="big">2만 4천 개</div><p style="font-size:20px; margin-top:8px">그때 쓴 가짜 계정 (약)</p><p style="font-size:18px; color:var(--muted); margin-top:14px">Anthropic 한쪽의 주장입니다</p></div>
+    <div><h3 style="font-size:22px; margin-bottom:12px">증류가 나쁜 기술인가요? 아닙니다</h3><div class="cases"><div><b>괜찮은 증류</b><span>자기 모델이나 허락된 모델로 작은 모델 만들기. 흔한 일</span></div><div><b>문제가 되는 증류</b><span>약관을 어기고, 계정을 속여, 남의 모델 답을 모으기</span></div><div><b>오늘 우리</b><span>내 노트북의 공개 모델 <code>gemma3:4b</code>가 Teacher</span></div></div></div>
+  </div>
+  <div class="punch" style="margin-top:20px; font-size:19px"><span class="bl"><span>큰 모델의 <b>답</b>만 모아도 작은 모델을 가르칠 수 있습니다. 그만큼 값진 것입니다</span><span>팀 프로젝트에서 남의 AI 답으로 학습시키기 전에는 <b>약관부터</b> 봅니다</span></span></div>
+  <footer class="foot"><div class="src">출처: <a href="https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks" target="_blank" rel="noopener">Anthropic, 증류 공격 탐지와 방지 (2026-02-23)</a></div><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
   <h2>왜 하필 Orchestrator의 "고르기"를 증류하나</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
@@ -910,6 +963,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <div class="where"><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>증류의 네 단계</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
@@ -970,7 +1024,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
     </tbody>
   </table>
   <p class="mini" style="margin-top:14px"><span class="bl"><span>더 보기: <a href="https://aws.amazon.com/ko/what-is/retrieval-augmented-generation/" target="_blank" rel="noopener">RAG란?</a> · <a href="https://aws.amazon.com/ko/what-is/ai-agents/" target="_blank" rel="noopener">AI 에이전트란?</a> · <a href="https://www.ibm.com/kr-ko/think/topics/knowledge-distillation" target="_blank" rel="noopener">지식 증류란?</a></span><span>나머지 링크는 <a href="http://localhost:8888/lab/tree/day3/3_01_deep_learning.ipynb" target="_blank" rel="noopener" title="labs/day3/3_01_deep_learning.ipynb">노트북 3-1</a> ~ 3-6의 '정리'에 있습니다</span></span></p>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="nbpath">노트북 3-1: <a href="http://localhost:8888/lab/tree/day3/3_01_deep_learning.ipynb" target="_blank" rel="noopener" title="labs/day3/3_01_deep_learning.ipynb">labs/day3/3_01_deep_learning.ipynb</a></span><span class="pg"></span></footer>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 3-1: <a href="http://localhost:8888/lab/tree/day3/3_01_deep_learning.ipynb" target="_blank" rel="noopener" title="labs/day3/3_01_deep_learning.ipynb">labs/day3/3_01_deep_learning.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
