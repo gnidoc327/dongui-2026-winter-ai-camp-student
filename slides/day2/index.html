@@ -61,6 +61,7 @@ h1, h2, h3 { font-family: var(--display); color: var(--hema); margin: 0; text-wr
 h2 { font-size: 52px; line-height: 1.15; }
 .slide a { color: var(--hema); text-decoration: underline; text-decoration-color: #9DB4F0; text-underline-offset: 3px; }
 .slide a code { color: var(--hema); }
+.foot .nbpath { font-family: var(--mono, monospace); font-size: 15px; }
 h3 { font-size: 27px; line-height: 1.3; }
 p, li { font-size: 22px; line-height: 1.6; margin: 0; }
 .lede { font-size: 26px; line-height: 1.55; color: var(--muted); max-width: 30em; }
@@ -514,6 +515,26 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <h2>먼저 JupyterLab부터 켭니다</h2>
+  <div class="cols" style="grid-template-columns: 1.15fr 1fr; gap:44px; margin-top:22px; flex:none">
+    <div class="steps" style="gap:13px">
+      <div><div class="n">1</div><div><b>터미널을 엽니다</b><span><span class="bl"><span><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows:</i> <b>WSL2(Ubuntu) 터미널</b> (PowerShell 아님)</span><span><i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg>macOS:</i> 터미널</span></span></span></div></div>
+      <div><div class="n">2</div><div><b>두 줄을 칩니다</b><span><code style="display:inline-block; margin:3px 0">cd ~/dongui-2026-winter-ai-camp-student/labs</code><br><code>uv run jupyter lab</code></span></div></div>
+      <div><div class="n">3</div><div><b>주소를 브라우저에 붙여 넣습니다 (그림 1)</b><span><span class="bl"><span>저절로 열리면 그대로 씁니다</span><span>주소는 켤 때마다 바뀝니다. 이 터미널은 <b>끄지 않습니다</b></span></span></span></div></div>
+      <div><div class="n">4</div><div><b>슬라이드의 노트북 링크를 누릅니다</b><span><span class="bl"><span>예: <a href="http://localhost:8888/lab/tree/day2/2_01_sensor_data.ipynb" target="_blank" rel="noopener" title="labs/day2/2_01_sensor_data.ipynb">노트북 2-1</a>. 내 JupyterLab에서 바로 열립니다 (그림 2)</span></span></span></div></div>
+    </div>
+    <div>
+      <img src="../img/setup-12-jupyter-url.jpg" alt="JupyterLab을 켠 터미널. localhost:8888 주소에 빨간 네모" style="display:block; width:100%; height:176px; object-fit:cover; object-position:left bottom; border-radius:8px; box-shadow:0 0 0 1px var(--rule)">
+      <p class="mini" style="margin:6px 0 12px">그림 1. 빨간 네모를 <b>token 뒤까지</b> 복사</p>
+      <img src="../img/setup-08-jupyterlab.jpg" alt="JupyterLab에서 노트북을 연 화면" style="display:block; width:100%; height:176px; object-fit:cover; object-position:left top; border-radius:8px; box-shadow:0 0 0 1px var(--rule)">
+      <p class="mini" style="margin:6px 0 0">그림 2. 왼쪽 목록에서 두 번 눌러도 열립니다</p>
+    </div>
+  </div>
+  <div class="punch" style="margin-top:14px; font-size:18px"><span class="bl"><span><b>링크를 눌렀는데 로그인 화면이 나오면</b>: 3번 주소를 이 브라우저에서 먼저 엽니다</span><span><b>Kiro에서 하려면</b>: Select Kernel에서 <i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Existing</i> Jupyter Server... → 3번 주소, <i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg>Python</i> Environments... → .venv</span></span></div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="nbpath">노트북 2-1: <a href="http://localhost:8888/lab/tree/day2/2_01_sensor_data.ipynb" target="_blank" rel="noopener" title="labs/day2/2_01_sensor_data.ipynb">labs/day2/2_01_sensor_data.ipynb</a></span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
   <h2>실습 데이터: 공장 설비 13대, 5개월</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
     <colgroup><col style="width:14.4%"><col style="width:85.6%"></colgroup><thead><tr><th>항목</th><th>내용</th></tr></thead>
@@ -548,37 +569,19 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
-  <h2>매일 아침: JupyterLab 켜기</h2>
-  <div class="cols" style="grid-template-columns: 1.2fr 1fr; gap:44px; margin-top:22px; flex:none">
-    <div>
-      <h3><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows(WSL2)</i></h3>
-      <div class="steps" style="gap:12px; margin-top:12px">
-        <div><div class="n">1</div><div><b>WSL2(Ubuntu) 터미널을 엽니다</b><span>시작 메뉴 → Ubuntu-24.04. PowerShell이 아닙니다</span></div></div>
-        <div><div class="n">2</div><div><b>두 줄을 칩니다</b><span class="cmd"><code>cd ~/dongui-2026-winter-ai-camp-student/labs</code><br><code>uv run jupyter lab --no-browser</code></span></div></div>
-        <div><div class="n">3</div><div><b>주소를 끝까지 복사합니다 (위 그림)</b><span>이 터미널은 끄지 않습니다</span></div></div>
-        <div><div class="n">4</div><div><b>Kiro 노트북 오른쪽 위 Select Kernel (아래 그림)</b><span>Existing Jupyter Server... → 주소 붙여 넣기</span><span>→ Python 3 (ipykernel)</span></div></div>
-      </div>
-    </div>
-    <div><img src="../img/d2-jupyter-url.jpg" alt="JupyterLab을 켠 터미널. 복사할 http://localhost:8888 주소에 빨간 네모" style="display:block; width:100%; border:1px solid var(--rule)"><img src="../img/d2-kiro-kernel.jpg" alt="Kiro의 커널 고르기 목록. Existing Jupyter Server에 빨간 네모" style="display:block; width:100%; margin-top:14px; border:1px solid var(--rule)"></div>
-  </div>
-  <div class="punch" style="margin-top:16px"><span class="bl"><span><i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg></i><b>macOS</b>: Kiro에서 labs 폴더 열기 → Select Kernel → Python Environments... → <b>.venv</b></span><span><b>주소는 켤 때마다 바뀝니다.</b> 어제 것은 쓰지 않습니다. 첫 셀에 설비 표가 나오면 성공입니다</span><span>Kiro에서 안 되면 그 주소를 브라우저에 붙여 넣어도 똑같이 됩니다. 자세히: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md" target="_blank" rel="noopener">세팅 가이드</a> '실습 노트북 여는 법'</span></span></div>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
-</section>
-
-<section class="slide">
   <h2>오늘 실습: 어디까지 하고, 무엇이 보이면 되나</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
-    <colgroup><col style="width:5.7%"><col style="width:25.5%"><col style="width:25.5%"><col style="width:43.3%"></colgroup><thead><tr><th>교시</th><th>여는 노트북 (labs/day2)</th><th>수업에서 할 곳</th><th>이것이 보이면 된 것</th></tr></thead>
+    <colgroup><col style="width:5.7%"><col style="width:25.5%"><col style="width:25.5%"><col style="width:43.3%"></colgroup><thead><tr><th>교시</th><th>여는 노트북 (labs/day2/ 폴더)</th><th>수업에서 할 곳</th><th>이것이 보이면 된 것</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td><code>2_01_sensor_data</code></td><td>0 ~ 2절 (남으면 3·4절)</td><td>2절 그래프: 5초, 1분, 1시간 선 세 개</td></tr>
-      <tr><td>2</td><td><code>2_02_eda_cost</code></td><td>1 ~ 4절</td><td>3절 표: 최대부하의 사용량 34.7%, 요금 41.6%</td></tr>
-      <tr><td>3</td><td><code>2_03_llm_basics</code></td><td>1 ~ 5절</td><td>LLM의 답(사람마다 다름). 숫자가 표와 같은지 맞춰 보기</td></tr>
-      <tr><td>4</td><td><code>2_04_forecast</code></td><td>1 ~ 7절(Kiro Hook)</td><td>4절 표: 트리 모델 5.40kW</td></tr>
-      <tr><td>5</td><td><code>2_05_anomaly</code></td><td>1 ~ 4절</td><td>3절 표: 재현율 27.1과 16.9, 정밀도 20.5와 23.2</td></tr>
-      <tr><td>6</td><td><code>2_06_llm_report</code></td><td>1 ~ 4절</td><td>3절의 리포트, 4절의 <code>🔧 1단계</code> 줄</td></tr>
+      <tr><td>1</td><td><a href="http://localhost:8888/lab/tree/day2/2_01_sensor_data.ipynb" target="_blank" rel="noopener" title="labs/day2/2_01_sensor_data.ipynb"><code>2_01_sensor_data.ipynb</code></a></td><td>0 ~ 2절 (남으면 3·4절)</td><td>2절 그래프: 5초, 1분, 1시간 선 세 개</td></tr>
+      <tr><td>2</td><td><a href="http://localhost:8888/lab/tree/day2/2_02_eda_cost.ipynb" target="_blank" rel="noopener" title="labs/day2/2_02_eda_cost.ipynb"><code>2_02_eda_cost.ipynb</code></a></td><td>1 ~ 4절</td><td>3절 표: 최대부하의 사용량 34.7%, 요금 41.6%</td></tr>
+      <tr><td>3</td><td><a href="http://localhost:8888/lab/tree/day2/2_03_llm_basics.ipynb" target="_blank" rel="noopener" title="labs/day2/2_03_llm_basics.ipynb"><code>2_03_llm_basics.ipynb</code></a></td><td>1 ~ 5절</td><td>LLM의 답(사람마다 다름). 숫자가 표와 같은지 맞춰 보기</td></tr>
+      <tr><td>4</td><td><a href="http://localhost:8888/lab/tree/day2/2_04_forecast.ipynb" target="_blank" rel="noopener" title="labs/day2/2_04_forecast.ipynb"><code>2_04_forecast.ipynb</code></a></td><td>1 ~ 7절(Kiro Hook)</td><td>4절 표: 트리 모델 5.40kW</td></tr>
+      <tr><td>5</td><td><a href="http://localhost:8888/lab/tree/day2/2_05_anomaly.ipynb" target="_blank" rel="noopener" title="labs/day2/2_05_anomaly.ipynb"><code>2_05_anomaly.ipynb</code></a></td><td>1 ~ 4절</td><td>3절 표: 재현율 27.1과 16.9, 정밀도 20.5와 23.2</td></tr>
+      <tr><td>6</td><td><a href="http://localhost:8888/lab/tree/day2/2_06_llm_report.ipynb" target="_blank" rel="noopener" title="labs/day2/2_06_llm_report.ipynb"><code>2_06_llm_report.ipynb</code></a></td><td>1 ~ 4절</td><td>3절의 리포트, 4절의 <code>🔧 1단계</code> 줄</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px"><span class="bl"><span>노트북을 켜는 법은 앞 장에 있습니다</span><span>셀은 위에서부터 <b>Shift + Enter</b>로 실행. 표의 숫자는 값을 바꾸지 않았을 때의 것</span><span>🔧 표시 = 값을 바꿔 다시 실행해 보라는 뜻</span></span></p>
+  <p class="mini" style="margin-top:14px"><span class="bl"><span>노트북은 3번 장에서 켠 JupyterLab으로 엽니다. 이름을 누르면 열립니다</span><span>셀은 위에서부터 <b>Shift + Enter</b>로 실행. 표의 숫자는 값을 바꾸지 않았을 때의 것</span><span>🔧 표시 = 값을 바꿔 다시 실행해 보라는 뜻</span></span></p>
   <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><b>교시마다</b>: 개념 장 → 노트북 → 다시 슬라이드</span><span><b>"이제 실습"</b>이 장 아래에 나오면 노트북으로 갑니다. <b>"더 해 보기"</b>는 시간이 남을 때만</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
@@ -589,7 +592,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
   <p class="lede">센서는 5초마다 값을 보냅니다. 5개월이면 3,000만 줄입니다.</p>
   <dl class="todo">
     <dt>이번에 볼 것</dt><dd><ul><li><i>1</i><span><b>Resampling(리샘플링)</b>: 목적에 맞게 묶어서 줄이기</span></li><li><i>2</i><span><b>Kiro Steering</b>: Kiro에게 규칙을 한 번만 알려 주기</span></li></ul></dd>
-    <dt>실습</dt><dd><ul><li><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_01_sensor_data.ipynb" target="_blank" rel="noopener">노트북 2-1</a> <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_01_sensor_data.ipynb" target="_blank" rel="noopener"><code>day2/2_01_sensor_data.ipynb</code></a></span></li></ul></dd>
+    <dt>실습</dt><dd><ul><li><span><a href="http://localhost:8888/lab/tree/day2/2_01_sensor_data.ipynb" target="_blank" rel="noopener" title="labs/day2/2_01_sensor_data.ipynb">노트북 2-1</a> <a href="http://localhost:8888/lab/tree/day2/2_01_sensor_data.ipynb" target="_blank" rel="noopener" title="labs/day2/2_01_sensor_data.ipynb"><code>labs/day2/2_01_sensor_data.ipynb</code></a></span></li></ul></dd>
   </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
@@ -625,8 +628,8 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
 - 제목에 설비 이름과 기간
 - 축 이름에 단위(kW, kWh, %)</pre><img src="../img/d2-chat-hash.jpg" alt="Kiro 채팅창에 #을 치면 나오는 목록. File과 Folder에 빨간 네모" style="display:block; width:100%; margin-top:12px; border:1px solid var(--rule)"></div>
   </div>
-  <p class="mini" style="margin-top:14px; color:var(--ink)"><b style="color:var(--hema)">이제 실습</b> · <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_01_sensor_data.ipynb" target="_blank" rel="noopener">노트북 2-1</a>의 0절(규칙 만들기)부터 2절까지. 시간이 남으면 3·4절. 끝나면 2교시 표지로 돌아옵니다.</p>
-  <footer class="foot"><div class="src">더 보기: <a href="https://kiro.dev/docs/steering/" target="_blank" rel="noopener">Kiro Steering 문서</a>(영어) · <a href="https://agents.md/" target="_blank" rel="noopener">AGENTS.md</a>(여러 코딩 AI가 함께 읽는 규칙 파일. Kiro도 읽음. 영어)</div><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
+  <p class="mini" style="margin-top:14px; color:var(--ink)"><b style="color:var(--hema)">이제 실습</b> · <a href="http://localhost:8888/lab/tree/day2/2_01_sensor_data.ipynb" target="_blank" rel="noopener" title="labs/day2/2_01_sensor_data.ipynb">노트북 2-1</a>의 0절(규칙 만들기)부터 2절까지. 시간이 남으면 3·4절. 끝나면 2교시 표지로 돌아옵니다.</p>
+  <footer class="foot"><div class="src">더 보기: <a href="https://kiro.dev/docs/steering/" target="_blank" rel="noopener">Kiro Steering 문서</a>(영어) · <a href="https://agents.md/" target="_blank" rel="noopener">AGENTS.md</a>(여러 코딩 AI가 함께 읽는 규칙 파일. Kiro도 읽음. 영어)</div><span>동의대 동계 AI 교육 · 2일차</span><span class="nbpath">노트북 2-1: <a href="http://localhost:8888/lab/tree/day2/2_01_sensor_data.ipynb" target="_blank" rel="noopener" title="labs/day2/2_01_sensor_data.ipynb">labs/day2/2_01_sensor_data.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide divider">
@@ -635,7 +638,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
   <p class="lede">1교시에 1시간 단위로 묶은 데이터를 씁니다. 공장 전기요금은 시간대마다 단가가 다릅니다.</p>
   <dl class="todo">
     <dt>이번에 볼 것</dt><dd><ul><li><i>1</i><span>언제, 어떤 설비가, 얼마나 쓰는지 봅니다</span></li><li><i>2</i><span>그것을 돈과 탄소로 바꿉니다</span></li></ul></dd>
-    <dt>실습</dt><dd><ul><li><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_02_eda_cost.ipynb" target="_blank" rel="noopener">노트북 2-2</a> <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_02_eda_cost.ipynb" target="_blank" rel="noopener"><code>day2/2_02_eda_cost.ipynb</code></a></span></li></ul></dd>
+    <dt>실습</dt><dd><ul><li><span><a href="http://localhost:8888/lab/tree/day2/2_02_eda_cost.ipynb" target="_blank" rel="noopener" title="labs/day2/2_02_eda_cost.ipynb">노트북 2-2</a> <a href="http://localhost:8888/lab/tree/day2/2_02_eda_cost.ipynb" target="_blank" rel="noopener" title="labs/day2/2_02_eda_cost.ipynb"><code>labs/day2/2_02_eda_cost.ipynb</code></a></span></li></ul></dd>
   </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
@@ -663,9 +666,9 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
     <div><h3>월 요금·탄소</h3><p><span class="bl"><span>월 640만~880만 원(수업용 단가)</span><span>탄소 = kWh × 배출계수(1kWh에 나오는 이산화탄소 kg)</span></span></p></div>
   </div>
   <img src="../img/d2-heatmap.png" alt="PM-3의 요일과 시간별 평균 전력 히트맵. 평일 8시부터 24시까지 진하다" style="display:block; height:228px; margin:12px auto 0; border:1px solid var(--rule)">
-  <div class="punch" style="margin-top:12px">역률이 낮으면 요금에 할증이 붙습니다. <strong>3호기는 2월에 역률이 뚝 떨어집니다</strong>(5교시 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_05_anomaly.ipynb" target="_blank" rel="noopener">노트북 2-5</a>의 4절에서 봅니다)</div>
-  <p class="mini" style="margin-top:14px; color:var(--ink)"><b style="color:var(--hema)">이제 실습</b> · <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_02_eda_cost.ipynb" target="_blank" rel="noopener">노트북 2-2</a>의 1절부터 4절까지. 끝나면 점심입니다. 오후는 3교시 표지부터 봅니다.</p>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
+  <div class="punch" style="margin-top:12px">역률이 낮으면 요금에 할증이 붙습니다. <strong>3호기는 2월에 역률이 뚝 떨어집니다</strong>(5교시 <a href="http://localhost:8888/lab/tree/day2/2_05_anomaly.ipynb" target="_blank" rel="noopener" title="labs/day2/2_05_anomaly.ipynb">노트북 2-5</a>의 4절에서 봅니다)</div>
+  <p class="mini" style="margin-top:14px; color:var(--ink)"><b style="color:var(--hema)">이제 실습</b> · <a href="http://localhost:8888/lab/tree/day2/2_02_eda_cost.ipynb" target="_blank" rel="noopener" title="labs/day2/2_02_eda_cost.ipynb">노트북 2-2</a>의 1절부터 4절까지. 끝나면 점심입니다. 오후는 3교시 표지부터 봅니다.</p>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="nbpath">노트북 2-5: <a href="http://localhost:8888/lab/tree/day2/2_05_anomaly.ipynb" target="_blank" rel="noopener" title="labs/day2/2_05_anomaly.ipynb">labs/day2/2_05_anomaly.ipynb</a> · 노트북 2-2: <a href="http://localhost:8888/lab/tree/day2/2_02_eda_cost.ipynb" target="_blank" rel="noopener" title="labs/day2/2_02_eda_cost.ipynb">labs/day2/2_02_eda_cost.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide divider">
@@ -674,7 +677,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
   <p class="lede">6교시에 LLM이 리포트를 쓰게 합니다. 그 전에 LLM을 다루는 법부터 익힙니다.</p>
   <dl class="todo">
     <dt>LLM이란</dt><dd><ul><li><span>Large Language Model(큰 언어 모델). 글을 읽고 쓰는 AI</span></li><li><span>앞 글을 보고 <b>다음에 나올 Token(토큰)</b>을 하나씩 예측합니다</span></li><li><span>무엇을 주느냐(프롬프트)에 따라 답이 크게 달라집니다</span></li></ul></dd>
-    <dt>실습</dt><dd><ul><li><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_03_llm_basics.ipynb" target="_blank" rel="noopener">노트북 2-3</a> <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_03_llm_basics.ipynb" target="_blank" rel="noopener"><code>day2/2_03_llm_basics.ipynb</code></a></span></li></ul></dd>
+    <dt>실습</dt><dd><ul><li><span><a href="http://localhost:8888/lab/tree/day2/2_03_llm_basics.ipynb" target="_blank" rel="noopener" title="labs/day2/2_03_llm_basics.ipynb">노트북 2-3</a> <a href="http://localhost:8888/lab/tree/day2/2_03_llm_basics.ipynb" target="_blank" rel="noopener" title="labs/day2/2_03_llm_basics.ipynb"><code>labs/day2/2_03_llm_basics.ipynb</code></a></span></li></ul></dd>
   </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
@@ -713,8 +716,8 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
     </tbody>
   </table>
   <p class="mini" style="margin-top:14px"><span class="bl"><span><b>한글</b> 대략 두 글자에 1토큰 · <b>영어</b> 낱말 하나에 1토큰쯤</span><span>예: "공장 전기요금을 줄이는 방법을 한 문장으로 알려 줘."(29글자) = 약 16토큰 (gemma3:4b로 센 값)</span></span></p>
-  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><strong>토큰 = LLM이 글을 읽고 쓰는 단위</strong>. 답도 토큰을 하나씩 이어 붙여 씁니다</span><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_03_llm_basics.ipynb" target="_blank" rel="noopener">노트북 2-3</a>에서 직접 세어 봅니다</span></span></div>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><strong>토큰 = LLM이 글을 읽고 쓰는 단위</strong>. 답도 토큰을 하나씩 이어 붙여 씁니다</span><span><a href="http://localhost:8888/lab/tree/day2/2_03_llm_basics.ipynb" target="_blank" rel="noopener" title="labs/day2/2_03_llm_basics.ipynb">노트북 2-3</a>에서 직접 세어 봅니다</span></span></div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="nbpath">노트북 2-3: <a href="http://localhost:8888/lab/tree/day2/2_03_llm_basics.ipynb" target="_blank" rel="noopener" title="labs/day2/2_03_llm_basics.ipynb">labs/day2/2_03_llm_basics.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
@@ -725,8 +728,8 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
     <div><h3>Hallucination (환각)</h3><p><span class="bl"><span>모르는 것도 그럴듯하게 지어냄</span><span>다음 토큰을 이어 붙일 뿐이라 모를 때도 멈추지 않음</span></span></p></div>
   </div>
   <div class="punch"><span class="bl"><span>표를 통째로 넣지 않고 <strong>집계한 숫자만</strong> 넣습니다. 까닭은 셋입니다</span><span><b>양</b>: 5개월치 1시간 데이터(46,813줄)는 한 번에 읽을 수 있는 양을 넘음</span><span><b>보안</b>: 클라우드에 보내면 공장 데이터가 밖으로 나감</span><span><b>계산</b>: 계산기가 아니라서 합계를 틀리기도 함</span></span></div>
-  <p class="mini" style="margin-top:14px; color:var(--ink)"><b style="color:var(--hema)">이제 실습</b> · <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_03_llm_basics.ipynb" target="_blank" rel="noopener">노트북 2-3</a>의 1절부터 5절까지. 끝나면 다음 장에서 틀린 답을 함께 정리합니다.</p>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
+  <p class="mini" style="margin-top:14px; color:var(--ink)"><b style="color:var(--hema)">이제 실습</b> · <a href="http://localhost:8888/lab/tree/day2/2_03_llm_basics.ipynb" target="_blank" rel="noopener" title="labs/day2/2_03_llm_basics.ipynb">노트북 2-3</a>의 1절부터 5절까지. 끝나면 다음 장에서 틀린 답을 함께 정리합니다.</p>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="nbpath">노트북 2-3: <a href="http://localhost:8888/lab/tree/day2/2_03_llm_basics.ipynb" target="_blank" rel="noopener" title="labs/day2/2_03_llm_basics.ipynb">labs/day2/2_03_llm_basics.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
@@ -747,7 +750,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
   <dl class="todo">
     <dt>어제와 다른 점</dt><dd><ul><li><span>어제는 PM-3 한 대, 오늘은 설비 13대 합계로 학습·평가합니다</span></li></ul></dd>
     <dt>어디에 쓰나</dt><dd><ul><li><span>요금 예산, 피크 관리, 이상탐지</span></li></ul></dd>
-    <dt>실습</dt><dd><ul><li><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_04_forecast.ipynb" target="_blank" rel="noopener">노트북 2-4</a> <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_04_forecast.ipynb" target="_blank" rel="noopener"><code>day2/2_04_forecast.ipynb</code></a></span></li></ul></dd>
+    <dt>실습</dt><dd><ul><li><span><a href="http://localhost:8888/lab/tree/day2/2_04_forecast.ipynb" target="_blank" rel="noopener" title="labs/day2/2_04_forecast.ipynb">노트북 2-4</a> <a href="http://localhost:8888/lab/tree/day2/2_04_forecast.ipynb" target="_blank" rel="noopener" title="labs/day2/2_04_forecast.ipynb"><code>labs/day2/2_04_forecast.ipynb</code></a></span></li></ul></dd>
   </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
@@ -842,8 +845,8 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 }</pre><img src="../img/d2-hook-triggered.jpg" alt="Kiro 채팅에 1 tool call, 1 hook triggered가 나온 화면" style="display:block; width:100%; margin-top:12px; border:1px solid var(--rule)"></div>
   </div>
   <div class="punch" style="margin-top:20px; font-size:18px"><span class="bl"><span>Hook은 <strong>Kiro가 바꾼 파일</strong>에만 반응합니다. 내가 직접 고친 파일에는 돌지 않습니다</span><span>말로 만들기: Kiro 패널 Agent Hooks의 <b>+ → Ask Kiro to create a hook</b></span></span></div>
-  <p class="mini" style="margin-top:14px; color:var(--ink)"><b style="color:var(--hema)">이제 실습</b> · <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_04_forecast.ipynb" target="_blank" rel="noopener">노트북 2-4</a>의 1절부터 6절로 예측을 하고, 7절에서 Hook을 켭니다. 끝나면 5교시 표지로 돌아옵니다.</p>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
+  <p class="mini" style="margin-top:14px; color:var(--ink)"><b style="color:var(--hema)">이제 실습</b> · <a href="http://localhost:8888/lab/tree/day2/2_04_forecast.ipynb" target="_blank" rel="noopener" title="labs/day2/2_04_forecast.ipynb">노트북 2-4</a>의 1절부터 6절로 예측을 하고, 7절에서 Hook을 켭니다. 끝나면 5교시 표지로 돌아옵니다.</p>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="nbpath">노트북 2-4: <a href="http://localhost:8888/lab/tree/day2/2_04_forecast.ipynb" target="_blank" rel="noopener" title="labs/day2/2_04_forecast.ipynb">labs/day2/2_04_forecast.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide divider">
@@ -851,11 +854,11 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
   <h2>이상탐지</h2>
   <p class="lede">4교시에는 '얼마나 쓸지'를 맞혔습니다. 이번에는 '평소와 다른 때'를 찾습니다.</p>
   <dl class="todo">
-    <dt>견주는 방법</dt><dd><ul><li><span>같은 요일·같은 시각의 평소 값과 견줍니다</span></li><li><span>4교시의 예측 모델은 쓰지 않습니다(예측과 견주는 방법은 내일 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener">노트북 3-4</a>)</span></li></ul></dd>
+    <dt>견주는 방법</dt><dd><ul><li><span>같은 요일·같은 시각의 평소 값과 견줍니다</span></li><li><span>4교시의 예측 모델은 쓰지 않습니다(예측과 견주는 방법은 내일 <a href="http://localhost:8888/lab/tree/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener" title="labs/day3/3_04_multi_agent.ipynb">노트북 3-4</a>)</span></li></ul></dd>
     <dt>Unsupervised<br>(비지도 학습)</dt><dd><ul><li><span>이상은 정답을 미리 알기 어려워 평소에서 벗어난 것을 찾습니다</span></li><li><span>수업용 데이터는 정답표가 있어 채점할 수 있습니다</span></li></ul></dd>
-    <dt>실습</dt><dd><ul><li><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_05_anomaly.ipynb" target="_blank" rel="noopener">노트북 2-5</a> <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_05_anomaly.ipynb" target="_blank" rel="noopener"><code>day2/2_05_anomaly.ipynb</code></a></span></li></ul></dd>
+    <dt>실습</dt><dd><ul><li><span><a href="http://localhost:8888/lab/tree/day2/2_05_anomaly.ipynb" target="_blank" rel="noopener" title="labs/day2/2_05_anomaly.ipynb">노트북 2-5</a> <a href="http://localhost:8888/lab/tree/day2/2_05_anomaly.ipynb" target="_blank" rel="noopener" title="labs/day2/2_05_anomaly.ipynb"><code>labs/day2/2_05_anomaly.ipynb</code></a></span></li></ul></dd>
   </dl>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="nbpath">노트북 3-4: <a href="http://localhost:8888/lab/tree/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener" title="labs/day3/3_04_multi_agent.ipynb">labs/day3/3_04_multi_agent.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
@@ -886,8 +889,8 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
       <div style="font-size:20px"><span class="bl"><span>아무 데나 잘라 <b>금방 혼자 남는 점</b>을 찾음(Isolation = 외따로 떨어짐)</span><span>전력, 역률, 전류를 <b>함께</b> 봄</span><span>자르는 트리(Tree)를 여러 개 써서 Forest</span></span></div></div>
   </div>
   <div class="punch" style="margin-top:18px"><span class="bl"><span>오늘 찾을 것: 분쇄기(1)의 <strong>베어링 마모</strong>. 2주 동안 서서히 나빠집니다</span></span></div>
-  <p class="mini" style="margin-top:14px; color:var(--ink)"><b style="color:var(--hema)">이제 실습</b> · <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_05_anomaly.ipynb" target="_blank" rel="noopener">노트북 2-5</a>의 1절부터 4절까지. 끝나면 다음 장에서 결과를 함께 읽습니다.</p>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
+  <p class="mini" style="margin-top:14px; color:var(--ink)"><b style="color:var(--hema)">이제 실습</b> · <a href="http://localhost:8888/lab/tree/day2/2_05_anomaly.ipynb" target="_blank" rel="noopener" title="labs/day2/2_05_anomaly.ipynb">노트북 2-5</a>의 1절부터 4절까지. 끝나면 다음 장에서 결과를 함께 읽습니다.</p>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="nbpath">노트북 2-5: <a href="http://localhost:8888/lab/tree/day2/2_05_anomaly.ipynb" target="_blank" rel="noopener" title="labs/day2/2_05_anomaly.ipynb">labs/day2/2_05_anomaly.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
@@ -915,9 +918,9 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
   <p class="lede">오늘 다룬 사용량·요금, 예측, 이상탐지를 모아 매일 아침 받는 리포트를 만듭니다.</p>
   <dl class="todo">
     <dt>숫자</dt><dd><ul><li><span>코드가 계산하고, LLM에는 집계한 값만 줍니다</span></li></ul></dd>
-    <dt>예측</dt><dd><ul><li><span>4교시 모델이 아니라 더 단순한 규칙을 씁니다(까닭은 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_06_llm_report.ipynb" target="_blank" rel="noopener">노트북 2-6</a>의 1절)</span></li></ul></dd>
+    <dt>예측</dt><dd><ul><li><span>4교시 모델이 아니라 더 단순한 규칙을 씁니다(까닭은 <a href="http://localhost:8888/lab/tree/day2/2_06_llm_report.ipynb" target="_blank" rel="noopener" title="labs/day2/2_06_llm_report.ipynb">노트북 2-6</a>의 1절)</span></li></ul></dd>
     <dt>내일로</dt><dd><ul><li><span>에이전트(도구를 스스로 골라 여러 단계로 일을 끝내는 LLM 프로그램)의 기초입니다</span></li></ul></dd>
-    <dt>실습</dt><dd><ul><li><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_06_llm_report.ipynb" target="_blank" rel="noopener">노트북 2-6</a> <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_06_llm_report.ipynb" target="_blank" rel="noopener"><code>day2/2_06_llm_report.ipynb</code></a></span></li></ul></dd>
+    <dt>실습</dt><dd><ul><li><span><a href="http://localhost:8888/lab/tree/day2/2_06_llm_report.ipynb" target="_blank" rel="noopener" title="labs/day2/2_06_llm_report.ipynb">노트북 2-6</a> <a href="http://localhost:8888/lab/tree/day2/2_06_llm_report.ipynb" target="_blank" rel="noopener" title="labs/day2/2_06_llm_report.ipynb"><code>labs/day2/2_06_llm_report.ipynb</code></a></span></li></ul></dd>
   </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
@@ -940,8 +943,8 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
     </tbody>
   </table>
   <p class="mini" style="margin-top:14px"><span class="bl"><span><b>다른 이름</b>: structured output(구조화 출력), function calling(함수 호출)</span><span><b>MCP</b>(1일차): 이런 도구를 어느 AI에나 같은 방식으로 꽂는 약속</span></span></p>
-  <p class="mini" style="margin-top:14px; color:var(--ink)"><b style="color:var(--hema)">이제 실습</b> · <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_06_llm_report.ipynb" target="_blank" rel="noopener">노트북 2-6</a>의 1절부터 4절까지. 끝나면 다음 장에서 오늘을 정리합니다.</p>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
+  <p class="mini" style="margin-top:14px; color:var(--ink)"><b style="color:var(--hema)">이제 실습</b> · <a href="http://localhost:8888/lab/tree/day2/2_06_llm_report.ipynb" target="_blank" rel="noopener" title="labs/day2/2_06_llm_report.ipynb">노트북 2-6</a>의 1절부터 4절까지. 끝나면 다음 장에서 오늘을 정리합니다.</p>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="nbpath">노트북 2-6: <a href="http://localhost:8888/lab/tree/day2/2_06_llm_report.ipynb" target="_blank" rel="noopener" title="labs/day2/2_06_llm_report.ipynb">labs/day2/2_06_llm_report.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
