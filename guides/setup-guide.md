@@ -17,8 +17,8 @@
 
 | 언제 | 할 일 |
 |---|---|
-| 4교시에 꼭 | ① 2교시에 걸어 둔 모델이 다 받아졌는지 보기(4-1. 아직이면 기다리지 않고 다음으로) ② Gemini 키와 노트북 1-4의 2절(4-2) ③ Docker(5단계) ④ Kiro에 `aws-knowledge` MCP 연결([Kiro 가이드 6-2](kiro-setup-guide.md#6-2-mcp-등록--kiro-cli)의 첫 줄) ⑤ 실습 데이터 확인(`ls ~/dongui-2026-winter-ai-camp-student/labs/data/power`) |
-| 5교시에 이어서 | ① AWS CLI(5단계) ② Node.js와 `playwright` MCP(Kiro 가이드 6-1 ~ 6-3) ③ `bash download.sh` 한 번 더(Docker 이미지와 화면 패키지) ④ GitHub·Vercel 가입([4일차 준비 ①](../labs/day4/README.md#4일차-준비-1일차에-함께)) |
+| 4교시에 꼭 | ① 2교시에 걸어 둔 모델이 다 받아졌는지 보기(4-1. 아직이면 기다리지 않고 다음으로)<br>② Gemini 키와 노트북 1-4의 2절(4-2)<br>③ Docker(5단계)<br>④ Kiro에 `aws-knowledge` MCP 연결([Kiro 가이드 6-2](kiro-setup-guide.md#6-2-mcp-등록--kiro-cli)의 첫 줄)<br>⑤ 실습 데이터 확인(`ls ~/dongui-2026-winter-ai-camp-student/labs/data/power`) |
+| 5교시에 이어서 | ① AWS CLI(5단계)<br>② Node.js와 `playwright` MCP(Kiro 가이드 6-1 ~ 6-3)<br>③ `bash download.sh` 한 번 더(Docker 이미지와 화면 패키지)<br>④ GitHub·Vercel 가입([4일차 준비 ①](../labs/day4/README.md#4일차-준비-1일차에-함께)) |
 | 시간이 남으면 | Upstage 키(4-2의 ②) |
 
 교시 안에 못 끝난 단계는 붙잡고 있지 말고 **5교시(환경 점검)** 에 이어서 합니다. 내려받기는 점심시간과 쉬는 시간에도 이어지게 창을 열어 둡니다.
@@ -155,7 +155,12 @@ wsl --set-default Ubuntu-24.04
 
 드라이브가 둘 이상인 PC에서만 봅니다. C:에 20GB 넘게 남아 있고 재부팅해도 그대로인 내 노트북이면 건너뜁니다.
 
-**⓪ 쓸 드라이브 고르기.** PowerShell에서 아래를 치면 쓸 수 있는 드라이브가 나옵니다. C:가 아니고, `NTFS`이고, 남은 용량이 20GB를 넘는 것을 고릅니다. 여러 개면 가장 많이 남은 것으로 합니다. USB와 외장 디스크는 쓰지 않습니다(느리고, 빠지면 Ubuntu가 멈춥니다). 외장 SSD는 목록에 나올 수 있으니 꽂은 것이 있으면 뽑고 칩니다. C:만 나오면 이 방법은 쓸 수 없습니다. C:를 비우거나 [브라우저에서 실습](stuck-guide.md#브라우저에서-실습하기-github-codespaces)합니다.
+**⓪ 쓸 드라이브 고르기.** PowerShell에서 아래를 치면 쓸 수 있는 드라이브가 나옵니다.
+
+- C:가 아니고, `NTFS`이고, 남은 용량이 20GB를 넘는 것을 고릅니다.
+- 여러 개면 가장 많이 남은 것으로 합니다.
+- USB와 외장 디스크는 쓰지 않습니다(느리고, 빠지면 Ubuntu가 멈춥니다). 외장 SSD는 목록에 나올 수 있으니 꽂은 것이 있으면 뽑고 칩니다.
+- C:만 나오면 이 방법은 쓸 수 없습니다. C:를 비우거나 [브라우저에서 실습](stuck-guide.md#브라우저에서-실습하기-github-codespaces)합니다.
 
 ```powershell
 Get-Volume | Where-Object { $_.DriveLetter -and $_.DriveType -eq 'Fixed' } | Format-Table DriveLetter, FileSystemType, @{ n='남은GB'; e={ [int]($_.SizeRemaining/1GB) } }
@@ -190,7 +195,10 @@ wsl --manage Ubuntu-24.04 --move "$D\WSL\Ubuntu-24.04"
 학교 실습실 PC에는 껐다 켜면 C:를 처음 상태로 되돌리는 프로그램이 깔려 있기도 합니다. 그런 PC에서는 C:에 설치한 것이 다음 날 모두 사라집니다. **될 수 있으면 내 노트북으로 합니다.** 그 PC로 해야 하면 아래 순서입니다.
 
 1. **먼저 확인합니다(큰 파일을 받기 전에).** 바탕 화면과 **다른 드라이브마다**(D:, E:, F: 등 보이는 대로) 빈 폴더를 하나씩 만들고 재부팅합니다. 폴더가 **남아 있는 드라이브**가 쓸 수 있는 드라이브입니다. 모두 사라졌으면 이 PC에는 아무것도 남길 수 없으니 [브라우저에서 실습하기](stuck-guide.md#브라우저에서-실습하기-github-codespaces)로 합니다. 바탕 화면 것까지 남아 있으면 초기화되는 PC가 아닙니다.
-2. **WSL이 이미 켜져 있는지 봅니다.** PowerShell에서 `wsl --version`을 칩니다. 버전이 나오면 3번으로 갑니다. 안 나오면 WSL을 새로 켜야 하는데, 켜려면 재부팅이 필요하고 재부팅하면 다시 꺼집니다. 이때는 실습실 관리자에게 초기화를 잠깐 풀고 WSL을 설치해 달라고 하거나, 브라우저에서 실습합니다.
+2. **WSL이 이미 켜져 있는지 봅니다.** PowerShell에서 `wsl --version`을 칩니다.
+
+   - 버전이 나오면 3번으로 갑니다.
+   - 안 나오면 WSL을 새로 켜야 하는데, 켜려면 재부팅이 필요하고 재부팅하면 다시 꺼집니다. 이때는 실습실 관리자에게 초기화를 잠깐 풀고 WSL을 설치해 달라고 하거나, 브라우저에서 실습합니다.
 3. **남는 드라이브에 Ubuntu를 설치합니다.** 위 ①의 상자입니다. 사용자 이름과 비밀번호를 정한 뒤, **Ubuntu 창에서** 이 한 줄을 쳐 둡니다. 다시 연결했을 때 내 계정으로 열리게 합니다.
 
 ```bash
@@ -204,7 +212,11 @@ $D = "D:"                                          # 내가 고른 드라이브�
 Set-Content -Encoding ascii "$D\WSL\reconnect.bat" '@echo off', 'wsl --import-in-place Ubuntu-24.04 "%~dp0Ubuntu-24.04\ext4.vhdx"', 'wsl -d Ubuntu-24.04 --cd ~'
 ```
 
-5. **Docker Desktop 대신 Ubuntu 안에 Docker를 설치합니다.** Docker Desktop은 C:에 깔려 매번 사라지지만, 이렇게 하면 Ubuntu와 함께 남습니다([Docker 공식 설치 스크립트](https://docs.docker.com/engine/install/ubuntu/#install-using-the-convenience-script)). Ubuntu 창에서 치고, 창을 닫았다 새로 엽니다. 설치 중에 `WSL DETECTED: We recommend using Docker Desktop`이 나와도 그대로 두면 20초 뒤 이어집니다. 가이드의 'Docker Desktop을 켭니다'는 건너뜁니다. Ubuntu를 열면 같이 켜집니다.
+5. **Docker Desktop 대신 Ubuntu 안에 Docker를 설치합니다.** Docker Desktop은 C:에 깔려 매번 사라지지만, 이렇게 하면 Ubuntu와 함께 남습니다([Docker 공식 설치 스크립트](https://docs.docker.com/engine/install/ubuntu/#install-using-the-convenience-script)).
+
+   - Ubuntu 창에서 치고, 창을 닫았다 새로 엽니다.
+   - 설치 중에 `WSL DETECTED: We recommend using Docker Desktop`이 나와도 그대로 두면 20초 뒤 이어집니다.
+   - 가이드의 'Docker Desktop을 켭니다'는 건너뜁니다. Ubuntu를 열면 같이 켜집니다.
 
 ```bash
 curl -fsSL https://get.docker.com -o /tmp/get-docker.sh && sudo sh /tmp/get-docker.sh
@@ -299,7 +311,11 @@ macOS의 `sudo` 비밀번호는 **맥 로그인 비밀번호**(잠금 화면에�
 
 **메모리 8GB 노트북에서 느릴 때**
 
-WSL은 노트북 메모리의 절반(약 4GB)을 씁니다. 이 크기에서는 가벼운 `gemma3:1b`로 실습을 모두 할 수 있습니다. WSL 메모리는 늘리지 않습니다. 늘리면 더 크고 느린 `gemma3:4b`로 바뀌고, Windows가 쓸 메모리가 모자랍니다. 느리면 이렇게 합니다.
+WSL은 노트북 메모리의 절반(약 4GB)을 씁니다. 이 크기에서는 가벼운 `gemma3:1b`로 실습을 모두 할 수 있습니다.
+
+WSL 메모리는 늘리지 않습니다. 늘리면 더 크고 느린 `gemma3:4b`로 바뀌고, Windows가 쓸 메모리가 모자랍니다.
+
+느리면 이렇게 합니다.
 
 1. JupyterLab 메뉴 **Kernel → Shut Down All Kernels...** 로 다 쓴 노트북의 커널을 끕니다. 지금 하던 노트북은 처음부터 다시 실행합니다.
 2. 안 쓰는 브라우저 탭과 프로그램을 닫습니다.
@@ -323,7 +339,7 @@ WSL은 노트북 메모리의 절반(약 4GB)을 씁니다. 이 크기에서는 
 
 ![Windows 기능 켜기/끄기 창. Linux용 Windows 하위 시스템과, 아래로 내리면 나오는 가상 머신 플랫폼을 체크하고 확인을 누릅니다](img/setup-29-windows-features.jpg)
 
-▲ **네모 1**: **Linux용 Windows 하위 시스템**을 체크합니다. **네모 2**: 목록을 아래로 내려 **가상 머신 플랫폼**도 체크합니다(이 그림에는 아직 안 보입니다). **네모 3**: **확인**을 누릅니다. 위에 보이는 Hyper-V는 그대로 둡니다. Home에는 그 줄이 없습니다.
+▲ **네모 1**: **Linux용 Windows 하위 시스템**을 체크합니다.<br>**네모 2**: 목록을 아래로 내려 **가상 머신 플랫폼**도 체크합니다(이 그림에는 아직 안 보입니다).<br>**네모 3**: **확인**을 누릅니다. 위에 보이는 Hyper-V는 그대로 둡니다. Home에는 그 줄이 없습니다.
 
 **방법 2. 명령으로 켜기** — PowerShell을 **관리자 권한으로 실행**해 두 줄을 치고 다시 시작합니다.
 
@@ -480,7 +496,11 @@ uv sync --inexact
 
 6. 점검:
 
-> **Python 파일은 항상 `uv run ...`으로 실행하세요.** `python3 check.py`처럼 실행하면 노트북에 원래 깔린 오래된 Python(예: 3.9)이 쓰여 오류가 납니다. `check.py`는 이 경우 "Python 버전이 너무 낮습니다"라는 안내를 띄우고 멈춥니다. Windows(Ubuntu)의 `python3`는 버전은 맞지만 실습 패키지가 없어 `numpy` 같은 줄이 `[실패]`로 나옵니다. 고장이 아니니 `uv run check.py`로 다시 실행합니다.
+> **Python 파일은 항상 `uv run ...`으로 실행하세요.** `python3 check.py`처럼 실행하면 노트북에 원래 깔린 오래된 Python(예: 3.9)이 쓰여 오류가 납니다. `check.py`는 이 경우 "Python 버전이 너무 낮습니다"라는 안내를 띄우고 멈춥니다.
+>
+> Windows(Ubuntu)의 `python3`는 버전은 맞지만 실습 패키지가 없어 `numpy` 같은 줄이 `[실패]`로 나옵니다.
+>
+> 고장이 아니니 `uv run check.py`로 다시 실행합니다.
 
 ```bash
 uv run check.py --quick
@@ -543,7 +563,10 @@ Ollama는 모델이 아니라, 모델 파일을 내려받아 내 노트북에서
 
 #### 설치와 모델 받기
 
-**2교시에 `bash download.sh`를 걸어 두었다면 설치와 모델 받기가 함께 됩니다.** 그 창을 봅니다. 두 모델 줄이 모두 ✅면 아래 "모델 이름 읽는 법"으로 갑니다. 중간에 멈췄으면 한 번 더 실행합니다. 받던 데서 이어집니다.
+**2교시에 `bash download.sh`를 걸어 두었다면 설치와 모델 받기가 함께 됩니다.** 그 창을 봅니다.
+
+- 두 모델 줄이 모두 ✅면 아래 "모델 이름 읽는 법"으로 갑니다.
+- 중간에 멈췄으면 한 번 더 실행합니다. 받던 데서 이어집니다.
 
 ```bash
 cd ~/dongui-2026-winter-ai-camp-student/labs
@@ -623,7 +646,9 @@ uv run python -m common.hardware --test
 | 맥 Apple 칩 (M1 이후) | 내장 GPU | 메모리 8GB 이상 `gemma3:4b`, 8GB 미만 `gemma3:1b` (더 큰 모델은 아래 표) |
 | 내장 그래픽만 있는 Windows 노트북 (Intel Iris·UHD, AMD Radeon 내장) | CPU (WSL에서는 내장 그래픽을 못 씀) | WSL 몫 메모리 4GB 이상 `gemma3:4b`, 그보다 작으면 `gemma3:1b` |
 
-**내 컴퓨터가 좋으면 더 큰 모델도 써 봅니다 (선택).** 수업은 모두 `gemma3:4b`로 합니다. 자료의 답과 숫자도 `gemma3:4b`로 잰 것입니다. 그래서 먼저 4b로 실습하고, 시간이 남을 때 큰 모델로 바꿔 같은 질문의 답을 견줍니다. 큰 모델은 USB에 없습니다. 용량이 크니 강의실 인터넷이 느리면 집에서 받습니다.
+**내 컴퓨터가 좋으면 더 큰 모델도 써 봅니다 (선택).** 수업은 모두 `gemma3:4b`로 합니다. 자료의 답과 숫자도 `gemma3:4b`로 잰 것입니다. 그래서 먼저 4b로 실습하고, 시간이 남을 때 큰 모델로 바꿔 같은 질문의 답을 견줍니다.
+
+큰 모델은 USB에 없습니다. 용량이 크니 강의실 인터넷이 느리면 집에서 받습니다.
 
 | 그래픽카드 전용 메모리 | 예 | 바꿔 볼 큰 모델 | 4일차 챗봇용 (도구를 스스로 부름) |
 |---|---|---|---|
@@ -653,7 +678,11 @@ uv run python -m common.hardware --test
 
 #### 임베딩 모델 받기 (3일차 RAG용, 약 1.2GB)
 
-`bge-m3`는 질문에 답하는 모델이 아닙니다. 글을 숫자 묶음으로 바꾸기만 합니다. 이 일을 임베딩(embedding)이라고 하고, 이런 모델을 임베딩 모델이라고 부릅니다. 뜻이 비슷한 글은 숫자도 가깝게 나옵니다. 그래서 많은 문서 가운데 질문과 뜻이 비슷한 부분을 찾을 수 있습니다. 3일차에 공장 문서(요금 규정, 설비 매뉴얼)를 찾아서 답하는 실습(RAG)에 쓰고, 오늘은 받아 두기만 합니다.
+`bge-m3`는 질문에 답하는 모델이 아닙니다. 글을 숫자 묶음으로 바꾸기만 합니다. 이 일을 임베딩(embedding)이라고 하고, 이런 모델을 임베딩 모델이라고 부릅니다.
+
+뜻이 비슷한 글은 숫자도 가깝게 나옵니다. 그래서 많은 문서 가운데 질문과 뜻이 비슷한 부분을 찾을 수 있습니다.
+
+3일차에 공장 문서(요금 규정, 설비 매뉴얼)를 찾아서 답하는 실습(RAG)에 쓰고, 오늘은 받아 두기만 합니다.
 
 ```bash
 ollama pull bge-m3
@@ -705,7 +734,11 @@ ollama run gemma3:4b "공장 전력 데이터를 분석할 때 먼저 볼 것을
 
 ### 4-2. 클라우드 LLM API 키 (Gemini, Upstage)
 
-클라우드 LLM은 회사의 큰 컴퓨터에서 돕니다. 그래서 실습 코드가 인터넷으로 질문을 보내고 답을 받아 옵니다. 이렇게 프로그램이 다른 회사의 서비스를 불러 쓰는 창구를 **API**라고 합니다. 휴대폰 날씨 앱이 기상청 자료를 받아 오는 것도 API입니다([더 보기, AWS](https://aws.amazon.com/ko/what-is/api/)). **API 키**는 그 창구에서 누가 쓰는지 알려 주는 출입증(긴 글자열)입니다. 실습 코드는 질문을 보낼 때마다 이 키를 함께 보냅니다. 키는 코드가 아니라 `.env`라는 설정 파일에 적어 둡니다. 코드에 직접 쓰면 코드를 공유할 때 키도 같이 새기 때문입니다.
+클라우드 LLM은 회사의 큰 컴퓨터에서 돕니다. 그래서 실습 코드가 인터넷으로 질문을 보내고 답을 받아 옵니다.
+
+이렇게 프로그램이 다른 회사의 서비스를 불러 쓰는 창구를 **API**라고 합니다. 휴대폰 날씨 앱이 기상청 자료를 받아 오는 것도 API입니다([더 보기, AWS](https://aws.amazon.com/ko/what-is/api/)).
+
+**API 키**는 그 창구에서 누가 쓰는지 알려 주는 출입증(긴 글자열)입니다. 실습 코드는 질문을 보낼 때마다 이 키를 함께 보냅니다. 키는 코드가 아니라 `.env`라는 설정 파일에 적어 둡니다. 코드에 직접 쓰면 코드를 공유할 때 키도 같이 새기 때문입니다.
 
 **Gemini를 기본으로 씁니다.** 카드 없이 무료로 쓸 수 있고 그림도 읽기 때문입니다. Upstage 키는 시간이 남을 때만 만듭니다. 4교시에는 ①을 마치면 ②를 건너뛰고 ③으로 갑니다.
 
@@ -787,7 +820,11 @@ ollama run gemma3:4b "공장 전력 데이터를 분석할 때 먼저 볼 것을
 
 ![Upstage Playground 화면. 오른쪽에서 모델을 고르고 아래 칸에 질문을 씁니다](img/setup-16-upstage-playground.jpg)
 
-▲ **네모 1**: 쓸 모델입니다. **Solar Mini 4.5** 그대로 둡니다. **네모 2**: 여기에 질문을 씁니다. 아래의 쿠키 안내가 가리면 **Decline**을 눌러 닫습니다. 보내면 **새 탭**(Solar Chat)이 열립니다. 로그인하라고 하면 방금 만든 계정으로 들어갑니다.
+▲ **네모 1**: 쓸 모델입니다. **Solar Mini 4.5** 그대로 둡니다.<br>**네모 2**: 여기에 질문을 씁니다.
+
+아래의 쿠키 안내가 가리면 **Decline**을 눌러 닫습니다.
+
+보내면 **새 탭**(Solar Chat)이 열립니다. 로그인하라고 하면 방금 만든 계정으로 들어갑니다.
 
 ![새 탭에 질문이 옮겨진 화면](img/setup-27-upstage-solar-send.jpg)
 
@@ -879,7 +916,12 @@ uv run python -m common.keycheck
 
 크레딧이 있다면 아주 넉넉합니다. $1로 5일 실습을 `solar-mini-4-5`로 200번 넘게 돌릴 수 있습니다. 1분 한도도 Gemini보다 큽니다. 그래도 기본이 Gemini인 까닭은 **새로 가입한 사람이 돈을 내지 않고 쓸 수 있는 쪽이 Gemini**이기 때문입니다.
 
-**쓸 수 있는 다른 모델**: Gemini 무료 등급에서는 `gemini-3.1-flash-lite`, `gemini-3.6-flash`, `gemini-3.8-flash`도 쓸 수 있습니다. 한도는 모델마다 따로이니 비율 제한 화면에서 먼저 봅니다. 바꾸려면 `.env`의 `LLM_MODEL=` 뒤에 이름을 적습니다. 수업은 기본값(빈칸)으로 합니다. `LLM_PROVIDER`를 바꾸면 이 칸을 비웁니다. 모델 이름은 회사마다 달라서 그대로 두면 `404`가 납니다.
+**쓸 수 있는 다른 모델**: Gemini 무료 등급에서는 `gemini-3.1-flash-lite`, `gemini-3.6-flash`, `gemini-3.8-flash`도 쓸 수 있습니다.
+
+- 한도는 모델마다 따로이니 비율 제한 화면에서 먼저 봅니다.
+- 바꾸려면 `.env`의 `LLM_MODEL=` 뒤에 이름을 적습니다.
+- 수업은 기본값(빈칸)으로 합니다.
+- `LLM_PROVIDER`를 바꾸면 이 칸을 비웁니다. 모델 이름은 회사마다 달라서 그대로 두면 `404`가 납니다.
 
 #### ⑥ 한도에 걸리면 (429)
 
@@ -944,7 +986,7 @@ Docker는 프로그램을 돌리는 데 필요한 것까지 한 상자에 담아
 
 ![Docker Desktop 설정 → WSL integration. Enable integration with additional distros에서 Ubuntu(수업용은 Ubuntu-24.04)를 고르고 Apply & Restart Engine을 누릅니다](img/setup-10-docker-wsl.jpg)
 
-▲ **네모 1**: 오른쪽 위 톱니바퀴(Settings)를 누릅니다. **네모 2**: 오른쪽 목록에서 **WSL integration**을 누릅니다. **네모 3**: **Enable integration with additional distros** 칸에서 수업용 Ubuntu를 고릅니다(이 그림에는 `UBUNTU`로 보이고, 수업용은 `UBUNTU-24.04`입니다). **네모 4**: **Apply & Restart Engine**을 누릅니다.
+▲ **네모 1**: 오른쪽 위 톱니바퀴(Settings)를 누릅니다.<br>**네모 2**: 오른쪽 목록에서 **WSL integration**을 누릅니다.<br>**네모 3**: **Enable integration with additional distros** 칸에서 수업용 Ubuntu를 고릅니다(이 그림에는 `UBUNTU`로 보이고, 수업용은 `UBUNTU-24.04`입니다).<br>**네모 4**: **Apply & Restart Engine**을 누릅니다.
 
 > **이미 Rancher Desktop을 쓰고 있으면** Docker Desktop을 새로 설치하지 않아도 됩니다. 아래 [회사에서는 Rancher Desktop](#회사에서는-rancher-desktop-무엇이-다른가요)의 "설정 세 가지"만 확인합니다.
 
@@ -999,7 +1041,11 @@ Docker 공식 문서에 적힌 Docker Desktop의 조건입니다([Docker Desktop
 | Windows | 10과 11 | **11만** ([설치 조건, 영어](https://docs.rancherdesktop.io/getting-started/installation)) |
 | 자료와 도움말 | 많음 | 적은 편 |
 
-둘 다 하는 일은 같습니다. Windows와 macOS에는 컨테이너를 바로 돌릴 수 없어서, 안에 작은 리눅스를 하나 켜고 그 위에서 Docker를 돌려 줍니다. 그래서 이 수업에서 배운 명령과 만든 이미지는 회사에서 Rancher Desktop으로 바꿔도 그대로 씁니다. 이 과정의 3일차 DB와 4일차 예측 서버 이미지도 맥의 Rancher Desktop에서 고치지 않고 돌려 확인했습니다. Windows의 Rancher Desktop은 직접 해 보지 않았고, 설정 이름과 하는 일만 공식 문서와 공개된 소스 코드로 확인했습니다.
+둘 다 하는 일은 같습니다. Windows와 macOS에는 컨테이너를 바로 돌릴 수 없어서, 안에 작은 리눅스를 하나 켜고 그 위에서 Docker를 돌려 줍니다.
+
+그래서 이 수업에서 배운 명령과 만든 이미지는 회사에서 Rancher Desktop으로 바꿔도 그대로 씁니다. 이 과정의 3일차 DB와 4일차 예측 서버 이미지도 맥의 Rancher Desktop에서 고치지 않고 돌려 확인했습니다.
+
+Windows의 Rancher Desktop은 직접 해 보지 않았고, 설정 이름과 하는 일만 공식 문서와 공개된 소스 코드로 확인했습니다.
 
 **Rancher Desktop을 쓸 때 설정 세 가지** (https://rancherdesktop.io 에서 설치)
 

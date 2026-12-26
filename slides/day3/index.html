@@ -59,6 +59,8 @@ body.scroll .slide { position: relative; display: flex; width: 1280px; height: 7
 /* type scale (1.25 ratio from 22px body) */
 h1, h2, h3 { font-family: var(--display); color: var(--hema); margin: 0; text-wrap: balance; word-break: keep-all; font-weight: 700; letter-spacing: -0.02em; }
 h2 { font-size: 52px; line-height: 1.15; }
+.slide a { color: var(--hema); text-decoration: underline; text-decoration-color: #9DB4F0; text-underline-offset: 3px; }
+.slide a code { color: var(--hema); }
 h3 { font-size: 27px; line-height: 1.3; }
 p, li { font-size: 22px; line-height: 1.6; margin: 0; }
 .lede { font-size: 26px; line-height: 1.55; color: var(--muted); max-width: 30em; }
@@ -229,7 +231,52 @@ ol.rank li.dim::before { content: "·"; }
 .agenda .n { font-family: var(--display); font-weight: 900; font-size: 30px; white-space: nowrap; color: var(--hema); line-height: 1; }
 .agenda b { font-family: var(--display); font-size: 25px; font-weight: 700; color: var(--ink); }
 .agenda span { font-size: 16px; color: var(--muted); line-height: 1.45; }
-.divider .lede { color: var(--muted); margin-top: 24px; max-width: 44em; font-size: 23px; }
+.divider .lede { color: var(--muted); margin-top: 18px; max-width: 48em; font-size: 22px; line-height: 1.5; }
+/* 교시 표지의 할 일: 왼쪽 묶음 이름, 오른쪽 한 줄에 하나 */
+.todo { display: grid; grid-template-columns: max-content 1fr; column-gap: 28px; row-gap: 10px; margin: 22px 0 0; padding: 16px 24px; background: var(--hema-pale); font-size: 19px; line-height: 1.5; }
+.todo dt { font-weight: 700; color: var(--hema); }
+.todo dd { margin: 0; color: var(--ink); }
+.todo ul { list-style: none; margin: 0; padding: 0; }
+.todo li { display: flex; gap: 10px; }
+.todo li > i { flex: none; width: 1.1em; font-style: normal; font-weight: 700; color: var(--eosin); }
+.todo code { white-space: nowrap; background: var(--paper); }
+.todo small { font-size: 18px; color: var(--muted); margin-left: 8px; }
+/* 한 줄에 생각 하나씩 */
+.slide .bl, .slide .bl > span { display: block; }
+.slide .bl > span { position: relative; padding-left: .85em; margin: 0; font-size: inherit; color: inherit; line-height: 1.42; }
+.slide .bl > span + span { margin-top: .22em; }
+.slide .bl > span::before { content: ""; position: absolute; left: .05em; top: .6em; width: .32em; height: .32em; border-radius: 50%; background: var(--eosin); }
+.slide .bl > .no { padding-left: 1.25em; }
+.slide .bl > .no::before { content: none; }
+.slide .bl > .no > i { position: absolute; left: 0; font-style: normal; font-weight: 700; color: var(--eosin); }
+.cols3 .bl > span + span { margin-top: .5em; }
+.same { display: grid; grid-template-columns: max-content 1fr; column-gap: 28px; margin: 22px 0 0; padding: 14px 20px; background: var(--hema-pale); font-size: 19px; }
+.same dt { font-weight: 700; color: var(--hema); }
+.same dd { margin: 0; }
+/* 화면 그림 나란히 */
+.pics { display: grid; gap: 40px; margin-top: 20px; align-items: start; }
+.pics h3 { font-size: 23px; margin-bottom: 10px; }
+.pics img { display: block; width: 100%; border-radius: 8px; box-shadow: 0 0 0 1px var(--rule); margin-bottom: 12px; }
+.pics .bl { font-size: 19px; }
+/* 막히는 곳: 증상, 고치기, 그림 */
+.fixes { margin-top: 18px; }
+.stuck { display: grid; grid-template-columns: 330px 1fr 330px; gap: 30px; padding: 16px 0; border-top: 1px solid var(--rule); align-items: start; }
+.stuck.nopic { grid-template-columns: 330px 1fr; }
+.stuck h3 { font-size: 23px; margin-bottom: 8px; }
+.stuck small { display: block; font-size: 16px; color: var(--muted); margin-bottom: 6px; }
+.stuck pre { margin: 0; padding: 10px 14px; background: #12161B; color: #F2F4F7; border-radius: 6px; font: 500 17px/1.5 var(--mono, monospace); white-space: pre-wrap; }
+.stuck .bl { font-size: 19px; }
+.stuck img { display: block; width: 100%; border-radius: 6px; box-shadow: 0 0 0 1px var(--rule); }
+.tail3 { display: grid; grid-template-columns: max-content repeat(3, 1fr); gap: 14px; align-items: center; margin-top: 14px; font-size: 20px; }
+.tail3 b { color: var(--eosin); }
+.tail3 span { background: var(--eosin-pale); padding: 12px 18px; font-weight: 700; }
+.tail3 i { font-style: normal; color: var(--eosin); margin-right: 10px; }
+.tbl.fix { table-layout: fixed; width: 100%; }
+.slide p, .slide li, .slide td, .slide span { text-wrap: pretty; }
+/* 순서를 옆으로 놓는 줄 */
+.seqrow { display: grid; grid-auto-flow: column; grid-auto-columns: auto; gap: 18px; margin: 4px 0 8px; }
+.seqrow > span { display: block; line-height: 1.4; }
+.seqrow > span > i { font-style: normal; font-weight: 700; color: var(--eosin); margin-right: 6px; }
 
 /* compact table */
 .tbl.compact { font-size: 15.5px; margin-top: 22px; }
@@ -445,17 +492,23 @@ i.osw { font-style: normal; white-space: nowrap; }
   </div>
   <div class="bigribbon" aria-hidden="true"><i style="background:var(--hema-pale)"></i><i style="background:#C7D6F7"></i><i style="background:#8EA8EC"></i><i style="background:var(--eosin)"></i></div>
 </section>
-
+<style>
+.steps span { font-size: 18px; line-height: 1.42; } .steps b { font-size: 20px; }
+ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when { font-size: 18px; }
+.tbl th { font-size: 17px; } .tbl.compact { font-size: 18px !important; } .tbl .bl > span { font-weight: 400; color: var(--ink); }
+.pipe > div:not(.lab) { font-size: 18px; } .pipe > div:not(.lab) b { font-size: 19px; }
+.punch { font-size: 19px !important; } .aws, .refs, .refs li { font-size: 18px; } .foot .src { font-size: 15px; }
+</style>
 <section class="slide">
   <h2>오늘 6교시 순서</h2>
   <div class="agenda">
-    <div><div class="n">10:00~11:00</div><b>딥러닝 시계열 예측</b><span>신경망 원리, 어제 트리 모델과 비교<br>노트북 3-1</span></div>
-    <div><div class="n">11:00~12:00</div><b>임베딩과 벡터 검색</b><span>뜻을 숫자로, PostgreSQL·S3에 저장<br>노트북 3-2</span></div>
+    <div><div class="n">10:00~11:00</div><b>딥러닝 시계열 예측</b><span>신경망 원리, 트리와 비교<br><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_01_deep_learning.ipynb" target="_blank" rel="noopener">노트북 3-1</a></span></div>
+    <div><div class="n">11:00~12:00</div><b>임베딩과 벡터 검색</b><span>뜻을 숫자로, DB·S3에 저장<br><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_02_embedding.ipynb" target="_blank" rel="noopener">노트북 3-2</a></span></div>
     <div class="lunch"><div class="n rest">12:00~13:00</div><b>점심시간</b></div>
-    <div><div class="n">13:00~14:00</div><b>RAG</b><span>문서를 찾아 보여 주고 답하게<br>노트북 3-3</span></div>
-    <div><div class="n">14:00~15:00</div><b>멀티에이전트 1</b><span>도구를 쓰는 전문가 에이전트<br>노트북 3-4</span></div>
-    <div><div class="n">15:00~16:00</div><b>멀티에이전트 2</b><span>지휘자와 전문가 팀, 리포트<br>노트북 3-5</span></div>
-    <div><div class="n">16:00~17:00</div><b>증류</b><span>큰 모델의 판단을 작은 모델에<br>노트북 3-6</span></div>
+    <div><div class="n">13:00~14:00</div><b>RAG</b><span>문서를 찾아 보여 주고 답하게<br><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_03_rag.ipynb" target="_blank" rel="noopener">노트북 3-3</a></span></div>
+    <div><div class="n">14:00~15:00</div><b>멀티에이전트 1</b><span>도구를 쓰는 전문가 에이전트<br><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener">노트북 3-4</a></span></div>
+    <div><div class="n">15:00~16:00</div><b>멀티에이전트 2</b><span>지휘자와 전문가 팀, 리포트<br><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_05_multi_agent_team.ipynb" target="_blank" rel="noopener">노트북 3-5</a></span></div>
+    <div><div class="n">16:00~17:00</div><b>증류</b><span>큰 모델의 판단을 작은 모델에<br><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_06_distill.ipynb" target="_blank" rel="noopener">노트북 3-6</a></span></div>
   </div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
@@ -463,7 +516,13 @@ i.osw { font-style: normal; white-space: nowrap; }
 <section class="slide divider">
   <div class="part">1교시</div>
   <h2>딥러닝 시계열 예측</h2>
-  <p class="lede">어제는 첫날 본 흐름(데이터 → 예측 → 판단 → 행동)에서 데이터부터 판단까지 한 번 갔습니다. 오늘은 같은 길을 한 단계 깊게 갑니다. 1교시에는 어제의 예측을 신경망으로 다시 풀어 트리 모델과 견줍니다. 2교시부터 쓰는 임베딩 모델과 LLM도 모두 신경망이라, 가장 작은 신경망으로 원리를 먼저 봅니다.<span style="display:block; margin-top:22px; padding:14px 20px; background:var(--hema-pale); color:var(--ink); font-size:18px; line-height:1.65"><b>실습</b>: 다음 장(신경망이 배우는 방식)까지 보고 노트북 3-1(<code>day3/3_01_deep_learning.ipynb</code>)을 엽니다. 1~4절을 위에서부터 실행합니다.<br><b>성공</b>: 4절 표에 네 줄(지난주 같은 시각, 트리, 신경망, 둘의 평균)이 나옵니다. 그다음 슬라이드로 돌아와 결과를 같이 읽습니다.</span></p>
+  <p class="lede">어제의 예측을 신경망으로 다시 풀어 트리 모델과 견줍니다.</p>
+  <dl class="todo">
+    <dt>왜 하나</dt><dd><ul><li><span>2교시부터 쓰는 임베딩 모델과 LLM도 모두 신경망입니다</span></li><li><span>가장 작은 신경망으로 원리를 먼저 봅니다</span></li></ul></dd>
+    <dt>실습</dt><dd><ul><li><i>1</i><span>다음 장(신경망이 배우는 방식)까지 봅니다</span></li><li><i>2</i><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_01_deep_learning.ipynb" target="_blank" rel="noopener">노트북 3-1</a>을 엽니다 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_01_deep_learning.ipynb" target="_blank" rel="noopener"><code>day3/3_01_deep_learning.ipynb</code></a></span></li><li><i>3</i><span>1~4절을 위에서부터 실행합니다</span></li></ul></dd>
+    <dt>성공</dt><dd><ul><li><span>4절 표에 네 줄(지난주 같은 시각, 트리, 신경망, 둘의 평균)이 나옵니다</span></li></ul></dd>
+    <dt>그다음</dt><dd><ul><li><span>슬라이드로 돌아와 결과를 같이 읽습니다</span></li></ul></dd>
+  </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -471,21 +530,21 @@ i.osw { font-style: normal; white-space: nowrap; }
   <h2>신경망이 배우는 방식</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
-      <div><div class="n">1</div><div><b>뉴런</b><span>입력마다 가중치(얼마나 크게 반영할지 정하는 숫자)를 곱해 더하고, 꺾어서(활성화) 다음 층으로 넘김</span></div></div>
-      <div><div class="n">2</div><div><b>손실</b><span>예측이 정답과 얼마나 다른가 (예: 평균 오차). 작을수록 좋음</span></div></div>
-      <div><div class="n">3</div><div><b>경사하강</b><span>손실이 줄어드는 쪽으로 가중치를 조금씩 고침. 한 걸음의 크기가 학습률</span></div></div>
+      <div><div class="n">1</div><div><b>뉴런</b><span><span class="bl"><span>입력마다 가중치(얼마나 반영할지)를 곱해 더함</span><span>꺾어서(활성화) 다음 층으로 넘김</span></span></span></div></div>
+      <div><div class="n">2</div><div><b>손실</b><span>예측이 정답과 얼마나 다른가. 작을수록 좋음</span></div></div>
+      <div><div class="n">3</div><div><b>경사하강</b><span><span class="bl"><span>손실이 줄어드는 쪽으로 가중치를 조금씩 고침</span><span>한 걸음의 크기가 <b>학습률</b></span></span></span></div></div>
       <div><div class="n">4</div><div><b>반복 (에포크)</b><span>데이터를 여러 번 보며 1~3을 반복</span></div></div>
     </div>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">트리 모델과 비교하면</h3>
       <ul class="plain" style="gap:12px; margin-top:16px">
-        <li style="font-size:19px"><strong>트리</strong><span>질문을 이어 가며 답을 정함. 표 데이터(피처를 사람이 만든 데이터)에 강하고 빠름</span></li>
-        <li style="font-size:19px"><strong>신경망</strong><span>곱하고 더하는 층을 쌓음. 이미지·글·긴 시계열에 강함</span></li>
+        <li style="font-size:19px"><strong>트리</strong><span><span class="bl"><span>질문을 이어 가며 답을 정함</span><span>표 데이터에 강하고 빠름</span></span></span></li>
+        <li style="font-size:19px"><strong>신경망</strong><span><span class="bl"><span>곱하고 더하는 층을 쌓음</span><span>이미지·글·긴 시계열에 강함</span></span></span></li>
         <li style="font-size:19px"><strong>오늘 데이터</strong><span>표 형태라 둘이 비슷 → 합치면 더 좋음</span></li>
       </ul>
     </div>
   </div>
-  <div class="punch" style="margin-top:22px; font-size:18px">신경망은 숫자를 받아 곱하고 더하고 꺾는 일을 여러 층 반복합니다. <strong>"배운다"는 것은 틀린 만큼 가중치를 조금씩 고치는 일</strong>입니다. 층을 여러 겹 쌓은 신경망으로 배우는 방법을 딥러닝(깊은 학습)이라고 합니다.</div>
+  <div class="punch" style="margin-top:22px; font-size:18px"><span class="bl"><span><strong>"배운다" = 틀린 만큼 가중치를 조금씩 고치는 일</strong>입니다</span><span>층을 여러 겹 쌓은 신경망으로 배우는 방법을 <strong>딥러닝</strong>(깊은 학습)이라고 합니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -494,10 +553,10 @@ i.osw { font-style: normal; white-space: nowrap; }
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px">
     <div class="steps" style="gap:16px">
       <div><div class="n">1</div><div><b>피처는 어제와 같게</b><span>시각, 요일, 어제·지난주 같은 시각 등</span></div></div>
-      <div><div class="n">2</div><div><b>작은 시계열 예측 신경망</b><span>지난 값을 피처로 넣음. 층 두 개, 고칠 숫자(파라미터) 3,009개. <code>gemma3:4b</code>는 약 39억 개. CPU로 몇 초 학습</span></div></div>
-      <div><div class="n">3</div><div><b>같은 4월로 평가</b><span>공정한 비교. '지난주 같은 시각'이 단순 기준</span></div></div>
+      <div><div class="n">2</div><div><b>작은 시계열 예측 신경망</b><span><span class="bl"><span>층 두 개, CPU로 몇 초 학습</span><span>파라미터 3,009개 (<code>gemma3:4b</code>는 약 39억 개)</span></span></span></div></div>
+      <div><div class="n">3</div><div><b>같은 4월로 평가</b><span>'지난주 같은 시각'이 단순 기준</span></div></div>
       <div><div class="n">4</div><div><b>두 모델 평균</b><span>서로 다른 실수를 상쇄</span></div></div>
-      <div><div class="n">5</div><div><b>요즘은</b><span>많은 시계열로 미리 학습해 둔 모델(<a href="https://github.com/google-research/timesfm" target="_blank" rel="noopener">TimesFM</a>, <a href="https://github.com/amazon-science/chronos-forecasting" target="_blank" rel="noopener">Chronos</a>. 영어)을 받아 바로 예측에 쓰기도 함. 그때도 단순 기준과 견줌</span></div></div>
+      <div><div class="n">5</div><div><b>요즘은</b><span><span class="bl"><span>미리 학습해 둔 모델도 씀: <a href="https://github.com/google-research/timesfm" target="_blank" rel="noopener">TimesFM</a>, <a href="https://github.com/amazon-science/chronos-forecasting" target="_blank" rel="noopener">Chronos</a>(영어)</span><span>그때도 단순 기준과 견줌</span></span></span></div></div>
     </div>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">4월 평균 오차 MAE (kW, 작을수록 좋음)</h3>
@@ -507,8 +566,8 @@ i.osw { font-style: normal; white-space: nowrap; }
         <div class="bar"><div class="when">신경망</div><div class="track"><div class="fill" style="width:262px"></div><div class="val">5.41</div></div></div>
         <div class="bar"><div class="when">두 모델 평균</div><div class="track"><div class="fill" style="width:250px"></div><div class="val">5.16</div></div></div>
       </div>
-      <p class="mini" style="margin-top:14px">4월 공장 전체 전력은 평균 약 70kW라, 5.4kW는 그 8%쯤 틀린다는 뜻입니다. 수업용 데이터, Windows 점검 기기(CPU)에서 측정. 신경망 값은 컴퓨터마다 조금 다릅니다(5.3~5.4).</p>
-      <div class="punch" style="margin-top:16px; font-size:17.5px">딥러닝이 늘 이기는 건 아닙니다. <strong>표 데이터는 트리와 비슷</strong>하고, 둘을 합치면 더 좋아집니다.</div>
+      <p class="mini" style="margin-top:14px"><span class="bl"><span>4월 평균은 약 70kW. 5.4kW는 그 8%쯤</span><span>신경망 값은 컴퓨터마다 조금 다름(5.3~5.4)</span></span></p>
+      <div class="punch" style="margin-top:16px; font-size:17.5px"><span class="bl"><span>딥러닝이 늘 이기지는 않습니다</span><span><strong>표 데이터는 트리와 비슷</strong>하고, 둘을 합치면 더 좋아집니다</span></span></div>
     </div>
   </div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
@@ -517,7 +576,13 @@ i.osw { font-style: normal; white-space: nowrap; }
 <section class="slide divider">
   <div class="part">2교시</div>
   <h2>임베딩과 벡터 검색</h2>
-  <p class="lede">신경망이 진짜 힘을 내는 곳은 표가 아니라 글과 이미지입니다. 어제 LLM은 넣어 준 것만 안다고 했습니다. 공장 문서를 넣어 주려면 먼저 질문에 맞는 문서를 찾아야 합니다. 컴퓨터는 숫자만 견줄 수 있어서, 글의 뜻을 숫자 여러 개(벡터)로 바꿉니다. 그러면 단어가 달라도 뜻이 비슷한 글을 찾을 수 있습니다.<span style="display:block; margin-top:22px; padding:14px 20px; background:var(--hema-pale); color:var(--ink); font-size:18px; line-height:1.65"><b>실습</b>: 다음 두 장(임베딩, 저장은 어디에)까지 보고 노트북 3-2(<code>day3/3_02_embedding.ipynb</code>)를 엽니다. 맨 위 '준비'의 명령 세 줄을 확인하고 1~4절을 합니다.<br><b>성공</b>: 3절에 '저장한 조각 수: 27', 4절에 <code>docs/</code>로 시작하는 파일 이름 네 개가 나옵니다. 5절(그래프 이미지)은 슬라이드로 돌아와 같이 봅니다.</span></p>
+  <p class="lede">글의 뜻을 숫자 여러 개(벡터)로 바꿔, 뜻이 비슷한 글을 찾습니다.</p>
+  <dl class="todo">
+    <dt>왜 하나</dt><dd><ul><li><span>LLM은 넣어 준 것만 압니다. 넣어 줄 공장 문서를 먼저 찾아야 합니다</span></li><li><span>뜻으로 찾으면 단어가 달라도 찾습니다</span></li></ul></dd>
+    <dt>실습</dt><dd><ul><li><i>1</i><span>다음 두 장(임베딩, 저장은 어디에)까지 봅니다</span></li><li><i>2</i><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_02_embedding.ipynb" target="_blank" rel="noopener">노트북 3-2</a>를 엽니다 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_02_embedding.ipynb" target="_blank" rel="noopener"><code>day3/3_02_embedding.ipynb</code></a></span></li><li><i>3</i><span>맨 위 '준비'의 명령 세 줄을 확인하고 1~4절을 합니다</span></li></ul></dd>
+    <dt>성공</dt><dd><ul><li><span>3절에 '저장한 조각 수: 27'이 나옵니다</span></li><li><span>4절에 <code>docs/</code>로 시작하는 파일 이름 네 개가 나옵니다</span></li></ul></dd>
+    <dt>그다음</dt><dd><ul><li><span>5절(그래프 이미지)은 슬라이드로 돌아와 같이 봅니다</span></li></ul></dd>
+  </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -525,21 +590,21 @@ i.osw { font-style: normal; white-space: nowrap; }
   <h2>임베딩: 뜻을 숫자로</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
-      <div><div class="n">1</div><div><b>벡터</b><span>숫자 여러 개를 순서대로 늘어놓은 것. 예: [0.12, -0.50, 0.33, …]</span></div></div>
-      <div><div class="n">2</div><div><b>임베딩 (embedding)</b><span>글의 뜻을 벡터로 바꾸는 일, 또는 그 벡터. 지도의 위도·경도처럼 글의 '뜻의 위치'를 숫자로 적은 것. 뜻이 비슷하면 위치가 가까움</span></div></div>
-      <div><div class="n">3</div><div><b>임베딩 모델</b><span>답을 쓰지 않고 글을 벡터로만 바꾸는 모델. 뜻이 비슷한 글은 가까운 벡터로 내놓도록 미리 학습해 둔 신경망. <code>bge-m3</code>(한국어 지원)는 글 하나를 숫자 1,024개로 바꿈</span></div></div>
-      <div><div class="n">4</div><div><b>글을 쓰는 LLM과 다른 모델</b><span>LLM(gemma3)은 토큰(글 조각, 2일차)을 하나씩 써 내고, 임베딩 모델은 숫자만 한 번에 냄</span></div></div>
+      <div><div class="n">1</div><div><b>벡터</b><span><span class="bl"><span>숫자 여러 개를 순서대로 늘어놓은 것</span><span>예: [0.12, -0.50, 0.33, …]</span></span></span></div></div>
+      <div><div class="n">2</div><div><b>임베딩 (embedding)</b><span><span class="bl"><span>글의 뜻을 벡터로 바꾸는 일, 또는 그 벡터</span><span>위도·경도처럼 적은 '뜻의 위치'. 비슷하면 가까움</span></span></span></div></div>
+      <div><div class="n">3</div><div><b>임베딩 모델</b><span><span class="bl"><span>답을 쓰지 않고 글을 벡터로만 바꾸는 신경망</span><span><code>bge-m3</code>: 글 하나를 숫자 1,024개로(한국어 됨)</span></span></span></div></div>
+      <div><div class="n">4</div><div><b>글을 쓰는 LLM과 다른 모델</b><span><span class="bl"><span><b>LLM</b>(gemma3): 토큰을 하나씩 써 냄</span><span><b>임베딩 모델</b>: 숫자만 한 번에 냄</span></span></span></div></div>
     </div>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">유사도: 두 글의 '뜻의 위치'가 얼마나 가까운지</h3>
       <ul class="plain" style="gap:12px; margin-top:16px">
-        <li style="font-size:19px"><strong>0.66</strong><span>"요금이 가장 비싼 시간은 언제인가요?" ↔ "최대부하 시간대 단가". 같은 단어가 없어도 가까움</span></li>
-        <li style="font-size:19px"><strong>0.45</strong><span>같은 질문 ↔ "점심 메뉴 추천해 줘". 상관없는 문장도 0.4 안팎은 나옴</span></li>
-        <li style="font-size:19px"><strong>읽는 법</strong><span>1에 가까울수록 비슷(같은 글이면 1). 숫자 크기보다 후보 가운데 몇 등인지를 봄</span></li>
+        <li style="font-size:19px"><strong>0.66</strong><span><span class="bl"><span>"요금이 가장 비싼 시간은?" ↔ "최대부하 시간대 단가"</span><span>같은 단어가 없어도 가까움</span></span></span></li>
+        <li style="font-size:19px"><strong>0.45</strong><span><span class="bl"><span>같은 질문 ↔ "점심 메뉴 추천해 줘"</span><span>상관없는 문장도 0.4 안팎은 나옴</span></span></span></li>
+        <li style="font-size:19px"><strong>읽는 법</strong><span><span class="bl"><span>1에 가까울수록 비슷(같은 글이면 1)</span><span>크기보다 후보 가운데 몇 등인지를 봄</span></span></span></li>
       </ul>
     </div>
   </div>
-  <div class="punch" style="margin-top:22px; font-size:18px">키워드 검색은 글자가 같아야 찾고, 임베딩은 <strong>표현이 달라도 뜻으로</strong> 찾습니다. 찾기만 하고, 답은 다음 교시의 RAG에서 LLM이 씁니다.</div>
+  <div class="punch" style="margin-top:22px; font-size:18px">키워드 검색은 글자가 같아야 찾고, 임베딩은 <strong>표현이 달라도 뜻으로</strong> 찾습니다. 답은 3교시에 LLM이 씁니다.</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -552,36 +617,42 @@ i.osw { font-style: normal; white-space: nowrap; }
     <div><b>조각내기 + 임베딩</b>문서 4개 → 27조각, 0.7초</div>
     <div><b>PostgreSQL + pgvector</b>DB에 벡터 저장과 가까운 순 검색을 더한 것</div>
   </div>
-  <table class="tbl compact" style="margin-top:24px; font-size:17px">
-    <thead><tr><th>무엇</th><th>수업(로컬)</th><th>배포</th></tr></thead>
+  <table class="tbl compact fix" style="margin-top:24px; font-size:17px">
+    <colgroup><col style="width:11.3%"><col style="width:55.9%"><col style="width:32.9%"></colgroup><thead><tr><th>무엇</th><th>수업(로컬)</th><th>배포</th></tr></thead>
     <tbody>
-      <tr><td>원본 파일</td><td>가짜 AWS(Floci. 내 컴퓨터에서 AWS를 흉내 내는 프로그램)의 S3</td><td>S3</td></tr>
-      <tr><td>벡터</td><td>Docker로 켠 PostgreSQL + pgvector</td><td>Neon (4일차 서비스의 DB, pgvector 지원)</td></tr>
-      <tr><td>임베딩 모델</td><td>Ollama bge-m3</td><td>클라우드 임베딩 서비스로 바꿀 수 있음</td></tr>
+      <tr><td>원본 파일</td><td><span class="bl"><span><b>Floci</b>(내 컴퓨터에서 AWS를 흉내 내는 프로그램)의 S3</span></span></td><td><span class="bl"><span>AWS의 S3</span></span></td></tr>
+      <tr><td>벡터</td><td><span class="bl"><span>Docker로 켠 PostgreSQL + pgvector</span></span></td><td><span class="bl"><span>Neon (4일차 서비스의 DB)</span></span></td></tr>
+      <tr><td>임베딩 모델</td><td><span class="bl"><span>Ollama의 bge-m3</span></span></td><td><span class="bl"><span>클라우드 임베딩 서비스도 가능</span></span></td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px">DB는 자료를 보관하고 꺼내 주는 프로그램입니다. 벡터를 넣어 두고 가까운 것을 찾아 주는 DB를 <b>벡터 DB</b>라고 부릅니다. 조각(청크)은 문서를 한 이야기씩 자른 덩어리입니다(2일차의 토큰과 다른 것).<br>'배포' 칸은 수업에서 하지 않는 참고입니다. 팀 프로젝트에서는 문서 검색을 내 노트북에서 띄우는 채팅 화면(5교시에 써 볼 Gradio)에 붙입니다.</p>
+  <p class="mini" style="margin-top:14px"><span class="bl"><span><b>벡터 DB</b>: 벡터를 넣어 두고 가까운 것을 찾아 주는 DB(자료 보관 프로그램)</span><span><b>조각(청크)</b>: 문서를 한 이야기씩 자른 덩어리 (2일차의 토큰과 다른 것)</span><span><b>'배포' 칸</b>은 참고. 팀 프로젝트에서는 문서 검색을 내 노트북의 채팅 화면(Gradio, 5교시)에 붙입니다</span></span></p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
   <h2>그래프 이미지 임베딩: 그림을 말로 찾기</h2>
-  <table class="tbl wide" style="margin-top:22px; font-size:18px">
-    <thead><tr><th>방법</th><th>어떻게</th><th>특징과 결과 (A·B는 그래프 6장·질문 5개)</th></tr></thead>
+  <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
+    <colgroup><col style="width:26.2%"><col style="width:35.1%"><col style="width:38.7%"></colgroup><thead><tr><th>방법</th><th>어떻게</th><th>결과 (A·B는 그래프 6장에 질문 5개)</th></tr></thead>
     <tbody>
-      <tr><td>이미지 임베딩 모델 (CLIP류)</td><td>그림을 바로 벡터로. 그림과 글을 서로 견주게 학습한 모델</td><td>사진끼리 찾기는 잘함. 한국어로 공장 그래프 찾기는 약함 (더 해 보기)</td></tr>
-      <tr><td><b>A. LLM 설명문</b></td><td>그림 → 이미지를 읽는 LLM이 설명문 → 글 임베딩</td><td>로컬 gemma3:4b <b>1/5</b>(역률 그래프를 "목표 달성률"로 읽음), Gemini <b>2~3/5</b></td></tr>
-      <tr><td><b>B. 코드가 특징 계산</b></td><td>데이터 → 추세·쉬는 날·빈 값을 계산해 문장 → 글 임베딩</td><td><b>5/5</b> (기준값을 이 그래프 6장에 맞춰 정함)</td></tr>
+      <tr><td>이미지 임베딩 모델 (CLIP류)</td><td><span class="bl"><span>그림을 바로 벡터로</span><span>그림과 글을 서로 견주게 학습한 모델</span></span></td><td><span class="bl"><span>사진끼리 찾기는 잘함</span><span>한국어로 공장 그래프 찾기는 약함 (더 해 보기)</span></span></td></tr>
+      <tr><td><b>A. LLM 설명문</b></td><td><span class="bl"><span class="no"><i>1</i>그림을 LLM이 읽고 설명문을 씀</span><span class="no"><i>2</i>설명문을 글 임베딩으로</span></span></td><td><span class="bl"><span><b>1/5</b> 로컬 gemma3:4b(역률을 "목표 달성률"로 읽음)</span><span><b>2~3/5</b> Gemini</span></span></td></tr>
+      <tr><td><b>B. 코드가 특징 계산</b></td><td><span class="bl"><span class="no"><i>1</i>코드가 추세·쉬는 날·빈 값을 계산해 문장으로</span><span class="no"><i>2</i>문장을 글 임베딩으로</span></span></td><td><span class="bl"><span><b>5/5</b> 맞힘</span><span>단, 기준값을 이 그래프 6장에 맞춰 정함</span></span></td></tr>
     </tbody>
   </table>
-  <div class="punch" style="margin-top:18px; font-size:18px">그림만 있으면 A(큰 모델로), <strong>데이터가 있으면 특징은 코드가 계산</strong>하고 LLM은 문장만. 숫자는 코드가.</div>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><b>그림만 있으면</b> A를 씁니다(큰 모델로)</span><span><strong>데이터가 있으면 특징은 코드가 계산</strong>하고, LLM은 문장만 씁니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide divider">
   <div class="part">3교시</div>
   <h2>RAG: 찾아서 보여 주고 답하게</h2>
-  <p class="lede">LLM은 우리 공장 문서를 모릅니다. 모델을 우리 자료로 더 학습시키는 방법(파인튜닝)도 있지만, 문서가 바뀔 때마다 다시 하기는 어렵습니다. RAG(Retrieval-Augmented Generation, 검색 증강 생성)는 질문과 비슷한 문서 조각을 찾아서 LLM에게 같이 보여 주고 답하게 하는 방법입니다. 어제는 함께 넣어 줄 참고 자료(컨텍스트)를 사람이 골랐고, 오늘은 2교시의 검색이 골라 줍니다.<span style="display:block; margin-top:22px; padding:14px 20px; background:var(--hema-pale); color:var(--ink); font-size:18px; line-height:1.65"><b>실습</b>: 다음 장(RAG 세 단계)까지 보고 노트북 3-3(<code>day3/3_03_rag.ipynb</code>)을 엽니다. 1~4절을 합니다.<br><b>성공</b>: 3절의 'RAG로' 답에 우리 문서의 숫자와 근거 번호가 있고, 4절의 점심 메뉴 질문에는 '자료에 없습니다'가 나옵니다. 그다음 슬라이드로 돌아와 두 답을 견줍니다.</span></p>
+  <p class="lede">질문과 비슷한 문서 조각을 찾아, LLM에게 같이 보여 주고 답하게 합니다.</p>
+  <dl class="todo">
+    <dt>RAG란</dt><dd><ul><li><span>검색 증강 생성(Retrieval-Augmented Generation)</span></li><li><span>LLM은 우리 공장 문서를 모릅니다. 어제는 사람이 골라 준 자료를 오늘은 검색이 골라 줍니다</span></li></ul></dd>
+    <dt>실습</dt><dd><ul><li><i>1</i><span>다음 장(RAG 세 단계)까지 봅니다</span></li><li><i>2</i><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_03_rag.ipynb" target="_blank" rel="noopener">노트북 3-3</a>을 엽니다 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_03_rag.ipynb" target="_blank" rel="noopener"><code>day3/3_03_rag.ipynb</code></a></span></li><li><i>3</i><span>1~4절을 합니다</span></li></ul></dd>
+    <dt>성공</dt><dd><ul><li><span>3절의 'RAG로' 답에 우리 문서의 숫자와 근거 번호가 있습니다</span></li><li><span>4절의 점심 메뉴 질문에는 '자료에 없습니다'가 나옵니다</span></li></ul></dd>
+    <dt>그다음</dt><dd><ul><li><span>슬라이드로 돌아와 두 답을 견줍니다</span></li></ul></dd>
+  </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -594,19 +665,19 @@ i.osw { font-style: normal; white-space: nowrap; }
     <div><b>② 보여 주기</b>찾은 조각을 질문에 붙여 프롬프트 하나로</div>
     <div><b>③ 답하기</b>LLM이 그 자료만 보고 답함. 끝에 근거 번호</div>
   </div>
-  <table class="tbl compact" style="margin-top:24px; font-size:17px">
-    <thead><tr><th>찾은 조각에 정답이</th><th>틀린 단계</th><th>고칠 것</th></tr></thead>
+  <table class="tbl compact fix" style="margin-top:24px; font-size:17px">
+    <colgroup><col style="width:17.0%"><col style="width:30.8%"><col style="width:52.3%"></colgroup><thead><tr><th>찾은 조각에 정답이</th><th>틀린 단계</th><th>고칠 것</th></tr></thead>
     <tbody>
       <tr><td>없다</td><td>① 찾기</td><td>조각 크기(<code>CHUNK_CHARS</code>), 가져올 개수(<code>TOP_K</code>), 질문 표현</td></tr>
       <tr><td>있는데 답이 틀렸다</td><td>③ 답하기</td><td>지시문(프롬프트), 더 큰 모델</td></tr>
     </tbody>
   </table>
-  <div class="punch" style="margin-top:18px; font-size:18px">답이 이상하면 답을 고치기 전에 <strong>찾은 조각부터</strong> 봅니다. RAG의 품질은 대부분 찾기 단계에서 정해집니다.</div>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>답이 이상하면 답을 고치기 전에 <strong>찾은 조각부터</strong> 봅니다</span><span>RAG의 품질은 대부분 찾기 단계에서 정해집니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
-  <h2>RAG 없이 vs RAG로 (로컬 gemma3:4b 실행 결과)</h2>
+  <h2>RAG 없이 vs RAG로 <span style="font-size:26px; color:var(--muted); font-weight:500">로컬 gemma3:4b의 실제 답</span></h2>
   <div class="split">
     <div class="later">
       <h3>RAG 없이</h3>
@@ -633,7 +704,14 @@ i.osw { font-style: normal; white-space: nowrap; }
 <section class="slide divider">
   <div class="part">4교시</div>
   <h2>멀티에이전트 1: 전문가 에이전트</h2>
-  <p class="lede">RAG는 문서에 적힌 것만 답합니다. "3월 12일에 분쇄기(1)이 전기를 얼마나 썼나"의 답은 문서가 아니라 데이터에 있습니다. 에이전트는 검색·조회 같은 도구를 스스로 골라 여러 단계로 일을 끝내는 LLM 프로그램입니다(LLM + 도구 + 반복). 어제 노트북 2-6에서 도구를 골라 되풀이하던 코드가 이미 작은 에이전트입니다. 오늘은 여기에 역할과 더 많은 도구를 줍니다.<br>4·5·6교시: 에이전트 한 명(3-4) → 세 명을 지휘자가 이끄는 팀으로(3-5) → 팀의 한 자리를 작은 모델로(3-6)<span style="display:block; margin-top:22px; padding:14px 20px; background:var(--hema-pale); color:var(--ink); font-size:18px; line-height:1.65"><b>실습</b>: 다음 장(에이전트)까지 보고 노트북 3-4(<code>day3/3_04_multi_agent.ipynb</code>)를 엽니다. 1~3절을 합니다.<br><b>성공</b>: 2절에 🔧 줄과 답이, 3절에 전문가 세 명의 답이 나옵니다. 그다음 슬라이드로 돌아와 '예측도 도구로' 장을 봅니다.</span></p>
+  <p class="lede">문서에 없는 답은 데이터에 있습니다. 도구를 골라 쓰는 LLM에게 맡깁니다.</p>
+  <dl class="todo">
+    <dt>에이전트란</dt><dd><ul><li><span>도구를 스스로 골라 여러 단계로 일을 끝내는 LLM 프로그램(LLM + 도구 + 반복)</span></li></ul></dd>
+    <dt>4·5·6교시</dt><dd><ul><li><span>4교시 에이전트 한 명 → 5교시 지휘자가 이끄는 팀 → 6교시 한 자리를 작은 모델로</span></li></ul></dd>
+    <dt>실습</dt><dd><ul><li><i>1</i><span>다음 장(에이전트)까지 봅니다</span></li><li><i>2</i><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener">노트북 3-4</a>를 엽니다 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener"><code>day3/3_04_multi_agent.ipynb</code></a></span></li><li><i>3</i><span>1~3절을 합니다</span></li></ul></dd>
+    <dt>성공</dt><dd><ul><li><span>2절에 🔧 줄과 답이, 3절에 전문가 세 명의 답이 나옵니다</span></li></ul></dd>
+    <dt>그다음</dt><dd><ul><li><span>슬라이드로 돌아와 '예측도 도구로' 장을 봅니다</span></li></ul></dd>
+  </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -641,21 +719,21 @@ i.osw { font-style: normal; white-space: nowrap; }
   <h2>에이전트: LLM + 도구 + 반복</h2>
   <div class="pipe" style="margin-top:20px">
     <div class="lab">한 바퀴</div>
-    <div><b>질문</b>"3월 14일 분쇄기(1) 상태가 괜찮아? 추세도 봐 줘"</div>
+    <div><b>질문</b>"3월 14일 분쇄기(1) 상태가 괜찮아?"</div>
     <div><b>① LLM이 고름</b>쓸 도구와 넣을 값(날짜, 설비)을 정함</div>
     <div><b>② 코드가 실행</b>고른 도구를 돌려 나온 숫자를 LLM에게 보여 줌</div>
     <div><b>③ LLM이 판단</b>모자라면 ①로 돌아가고, 충분하면 답을 씀</div>
   </div>
-  <table class="tbl compact" style="margin-top:24px; font-size:17px">
-    <thead><tr><th>무엇</th><th>다음에 할 일을 누가 정하나</th><th>예</th></tr></thead>
+  <table class="tbl compact fix" style="margin-top:24px; font-size:17px">
+    <colgroup><col style="width:18.6%"><col style="width:30.2%"><col style="width:51.3%"></colgroup><thead><tr><th>무엇</th><th>다음에 할 일을 누가 정하나</th><th>예</th></tr></thead>
     <tbody>
       <tr><td>챗봇</td><td>없음. 글로 답하고 끝</td><td>베어링이 왜 닳는지 묻고 답 듣기</td></tr>
-      <tr><td>정해진 순서의 자동화</td><td>사람이 미리 짜 둔 코드</td><td>어제의 일일 리포트(노트북 2-6)</td></tr>
+      <tr><td>정해진 순서의 자동화</td><td>사람이 미리 짜 둔 코드</td><td>어제의 일일 리포트(<a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_06_llm_report.ipynb" target="_blank" rel="noopener">노트북 2-6</a>)</td></tr>
       <tr><td>에이전트</td><td><b>LLM이 결과를 보며 그때그때</b></td><td>오늘 만드는 설비 진단가, 코드를 고치고 실행해 보는 Kiro</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px">도구가 많아지자 AI와 도구를 잇는 방법을 하나로 맞춘 약속이 나왔습니다. 1일차에 Kiro에 연결한 <b>MCP</b>가 그것입니다. 오늘은 도구를 파이썬 함수로 바로 줍니다.</p>
-  <div class="punch" style="margin-top:18px; font-size:18px">물어볼 때마다 할 일이 달라지는 일에 씁니다. <strong>스스로 고르는 만큼 잘못 고르기도 합니다.</strong> 그래서 도구를 부르는 횟수를 네 번으로 막고, 무엇을 불렀는지 사람이 봅니다.</div>
+  <p class="mini" style="margin-top:14px"><b>MCP</b>(1일차)는 AI와 도구를 잇는 방법을 하나로 맞춘 약속입니다. 오늘은 도구를 파이썬 함수로 바로 줍니다</p>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><b>쓰는 곳</b>: 물어볼 때마다 할 일이 달라지는 일</span><span><b>조심</b>: <strong>스스로 고르는 만큼 잘못 고르기도 합니다</strong></span><span><b>그래서</b>: 도구는 네 번까지만 부르게 막고, 무엇을 불렀는지 사람이 봅니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -663,30 +741,36 @@ i.osw { font-style: normal; white-space: nowrap; }
   <h2>예측도 도구로: 잘 맞는 대상, 안 맞는 대상</h2>
   <div class="split">
     <div class="later">
-      <h3>새 도구: 예측 <span style="font-size:17px; font-weight:500">(사용량 분석가가 씀)</span></h3>
+      <h3>새 도구: 예측</h3>
       <ul class="plain">
-        <li><code>forecast_usage(day, equipment)</code><span>그날 이전 4주 같은 요일·시각 평균 (노트북 2-4의 단순 규칙을 넓힌 것, 미래 데이터 안 씀)</span></li>
+        <li><code>forecast_usage(day, equipment)</code><span>사용량 분석가가 씀. 이전 4주의 같은 요일·시각 평균</span></li>
         <li>공장 전체 3/12<span>예측 2,050 / 실제 2,135 kWh · 오차 -4% → 평범한 날</span></li>
-        <li>분쇄기(1) 3/12<span>예측 144 / 실제 259 kWh · 오차 <b>-45%</b>. 그런데 평소에도 20% 남짓 빗나감</span></li>
+        <li>분쇄기(1) 3/12<span><span class="bl"><span>예측 144 / 실제 259 kWh · 오차 <b>-45%</b></span><span>그런데 평소에도 20% 남짓 빗나감</span></span></span></li>
       </ul>
     </div>
     <div class="now">
-      <h3>전문가 세 명이 이어받는 일 <span style="font-size:17px; font-weight:500">(노트북 3-4의 3절에서 만듦)</span></h3>
+      <h3>전문가 세 명이 이어받음</h3>
       <ul class="plain">
         <li>사용량 분석가<span>예측과 실제의 차이를 숫자로</span></li>
-        <li>설비 진단가<span>들쑥날쑥한 설비는 z-점수와 마모 추세로 확인 (2일차 이상탐지)</span></li>
+        <li>설비 진단가<span>들쑥날쑥한 설비는 z-점수와 마모 추세로 확인</span></li>
         <li>문서 담당<span>베어링 점검·교체 절차 (3교시 RAG 검색)</span></li>
       </ul>
     </div>
   </div>
-  <div class="punch" style="margin-top:20px">에이전트의 도구 = <strong>예측 · 이상탐지(노트북 2-5) · 검색(노트북 3-3)</strong>. 예측 오차만으로 부족한 설비는 진단가가 이어받습니다.</div>
+  <div class="punch" style="margin-top:20px"><span class="bl"><span><b>에이전트의 도구</b>: 예측, 이상탐지(<a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_05_anomaly.ipynb" target="_blank" rel="noopener">노트북 2-5</a>), 검색(<a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_03_rag.ipynb" target="_blank" rel="noopener">노트북 3-3</a>)</span><span>예측 오차만으로 부족한 설비는 진단가가 이어받습니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide divider">
   <div class="part">5교시</div>
   <h2>멀티에이전트 2: 지휘자와 전문가 팀</h2>
-  <p class="lede">4교시에 만든 전문가 세 명을 지휘자(orchestrator)가 이끄는 하나의 팀으로 묶습니다. 질문마다 세 명 모두에게 물으면 필요 없는 전문가까지 일해 시간이 더 듭니다. 그래서 지휘자가 질문을 보고 필요한 전문가만 골라 보내고, 답을 모아 리포트를 씁니다.<span style="display:block; margin-top:22px; padding:14px 20px; background:var(--hema-pale); color:var(--ink); font-size:18px; line-height:1.65"><b>실습</b>: 다음 장(공장 에너지 분석 팀)까지 보고 노트북 3-5(<code>day3/3_05_multi_agent_team.ipynb</code>)를 엽니다. 1~3절을 합니다.<br><b>성공</b>: 2절에 🧭 지휘자 줄과 리포트가 나오고, 3절의 채팅창이 질문에 답합니다. 그다음 슬라이드로 돌아와 작은 모델이 틀린 곳을 같이 봅니다.</span></p>
+  <p class="lede">전문가 세 명을 지휘자(orchestrator)가 이끄는 하나의 팀으로 묶습니다.</p>
+  <dl class="todo">
+    <dt>왜 하나</dt><dd><ul><li><span>질문마다 세 명 모두에게 물으면 시간이 더 듭니다</span></li><li><span>지휘자가 필요한 전문가만 고르고, 답을 모아 리포트를 씁니다</span></li></ul></dd>
+    <dt>실습</dt><dd><ul><li><i>1</i><span>다음 장(공장 에너지 분석 팀)까지 봅니다</span></li><li><i>2</i><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_05_multi_agent_team.ipynb" target="_blank" rel="noopener">노트북 3-5</a>를 엽니다 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_05_multi_agent_team.ipynb" target="_blank" rel="noopener"><code>day3/3_05_multi_agent_team.ipynb</code></a></span></li><li><i>3</i><span>1~3절을 합니다</span></li></ul></dd>
+    <dt>성공</dt><dd><ul><li><span>2절에 🧭 지휘자 줄과 리포트가 나옵니다</span></li><li><span>3절의 채팅창이 질문에 답합니다</span></li></ul></dd>
+    <dt>그다음</dt><dd><ul><li><span>슬라이드로 돌아와 작은 모델이 틀린 곳을 같이 봅니다</span></li></ul></dd>
+  </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -696,29 +780,29 @@ i.osw { font-style: normal; white-space: nowrap; }
     <div class="lab">팀</div>
     <div><b>질문</b>"분쇄기(1)가 이상한 것 같아. 조치까지 알려 줘"</div>
     <div><b>지휘자 ① 고르기</b>누구에게 보낼지 고름 (라우팅)</div>
-    <div><b>전문가들</b>사용량 분석가 · 설비 진단가 · 문서 담당</div>
+    <div><b>전문가들</b>고른 사람만 도구를 써서 답함</div>
     <div><b>지휘자 ② 리포트</b>전문가 답을 모아 원인과 조치를 정리</div>
   </div>
-  <table class="tbl compact" style="margin-top:24px; font-size:17px">
-    <thead><tr><th>전문가</th><th>쓰는 도구</th><th>답하는 것</th></tr></thead>
+  <table class="tbl compact fix" style="margin-top:24px; font-size:17px">
+    <colgroup><col style="width:12.9%"><col style="width:35.7%"><col style="width:51.4%"></colgroup><thead><tr><th>전문가</th><th>쓰는 도구</th><th>답하는 것</th></tr></thead>
     <tbody>
       <tr><td>사용량 분석가</td><td>사용량·요금·<b>예측</b> 도구</td><td>어느 설비가 언제 얼마나, 예측과 얼마나 다른지</td></tr>
       <tr><td>설비 진단가</td><td>이상탐지·추세 도구 (2일차 방법)</td><td>평소와 다른 점, 마모 추세</td></tr>
       <tr><td>문서 담당</td><td>RAG 검색 도구 (3교시 실습)</td><td>매뉴얼의 점검·조치 방법</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px">역할을 나누면 전문가마다 도구가 적어 덜 헷갈리고, 한 명씩 고치고 확인하기 쉽습니다. 대신 LLM을 부르는 횟수가 늘어 느려지고, 클라우드 LLM이면 요금도 늘어납니다.</p>
-  <div class="punch" style="margin-top:18px; font-size:18px">멀티에이전트가 늘 나은 것은 아닙니다. <strong>한 명으로 되는 일이면 한 명으로 시작</strong>하고, 도구가 많아 자꾸 잘못 고를 때 나눕니다.</div>
+  <p class="mini" style="margin-top:14px"><span class="bl"><span><b>좋은 점</b>: 전문가마다 도구가 적어 덜 헷갈리고, 한 명씩 고치고 확인하기 쉬움</span><span><b>대신</b>: LLM을 부르는 횟수가 늘어 느려지고, 클라우드 LLM이면 요금도 늘어남</span></span></p>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>멀티에이전트가 늘 나은 것은 아닙니다</span><span><strong>한 명으로 되는 일이면 한 명으로 시작</strong>하고, 도구가 많아 자꾸 잘못 고를 때 나눕니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
   <h2>작은 로컬 모델로 팀을 돌려 보며 겪은 일</h2>
   <ul class="events" style="margin-top:28px">
-    <li><b>숫자를 지어낸다</b><span>도구를 안 부르고 그럴듯한 숫자를 말했습니다. 처음엔 반드시 도구를 부르게 코드로 막았습니다. 그 뒤에 지어내는 숫자는 못 막아서, 🔧 줄과 답을 사람이 견줍니다.</span></li>
-    <li><b>고르기(라우팅)를 틀린다</b><span>"역률 90% 미만이면 요금이 어떻게 돼?"를 문서 담당에게 보내지 않았습니다.</span></li>
-    <li><b>해석이 과하다</b><span>역률이 평소보다 0.1%p 낮은 것(거의 그대로)을 "심각한 이상"의 근거로 댔습니다.</span></li>
-    <li class="key"><b>그래서</b><span>숫자는 코드가, 판단 근거는 도구 결과로. 틀리면 안 되는 판단은 더 큰 모델(Gemini)에게 맡깁니다. 다음 교시의 증류는 고르기를 더 정확하게가 아니라 더 빠르게 하는 방법입니다(스승의 실수도 같이 배웁니다).</span></li>
+    <li><b>숫자를 지어낸다</b><span><span class="bl"><span>도구를 안 부르고 숫자를 말함 → 처음엔 꼭 도구를 부르게 코드로 막음</span><span>그 뒤에 지어내는 숫자는 못 막음 → 🔧 줄과 답을 사람이 견줌</span></span></span></li>
+    <li><b>고르기(라우팅)를 틀린다</b><span><span class="bl"><span>"역률 90% 미만이면 요금이 어떻게 돼?"를 문서 담당에게 안 보냄</span></span></span></li>
+    <li><b>해석이 과하다</b><span><span class="bl"><span>역률이 0.1%p 낮은 것(거의 그대로)을 "심각한 이상"의 근거로 댐</span></span></span></li>
+    <li class="key"><b>그래서</b><span><span class="bl"><span>숫자는 코드가, 판단 근거는 도구 결과로</span><span>틀리면 안 되는 판단은 더 큰 모델(Gemini)에게</span><span>다음 교시의 증류는 고르기를 <b>더 빠르게</b> 하는 방법. 더 정확해지지는 않음</span></span></span></li>
   </ul>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
@@ -726,7 +810,13 @@ i.osw { font-style: normal; white-space: nowrap; }
 <section class="slide divider">
   <div class="part">6교시</div>
   <h2>증류: 큰 모델의 판단을 작은 모델에</h2>
-  <p class="lede">5교시의 지휘자는 질문마다 LLM을 불러 '누구에게 보낼지'를 골랐습니다. 이 고르기는 답이 보기 중 하나인 단순한 판단입니다. 이런 판단은 LLM(스승)의 답을 모아 훨씬 작은 모델(제자)에게 가르칠 수 있습니다. 이 방법이 증류(distillation)입니다. 제자는 고르기 한 번을 열 배 넘게 빨리 끝냅니다.<span style="display:block; margin-top:22px; padding:14px 20px; background:var(--hema-pale); color:var(--ink); font-size:18px; line-height:1.65"><b>실습</b>: 다음 두 장(왜 고르기인가, 네 단계)까지 보고 노트북 3-6(<code>day3/3_06_distill.ipynb</code>)을 엽니다. 1~5절을 합니다.<br><b>성공</b>: 3절에 제자 점수 표가, 5절에 스승과 제자가 고른 전문가가 나옵니다. 그다음 슬라이드로 돌아와 점수를 같이 읽습니다.</span></p>
+  <p class="lede">LLM(스승)의 답을 모아 훨씬 작은 모델(제자)을 가르칩니다.</p>
+  <dl class="todo">
+    <dt>증류란</dt><dd><ul><li><span>큰 모델의 판단을 작은 모델에게 가르치는 방법(distillation)</span></li><li><span>오늘 가르칠 것은 지휘자의 '누구에게 보낼지' 고르기. 열 배 넘게 빨라집니다</span></li></ul></dd>
+    <dt>실습</dt><dd><ul><li><i>1</i><span>다음 두 장(왜 고르기인가, 네 단계)까지 봅니다</span></li><li><i>2</i><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_06_distill.ipynb" target="_blank" rel="noopener">노트북 3-6</a>을 엽니다 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_06_distill.ipynb" target="_blank" rel="noopener"><code>day3/3_06_distill.ipynb</code></a></span></li><li><i>3</i><span>1~5절을 합니다</span></li></ul></dd>
+    <dt>성공</dt><dd><ul><li><span>3절에 제자 점수 표가 나옵니다</span></li><li><span>5절에 스승과 제자가 고른 전문가가 나옵니다</span></li></ul></dd>
+    <dt>그다음</dt><dd><ul><li><span>슬라이드로 돌아와 점수를 같이 읽습니다</span></li></ul></dd>
+  </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -734,21 +824,21 @@ i.osw { font-style: normal; white-space: nowrap; }
   <h2>왜 하필 지휘자의 "고르기"를 증류하나</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
-      <div><div class="n">1</div><div><b>답이 보기 중 하나다</b><span>세 명 중 누구에게 보낼지만 정함. 답이 7가지(한 명 3 + 두 명 3 + 세 명 1)뿐이라 아주 작은 모델도 배움</span></div></div>
-      <div><div class="n">2</div><div><b>학습 자료를 스승이 만들어 준다</b><span>질문 234개에 스승(LLM)이 약 2.5분 만에 답을 달았음. 사람이 하나하나 적지 않음. 정답이 아니라 스승의 판단</span></div></div>
-      <div><div class="n">3</div><div><b>모든 질문이 거치는 자리다</b><span>어떤 질문이든 꼭 한 번 거침. 고르기 한 번 0.69초 → 0.018초</span></div></div>
-      <div><div class="n">4</div><div><b>전문가의 일과 리포트 쓰기는 그대로 둔다</b><span>날짜·설비를 적어 넣고 글을 써야 해서, 보기 중에 고르기만 하는 분류기로는 대신할 수 없음</span></div></div>
+      <div><div class="n">1</div><div><b>답이 보기 중 하나다</b><span><span class="bl"><span>세 명 중 누구에게 보낼지만 정함</span><span>답이 7가지(한 명 3 + 두 명 3 + 세 명 1)뿐</span></span></span></div></div>
+      <div><div class="n">2</div><div><b>학습 자료를 스승이 만들어 준다</b><span><span class="bl"><span>질문 234개에 약 2.5분 만에 답을 달았음</span><span>정답이 아니라 스승의 판단</span></span></span></div></div>
+      <div><div class="n">3</div><div><b>모든 질문이 거치는 자리다</b><span><span class="bl"><span>어떤 질문이든 꼭 한 번 거침</span><span>고르기 한 번 0.69초 → 0.018초</span></span></span></div></div>
+      <div><div class="n">4</div><div><b>전문가의 일과 리포트는 그대로 둔다</b><span>글을 써야 해서 분류기로는 대신할 수 없음</span></div></div>
     </div>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">솔직하게: 팀 전체는 빨라지지 않는다</h3>
       <ul class="plain" style="gap:12px; margin-top:16px">
-        <li style="font-size:19px"><strong>팀 전체 20~40초</strong><span>그중 지휘자의 고르기는 0.69초(강사 컴퓨터, 로컬 모델로 잰 값). 나머지는 전문가의 조사와 리포트 쓰기에 들어감</span></li>
-        <li style="font-size:19px"><strong>그래도 배우는 것</strong><span>LLM이 하던 일에서 단순한 판단 하나를 떼어 작은 모델에 맡기는 방법</span></li>
-        <li style="font-size:19px"><strong>어디에 쓰나</strong><span>문의 분류·불량 유형 분류처럼 같은 판단을 수천 번 되풀이하는 일</span></li>
+        <li style="font-size:19px"><strong>팀 전체 20~40초</strong><span><span class="bl"><span>고르기는 그중 0.69초(강사 컴퓨터)</span><span>나머지는 전문가의 조사와 리포트 쓰기</span></span></span></li>
+        <li style="font-size:19px"><strong>그래도 배우는 것</strong><span>단순한 판단 하나를 떼어 작은 모델에 맡기는 방법</span></li>
+        <li style="font-size:19px"><strong>어디에 쓰나</strong><span>문의 분류, 불량 유형 분류처럼 수천 번 되풀이하는 판단</span></li>
       </ul>
     </div>
   </div>
-  <div class="punch" style="margin-top:22px; font-size:18px">증류는 팀에서 가장 느린 곳이 아니라, <strong>답이 보기 중 하나인 한 자리</strong>를 작은 모델로 바꾸는 일입니다.</div>
+  <div class="punch" style="margin-top:22px; font-size:18px">증류는 가장 느린 곳이 아니라 <strong>답이 보기 중 하나인 한 자리</strong>를 작은 모델로 바꾸는 일입니다.</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -756,18 +846,18 @@ i.osw { font-style: normal; white-space: nowrap; }
   <h2>증류의 네 단계</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
-      <div><div class="n">1</div><div><b>질문 모으기</b><span>템플릿(질문 틀)으로 다양한 질문 234개 생성</span></div></div>
-      <div><div class="n">2</div><div><b>스승이 답 달기</b><span>LLM 지휘자(gemma3:4b)가 "누구에게 보낼지" 판단 (미리 만들어 둠)</span></div></div>
-      <div><div class="n">3</div><div><b>제자 학습</b><span>임베딩 모델(bge-m3)은 그대로 쓰고, 그 위의 작은 분류기(보기 중 하나를 고르는 모델)만 새로 학습. CPU로 수 초</span></div></div>
-      <div><div class="n">4</div><div><b>비교</b><span>스승과 같은 판단 비율, 속도</span></div></div>
+      <div><div class="n">1</div><div><b>질문 모으기</b><span>질문 틀로 다양한 질문 234개를 만듦</span></div></div>
+      <div><div class="n">2</div><div><b>스승이 답 달기</b><span><span class="bl"><span>LLM 지휘자(gemma3:4b)가 누구에게 보낼지 판단</span><span>미리 만들어 두었음</span></span></span></div></div>
+      <div><div class="n">3</div><div><b>제자 학습</b><span><span class="bl"><span>임베딩 모델(bge-m3)은 그대로 씀</span><span>작은 분류기(보기 중 하나를 고르는 모델)만 학습</span></span></span></div></div>
+      <div><div class="n">4</div><div><b>비교</b><span>스승과 같은 판단을 한 비율, 속도</span></div></div>
     </div>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">제자를 숫자로 보면</h3>
       <ul class="plain" style="gap:12px; margin-top:16px">
-        <li style="font-size:19px"><strong>속도</strong><span>판단 0.69초 → 0.018초(강사 컴퓨터, 로컬 모델 기준). 글을 써 내려가지 않고 한 번 읽고 끝</span></li>
-        <li style="font-size:19px"><strong>새로 배운 것</strong><span>분류기 숫자 3,075개. 임베딩 모델(약 5.7억 개)은 그대로 씀</span></li>
-        <li style="font-size:19px"><strong>한계</strong><span>스승만큼만 함. 스승이 틀리게 고른 질문은 제자도 틀림</span></li>
-        <li style="font-size:19px"><strong>스승의 크기</strong><span>gemma3:4b(약 39억 개). Gemini보다 작지만 제자보다 훨씬 큼. 실제 일에서는 더 큰 모델을 스승으로</span></li>
+        <li style="font-size:19px"><strong>속도</strong><span><span class="bl"><span>판단 0.69초 → 0.018초(강사 컴퓨터)</span><span>글을 써 내려가지 않고 한 번 읽고 끝</span></span></span></li>
+        <li style="font-size:19px"><strong>새로 배운 것</strong><span><span class="bl"><span>분류기 숫자 3,075개</span><span>임베딩 모델(약 5.7억 개)은 그대로</span></span></span></li>
+        <li style="font-size:19px"><strong>한계</strong><span><span class="bl"><span>스승만큼만 함</span><span>스승이 틀리게 고른 질문은 제자도 틀림</span></span></span></li>
+        <li style="font-size:19px"><strong>스승의 크기</strong><span><span class="bl"><span>gemma3:4b, 약 39억 개</span><span>실제 일에서는 더 큰 모델을 스승으로</span></span></span></li>
       </ul>
     </div>
   </div>
@@ -778,23 +868,23 @@ i.osw { font-style: normal; white-space: nowrap; }
   <h2>제자는 스승을 얼마나 따라 하나 <span style="font-size:26px; color:var(--muted); font-weight:500">노트북 3-6</span></h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px">
     <div class="steps" style="gap:16px">
-      <div><div class="n">1</div><div><b>학습 전</b><span>단순 기준. 아무것도 안 배우고 가장 흔한 답 하나만 되풀이한 점수. 이보다 높아야 배운 것</span></div></div>
-      <div><div class="n">2</div><div><b>TF-IDF 제자</b><span>한 글자~세 글자 묶음이 얼마나 나오는지(글자 모양)만 보는 비교 상대. 뜻은 모름</span></div></div>
-      <div><div class="n">3</div><div><b>임베딩 제자</b><span>뜻으로 배워 처음 보는 유형에 강함 (TF-IDF 37% → 임베딩 66%)</span></div></div>
-      <div><div class="n">4</div><div><b>본 유형 / 처음 보는 유형</b><span>학습 때 본 질문 틀 / 못 본 질문 틀 5개. 실제 사용자는 틀대로 묻지 않아 따로 잼</span></div></div>
-      <div><div class="n">5</div><div><b>더 잘하려면</b><span>질문을 더 다양하게, 또는 LoRA(덧붙인 작은 가중치만 학습, 심화)</span></div></div>
+      <div><div class="n">1</div><div><b>학습 전</b><span>가장 흔한 답만 되풀이한 점수. 이보다 높아야 배운 것</span></div></div>
+      <div><div class="n">2</div><div><b>TF-IDF 제자</b><span>글자 모양만 보는 비교 상대. 뜻은 모름</span></div></div>
+      <div><div class="n">3</div><div><b>임베딩 제자</b><span><span class="bl"><span>뜻으로 배워 처음 보는 유형에 강함</span><span>TF-IDF 37% → 임베딩 66%</span></span></span></div></div>
+      <div><div class="n">4</div><div><b>본 유형 / 처음 보는 유형</b><span><span class="bl"><span>학습 때 본 질문 틀 / 못 본 질문 틀 5개</span><span>사용자는 틀대로 묻지 않아 따로 잼</span></span></span></div></div>
+      <div><div class="n">5</div><div><b>더 잘하려면</b><span>질문을 더 다양하게, 또는 LoRA(심화)</span></div></div>
     </div>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">스승과 같은 판단을 한 비율 (%, 다섯 번 평균)</h3>
       <div class="bars sm" style="margin-top:16px">
-        <div class="bar"><div class="when">학습 전 (두 유형 모두)</div><div class="track"><div class="fill" style="width:142px; background:var(--rule)"></div><div class="val">37</div></div></div>
-        <div class="bar"><div class="when">TF-IDF 제자 (본 유형)</div><div class="track"><div class="fill" style="width:300px"></div><div class="val">78</div></div></div>
-        <div class="bar"><div class="when">임베딩 제자 (본 유형)</div><div class="track"><div class="fill" style="width:300px"></div><div class="val">78</div></div></div>
-        <div class="bar"><div class="when">TF-IDF 제자 (처음 보는 유형)</div><div class="track"><div class="fill" style="width:142px"></div><div class="val">37</div></div></div>
-        <div class="bar"><div class="when">임베딩 제자 (처음 보는 유형)</div><div class="track"><div class="fill" style="width:253px"></div><div class="val">66</div></div></div>
+        <div class="bar"><div class="when">학습 전</div><div class="track"><div class="fill" style="width:142px; background:var(--rule)"></div><div class="val">37</div></div></div>
+        <div class="bar"><div class="when">본 유형<br>TF-IDF</div><div class="track"><div class="fill" style="width:300px"></div><div class="val">78</div></div></div>
+        <div class="bar"><div class="when">본 유형<br>임베딩</div><div class="track"><div class="fill" style="width:300px"></div><div class="val">78</div></div></div>
+        <div class="bar"><div class="when">처음 보는 유형<br>TF-IDF</div><div class="track"><div class="fill" style="width:142px"></div><div class="val">37</div></div></div>
+        <div class="bar"><div class="when">처음 보는 유형<br>임베딩</div><div class="track"><div class="fill" style="width:253px"></div><div class="val">66</div></div></div>
       </div>
-      <p class="mini" style="margin-top:14px">질문 234개, 스승 로컬 gemma3:4b. 전문가 묶음이 완전히 같아야 같은 판단. 나누는 방법을 바꿔 다섯 번 돌린 평균(본 유형은 66~87%로 흔들림).</p>
-      <div class="punch" style="margin-top:16px; font-size:17.5px">본 유형은 잘 따라 하지만 <strong>처음 보는 말투에는 아직 약합니다.</strong> 학습 자료의 다양성이 제자의 실력을 정합니다.</div>
+      <p class="mini" style="margin-top:14px"><span class="bl"><span>질문 234개, 스승은 gemma3:4b</span><span>본 유형은 돌릴 때마다 66~87%로 흔들림</span></span></p>
+      <div class="punch" style="margin-top:16px; font-size:17.5px"><span class="bl"><span><strong>처음 보는 말투에는 아직 약합니다</strong></span><span>학습 자료가 다양해야 제자가 잘합니다</span></span></div>
     </div>
   </div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
@@ -802,39 +892,39 @@ i.osw { font-style: normal; white-space: nowrap; }
 
 <section class="slide">
   <h2>오늘 배운 기술, 왜 나왔고 어디에 쓰이나</h2>
-  <table class="tbl wide" style="margin-top:22px; font-size:18px">
-    <thead><tr><th>기술</th><th>왜 나왔나</th><th>요즘 쓰이는 곳</th></tr></thead>
+  <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
+    <colgroup><col style="width:16.5%"><col style="width:42.9%"><col style="width:40.6%"></colgroup><thead><tr><th>기술</th><th>왜 나왔나</th><th>요즘 쓰이는 곳</th></tr></thead>
     <tbody>
       <tr><td>임베딩 · 벡터 DB</td><td>글자가 달라도 뜻으로 찾고 싶어서</td><td>검색, 비슷한 상품·글 추천, RAG의 찾기 단계</td></tr>
       <tr><td>RAG</td><td>모델이 모르는 우리 문서와 새 소식으로 답하게 하려고</td><td>사내 규정·매뉴얼 챗봇, 출처를 달아 답하는 AI 검색</td></tr>
-      <tr><td>에이전트 · MCP</td><td>답만 하지 않고 일을 끝내게, 도구를 한 가지 방법으로 연결하게</td><td>Kiro 같은 코딩 도우미, 고객 문의 처리</td></tr>
+      <tr><td>에이전트 · MCP</td><td>답만 하지 않고 도구를 써서 일을 끝내게</td><td>Kiro 같은 코딩 도우미, 고객 문의 처리</td></tr>
       <tr><td>멀티에이전트</td><td>도구와 할 일이 많아지면 한 명이 자주 헷갈려서</td><td>여러 자료를 나눠 조사해 하나로 모으는 일</td></tr>
-      <tr><td>증류</td><td>큰 모델은 느리고 비싸서, 할 일만 작은 모델로 옮기려고</td><td>큰 LLM에게 배운 작은 LLM(예: DeepSeek-R1의 작은 모델들), 분류기</td></tr>
+      <tr><td>증류</td><td>큰 모델은 느리고 비싸서, 할 일만 작은 모델로 옮기려고</td><td>큰 LLM에게 배운 작은 LLM(DeepSeek-R1 등), 분류기</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px">더 보기: <a href="https://aws.amazon.com/ko/what-is/retrieval-augmented-generation/" target="_blank" rel="noopener">RAG란?</a> · <a href="https://aws.amazon.com/ko/what-is/ai-agents/" target="_blank" rel="noopener">AI 에이전트란?</a> · <a href="https://www.ibm.com/kr-ko/think/topics/knowledge-distillation" target="_blank" rel="noopener">지식 증류란?</a>. 나머지 링크는 각 노트북의 '정리'에 있습니다.</p>
+  <p class="mini" style="margin-top:14px"><span class="bl"><span>더 보기: <a href="https://aws.amazon.com/ko/what-is/retrieval-augmented-generation/" target="_blank" rel="noopener">RAG란?</a> · <a href="https://aws.amazon.com/ko/what-is/ai-agents/" target="_blank" rel="noopener">AI 에이전트란?</a> · <a href="https://www.ibm.com/kr-ko/think/topics/knowledge-distillation" target="_blank" rel="noopener">지식 증류란?</a></span><span>나머지 링크는 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_01_deep_learning.ipynb" target="_blank" rel="noopener">노트북 3-1</a> ~ 3-6의 '정리'에 있습니다</span></span></p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
   <h2>오늘 기억할 세 가지</h2>
   <div class="cols3" style="margin-top:40px">
-    <div><h3>임베딩으로 찾고, RAG로 답한다</h3><p>뜻으로 찾은 문서를 함께 주면 LLM이 근거를 대며 답합니다. 없으면 없다고.</p></div>
-    <div><h3>에이전트는 팀으로</h3><p>지휘자가 전문가를 고르고, 전문가가 도구로 답합니다. 숫자는 도구 결과만.</p></div>
-    <div><h3>단순한 판단은 증류로</h3><p>보기 중 하나를 고르는 판단(지휘자의 고르기)은 작은 모델에 옮길 수 있습니다. 그 한 번은 열 배 넘게 빨라지지만 팀 전체 시간은 거의 그대로입니다.</p></div>
+    <div><h3>임베딩으로 찾고, RAG로 답한다</h3><p><span class="bl"><span>찾은 문서를 주면 근거를 대며 답함</span><span>없으면 없다고 말함</span></span></p></div>
+    <div><h3>에이전트는 팀으로</h3><p><span class="bl"><span>지휘자가 고르고 전문가가 답함</span><span>숫자는 도구 결과만 씀</span></span></p></div>
+    <div><h3>단순한 판단은 증류로</h3><p><span class="bl"><span>보기 고르기는 작은 모델로</span><span>한 번은 열 배 넘게 빨라짐</span><span>팀 전체 시간은 거의 그대로</span></span></p></div>
   </div>
-  <div class="aws" style="margin-top:36px"><b>4일차 준비 확인</b><span>지금까지 만든 것은 내 노트북 안에서만 돕니다. 1/4(4일차)에는 2일차에 만든 데이터·예측 모델·LLM 답변을 서비스 하나로 묶고, 남이 인터넷 주소로 열 수 있게 올립니다(예측은 내 노트북에서만). 4일차의 챗봇은 도구를 쓰는 에이전트 하나입니다. 오늘의 RAG·에이전트 팀·증류는 4일차 템플릿에는 없고, 팀 프로젝트에서 골라 붙입니다.<br><b>돌아가기 전에 확인</b>(1일차에 한 것): ① <code>gh auth status</code>에 내 GitHub 아이디, <code>git config --global user.email</code>에 GitHub 가입 메일 ② Vercel 가입(GitHub 계정으로) ③ Docker Desktop을 켜고 <code>cd ~/dongui-2026-winter-ai-camp-student/labs</code>, <code>git pull</code>, <code>bash download.sh</code>를 한 줄씩 → <code>✅ 내려받기 끝</code>. (<code>git pull</code>이 <code>Aborting</code>으로 멈추면 <code>git stash</code> 뒤 다시) 환경을 못 끝낸 사람은 슬랙으로 연락 주세요.</span></div>
+  <div class="aws" style="margin-top:36px"><b>4일차 준비 확인</b><span><span class="bl"><span><b>1/4(4일차)</b>: 2일차에 만든 것을 서비스로 묶어 인터넷에 올립니다. 3일차 것은 팀 프로젝트에서 붙입니다</span><span class="no"><i>1</i><b>GitHub</b>: <code>gh auth status</code>에 내 아이디, <code>git config --global user.email</code>에 GitHub 가입 메일</span><span class="no"><i>2</i><b>Vercel</b>: GitHub 계정으로 가입</span><span class="no"><i>3</i><b>Docker Desktop</b>을 켜고 <code>cd ~/dongui-2026-winter-ai-camp-student/labs</code></span><span class="no"><i>4</i><code>git pull</code> 뒤 <code>bash download.sh</code> → <code>✅ 내려받기 끝</code>이 나오면 끝</span><span><b>막히면</b>: <code>git pull</code>이 <code>Aborting</code>이면 <code>git stash</code> 뒤 다시. 못 끝낸 사람은 슬랙으로</span></span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
   <h2>부록: 작은 LLM을 직접 증류 (선택)</h2>
   <div class="cols3" style="margin-top:34px">
-    <div><h3>Google Colab · Kaggle</h3><p>무료 GPU로 0.5B~1B급(파라미터 5억~10억 개, B = 10억) 작은 LLM을 LoRA(덧붙인 작은 가중치만 학습)로 가르칩니다. 가장 쉬운 방법.</p></div>
-    <div><h3>AWS EC2 GPU</h3><p>내 AWS 계정이 있을 때만. 시간당 약 1달러 안팎. 실제 회사 방식. 끝나면 반드시 인스턴스를 꺼야 합니다.</p></div>
-    <div><h3>순서는 같다</h3><p>학습 자료 옮기기 → 모델 고르기 → LoRA → 스승과 같은 판단 비율·속도 비교 → 환경 끄기</p></div>
+    <div><h3>Google Colab · Kaggle</h3><p><span class="bl"><span><b>가장 쉬운 방법.</b> 무료 GPU</span><span>0.5B~1B(5억~10억 개) LLM</span><span><b>LoRA</b>: 덧붙인 작은 가중치만 학습</span></span></p></div>
+    <div><h3>AWS EC2 GPU</h3><p><span class="bl"><span>실제 회사 방식. 내 계정이 있을 때만</span><span><b>비용</b>: 시간당 약 1달러 안팎</span><span><b>끝나면 반드시</b> 인스턴스를 꺼야 함</span></span></p></div>
+    <div><h3>순서는 같다</h3><p><span class="bl"><span class="no"><i>1</i>학습 자료 옮기기</span><span class="no"><i>2</i>모델 고르기</span><span class="no"><i>3</i>LoRA</span><span class="no"><i>4</i>스승과 같은 판단 비율·속도 비교</span><span class="no"><i>5</i>환경 끄기</span></span></p></div>
   </div>
-  <div class="punch">원본 공장 데이터는 올리지 않고, <strong>스승이 만든 학습 자료(질문 → 스승의 판단)</strong>만 옮깁니다.</div>
+  <div class="punch"><span class="bl"><span>원본 공장 데이터는 올리지 않습니다</span><span><strong>스승이 만든 학습 자료(질문 → 스승의 판단)</strong>만 옮깁니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 

@@ -59,6 +59,8 @@ body.scroll .slide { position: relative; display: flex; width: 1280px; height: 7
 /* type scale (1.25 ratio from 22px body) */
 h1, h2, h3 { font-family: var(--display); color: var(--hema); margin: 0; text-wrap: balance; word-break: keep-all; font-weight: 700; letter-spacing: -0.02em; }
 h2 { font-size: 52px; line-height: 1.15; }
+.slide a { color: var(--hema); text-decoration: underline; text-decoration-color: #9DB4F0; text-underline-offset: 3px; }
+.slide a code { color: var(--hema); }
 h3 { font-size: 27px; line-height: 1.3; }
 p, li { font-size: 22px; line-height: 1.6; margin: 0; }
 .lede { font-size: 26px; line-height: 1.55; color: var(--muted); max-width: 30em; }
@@ -229,7 +231,52 @@ ol.rank li.dim::before { content: "·"; }
 .agenda .n { font-family: var(--display); font-weight: 900; font-size: 30px; white-space: nowrap; color: var(--hema); line-height: 1; }
 .agenda b { font-family: var(--display); font-size: 25px; font-weight: 700; color: var(--ink); }
 .agenda span { font-size: 16px; color: var(--muted); line-height: 1.45; }
-.divider .lede { color: var(--muted); margin-top: 24px; max-width: 44em; font-size: 23px; }
+.divider .lede { color: var(--muted); margin-top: 18px; max-width: 48em; font-size: 22px; line-height: 1.5; }
+/* 교시 표지의 할 일: 왼쪽 묶음 이름, 오른쪽 한 줄에 하나 */
+.todo { display: grid; grid-template-columns: max-content 1fr; column-gap: 28px; row-gap: 10px; margin: 22px 0 0; padding: 16px 24px; background: var(--hema-pale); font-size: 19px; line-height: 1.5; }
+.todo dt { font-weight: 700; color: var(--hema); }
+.todo dd { margin: 0; color: var(--ink); }
+.todo ul { list-style: none; margin: 0; padding: 0; }
+.todo li { display: flex; gap: 10px; }
+.todo li > i { flex: none; width: 1.1em; font-style: normal; font-weight: 700; color: var(--eosin); }
+.todo code { white-space: nowrap; background: var(--paper); }
+.todo small { font-size: 18px; color: var(--muted); margin-left: 8px; }
+/* 한 줄에 생각 하나씩 */
+.slide .bl, .slide .bl > span { display: block; }
+.slide .bl > span { position: relative; padding-left: .85em; margin: 0; font-size: inherit; color: inherit; line-height: 1.42; }
+.slide .bl > span + span { margin-top: .22em; }
+.slide .bl > span::before { content: ""; position: absolute; left: .05em; top: .6em; width: .32em; height: .32em; border-radius: 50%; background: var(--eosin); }
+.slide .bl > .no { padding-left: 1.25em; }
+.slide .bl > .no::before { content: none; }
+.slide .bl > .no > i { position: absolute; left: 0; font-style: normal; font-weight: 700; color: var(--eosin); }
+.cols3 .bl > span + span { margin-top: .5em; }
+.same { display: grid; grid-template-columns: max-content 1fr; column-gap: 28px; margin: 22px 0 0; padding: 14px 20px; background: var(--hema-pale); font-size: 19px; }
+.same dt { font-weight: 700; color: var(--hema); }
+.same dd { margin: 0; }
+/* 화면 그림 나란히 */
+.pics { display: grid; gap: 40px; margin-top: 20px; align-items: start; }
+.pics h3 { font-size: 23px; margin-bottom: 10px; }
+.pics img { display: block; width: 100%; border-radius: 8px; box-shadow: 0 0 0 1px var(--rule); margin-bottom: 12px; }
+.pics .bl { font-size: 19px; }
+/* 막히는 곳: 증상, 고치기, 그림 */
+.fixes { margin-top: 18px; }
+.stuck { display: grid; grid-template-columns: 330px 1fr 330px; gap: 30px; padding: 16px 0; border-top: 1px solid var(--rule); align-items: start; }
+.stuck.nopic { grid-template-columns: 330px 1fr; }
+.stuck h3 { font-size: 23px; margin-bottom: 8px; }
+.stuck small { display: block; font-size: 16px; color: var(--muted); margin-bottom: 6px; }
+.stuck pre { margin: 0; padding: 10px 14px; background: #12161B; color: #F2F4F7; border-radius: 6px; font: 500 17px/1.5 var(--mono, monospace); white-space: pre-wrap; }
+.stuck .bl { font-size: 19px; }
+.stuck img { display: block; width: 100%; border-radius: 6px; box-shadow: 0 0 0 1px var(--rule); }
+.tail3 { display: grid; grid-template-columns: max-content repeat(3, 1fr); gap: 14px; align-items: center; margin-top: 14px; font-size: 20px; }
+.tail3 b { color: var(--eosin); }
+.tail3 span { background: var(--eosin-pale); padding: 12px 18px; font-weight: 700; }
+.tail3 i { font-style: normal; color: var(--eosin); margin-right: 10px; }
+.tbl.fix { table-layout: fixed; width: 100%; }
+.slide p, .slide li, .slide td, .slide span { text-wrap: pretty; }
+/* 순서를 옆으로 놓는 줄 */
+.seqrow { display: grid; grid-auto-flow: column; grid-auto-columns: auto; gap: 18px; margin: 4px 0 8px; }
+.seqrow > span { display: block; line-height: 1.4; }
+.seqrow > span > i { font-style: normal; font-weight: 700; color: var(--eosin); margin-right: 6px; }
 
 /* compact table */
 .tbl.compact { font-size: 15.5px; margin-top: 22px; }
@@ -425,6 +472,16 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 svg.os { width: .95em; height: .95em; vertical-align: -.12em; margin-right: .28em; }
 i.osw { font-style: normal; white-space: nowrap; }
 </style>
+<style>
+
+.steps span { font-size: 18px; }
+.steps b { font-size: 21px; }
+.slide .mini { font-size: 17px; }
+.cols3 .bl > span + span { margin-top: .6em; }
+.pics img { max-height: 275px; width: auto; max-width: 100%; }
+.tbl .ok { color: var(--eosin); }
+.tbl .no { color: #C2362B; }
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -485,8 +542,8 @@ i.osw { font-style: normal; white-space: nowrap; }
 
 <section class="slide">
   <h2>5일 동안 하는 일</h2>
-  <table class="tbl wide" style="margin-top:22px; font-size:18px">
-    <thead><tr><th>날짜</th><th>주제</th><th>끝나면 할 수 있는 것</th></tr></thead>
+  <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
+    <colgroup><col style="width:11.9%"><col style="width:32.6%"><col style="width:55.5%"></colgroup><thead><tr><th>날짜</th><th>주제</th><th>끝나면 할 수 있는 것</th></tr></thead>
     <tbody>
       <tr><td>12/28 (월)</td><td>개발환경, AI 기초</td><td>AI 코딩 도구(Kiro)와 글 쓰는 AI(LLM)가 도는 내 노트북</td></tr>
       <tr><td>12/29 (화)</td><td>시계열(시간순 데이터) 분석과 LLM</td><td>공장 전력 예측·이상탐지, LLM 리포트</td></tr>
@@ -497,7 +554,7 @@ i.osw { font-style: normal; white-space: nowrap; }
       <tr><td>1/15 (금)</td><td>발표회</td><td>팀 프로젝트 결과 발표(시연)</td></tr>
     </tbody>
   </table>
-  <div class="punch" style="margin-top:18px; font-size:18px"><strong>2일차에 만든 것</strong>(데이터·예측 모델·LLM 답변)이 4일차에 서비스가 됩니다. <strong>3일차에 배운 것</strong>(문서를 찾아 답하는 AI, 전문가 팀)은 팀 프로젝트에서 골라 붙입니다.</div>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><strong>2일차에 만든 것</strong>(데이터·예측 모델·LLM 답변) → 4일차에 서비스가 됩니다</span><span><strong>3일차에 배운 것</strong>(문서를 찾아 답하는 AI, 전문가 팀) → 팀 프로젝트에서 골라 붙입니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
@@ -510,8 +567,8 @@ i.osw { font-style: normal; white-space: nowrap; }
     <div><b>LLM 판단</b>숫자를 읽고 원인·조치를 문장으로</div>
     <div><b>행동: 서비스</b>관리자가 화면과 알림을 보고 조치</div>
   </div>
-  <table class="tbl compact" style="margin-top:24px; font-size:17px">
-    <thead><tr><th>사례</th><th>하는 일</th><th>이 과정에서</th></tr></thead>
+  <table class="tbl compact fix" style="margin-top:24px; font-size:17px">
+    <colgroup><col style="width:11.3%"><col style="width:35.8%"><col style="width:52.9%"></colgroup><thead><tr><th>사례</th><th>하는 일</th><th>이 과정에서</th></tr></thead>
     <tbody>
       <tr><td>예지보전</td><td>설비가 고장 나기 전 징후 발견</td><td>베어링 마모로 전력이 서서히 오르는 분쇄기 찾기</td></tr>
       <tr><td>품질 검사</td><td>불량 제품을 자동으로 걸러냄</td><td>(선택 과제) 다이캐스팅 불량 이미지</td></tr>
@@ -529,8 +586,8 @@ i.osw { font-style: normal; white-space: nowrap; }
     <div class="lunch"><div class="n rest">12:00~13:00</div><b>점심시간</b></div>
     <div><div class="n">13:00~14:00</div><b>개발환경 구축 2</b><span>bash setup.sh (Python·패키지·데이터), Kiro 로그인<br><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows는</i> Kiro를 Ubuntu에 맞추기</span></div>
     <div><div class="n">14:00~15:00</div><b>개발환경 구축 3</b><span>받아 둔 모델 확인, Gemini API 키, Docker, Kiro Powers(MCP) 연결, 실습 데이터 확인</span></div>
-    <div><div class="n">15:00~16:00</div><b>환경 점검</b><span>남은 설치(AWS CLI, Node.js), GitHub·Vercel 가입, check.py 통과, 먼저 끝나면 자율 미션(노트북 1-5)</span></div>
-    <div><div class="n">16:00~17:00</div><b>AI·머신러닝 기초</b><span>모델·학습·평가, 과적합 (손 멈추고 듣기, 노트북 1-6)</span></div>
+    <div><div class="n">15:00~16:00</div><b>환경 점검</b><span>남은 설치(AWS CLI, Node.js), GitHub·Vercel 가입, check.py 통과, 먼저 끝나면 자율 미션(노트북&nbsp;1-5)</span></div>
+    <div><div class="n">16:00~17:00</div><b>AI·머신러닝 기초</b><span>모델·학습·평가, 과적합 (손 멈추고 듣기, <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day1/1_06_ml_basics.ipynb" target="_blank" rel="noopener">노트북 1-6</a>)</span></div>
   </div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
@@ -538,14 +595,20 @@ i.osw { font-style: normal; white-space: nowrap; }
 <section class="slide divider">
   <div class="part">2교시 · 개발환경 구축 1</div>
   <h2>같은 명령으로 <i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows와</i> <i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg>macOS를</i> 맞춥니다</h2>
-  <p class="lede">Windows는 WSL2(윈도우 안의 리눅스)를 깔아 macOS와 같은 터미널 환경을 만듭니다. 그 뒤로는 모든 명령이 같습니다.<br><b>Ubuntu가 켜지면 가장 먼저</b> 터미널 가이드 0번대로 실습 저장소를 받고 <code>bash download.sh</code>로 AI 모델(약 4.5GB) 내려받기를 걸어 두고, 새 탭에서 나머지를 설치합니다. 점심시간에도 노트북을 열어 두고 충전기를 꽂아 둡니다.<br> 따라 할 문서: 세팅 가이드 1단계 → 터미널 가이드. 브라우저에서 <code>github.com/gnidoc327/dongui-2026-winter-ai-camp-student</code>의 <b>guides</b> 폴더를 엽니다. 끝났다는 표시: <code>brew --version</code>에 버전이 나옵니다. 여기까지면 충분합니다. 테마와 플러그인은 5교시에 해도 됩니다.</p>
+  <p class="lede">Windows는 WSL2(윈도우 안의 리눅스)를 깔아 macOS와 같은 터미널 환경을 만듭니다. 그 뒤로는 모든 명령이 같습니다.</p>
+  <dl class="todo">
+    <dt>Ubuntu가 켜지면</dt><dd><ul><li><i>1</i><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/terminal-guide.md#0-준비" target="_blank" rel="noopener">터미널 가이드 0번</a>대로 실습 저장소를 받습니다</span></li><li><i>2</i><span><code>bash download.sh</code>로 AI 모델(약 4.5GB) 내려받기를 걸어 둡니다</span></li><li><i>3</i><span>새 탭에서 나머지를 설치합니다</span></li></ul></dd>
+    <dt>점심시간에도</dt><dd><ul><li><span>노트북을 열어 두고 충전기를 꽂아 둡니다</span></li></ul></dd>
+    <dt>따라 할 문서</dt><dd><ul><li><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md#1단계-기본-환경" target="_blank" rel="noopener">세팅 가이드 1단계</a> → <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/terminal-guide.md" target="_blank" rel="noopener">터미널 가이드</a></span></li><li><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student" target="_blank" rel="noopener"><code>github.com/gnidoc327/dongui-2026-winter-ai-camp-student</code></a>의 <b>guides</b> 폴더</span></li></ul></dd>
+    <dt>끝났다는 표시</dt><dd><ul><li><span><code>brew --version</code>에 버전이 나옵니다. 테마와 플러그인은 5교시에 해도 됩니다</span></li></ul></dd>
+  </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
   <h2>오늘 설치하면서 처음 듣는 말</h2>
-  <table class="tbl wide" style="margin-top:22px; font-size:18px">
-    <thead><tr><th>말</th><th>뜻</th><th>왜 쓰나</th></tr></thead>
+  <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
+    <colgroup><col style="width:18.3%"><col style="width:42.6%"><col style="width:39.1%"></colgroup><thead><tr><th>말</th><th>뜻</th><th>왜 쓰나</th></tr></thead>
     <tbody>
       <tr><td>터미널 · 셸(zsh)</td><td>글자로 명령을 치는 창 · 그 창에서 명령을 받아 실행하는 프로그램</td><td>한 줄을 복사해 붙이면 모두 같은 결과가 나옵니다</td></tr>
       <tr><td><i class="osw"><svg class="os" role="img" aria-label="리눅스"><use href="#os-linux"/></svg>리눅스</i> · Ubuntu</td><td>Windows·macOS 같은 운영체제 · 리눅스의 한 종류</td><td>실제 서비스를 돌리는 서버가 대부분 리눅스입니다</td></tr>
@@ -555,23 +618,23 @@ i.osw { font-style: normal; white-space: nowrap; }
       <tr><td>git · 저장소</td><td>파일이 바뀐 기록을 남기는 도구 · 그 기록과 파일이 든 폴더</td><td>실습 파일을 한 번에 받고, 바뀐 것만 다시 받습니다</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px">외우지 않아도 됩니다. 설치하다 모르는 말이 나오면 이 장으로 돌아오세요. 5일 동안 나오는 말은 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/glossary.md" target="_blank" rel="noopener">용어집</a>에 모아 두었습니다. 더 보기: <a href="https://learn.microsoft.com/ko-kr/windows/wsl/about" target="_blank" rel="noopener">WSL (Microsoft)</a> · <a href="https://docs.python.org/ko/3/tutorial/venv.html" target="_blank" rel="noopener">가상 환경 및 패키지 (Python 문서)</a></p>
+  <p class="mini" style="margin-top:14px"><span class="bl"><span>외우지 않아도 됩니다. 모르는 말이 나오면 이 장으로 돌아오세요</span><span>5일 동안 나오는 말: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/glossary.md" target="_blank" rel="noopener">용어집</a></span><span>더 보기: <a href="https://learn.microsoft.com/ko-kr/windows/wsl/about" target="_blank" rel="noopener">WSL (Microsoft)</a> · <a href="https://docs.python.org/ko/3/tutorial/venv.html" target="_blank" rel="noopener">가상 환경 및 패키지 (Python 문서)</a></span></span></p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
   <h2>WSL2가 뭔가요? <i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows</i> 안의 진짜 <i class="osw"><svg class="os" role="img" aria-label="리눅스"><use href="#os-linux"/></svg>리눅스</i></h2>
   <div class="cols3" style="margin-top:34px">
-    <div><h3>무엇</h3><p>Windows에 기본으로 들어 있는 기능(무료). 켜면 Windows 안에서 <strong>Ubuntu 리눅스</strong>가 함께 돕니다. 시작 메뉴의 <b>Ubuntu</b> 창 = 리눅스 터미널.</p></div>
-    <div><h3>왜</h3><p>AI 도구(Python 패키지, Docker, Ollama, Kiro CLI, AWS)는 리눅스·macOS에서 가장 잘 돕니다. 실제 서버도 리눅스. <strong>Windows와 macOS가 같은 명령</strong>으로 실습합니다.</p></div>
-    <div><h3>어떻게 쓰나</h3><p>Kiro·브라우저는 Windows에서 평소처럼, 실습 코드는 Ubuntu 창에서. WSL 안에서 띄운 실습 화면은 Windows 브라우저에서 <code>localhost</code>(내 컴퓨터를 가리키는 주소)로 엽니다. 실습 폴더는 <code>~</code>에 (<code>/mnt/c</code> 아님).</p></div>
+    <div><h3>무엇</h3><p><span class="bl"><span>Windows에 들어 있는 기능(<b>무료</b>)</span><span>켜면 Windows 안에서 <strong>Ubuntu 리눅스</strong>가 함께 돕니다</span><span>시작 메뉴의 <b>Ubuntu</b> 창 = 리눅스 터미널</span></span></p></div>
+    <div><h3>왜</h3><p><span class="bl"><span>AI 도구는 리눅스·macOS에서 가장 잘 돕니다</span><span>실제 서버도 리눅스입니다</span><span><strong>Windows와 macOS가 같은 명령</strong>으로 실습합니다</span></span></p></div>
+    <div><h3>어떻게 쓰나</h3><p><span class="bl"><span><b>Kiro·브라우저</b>: Windows에서 평소처럼</span><span><b>실습 코드</b>: Ubuntu 창에서</span><span><b>실습 화면</b>: Windows 브라우저에서 <code>localhost</code>로(내 컴퓨터를 가리키는 주소)</span><span><b>실습 폴더</b>: <code>~</code>에 (<code>/mnt/c</code> 아님)</span></span></p></div>
   </div>
-  <div class="punch">WSL2 = <strong>Windows 위에서 macOS와 같은 터미널 환경을 만드는 방법</strong>. 이 과정의 모든 명령은 Ubuntu 창과 macOS 터미널에서 똑같습니다.</div>
+  <div class="punch"><span class="bl"><span>WSL2 = <strong>Windows 위에서 macOS와 같은 터미널 환경을 만드는 방법</strong></span><span>이 과정의 모든 명령은 Ubuntu 창과 macOS 터미널에서 똑같습니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
-  <h2>Windows와 macOS, 처음만 다르고 나머지는 같습니다</h2>
+  <h2><span style="font-size:46px">Windows와 macOS, 처음만 다르고 나머지는 같습니다</span></h2>
   <div class="split">
     <div class="later">
       <h3><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows</i> 10·11</h3>
@@ -586,35 +649,61 @@ i.osw { font-style: normal; white-space: nowrap; }
       <ul class="plain">
         <li>터미널 앱<span>기본 셸이 이미 zsh</span></li>
         <li><code>xcode-select --install</code><span>git 설치</span></li>
-        <li>Homebrew·zsh 설정<span>Windows(Ubuntu 창)와 같은 순서</span></li>
+        <li>Homebrew·zsh·Oh My Zsh 설정<span>Windows(Ubuntu 창)와 같은 순서. Oh My Zsh = zsh의 모양과 편한 기능을 켜 주는 도구</span></li>
       </ul>
     </div>
   </div>
-  <div class="punch" style="margin-top:20px">순서: <strong>download.sh 걸어 두기 → 터미널 설정(zsh·Oh My Zsh·Homebrew) → setup.sh(uv·패키지·데이터) → Kiro → API 키·Docker·MCP</strong>. Oh My Zsh가 설정 파일을 새로 만들기 때문에 이 순서를 지킵니다.</div>
+  <div class="punch" style="margin-top:20px">순서대로 합니다. Oh My Zsh가 설정 파일을 새로 만들기 때문입니다<span class="seqrow"><span><i>1</i><b>download.sh</b><br>걸어 두기</span><span><i>2</i><b>터미널 설정</b><br>zsh·Oh My Zsh·Homebrew</span><span><i>3</i><b>setup.sh</b><br>uv·패키지·데이터</span><span><i>4</i><b>Kiro</b></span><span><i>5</i><b>API 키·Docker·MCP</b></span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide divider">
   <div class="part">3교시 · 개발환경 구축 2</div>
   <h2>Python과 Kiro를 준비합니다</h2>
-  <p class="lede">2교시에 명령을 칠 창을 만들었습니다. 이번에는 그 창에서 실습 파일과 Python을 받고, 코드를 함께 쓸 AI 도구 Kiro에 로그인합니다. 따라 할 문서: 세팅 가이드 2단계 → 3단계(Kiro 가이드 1~5단계). 끝났다는 표시: <b>✅ 실습 Python 환경 준비 끝</b> 줄이 나오고, <code>kiro-cli whoami</code>에 로그인 정보가 나옵니다.</p>
+  <p class="lede">2교시에 명령을 칠 창을 만들었습니다. 이번에는 그 창에서 실습 파일과 Python을 받고, 코드를 함께 쓸 AI 도구 Kiro에 로그인합니다.</p>
+  <dl class="todo">
+    <dt>따라 할 문서</dt><dd><ul><li><i>1</i><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md#2단계-pythonuv과-실습-저장소" target="_blank" rel="noopener">세팅 가이드 2단계</a></span></li><li><i>2</i><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md#3단계-kiro-idecli" target="_blank" rel="noopener">세팅 가이드 3단계</a>(<a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/kiro-setup-guide.md" target="_blank" rel="noopener">Kiro 가이드</a> 1~5단계)</span></li></ul></dd>
+    <dt>끝났다는 표시</dt><dd><ul><li><span><b>✅ 실습 Python 환경 준비 끝</b> 줄이 나옵니다</span></li><li><span><code>kiro-cli whoami</code>에 로그인 정보가 나옵니다</span></li></ul></dd>
+  </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
   <h2>오늘 설치하는 것</h2>
-  <table class="tbl wide" style="margin-top:22px; font-size:17px">
-    <thead><tr><th>도구</th><th>하는 일</th><th>왜 설치하나</th><th>확인 명령</th></tr></thead>
+  <table class="tbl wide fix" style="margin-top:22px; font-size:17px">
+    <colgroup><col style="width:18%"><col style="width:26%"><col style="width:19%"><col style="width:37%"></colgroup><thead><tr><th>도구</th><th>하는 일</th><th>왜 설치하나</th><th>확인 명령</th></tr></thead>
     <tbody>
-      <tr><td>uv</td><td>Python과 실습 패키지(남이 만들어 둔 코드 묶음)를 설치·실행</td><td>모두 같은 버전으로 실습</td><td><code>uv --version</code></td></tr>
+      <tr><td>uv</td><td>Python과 실습 패키지를 받아 실행</td><td>모두 같은 버전으로 실습</td><td><code>uv --version</code></td></tr>
       <tr><td>Kiro IDE·CLI</td><td>AI와 함께 코드를 쓰는 편집기 / 터미널 도구</td><td>코드를 말로 시키기</td><td><code>kiro-cli whoami</code></td></tr>
       <tr><td>Ollama</td><td>LLM을 내 노트북에서 돌려 주는 프로그램 (모델은 따로 받음)</td><td>무료로 한도 없이 연습</td><td><code>uv run python -m common.hardware --test</code></td></tr>
       <tr><td>Gemini·Upstage API 키</td><td>클라우드 LLM을 쓰는 출입증 (Gemini가 기본)</td><td>정확해야 하는 리포트</td><td><code>uv run python -m common.keycheck</code></td></tr>
-      <tr><td>Docker</td><td>프로그램을 필요한 것까지 통째로 묶어 실행</td><td>3일차 DB, 4일차 예측 서버</td><td><code>docker run --rm hello-world</code></td></tr>
-      <tr><td>Node.js · AWS CLI</td><td>JavaScript 프로그램 실행 / AWS(아마존 클라우드)에 명령 보내기</td><td>Kiro에 바깥 도구 연결 / 4일차 가짜 AWS</td><td><code>node --version</code> · <code>aws --version</code></td></tr>
-      <tr><td>실습 데이터</td><td>공장 전력 5개월치를 직접 생성 (20초, setup.sh가 함)</td><td>5일 내내 쓰는 재료</td><td><code>ls ~/dongui-2026-winter-ai-camp-student/labs/data/power</code></td></tr>
+      <tr><td>Docker</td><td>프로그램을 필요한 것까지<br>통째로 묶어 실행</td><td>3일차 DB, 4일차 예측 서버</td><td><code>docker run --rm hello-world</code></td></tr>
+      <tr><td>Node.js · AWS CLI</td><td>JavaScript 프로그램 실행<br>AWS(아마존 클라우드)에 명령 보내기</td><td>Kiro에 바깥 도구 연결<br>4일차 가짜 AWS</td><td><code>node --version</code><br><code>aws --version</code></td></tr>
+      <tr><td>실습 데이터</td><td>공장 전력 5개월치를 직접 생성 (20초, setup.sh가 함)</td><td>5일 내내 쓰는 재료</td><td>labs 폴더에서 <code>ls data/power</code></td></tr>
     </tbody>
   </table>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2>uv: Python 실습 환경을 챙겨 주는 도구</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
+    <div class="steps" style="gap:18px">
+      <div><div class="n">1</div><div><b>Python과 패키지를 받아 줍니다</b><span>패키지 = 남이 만들어 둔 코드 묶음(그래프, 머신러닝 등)</span></div></div>
+      <div><div class="n">2</div><div><b>실습 폴더 안에 따로 담습니다</b><span><code>labs/.venv</code> 폴더. 작업마다 따로 두는 공구함</span></div></div>
+      <div><div class="n">3</div><div><b>원래 있던 Python은 건드리지 않습니다</b><span>섞이지 않으니 다른 프로그램이 망가지지 않습니다</span></div></div>
+      <div><div class="n">4</div><div><b>모두 같은 버전으로 실습합니다</b><span>내 노트북에서만 안 되는 일이 줄어듭니다</span></div></div>
+    </div>
+    <pre class="code" style="font-size:19px"><span class="c"># 이렇게 칩니다</span>
+<span class="k">uv run</span> check.py
+<span class="c">  → 공구함(labs/.venv)의 Python 3.12</span>
+
+<span class="c"># 이렇게 치지 않습니다</span>
+python3 check.py
+<span class="c">  → 컴퓨터에 원래 있던 Python</span>
+<span class="c">    실습 패키지가 없습니다</span></pre>
+  </div>
+  <div class="punch" style="margin-top:20px; font-size:18px"><span class="bl"><span><strong><code>uv run 파일.py</code> = 실습용 Python으로 이 파일을 실행</strong>. 5일 내내 이 모양입니다</span><span>uv는 다음 장의 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/setup.sh" target="_blank" rel="noopener"><code>setup.sh</code></a>가 알아서 설치합니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
@@ -625,7 +714,7 @@ i.osw { font-style: normal; white-space: nowrap; }
       <div><div class="n">1</div><div><b>새 탭을 엽니다</b><span>실습 저장소(실습 파일이 든 폴더)는 2교시에 <code>git clone</code>으로 받아 두었습니다</span></div></div>
       <div><div class="n">2</div><div><b><code>cd</code> 저장소<code>/labs</code> → <code>bash setup.sh</code></b><span><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows는</i> Ubuntu 창, <i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg>macOS는</i> 터미널</span></div></div>
       <div><div class="n">3</div><div><b>7단계를 알아서</b><span>컴퓨터 확인 → Python·pip 확인 → uv → 패키지(Python 3.12) → 데이터 → Ollama 모델 → 점검</span></div></div>
-      <div><div class="n">4</div><div><b>끝나면 JupyterLab이 이 창을 차지</b><span>JupyterLab은 실습 파일을 여는 화면. 다음 명령은 <strong>새 탭</strong>에서</span></div></div>
+      <div><div class="n">4</div><div><b>끝나면 JupyterLab이 이 창을 차지</b><span><span class="bl"><span>JupyterLab은 실습 파일을 여는 화면</span><span>다음 명령은 <strong>새 탭</strong>에서</span></span></span></div></div>
     </div>
     <pre class="code" style="font-size:14px"><span class="c">[1/7] 컴퓨터 확인</span>
    ✅ Windows WSL2 (Ubuntu 24.04 LTS)
@@ -639,28 +728,47 @@ i.osw { font-style: normal; white-space: nowrap; }
 <span class="c">   (모델을 다 받았으면) ✅ gemma3:4b 있음  ✅ bge-m3 있음</span>
 <span class="k">✅ 실습 Python 환경 준비 끝</span> (주의 N개)</pre>
   </div>
-  <div class="punch" style="margin-top:20px; font-size:18px">Python을 따로 설치하지 않습니다. 실습용 Python 3.12와 패키지는 <strong>가상환경 <code>labs/.venv</code> 안에만</strong> 들어갑니다. 멈추면 ❌ 메시지와 <code>setup.log</code>를 보고 다시 실행합니다(된 단계는 건너뜀).</div>
+  <div class="punch" style="margin-top:20px; font-size:18px"><span class="bl"><span>Python을 따로 설치하지 않습니다. 모두 <strong>가상환경 <code>labs/.venv</code> 안에만</strong> 들어갑니다</span><span>멈추면 ❌ 메시지와 <code>setup.log</code>를 보고 다시 실행합니다(된 단계는 건너뜀)</span></span></div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2>노트북: 설명과 코드가 한 화면에</h2>
+  <div class="pics" style="grid-template-columns:1fr 1fr">
+    <div><h3>브라우저에서: JupyterLab</h3><img src="../img/setup-08-jupyterlab.jpg" alt="브라우저에서: JupyterLab"><span class="bl"><span><b>JupyterLab</b> = 노트북(실습 파일)을 여는 화면</span><span>그림 <b>1</b>: 파일을 두 번 누르고, 칸마다 <b>Shift + Enter</b></span><span>그림 <b>2</b>: <code>True</code>가 나오면 준비 끝</span></span></div>
+    <div><h3>Kiro에서: 커널 고르기</h3><img src="../img/setup-11-kiro-kernel.jpg" alt="Kiro에서: 커널 고르기"><span class="bl"><span><b>커널</b> = 노트북의 코드를 실제로 실행해 주는 프로그램</span><span><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows:</i> 그림의 <b>Existing Jupyter Server</b></span><span><i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg>macOS:</i> <b>Python Environments → .venv</b></span><span>여는 순서: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md" target="_blank" rel="noopener">세팅 가이드</a> '실습 노트북 여는 법'</span></span></div>
+  </div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
   <h2>Kiro: AI와 함께 코드를 쓰는 도구</h2>
   <div class="cols3" style="margin-top:34px">
-    <div><h3>IDE와 CLI</h3><p>편집기(IDE)에서 채팅하거나, 터미널에서 <code>kiro-cli</code>로 시킵니다. 같은 계정으로 로그인합니다.<br><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows는</i> IDE(Windows)와 CLI(Ubuntu)에 MCP를 각각 연결합니다.</p></div>
-    <div><h3>Steering · Hooks</h3><p>프로젝트 규칙을 파일로 적어 두면 매번 따르고(Steering), 저장할 때 테스트 같은 일을 자동으로 돌립니다(Hooks).</p></div>
-    <div><h3>Specs · MCP · Powers</h3><p>요구사항 → 설계 → 작업 순서로 기능을 만듭니다(Specs). MCP는 AI에 외부 도구(AWS 문서·브라우저)를 꽂는 공통 규격입니다. 여러 기기를 USB 단자 하나로 꽂는 것과 같습니다. Powers는 MCP 연결과 사용 요령을 묶은 것이고, 수업에서는 MCP만 연결합니다.</p></div>
+    <div><h3>IDE와 CLI</h3><p><span class="bl"><span><b>IDE</b>: 편집기에서 채팅</span><span><b>CLI</b>: 터미널에서 <code>kiro-cli</code></span><span>둘 다 같은 계정으로 로그인</span><span><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows는</i> IDE(Windows)와 CLI(Ubuntu)에 MCP를 각각 연결</span></span></p></div>
+    <div><h3>Steering · Hooks</h3><p><span class="bl"><span><b>Steering</b>: 프로젝트 규칙을 파일로 적어 두면 매번 따름</span><span><b>Hooks</b>: 저장할 때 테스트 같은 일을 자동으로 돌림</span></span></p></div>
+    <div><h3>Specs · MCP · Powers</h3><p><span class="bl"><span><b>Specs</b>: 요구사항 → 설계 → 작업 순서로 만들기</span><span><b>MCP</b>: AI에 외부 도구(AWS 문서·브라우저)를 꽂는 공통 규격. USB 단자처럼</span><span><b>Powers</b>: MCP 연결과 사용 요령 묶음. 수업에서는 MCP만 연결</span></span></p></div>
   </div>
-  <div class="punch">Kiro처럼 파일을 읽고 고치고 명령까지 실행하는 AI를 <strong>코딩 에이전트</strong>라고 합니다. 요즘 많이 쓰는 Cursor·Claude Code도 같은 종류입니다. 쓸 때마다 크레딧(한 달 사용량)이 줄어드니 <strong>파일을 짚어서(#File) 한 번에 구체적으로</strong> 묻습니다.</div>
+  <div class="punch"><span class="bl"><span><strong>코딩 에이전트</strong>: 파일을 읽고 고치고 명령까지 실행하는 AI. Cursor·Claude Code도 같은 종류</span><span>쓸 때마다 크레딧(한 달 사용량)이 줄어듭니다. <strong>파일을 짚어서(#File) 한 번에 구체적으로</strong> 묻습니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
-  <h2><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows:</i> Kiro가 Ubuntu(WSL2)를 쓰게 맞추기</h2>
+  <h2>Kiro 로그인: 두 화면만 지나면 됩니다</h2>
+  <div class="pics" style="grid-template-columns:400px 480px">
+    <div><h3>1. Your organization</h3><img src="../img/kiro-03-choose.jpg" alt="1. Your organization"><span class="bl"><span>Kiro에서 <b>Sign in</b> → 이 화면</span><span>맨 아래 <b>Your organization</b></span><span>Google, GitHub, Builder ID가 <b>아닙니다</b></span></span></div>
+    <div><h3>2. 주소를 넣고 Continue</h3><img src="../img/kiro-04-organization.jpg" alt="2. 주소를 넣고 Continue"><span class="bl"><span>그림 <b>1</b>: 과정 슬랙 채널에 올린 Start URL</span><span>그림 <b>2</b>: <b>Continue</b></span><span>등록한 이메일과 비밀번호 → <b>액세스 허용</b> → 끝</span></span></div>
+  </div>
+  <div class="punch" style="margin-top:18px; font-size:19px">메일이 안 왔거나 비밀번호를 잊었다면: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/stuck-guide.md" target="_blank" rel="noopener">막혔을 때 가이드</a>의 'Kiro 계정 문제'대로 슬랙에 한 줄 남기고 수업을 계속합니다</div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2><span style="font-size:46px"><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows:</i> Kiro가 Ubuntu(WSL2)를 쓰게 맞추기</span></h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
-      <div><div class="n">1</div><div><b>실습 폴더 열기</b><span>File → Open Folder → 주소창에 <code>\\wsl.localhost\Ubuntu-24.04\home\내이름\…\labs</code></span></div></div>
-      <div><div class="n">2</div><div><b>터미널 기본값을 <i class="osw"><svg class="os" role="img" aria-label="리눅스"><use href="#os-linux"/></svg>Ubuntu로</i></b><span><code>Ctrl+Shift+P</code> → Terminal: Select Default Profile → <b>Ubuntu-24.04 (WSL)</b></span></div></div>
-      <div><div class="n">3</div><div><b>확인</b><span><code>Ctrl+`</code>로 연 터미널이 Ubuntu이고 <code>uv --version</code>이 나오면 끝</span></div></div>
+      <div><div class="n">1</div><div><b>실습 폴더 열기</b><span>File → Open Folder → 아래쪽 <b>폴더</b> 칸에<br><code>\\wsl.localhost\Ubuntu-24.04\home\내이름\…\labs</code></span></div></div>
+      <div><div class="n">2</div><div><b>터미널 기본값을 <i class="osw"><svg class="os" role="img" aria-label="리눅스"><use href="#os-linux"/></svg>Ubuntu로</i></b><span><code>Ctrl+Shift+P</code> → Terminal: Select Default Profile<br>→ <b>Ubuntu-24.04 (WSL)</b></span></div></div>
+      <div><div class="n">3</div><div><b>확인</b><span><code>Ctrl+`</code>로 연 터미널이 Ubuntu이고<br><code>uv --version</code>에 버전이 나오면 끝</span></div></div>
     </div>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">왜 하나요</h3>
@@ -671,81 +779,129 @@ i.osw { font-style: normal; white-space: nowrap; }
       </ul>
     </div>
   </div>
-  <div class="punch" style="margin-top:22px; font-size:18px">Windows에서 Kiro는 Windows 프로그램, 실습 도구는 Ubuntu 안에 있습니다. <strong>오늘 한 번 맞춰 두면</strong> 5일 내내 그대로 씁니다.</div>
+  <div class="punch" style="margin-top:22px; font-size:18px"><span class="bl"><span>Kiro는 Windows 프로그램, 실습 도구는 Ubuntu 안에 있습니다</span><span><strong>오늘 한 번 맞춰 두면</strong> 5일 내내 그대로 씁니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide divider">
   <div class="part">4교시 · 개발환경 구축 3</div>
   <h2>로컬 LLM과 클라우드 LLM</h2>
-  <p class="lede">내일부터 쓸 LLM 두 가지를 준비합니다. 내 노트북에서 도는 것(gemma3)과 인터넷 너머에서 도는 것(Gemini)입니다.<br><b>4교시에 꼭</b>: ① 2교시에 걸어 둔 모델이 ✅인지 보기 ② Gemini 키 만들고 노트북 1-4를 2절까지 ③ Docker ④ Kiro에 MCP 하나(<code>aws-knowledge</code>) 연결 ⑤ 실습 데이터 확인(<code>ls ~/dongui-2026-winter-ai-camp-student/labs/data/power</code>).<br><b>5교시에 이어서</b>: AWS CLI, Node.js와 <code>playwright</code> MCP, GitHub·Vercel 가입. <b>시간이 남으면</b>: Upstage 키.<br>따라 할 문서: 세팅 가이드 4단계(①②) → 5단계의 Docker(③) → Kiro 가이드 6-2(④).<br><b>끝났다는 표시</b>: 1-4에서 gemini가 ✅, Docker가 <code>Hello from Docker!</code>, <code>kiro-cli mcp list</code>에 <code>aws-knowledge</code>.</p>
+  <p class="lede">내일부터 쓸 LLM 두 가지, 내 노트북에서 도는 gemma3와 인터넷 너머에서 도는 Gemini를 준비합니다.</p>
+  <dl class="todo">
+    <dt>4교시에 꼭</dt><dd><ul><li><i>1</i><span>2교시에 걸어 둔 모델이 ✅인지 보기 <small><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md#4단계-llm-ollama--gemini--upstage" target="_blank" rel="noopener">세팅 가이드 4단계</a></small></span></li><li><i>2</i><span>Gemini 키 만들고 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day1/1_04_api_keys.ipynb" target="_blank" rel="noopener">노트북 1-4</a>를 2절까지 <small><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md#4단계-llm-ollama--gemini--upstage" target="_blank" rel="noopener">세팅 가이드 4단계</a></small></span></li><li><i>3</i><span>Docker 설치 <small><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md#5단계-aws-cli-docker-실습-데이터" target="_blank" rel="noopener">세팅 가이드 5단계</a></small></span></li><li><i>4</i><span>Kiro에 MCP 하나(<code>aws-knowledge</code>) 연결 <small><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/kiro-setup-guide.md#6-2-mcp-등록--kiro-cli" target="_blank" rel="noopener">Kiro 가이드 6-2</a></small></span></li><li><i>5</i><span>실습 데이터 확인 <code>ls ~/dongui-2026-winter-ai-camp-student/labs/data/power</code></span></li></ul></dd>
+    <dt>5교시에 이어서</dt><dd><ul><li><span>AWS CLI, Node.js와 <code>playwright</code> MCP, GitHub·Vercel 가입</span></li></ul></dd>
+    <dt>시간이 남으면</dt><dd><ul><li><span>Upstage 키</span></li></ul></dd>
+    <dt>끝났다는 표시</dt><dd><ul><li><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day1/1_04_api_keys.ipynb" target="_blank" rel="noopener">노트북 1-4</a>에서 gemini가 ✅</span></li><li><span>Docker가 <code>Hello from Docker!</code></span></li><li><span><code>kiro-cli mcp list</code>에 <code>aws-knowledge</code></span></li></ul></dd>
+  </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
   <h2>LLM이 뭔가요? 로컬과 클라우드</h2>
   <div class="cols3" style="margin-top:34px">
-    <div><h3>무엇</h3><p><strong>LLM</strong>(Large Language Model, 큰 언어 모델)은 글을 아주 많이 읽고 <b>다음에 올 조각</b>을 맞히도록 배운 모델입니다. "공장 전기요금을" 뒤에 "절감하는 방법"을 한 조각씩 이어 붙이는 식입니다. 글로 물으면 글로 답합니다. ChatGPT와 Gemini가 LLM으로 돕니다.</p></div>
-    <div><h3>로컬 LLM</h3><p><strong>내 노트북</strong>이 계산합니다(Ollama + gemma3). 무료이고, 인터넷이 없어도 되고, 데이터가 밖으로 나가지 않습니다. 모델이 작아 사실을 틀릴 때가 있고, <b>오래 쉬지 않고 돌리면 열 때문에 배터리와 부품이 빨리 낡습니다</b>. <b>연습·초안</b>에 씁니다.</p></div>
-    <div><h3>클라우드 LLM</h3><p><strong>회사의 큰 컴퓨터</strong>가 계산하고 답만 보내 줍니다(Gemini, Upstage). 더 큰 모델을 돌려 대체로 더 정확합니다. <b>API</b>(프로그램이 다른 회사 서비스를 부르는 창구)로 묻기 때문에 API 키(출입증)가 필요하고 무료로 쓰는 양에 한도가 있습니다. <b>정확해야 하는 리포트</b>에 씁니다.</p></div>
+    <div><h3>무엇</h3><p><span class="bl"><span><strong>LLM</strong> = 큰 언어 모델(Large Language Model)</span><span>글을 아주 많이 읽고 <b>다음에 올 조각</b>을 맞히도록 배운 모델</span><span>예: "공장 전기요금을" → "절감하는 방법"</span><span>글로 물으면 글로 답함</span><span>ChatGPT와 Gemini가 LLM으로 돎</span></span></p></div>
+    <div><h3>로컬 LLM</h3><p><span class="bl"><span><strong>내 노트북</strong>이 계산 (Ollama + gemma3)</span><span><b>좋은 점</b>: 무료, 인터넷 없어도 됨, 데이터가 밖으로 안 나감</span><span><b>아쉬운 점</b>: 모델이 작아 사실을 틀릴 때가 있음</span><span><b>주의</b>: 오래 쉬지 않고 돌리면 열 때문에 배터리와 부품이 빨리 낡음</span><span><b>쓰는 곳</b>: 연습·초안</span></span></p></div>
+    <div><h3>클라우드 LLM</h3><p><span class="bl"><span><strong>회사의 큰 컴퓨터</strong>가 계산 (Gemini, Upstage)</span><span><b>좋은 점</b>: 더 큰 모델이라 대체로 더 정확</span><span><b>필요한 것</b>: API 키(출입증). API는 프로그램이 다른 회사 서비스를 부르는 창구</span><span><b>주의</b>: 무료로 쓰는 양에 한도가 있음</span><span><b>쓰는 곳</b>: 정확해야 하는 리포트</span></span></p></div>
   </div>
-  <div class="punch"><strong>Ollama는 모델이 아닙니다.</strong> 모델 파일을 내려받아 내 노트북에서 돌려 주는 프로그램입니다. 받는 모델 파일은 둘입니다. <code>gemma3:4b</code>는 답을 쓰는 LLM이고, <code>bge-m3</code>는 답을 쓰지 않고 글을 숫자 묶음으로 바꾸기만 합니다(3일차 문서 찾기용).</div>
+  <div class="punch"><span class="bl"><span><strong>Ollama는 모델이 아니라</strong> 모델 파일을 받아 내 노트북에서 돌려 주는 프로그램입니다. 받는 모델은 둘입니다</span><span><code>gemma3:4b</code>: 답을 쓰는 LLM</span><span><code>bge-m3</code>: 답을 쓰지 않고 글을 숫자 묶음으로 바꾸는 모델 (3일차 문서 찾기용)</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
   <h2>모델 이름 읽는 법: <code>gemma3:4b</code></h2>
-  <table class="tbl wide" style="margin-top:22px; font-size:18px">
-    <thead><tr><th>이름</th><th>모델 속 숫자(파라미터)</th><th>내려받는 파일</th><th>필요한 메모리</th><th>특징</th></tr></thead>
+  <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
+    <colgroup><col style="width:13.4%"><col style="width:18.4%"><col style="width:18.4%"><col style="width:18.4%"><col style="width:31.3%"></colgroup><thead><tr><th>이름</th><th>모델 속 숫자(파라미터)</th><th>내려받는 파일</th><th>필요한 메모리</th><th>특징</th></tr></thead>
     <tbody>
       <tr><td><code>gemma3:1b</code></td><td>약 10억 개</td><td>약 0.8GB</td><td>약 2GB</td><td>가장 가벼움. 이미지는 못 읽음</td></tr>
-      <tr><td><code>gemma3:4b</code></td><td>약 40억 개 (정확히는 약 39억 개)</td><td>약 3.3GB</td><td>약 4GB</td><td>수업 기준 모델. 한국어·이미지</td></tr>
+      <tr><td><code>gemma3:4b</code></td><td>약 40억 개 (정확히 39억)</td><td>약 3.3GB</td><td>약 4GB</td><td>수업 기준 모델. 한국어·이미지</td></tr>
       <tr><td><code>gemma3:12b</code></td><td>약 120억 개</td><td>약 8.1GB</td><td>약 14GB</td><td>더 똑똑하지만 무거움. 그래픽카드 메모리 12GB쯤부터 (선택)</td></tr>
       <tr><td><code>gemma3:27b</code></td><td>약 270억 개</td><td>약 17GB</td><td>약 32GB</td><td>가장 똑똑함. 그래픽카드 메모리 24GB부터 (선택)</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px"><code>4b</code>(개수)와 4GB(크기)는 다른 단위입니다. 모델을 쓸 때 파일을 통째로 메모리에 올리기 때문에 메모리가 파일 크기보다 커야 합니다. 다른 모델의 3B·7B도 같은 식으로 읽습니다(약 30억·70억 개. M은 million, 100만). GB 값은 대략이고, 메모리는 CPU로 돌릴 때 기준입니다. 이 숫자들이 무슨 일을 하는지는 6교시에 봅니다.</p>
-  <div class="punch" style="margin-top:18px; font-size:18px"><code>gemma3:4b</code>는 <code>이름:크기</code>로 읽습니다. <code>4b</code>는 버전이 아닙니다. 모델 파일에 담긴 숫자(<strong>파라미터</strong>)가 <strong>약 40억 개</strong>라는 뜻입니다(b = billion, 10억). 많을수록 잘 답하지만 파일이 크고, 메모리를 많이 쓰고, 느립니다.</div>
+  <p class="mini" style="margin-top:14px"><span class="bl"><span><code>4b</code>는 숫자의 개수, 4GB는 파일의 크기입니다. 모델을 통째로 메모리에 올리므로 메모리가 파일보다 커야 합니다</span><span>다른 모델의 3B·7B도 같은 식으로 읽습니다(약 30억·70억 개). GB 값은 대략이고, 메모리는 CPU로 돌릴 때 기준입니다</span></span></p>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><b>"젬마 쓰리 포비"</b>라고 읽습니다. <code>이름:크기</code>이고 b = billion(10억)</span><span><code>4b</code>는 버전이 아니라 모델 속 숫자(<strong>파라미터</strong>)가 <strong>약 40억 개</strong>라는 뜻입니다</span><span>많을수록 잘 답하지만 파일이 크고, 메모리를 많이 쓰고, 느립니다</span></span></div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2>모델이 커지면 무엇이 달라지나</h2>
+  <table class="tbl wide fix" style="margin-top:22px; font-size:21px">
+    <colgroup><col style="width:34%"><col style="width:22%"><col style="width:22%"><col style="width:22%"></colgroup><thead><tr><th>같은 질문</th><th><code>gemma3:1b</code></th><th><code>gemma3:4b</code></th><th><code>gemma3:12b</code></th></tr></thead>
+    <tbody>
+      <tr><td>동의대는 어느 도시?</td><td><b class="no">✕ 서울</b></td><td><b class="no">✕ 대전</b></td><td><b class="ok">○ 부산</b></td></tr>
+      <tr><td>일주일 전기 계산 (정답 1,776kWh)</td><td><b class="no">✕ 틀림</b></td><td><b class="no">✕ 틀림</b></td><td><b class="ok">○ 맞음</b></td></tr>
+      <tr><td>정확히 세 줄로 요약</td><td><b class="no">✕ 형식 놓침</b></td><td><b class="ok">○ 지킴</b></td><td><b class="ok">○ 지킴</b></td></tr>
+      <tr><td>1초에 쓰는 토큰(글 조각)</td><td>약 150</td><td>약 50~60</td><td>약 14~20</td></tr>
+      <tr><td>쓰는 메모리</td><td>1GB</td><td>2.4GB</td><td>8.1GB</td></tr>
+    </tbody>
+  </table>
+  <p class="mini" style="margin-top:14px"><span class="bl"><span>질문마다 3번씩, 강사 맥(M1 Max 32GB)에서 잰 값입니다. 27b는 이 맥에서도 메모리가 모자라 멈췄습니다</span><span>메모리는 GPU로 돌릴 때의 값이라 앞 장(CPU 기준)과 다릅니다. 직접 해 보기: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day1/1_05_missions.ipynb" target="_blank" rel="noopener">노트북 1-5</a> 미션 D(선택)</span></span></p>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><strong>커질수록 덜 틀리지만, 느리고 무겁습니다</strong></span><span>그래서 <strong>계산은 코드로</strong> 하고, <strong>사실은 문서를 찾아서</strong> 줍니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
   <h2>Gemini와 Upstage: 키 만들기와 한도</h2>
-  <table class="tbl wide" style="margin-top:22px; font-size:17px">
-    <thead><tr><th></th><th>Google Gemini (기본)</th><th>Upstage Solar (견줘 보기)</th></tr></thead>
+  <table class="tbl wide fix" style="margin-top:22px; font-size:17px">
+    <colgroup><col style="width:12.2%"><col style="width:36.1%"><col style="width:51.7%"></colgroup><thead><tr><th></th><th>Google Gemini (기본)</th><th>Upstage Solar (견줘 보기)</th></tr></thead>
     <tbody>
-      <tr><td>키 만드는 곳</td><td><code>aistudio.google.com/apikey</code><br>개인 구글 계정</td><td><code>console.upstage.ai/api-keys</code></td></tr>
+      <tr><td>키 만드는 곳</td><td><span class="bl"><span><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><code>aistudio.google.com/apikey</code></a></span><span>개인 구글 계정</span></span></td><td><a href="https://console.upstage.ai/api-keys" target="_blank" rel="noopener"><code>console.upstage.ai/api-keys</code></a></td></tr>
       <tr><td>수업 모델</td><td><code>gemini-3.5-flash-lite</code> (한국어, 그림)</td><td><code>solar-mini-4-5</code> (한국어)</td></tr>
-      <tr><td>돈</td><td>무료 등급. 카드 없이 씁니다</td><td>쓴 만큼 냅니다. 새 계정은 크레딧(미리 채워 둔 돈)이 없어 <code>403</code>(거절) 오류가 납니다. 웹 화면(Playground)은 무료</td></tr>
+      <tr><td>돈</td><td>무료 등급. 카드 없이 씁니다</td><td><span class="bl"><span>쓴 만큼 냅니다. 웹 화면(Playground)은 무료</span><span>새 계정은 크레딧(미리 채워 둔 돈)이 없어 <code>403</code>(거절) 오류</span></span></td></tr>
       <tr><td>한도</td><td>1분에 15번, <b>하루에 500번</b></td><td>1분에 100번, 25만 토큰</td></tr>
       <tr><td>다시 차는 때</td><td>하루 한도는 한국 시각 오후 5시</td><td>하루 한도는 문서에 없음</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px">2026-12-22에 본 값이고 바뀔 수 있습니다. 1분에 15번은 이 과정의 키로 확인했습니다. 따라 할 문서: 세팅 가이드 4-2. 확인: 노트북 1-4 (<code>day1/1_04_api_keys.ipynb</code>) 2절까지. gemini가 ✅면 세팅 가이드 5단계의 Docker → Kiro 가이드 6-2(MCP)로 갑니다. Upstage 키는 시간이 남을 때 만듭니다.</p>
-  <div class="punch" style="margin-top:18px; font-size:18px"><strong>5일 실습 한 번 = 질문 약 95번, 약 45,000토큰</strong>(글 조각. 로컬 모델로 센 값, Gemini로는 5만 안팎). Gemini 무료 한도로 <strong>하루에 5번쯤</strong> 다 돌릴 수 있는 양입니다. <strong>카드는 등록하지 않습니다.</strong></div>
+  <p class="mini" style="margin-top:14px"><span class="bl"><span><b>따라 할 문서</b>: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md#4-2-클라우드-llm-api-키-gemini-upstage" target="_blank" rel="noopener">세팅 가이드 4-2</a> · <b>확인</b>: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day1/1_04_api_keys.ipynb" target="_blank" rel="noopener">노트북 1-4</a>(<a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day1/1_04_api_keys.ipynb" target="_blank" rel="noopener"><code>day1/1_04_api_keys.ipynb</code></a>) 2절까지</span><span><b>gemini가 ✅면</b>: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md#5단계-aws-cli-docker-실습-데이터" target="_blank" rel="noopener">세팅 가이드 5단계</a>의 Docker → <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/kiro-setup-guide.md#6-2-mcp-등록--kiro-cli" target="_blank" rel="noopener">Kiro 가이드 6-2</a>(MCP). Upstage 키는 시간이 남을 때</span><span>한도는 2026-12-22에 본 값이고 바뀔 수 있습니다</span></span></p>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><strong>5일 실습 한 번 = 질문 약 95번, 약 45,000토큰</strong>(글 조각). 무료 한도로 <strong>하루에 5번쯤</strong> 돌릴 수 있는 양입니다</span><span><strong>카드는 등록하지 않습니다.</strong></span></span></div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2>Gemini 키: 만들고, 복사하고, 붙여 넣기</h2>
+  <div class="pics" style="grid-template-columns:600px 270px">
+    <div><h3>1. API 키 만들기</h3><img src="../img/setup-05-gemini-apikey.jpg" alt="1. API 키 만들기"><span class="bl"><span><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><code>aistudio.google.com/apikey</code></a> 에 개인 구글 계정으로 로그인</span><span>오른쪽 위 <b>API 키 만들기</b></span></span></div>
+    <div><h3>2. 키 복사</h3><img src="../img/setup-20-gemini-copy.jpg" alt="2. 키 복사"><span class="bl"><span>키는 비밀번호와 같습니다</span><span>슬랙이나 캡처에 남기지 않습니다</span></span></div>
+  </div>
+  <div class="punch" style="margin-top:18px; font-size:19px"><span class="bl"><span class="no"><i>3</i><b>붙여 넣기</b>: <code>labs/.env</code> 파일의 <code>GEMINI_API_KEY=</code> 뒤에 넣고 저장 (여는 법: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md#4-2-클라우드-llm-api-키-gemini-upstage" target="_blank" rel="noopener">세팅 가이드 4-2</a>)</span><span class="no"><i>4</i><b>확인</b>: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day1/1_04_api_keys.ipynb" target="_blank" rel="noopener">노트북 1-4</a>를 2절까지. gemini가 ✅면 끝</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
   <h2>Docker Desktop과 Rancher Desktop</h2>
-  <table class="tbl wide" style="margin-top:22px; font-size:17px">
-    <thead><tr><th></th><th>Docker Desktop (수업)</th><th>Rancher Desktop (회사)</th></tr></thead>
+  <dl class="same"><dt>같은 점</dt><dd><span class="bl"><span>내 노트북에서 컨테이너(프로그램을 필요한 것까지 담은 상자를 켠 것)를 돌려 줍니다</span><span><code>docker build</code>, <code>docker run</code>, Dockerfile을 <b>그대로</b> 씁니다. 고칠 것이 없습니다</span></span></dd></dl>
+  <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
+    <colgroup><col style="width:13%"><col style="width:47%"><col style="width:40%"></colgroup><thead><tr><th>다른 점</th><th>Docker Desktop (수업)</th><th>Rancher Desktop (회사)</th></tr></thead>
     <tbody>
-      <tr><td>하는 일</td><td>내 노트북에서 컨테이너를 돌려 줌</td><td>같음</td></tr>
-      <tr><td><code>docker build</code> · <code>run</code> · Dockerfile</td><td>됨</td><td><b>그대로 됨</b>. 고칠 것 없음</td></tr>
-      <tr><td>돈</td><td>개인·교육은 무료. <b>직원 250명 또는 1년 매출 1,000만 달러를 넘는 회사</b>와 정부 기관은 유료</td><td>오픈소스(Apache 2.0). <b>회사 크기와 상관없이 무료</b></td></tr>
-      <tr><td><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows</i> · 자료</td><td>10과 11 · 가장 널리 쓰여 자료가 많음</td><td>11만 · 자료가 적은 편</td></tr>
+      <tr><td>돈</td><td><span class="bl"><span>개인·교육은 무료</span><span><b>직원 250명 또는 1년 매출 1,000만 달러를 넘는 회사</b>와<br>정부 기관은 유료</span></span></td><td><span class="bl"><span>오픈소스(Apache 2.0)</span><span><b>회사 크기와 상관없이 무료</b></span></span></td></tr>
+      <tr><td><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows</i></td><td>10과 11</td><td>11만</td></tr>
+      <tr><td>자료</td><td>가장 널리 쓰여 많음</td><td>적은 편</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px">오늘은 <b>Docker Desktop</b>을 설치합니다. 이미 Rancher Desktop을 쓰면 그대로 써도 됩니다(세팅 가이드 5단계 "회사에서는 Rancher Desktop"). 조건: <a href="https://docs.docker.com/subscription/desktop-license/" target="_blank" rel="noopener">Docker 공식 문서</a>(영어), 2026-12-24 확인.</p>
-  <div class="punch" style="margin-top:18px; font-size:18px">회사에서 Docker Desktop은 <strong>설치는 되지만 라이선스 위반일 수 있습니다.</strong> 나중에 연락이 오면 회사 문제가 되니, 회사 노트북에는 <strong>처음부터 Rancher Desktop</strong>을 설치하세요.</div>
+  <p class="mini" style="margin-top:14px"><span class="bl"><span><b>오늘</b>: Docker Desktop을 설치합니다. <b>이미 Rancher Desktop을 쓰면</b>: 그대로 써도 됩니다(<a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md#5단계-aws-cli-docker-실습-데이터" target="_blank" rel="noopener">세팅 가이드 5단계</a> '회사에서는 Rancher Desktop')</span><span><b>조건</b>: <a href="https://docs.docker.com/subscription/desktop-license/" target="_blank" rel="noopener">Docker 공식 문서</a>(영어), 2026-12-24 확인</span></span></p>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>회사에서 Docker Desktop은 <strong>설치는 되지만 라이선스 위반일 수 있습니다</strong></span><span>나중에 연락이 오면 회사 문제가 됩니다. 회사 노트북에는 <strong>처음부터 Rancher Desktop</strong>을 설치하세요</span></span></div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2>Docker 설치: 받아서 켜고, 한 줄로 확인</h2>
+  <div class="pics" style="grid-template-columns:1fr 1fr">
+    <div><h3>1. 내 컴퓨터에 맞는 것 받기</h3><img src="../img/setup-14-docker-download.jpg" alt="1. 내 컴퓨터에 맞는 것 받기"><span class="bl"><span><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows:</i> <b>Windows – AMD64</b> (대부분)</span><span><i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg>Apple</i> 칩 맥: <b>Mac – Apple Silicon</b></span><span>설치한 뒤 한 번 켭니다. 켜 두어야 명령이 됩니다</span></span></div>
+    <div><h3>2. 새 터미널에서 확인</h3><img src="../img/setup-07-docker.jpg" alt="2. 새 터미널에서 확인"><span class="bl"><span><code>docker run --rm hello-world</code></span><span><b>Hello from Docker!</b> 가 나오면 끝</span></span></div>
+  </div>
+  <div class="punch" style="margin-top:18px; font-size:19px"><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows는</i> 한 가지 더: Docker Desktop 설정에서 <strong>Ubuntu-24.04 연결</strong>을 켜고, Ubuntu 창을 새로 엽니다 (<a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md#5단계-aws-cli-docker-실습-데이터" target="_blank" rel="noopener">세팅 가이드 5단계</a>)</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide divider">
   <div class="part">5교시 · 환경 점검</div>
   <h2>명령 하나로 확인합니다</h2>
-  <p class="lede">4교시까지 설치한 것을 <code>uv run check.py</code> 하나로 점검합니다. [실패]가 없으면 준비가 끝난 것입니다. AWS CLI, Node.js와 <code>playwright</code> MCP, 그 밖에 못 끝낸 단계를 이 시간에 이어서 합니다. <br><b>4일차 준비도 오늘 끝냅니다</b>: Docker를 켜고 <code>bash download.sh</code> 한 번 더, GitHub·Vercel 가입과 <code>gh auth login</code>(labs/day4/README.md의 "4일차 준비").<br>먼저 끝났으면 자율 미션으로 LLM과 Kiro를 미리 써 봅니다. 실습 노트북: 1-5.</p>
+  <p class="lede">4교시까지 설치한 것을 <code>uv run check.py</code> 하나로 점검합니다. [실패]가 없으면 준비가 끝난 것입니다.</p>
+  <dl class="todo">
+    <dt>먼저 이어서</dt><dd><ul><li><span>AWS CLI</span></li><li><span>Node.js와 <code>playwright</code> MCP(Kiro가 브라우저를 여는 도구)</span></li><li><span>그 밖에 못 끝낸 단계</span></li></ul></dd>
+    <dt>4일차 준비</dt><dd><ul><li><i>1</i><span>Docker를 켜고 <code>bash download.sh</code> 한 번 더</span></li><li><i>2</i><span>GitHub(코드를 올려 두는 곳)와 Vercel(사이트를 인터넷에 올려 주는 곳) 가입</span></li><li><i>3</i><span><code>gh auth login</code>으로 GitHub에 로그인 <small><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md" target="_blank" rel="noopener"><code>labs/day4/README.md</code></a>의 '4일차 준비'</small></span></li></ul></dd>
+    <dt>먼저 끝났으면</dt><dd><ul><li><span>자율 미션으로 LLM과 Kiro를 미리 써 봅니다. 실습 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day1/1_05_missions.ipynb" target="_blank" rel="noopener">노트북 1-5</a></span></li></ul></dd>
+  </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
@@ -756,7 +912,7 @@ i.osw { font-style: normal; white-space: nowrap; }
       <div><div class="n">1</div><div><b>실습 폴더에서 실행</b><span><code>cd ~/dongui-2026-winter-ai-camp-student/labs</code></span></div></div>
       <div><div class="n">2</div><div><b>단계별 OK·주의·실패</b><span>실패 줄 아래 → 안내대로 고치고 다시 실행</span></div></div>
       <div><div class="n">3</div><div><b>요약 줄을 과정 슬랙 채널에</b><span>막힌 학생을 강사가 바로 찾아갑니다</span></div></div>
-      <div><div class="n">4</div><div><b>먼저 끝났으면 노트북 1-5</b><span>키 확인(1-4)을 마친 뒤 자율 미션 <code>day1/1_05_missions.ipynb</code>. 노트북은 설명과 코드가 한 화면에 있는 실습 파일입니다</span></div></div>
+      <div><div class="n">4</div><div><b>먼저 끝났으면 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day1/1_05_missions.ipynb" target="_blank" rel="noopener">노트북 1-5</a></b><span><span class="bl"><span>키 확인(1-4)을 마친 뒤 자율 미션 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day1/1_05_missions.ipynb" target="_blank" rel="noopener"><code>day1/1_05_missions.ipynb</code></a></span><span>노트북 = 설명과 코드가 한 화면에 있는 실습 파일</span></span></span></div></div>
     </div>
     <pre class="code" style="font-size:14px"><span class="c"># python3 check.py 로 하면? (macOS. Windows는 numpy [실패])</span>
 [실패] Python 버전이 너무 낮습니다
@@ -768,44 +924,72 @@ i.osw { font-style: normal; white-space: nowrap; }
   my-laptop · wsl2 · 1단계 OK | 2단계 OK
   | 3단계 OK | 4단계 OK | 5단계 주의</pre>
   </div>
-  <div class="punch" style="margin-top:20px; font-size:18px"><strong>Python 파일은 항상 <code>uv run ...</code></strong>으로 실행합니다. <code>python3 파일.py</code>는 노트북에 원래 있던 오래된 Python을 씁니다.</div>
+  <div class="punch" style="margin-top:20px; font-size:18px"><span class="bl"><span><strong><code>uv run</code> = 실습용 Python으로 실행</strong>. Python 파일은 항상 이렇게 실행합니다</span><span><code>python3 파일.py</code>는 노트북에 원래 있던 오래된 Python을 씁니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
-  <h2>설치하다 자주 막히는 곳</h2>
-  <ul class="events" style="margin-top:28px">
-    <li><b><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows</i> 가상화가 꺼져 있음</b><span>wsl --install 중 0x80370102 오류. BIOS(컴퓨터를 켤 때 여는 기본 설정 화면)에서 가상화를 켜고 Windows 기능 '가상 머신 플랫폼'을 켭니다. 순서는 세팅 가이드 1단계에 있습니다.</span></li>
-    <li><b>Kiro IDE가 아예 안 열림 (<i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows</i> 11)</b><span>스마트 앱 컨트롤(서명 없는 앱을 막는 Windows 기능)이 켜져 있으면 Kiro IDE를 막습니다. 끄거나, 켠 채로 Kiro CLI와 브라우저 JupyterLab으로 실습합니다(Kiro 가이드 3단계).</span></li>
-    <li><b>Kiro가 Restricted Mode로 열림</b><span>처음 여는 폴더는 제한 모드라 Python·Jupyter 확장이 꺼집니다. 설정에서 Workspace Trust를 끄고 창을 다시 불러옵니다.</span></li>
-    <li><b>명령을 못 찾음 (command not found)</b><span>설치 직후 터미널을 닫았다 다시 열면 대부분 해결됩니다. 그래도 안 되면 ~/.zshrc의 경로 설정을 확인합니다.</span></li>
-    <li class="key"><b>막히면 <code>guides/stuck-guide.md</code>: 표에서 찾기 → AI에게 묻기 → 돌아가는 길</b><span>check.py 결과 화면을 캡처해 두면 원인을 바로 찾습니다. 5교시까지 못 끝내도 괜찮습니다.</span></li>
-  </ul>
+  <h2>막히는 곳 1: <i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows에서</i></h2>
+  <div class="fixes">
+    <div class="stuck"><div><h3>WSL이 안 깔림</h3><small>화면에 이렇게 보입니다</small><pre>0x80370102</pre></div><div><small>이렇게 고칩니다</small><span class="bl"><span>까닭: 컴퓨터의 <b>가상화</b> 기능이 꺼져 있음</span><span class="no"><i>1</i>BIOS(켤 때 여는 기본 설정 화면)에서 가상화 켜기</span><span class="no"><i>2</i><b>Windows 기능 켜기/끄기</b>: 그림 1번을 체크하고, 아래로 내려 <b>가상 머신 플랫폼</b>도 체크</span><span class="no"><i>3</i>확인 → 재부팅 → 설치 명령 다시</span><span>BIOS 여는 법: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/stuck-guide.md" target="_blank" rel="noopener">막혔을 때 가이드</a> 'BIOS에서 가상화 켜기'</span></span></div><div><img src="../img/setup-29-windows-features.jpg" alt="WSL이 안 깔림 화면"></div></div>
+    <div class="stuck nopic"><div><h3>Kiro IDE가 안 열림</h3><small>화면에 이렇게 보입니다</small><pre>스마트 앱 컨트롤이 이 앱의
+일부를 차단했습니다</pre></div><div><small>이렇게 고칩니다</small><span class="bl"><span>까닭: Windows 11이 서명 없는 앱을 막음</span><span><b>끄고 쓰기</b>: Windows 보안 → 앱 및 브라우저 컨트롤 → 스마트 앱 컨트롤 설정 → 끄기</span><span><b>켠 채로 쓰기</b>: Ubuntu 창의 Kiro CLI + 브라우저 JupyterLab (<a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/kiro-setup-guide.md#3-kiro-ide-설치로그인" target="_blank" rel="noopener">Kiro 가이드 3단계</a>)</span></span></div></div>
+  </div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
-  <h2>쉬어 가기: 모델을 돌리는 GPU는 얼마일까</h2>
-  <table class="tbl wide" style="margin-top:22px; font-size:16.5px">
-    <thead><tr><th>무엇</th><th>GPU 메모리</th><th>이 과정의 모델로 치면</th><th>값 (2026년 12월)</th></tr></thead>
+  <h2>막히는 곳 2: 모두에게</h2>
+  <div class="fixes">
+    <div class="stuck" style="grid-template-columns:300px 1fr 400px"><div><h3>Kiro에서 노트북이 안 돌아감</h3><small>화면에 이렇게 보입니다</small><pre>Restricted Mode</pre></div><div><small>이렇게 고칩니다</small><span class="bl"><span>까닭: 처음 여는 폴더는 Python·Jupyter가 꺼져 있음</span><span class="no"><i>1</i>설정에서 <code>workspace trust enabled</code> 검색 (그림 1)</span><span class="no"><i>2</i>체크 끄기 (그림 2)</span><span class="no"><i>3</i><b>Ctrl + Shift + P</b>(맥은 Cmd) → <b>Reload Window</b></span></span></div><div><img src="../img/setup-19-trust.jpg" alt="Kiro에서 노트북이 안 돌아감 화면"></div></div>
+    <div class="stuck nopic"><div><h3>방금 깐 명령을 못 찾음</h3><small>화면에 이렇게 보입니다</small><pre>uv: command not found</pre></div><div><small>이렇게 고칩니다</small><span class="bl"><span class="no"><i>1</i>터미널(Ubuntu 창)을 닫았다 다시 열기. 대부분 됩니다</span><span class="no"><i>2</i><code>brew</code>를 못 찾으면 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/terminal-guide.md#3-homebrew" target="_blank" rel="noopener">터미널 가이드 3단계</a>의 경로 설정</span></span></div></div>
+  </div>
+  <div class="tail3"><b>그래도 막히면<br><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/stuck-guide.md" target="_blank" rel="noopener">막혔을 때 가이드</a></b><span><i>1</i>표에서 찾기</span><span><i>2</i>AI에게 묻기</span><span><i>3</i>돌아가는 길로</span></div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2><span style="font-size:46px">쉬어 가기: 내 그래픽카드로 어떤 모델이 돌까</span></h2>
+  <table class="tbl wide fix" style="margin-top:22px; font-size:17px">
+    <colgroup><col style="width:11%"><col style="width:21%"><col style="width:27%"><col style="width:23%"><col style="width:18%"></colgroup><thead><tr><th>GPU 메모리</th><th>3000번대</th><th>4000번대</th><th>5000번대</th><th>돌릴 수 있는 모델</th></tr></thead>
     <tbody>
-      <tr><td>RTX 5060</td><td>8GB</td><td><code>gemma3:4b</code></td><td>70만 원 안팎</td></tr>
-      <tr><td>RTX 5060 Ti · RTX 5070</td><td>16GB · 12GB</td><td><code>gemma3:12b</code></td><td>120만~140만 원 · 140만~170만 원</td></tr>
-      <tr><td>RTX 5080 · RTX 5090</td><td>16GB · 32GB</td><td><code>gemma3:12b</code> · <code>gemma3:27b</code></td><td>330만~380만 원 · 1,100만~1,400만 원</td></tr>
-      <tr><td>AI용 GPU 1장: H100 · H200</td><td>80~94GB · 141GB</td><td>70b급 (숫자 약 700억 개)</td><td>4,500만~6,000만 원 · 5,500만~8,400만 원</td></tr>
-      <tr><td>AI 서버 1대: B300 8장</td><td>약 2TB</td><td>숫자 수천억 개짜리 모델</td><td>약 7억 원부터</td></tr>
-      <tr><td>서버 랙 1대: 72장 (GB300 · Vera Rubin)</td><td>약 20TB</td><td>챗봇 회사가 쓰는 큰 모델, 여러 사람이 동시에</td><td>50억~80억 원 · 70억~120억 원 (추정)</td></tr>
+      <tr><td>8GB</td><td>3050, 3060 Ti, 3070</td><td>4060, 4060 Ti</td><td>5060, 5060 Ti</td><td><code>gemma3:4b</code></td></tr>
+      <tr><td>10GB</td><td>3080</td><td>-</td><td>-</td><td><code>gemma3:4b</code></td></tr>
+      <tr><td>12GB</td><td>3060, <b>3080 Ti (강사 PC)</b></td><td>4070, 4070 SUPER, 4070 Ti</td><td>5070</td><td><code>gemma3:12b</code></td></tr>
+      <tr><td>16GB</td><td>-</td><td>4060 Ti 16GB, 4070 Ti SUPER, 4080</td><td>5060 Ti 16GB, 5070 Ti, 5080</td><td><code>gemma3:12b</code></td></tr>
+      <tr><td>24GB 이상</td><td>3090</td><td>4090</td><td>5090 (32GB)</td><td><code>gemma3:27b</code></td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px">2026-12-22 다나와 판매가. 서버·랙은 미국 판매점 값과 언론 추정을 원화로 바꾼 것. 더 보기: <a href="https://prod.danawa.com/list/?cate=112753" target="_blank" rel="noopener">다나와 그래픽카드</a> · <a href="https://gatewellusa.com/ai-compute/datacenter-gpu-prices" target="_blank" rel="noopener">AI 서버 값(영어)</a> · <a href="https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/" target="_blank" rel="noopener">Vera Rubin 랙(영어)</a></p>
-  <div class="punch" style="margin-top:18px; font-size:18px">로컬 LLM은 <strong>GPU 메모리에 모델이 들어가는지</strong>가 먼저입니다. AI용 GPU는 한 장씩 쓰지 않고 <strong>서버 한 대에 8장, 랙 한 대에 72장</strong>을 묶어 씁니다.</div>
+  <p class="mini" style="margin-top:14px"><span class="bl"><span><b>3000번대 중고</b>: 3060 약 380달러 · 3080 Ti 약 660달러 · 3090 약 1,650달러 (<a href="https://www.pcprice.watch/gpu-prices" target="_blank" rel="noopener">해외 중고 중간값</a>)</span><span><b>4000번대 중고</b>: 4060 약 400달러 · 4070 약 700달러 · 4090 약 3,300달러 (해외 중고 중간값)</span><span><b>5000번대 새 제품</b>: 5060 70만 원 안팎 · 5070 140만~170만 원 · 5090 1,100만~1,400만 원 (<a href="https://prod.danawa.com/list/?cate=112753" target="_blank" rel="noopener">다나와</a>, 2026-12-22)</span><span>노트북용은 이름이 같아도 메모리가 다릅니다 (3080 Ti: 데스크톱 12GB, 노트북 16GB)</span></span></p>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><strong>2021년에 나온 RTX 3060이 2026년 7월 다시 나왔습니다</strong></span><span>AI 때문에 최신 메모리가 비싸고 모자라서입니다. 기사: <a href="https://www.economytribune.co.kr/news/articleView.html?idxno=3902340" target="_blank" rel="noopener">재생산 검토(2026-04)</a> · <a href="https://www.tomshardware.com/pc-components/gpus/palit-officially-announces-rtx-3060-return-with-new-infinity-2-oc-launch-2021-gpu-with-12gb-of-vram-is-an-ai-crisis-stopgap" target="_blank" rel="noopener">재출시 확정(2026-07, 영어)</a></span></span></div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2>하루 종일 돌리면 전기요금은</h2>
+  <table class="tbl wide fix" style="margin-top:22px; font-size:19px">
+    <colgroup><col style="width:26%"><col style="width:18%"><col style="width:17%"><col style="width:17%"><col style="width:22%"></colgroup><thead><tr><th>카드</th><th>최대 소비전력</th><th>하루 전기</th><th>하루 요금</th><th>한 달 더 나오는 돈</th></tr></thead>
+    <tbody>
+      <tr><td>RTX 4060</td><td>115W</td><td>2.8kWh</td><td>약 700원</td><td>약 2만 1천 원</td></tr>
+      <tr><td>RTX 3060</td><td>170W</td><td>4.1kWh</td><td>약 1,300원</td><td>약 4만 원</td></tr>
+      <tr><td><b>RTX 3080 Ti (강사 PC)</b></td><td>350W</td><td>8.4kWh</td><td>약 2,900원</td><td><b>약 8만 7천 원</b></td></tr>
+      <tr><td>RTX 4090</td><td>450W</td><td>10.8kWh</td><td>약 3,800원</td><td>약 11만 3천 원</td></tr>
+      <tr><td>RTX 5090</td><td>575W</td><td>13.8kWh</td><td>약 4,900원</td><td>약 14만 6천 원</td></tr>
+    </tbody>
+  </table>
+  <p class="mini" style="margin-top:14px"><span class="bl"><span>한 달 300kWh 쓰는 집(57,760원)에서 24시간, 30일 최대로 돌릴 때 더 나오는 돈입니다. GPU만의 전력이고, 실제로는 덜 쓸 수 있습니다</span><span>주택용 저압, 2026년 12월 요금 (<a href="https://pricebeyond.kr/residential-electricity-bill-calculation-2026/" target="_blank" rel="noopener">요금표와 계산</a>)</span></span></p>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><strong>많이 쓸수록 단가가 오릅니다(누진제).</strong> 그래서 큰 카드는 요금이 더 빨리 늘어납니다</span><span><strong>전성비</strong>(전기 1W로 내는 답): 강사 PC는 <code>gemma3:4b</code>로 1W에 1초 약 0.5토큰 (170토큰 / 350W, 어림)</span><span><strong>챗봇 회사는</strong>: AI용 GPU 1장 4,500만 원부터 / 서버 1대(8장) 약 7억 원부터 / 랙 1대(72장) 50억 원부터(추정)</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide divider">
   <div class="part">6교시</div>
   <h2>AI·머신러닝 기초</h2>
-  <p class="lede">2교시에 받은 <code>gemma3:4b</code>는 모델입니다. 모델이 무엇이고, 어떻게 배우고, 잘 배웠는지는 어떻게 아는지 정리합니다. 내일부터 쓰는 개념입니다. 설치를 다 못 끝냈어도 괜찮으니 손을 멈추고 들어 주세요. 다섯 장을 본 뒤 실습 노트북 1-6을 4절까지 하고, 정리 장으로 돌아옵니다.</p>
+  <p class="lede">2교시에 받은 <code>gemma3:4b</code>는 모델입니다. 모델이 무엇이고, 어떻게 배우고, 잘 배웠는지는 어떻게 아는지 정리합니다. 내일부터 쓰는 개념입니다.</p>
+  <dl class="todo">
+    <dt>지금은</dt><dd><ul><li><span>설치를 다 못 끝냈어도 괜찮으니 손을 멈추고 들어 주세요</span></li></ul></dd>
+    <dt>순서</dt><dd><ul><li><i>1</i><span>다섯 장을 같이 봅니다</span></li><li><i>2</i><span>실습 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day1/1_06_ml_basics.ipynb" target="_blank" rel="noopener">노트북 1-6</a>을 4절까지 합니다</span></li><li><i>3</i><span>정리 장으로 돌아옵니다</span></li></ul></dd>
+  </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
@@ -841,8 +1025,8 @@ i.osw { font-style: normal; white-space: nowrap; }
     <div><b>예측</b>20.7kW</div>
     <div><b>정답과 견주기</b>실제는 18.0kW. 2.7kW 틀림(오차)</div>
   </div>
-  <table class="tbl compact" style="margin-top:24px; font-size:17px">
-    <thead><tr><th>말</th><th>뜻</th><th>오늘 실습(노트북 1-6)에서</th></tr></thead>
+  <table class="tbl compact fix" style="margin-top:24px; font-size:17px">
+    <colgroup><col style="width:8.8%"><col style="width:47.9%"><col style="width:43.3%"></colgroup><thead><tr><th>말</th><th>뜻</th><th>오늘 실습(<a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day1/1_06_ml_basics.ipynb" target="_blank" rel="noopener">노트북 1-6</a>)에서</th></tr></thead>
     <tbody>
       <tr><td>모델</td><td>입력을 넣으면 답이 나오는 계산식. 다 배운 모델은 숫자가 담긴 파일 하나</td><td>위 식의 숫자 3개(8시, 2kW, 20.7kW)가 모델의 전부</td></tr>
       <tr><td>학습</td><td>예측과 정답의 차이(오차)가 줄도록 모델 속 숫자를 조금씩 고치는 일</td><td>3월 4일 하루 데이터에 가장 잘 맞는 숫자 3개를 찾음</td></tr>
@@ -850,16 +1034,16 @@ i.osw { font-style: normal; white-space: nowrap; }
       <tr><td>피처</td><td>모델에 넣는 입력 정보</td><td>오늘은 "몇 시인지" 하나. 내일은 요일, 어제·지난주 사용량도 넣음</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px">예시는 프레스 한 대(PM-3)의 실제 값입니다. 3월 4일 하루로 배우고, 3월 5일 오후 2시를 맞혀 본 것입니다. kW는 전기를 쓰는 세기입니다.</p>
+  <p class="mini" style="margin-top:14px"><span class="bl"><span>예시는 프레스 한 대(PM-3)의 실제 값입니다. kW는 전기를 쓰는 세기입니다</span><span>3월 4일 하루로 배우고, 3월 5일 오후 2시를 맞혀 본 것입니다</span></span></p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
   <h2>배우는 방식 세 가지</h2>
   <div class="cols3" style="margin-top:34px">
-    <div><h3>지도 학습</h3><p>정답이 있는 데이터로 배웁니다. <b>1시간 앞 전력 사용량 예측</b>(정답: 그 시각의 실제 사용량).</p></div>
-    <div><h3>비지도 학습</h3><p>정답 없이 평소 모습을 익힙니다. 프레스(PM-3)가 평일 낮에 20kW쯤 쓴다는 것을 익혀 두고, 거기서 크게 벗어난 순간을 찾습니다(<b>이상탐지</b>).</p></div>
-    <div><h3>강화 학습</h3><p>해 보고 보상으로 배웁니다. 이 과정에서는 다루지 않습니다(로봇, 게임).</p></div>
+    <div><h3>지도 학습</h3><p><span class="bl"><span><b>정답이 있는</b> 데이터로 배움</span><span>예: <b>1시간 앞 전력 사용량 예측</b></span><span>정답 = 그 시각의 실제 사용량</span></span></p></div>
+    <div><h3>비지도 학습</h3><p><span class="bl"><span><b>정답 없이</b> 평소 모습을 익힘</span><span>예: <b>이상탐지</b></span><span>프레스(PM-3)는 평일 낮에 20kW쯤. 거기서 크게 벗어난 순간을 찾음</span></span></p></div>
+    <div><h3>강화 학습</h3><p><span class="bl"><span>해 보고 <b>보상</b>으로 배움</span><span>예: 로봇, 게임</span><span>이 과정에서는 다루지 않음</span></span></p></div>
   </div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
@@ -876,13 +1060,13 @@ i.osw { font-style: normal; white-space: nowrap; }
     <div>
       <h3 style="font-size:21px; color:var(--ink)">평가 지표 (숫자로 얼마나 잘했나)</h3>
       <ul class="plain" style="gap:12px; margin-top:16px">
-        <li style="font-size:19px"><strong>MAE (평균 절대 오차, Mean Absolute Error)</strong><span>예측 20.7kW, 실제 18.0kW면 2.7kW 틀린 것. 높게 틀렸든 낮게 틀렸든 크기만 재서(절대) 평균 낸 값. 작을수록 좋음 (예측)</span></li>
+        <li style="font-size:19px"><strong>MAE (평균 절대 오차, Mean Absolute Error)</strong><span><span class="bl"><span>예측 20.7kW, 실제 18.0kW면 2.7kW 틀린 것</span><span>높게든 낮게든 크기만 재서(절대) 평균. 작을수록 좋음 (예측)</span></span></span></li>
         <li style="font-size:19px"><strong>재현율</strong><span>실제 이상 중 몇 개를 찾았나 (이상탐지)</span></li>
         <li style="font-size:19px"><strong>정밀도</strong><span>이상이라고 한 것 중 진짜 비율</span></li>
       </ul>
     </div>
   </div>
-  <div class="punch" style="margin-top:22px; font-size:18px">이 과정의 실습은 대부분 <strong>학습과 평가 둘로만</strong> 나눕니다. 검증 데이터는 노트북 1-6의 '더 해 보기'에서 직접 써 봅니다.</div>
+  <div class="punch" style="margin-top:22px; font-size:18px"><span class="bl"><span>이 과정의 실습은 대부분 <strong>학습과 평가 둘로만</strong> 나눕니다</span><span>검증 데이터는 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day1/1_06_ml_basics.ipynb" target="_blank" rel="noopener">노트북 1-6</a>의 '더 해 보기'에서 직접 써 봅니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
@@ -890,10 +1074,10 @@ i.osw { font-style: normal; white-space: nowrap; }
   <h2>과적합: 학습 데이터만 외우면 새 데이터에서 틀립니다 <span style="font-size:26px; color:var(--muted); font-weight:500">노트북 1-6</span></h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px">
     <div class="steps" style="gap:16px">
-      <div><div class="n">1</div><div><b>PM-3 첫날로 학습, 다음 날로 평가</b><span>프레스 한 대의 1분 단위 전력 1,440개씩. 일할 때 20kW쯤, 쉴 때 2kW를 씁니다</span></div></div>
-      <div><div class="n">2</div><div><b>나무(결정 트리)는 스무고개</b><span>질문을 이어 가며 답을 정하는 모델입니다. <b>깊이</b>는 질문을 몇 번까지 잇느냐입니다</span></div></div>
-      <div><div class="n">3</div><div><b>깊이 1: 질문 한 번</b><span>"오전 8시 전인가요?" 맞으면 2kW, 아니면 20.7kW. 평가 오차 2.33kW는 일할 때 전력의 10분의 1쯤</span></div></div>
-      <div><div class="n">4</div><div><b>제한 없음: 1분 1분을 외움</b><span>첫날 하루를 961조각으로 나눠 그날 값을 그대로 답합니다. 학습 오차 0.00, 평가 오차 2.53kW</span></div></div>
+      <div><div class="n">1</div><div><b>PM-3 첫날로 학습, 다음 날로 평가</b><span><span class="bl"><span>1분 단위 전력 1,440개씩</span><span>일할 때 20kW쯤, 쉴 때 2kW</span></span></span></div></div>
+      <div><div class="n">2</div><div><b>나무(결정 트리)는 스무고개</b><span><span class="bl"><span>질문을 이어 가며 답을 정하는 모델</span><span><b>깊이</b> = 질문을 몇 번까지 잇느냐</span></span></span></div></div>
+      <div><div class="n">3</div><div><b>깊이 1: 질문 한 번</b><span><span class="bl"><span>"오전 8시 전인가요?" 맞으면 2kW, 아니면 20.7kW</span><span>평가 오차 2.33kW = 일할 때 전력의 10분의 1쯤</span></span></span></div></div>
+      <div><div class="n">4</div><div><b>제한 없음: 1분 1분을 외움</b><span><span class="bl"><span>하루를 961조각으로 나눠 그날 값을 그대로 답함</span><span>학습 오차 0.00, 평가 오차 2.53kW</span></span></span></div></div>
     </div>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">오차 MAE(kW, 작을수록 좋음) · 회색 학습, 파랑 평가</h3>
@@ -903,8 +1087,8 @@ i.osw { font-style: normal; white-space: nowrap; }
         <div class="bar"><div class="when">제한 없음 · 학습</div><div class="track"><div class="fill" style="width:6px; background:var(--rule)"></div><div class="val">0.00</div></div></div>
         <div class="bar"><div class="when">제한 없음 · 평가</div><div class="track"><div class="fill" style="width:300px"></div><div class="val">2.53</div></div></div>
       </div>
-      <p class="mini" style="margin-top:14px">수업용 데이터 PM-3, 1분 단위. 이제 노트북 1-6을 열어 같은 값을 직접 냅니다(4절까지)</p>
-      <div class="punch" style="margin-top:16px; font-size:17.5px">볼 것은 <strong>회색과 파랑의 차이</strong>입니다. 깊이 1은 거의 같고 제한 없음은 크게 벌어집니다. 이 벌어짐이 과적합입니다(그날의 우연한 흔들림, 잡음까지 외움).</div>
+      <p class="mini" style="margin-top:14px"><span class="bl"><span>수업용 데이터 PM-3, 1분 단위</span><span>이제 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day1/1_06_ml_basics.ipynb" target="_blank" rel="noopener">노트북 1-6</a>을 열어 같은 값을 직접 냅니다(4절까지)</span></span></p>
+      <div class="punch" style="margin-top:16px; font-size:17.5px"><span class="bl"><span>볼 것은 <strong>회색과 파랑의 차이</strong>. 깊이 1은 거의 같고, 제한 없음은 크게 벌어집니다</span><span>이 벌어짐이 <strong>과적합</strong>입니다(우연한 흔들림, 잡음까지 외움)</span></span></div>
     </div>
   </div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
@@ -913,11 +1097,11 @@ i.osw { font-style: normal; white-space: nowrap; }
 <section class="slide">
   <h2>오늘 기억할 세 가지</h2>
   <div class="cols3" style="margin-top:40px">
-    <div><h3>항상 uv run</h3><p>Python은 <code>uv run</code>으로 실행합니다. 문제가 생기면 <code>uv run check.py</code>부터.</p></div>
-    <div><h3>머신러닝 = 데이터에서 배우기</h3><p>모델은 입력을 넣으면 답이 나오는 계산식입니다. 학습은 오차가 줄도록 모델 속 숫자(파라미터)를 고치는 일입니다. <code>gemma3:4b</code>는 그 숫자가 약 40억 개입니다.</p></div>
-    <div><h3>평가는 처음 보는 데이터로</h3><p>학습 오차가 작아도 평가 오차가 크면 과적합입니다.</p></div>
+    <div><h3>항상 uv run</h3><p><span class="bl"><span>Python은 <code>uv run</code>으로 실행</span><span>문제가 생기면 <code>uv run check.py</code>부터</span></span></p></div>
+    <div><h3>머신러닝 = 데이터에서 배우기</h3><p><span class="bl"><span><b>모델</b>: 입력을 넣으면 답이 나오는 계산식</span><span><b>학습</b>: 오차가 줄도록 모델 속 숫자(파라미터)를 고치는 일</span><span><code>gemma3:4b</code>는 그 숫자가 약 40억 개</span></span></p></div>
+    <div><h3>평가는 처음 보는 데이터로</h3><p><span class="bl"><span>학습 오차가 작아도 평가 오차가 크면 <b>과적합</b></span></span></p></div>
   </div>
-  <div class="aws" style="margin-top:36px"><b>내일</b><span>오늘 만든 공장 전력 데이터를 읽는 것부터 시작합니다. 예측과 LLM 리포트의 재료가 이 데이터이기 때문입니다. 이어서 1시간 앞 사용량을 예측하고, 평소와 다른 때를 찾고, LLM으로 리포트를 씁니다. 첫 시간에 본 흐름(데이터 → 예측 → 판단)을 한 번 끝까지 가 봅니다.<br><b>내일까지</b> <code>uv run check.py</code>의 Kiro 로그인, Ollama, Gemini 키에 [실패]가 없으면 됩니다. Docker는 3일차 전까지, Node.js와 MCP는 세팅 가이드 맨 앞 표의 날짜까지 끝냅니다(5단계의 [주의]는 정상입니다. 'AWS CLI 없음'만 세팅 가이드 5단계대로 설치합니다). 막히면 슬랙에 화면을 올려 주세요. 자율 미션(노트북 1-5)을 해 보면 내일이 수월합니다.</span></div>
+  <div class="aws" style="margin-top:36px"><b>내일</b><span><span class="bl"><span><b>내일 하는 일</b>: 오늘 만든 전력 데이터 읽기 → 1시간 앞 예측 → 평소와 다른 때 찾기 → LLM으로 리포트</span><span><b>내일까지</b>: <code>uv run check.py</code>의 Kiro 로그인, Ollama, Gemini 키에 [실패]가 없으면 됩니다</span><span><b>3일차 전까지</b>: Docker. Node.js와 MCP는 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md" target="_blank" rel="noopener">세팅 가이드</a> 맨 앞 표의 날짜까지</span><span>5단계의 [주의]는 정상. 'AWS CLI 없음'만 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md#5단계-aws-cli-docker-실습-데이터" target="_blank" rel="noopener">세팅 가이드 5단계</a>대로 설치</span><span>막히면 슬랙에 화면을 올려 주세요. 자율 미션(<a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day1/1_05_missions.ipynb" target="_blank" rel="noopener">노트북 1-5</a>)을 해 보면 내일이 수월합니다</span></span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
@@ -925,7 +1109,7 @@ i.osw { font-style: normal; white-space: nowrap; }
   <h2>출처와 실습에 쓴 것</h2>
   <ul class="refs">
     <li>실습 저장소: labs/ (노트북, check.py, 데이터 생성기)</li>
-    <li>세팅 가이드: guides/setup-guide.md, terminal-guide.md, kiro-setup-guide.md</li>
+    <li><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md" target="_blank" rel="noopener">세팅 가이드</a>: guides/setup-guide.md, terminal-guide.md, kiro-setup-guide.md</li>
     <li>Kiro 문서<br><a href="https://kiro.dev/docs/" target="_blank" rel="noopener">kiro.dev/docs</a></li>
     <li>Ollama<br><a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a></li>
     <li>Gemini API 한도·가격<br><a href="https://aistudio.google.com/docs/rate-limits" target="_blank" rel="noopener">aistudio.google.com/docs/rate-limits</a></li>

@@ -67,7 +67,9 @@
 
 ### 실제 데이터 받기
 
-실제 데이터는 이 저장소에 들어 있지 않습니다. 강사가 **슬랙 과정 채널**에 올린 링크에서 `power_daton.zip`(85MB) 하나를 받아 실습 폴더에 풉니다. 5분이면 됩니다. 팀원도 각자 링크에서 받습니다. **링크는 정해진 시간이 지나면 열리지 않으니 올라온 날 바로 받습니다.**
+실제 데이터는 이 저장소에 들어 있지 않습니다. 강사가 **슬랙 과정 채널**에 올린 링크에서 `power_daton.zip`(85MB) 하나를 받아 실습 폴더에 풉니다. 5분이면 됩니다. 팀원도 각자 링크에서 받습니다.
+
+**링크는 정해진 시간이 지나면 열리지 않으니 올라온 날 바로 받습니다.**
 
 1. 슬랙 공지의 링크를 열어 `power_daton.zip`을 내려받습니다. 브라우저의 다운로드 폴더에 저장됩니다.
 2. 터미널(Windows는 Ubuntu 창)에서 실습 폴더로 가서 `data/` 아래에 풉니다. 둘째·셋째 줄은 **내 컴퓨터에 맞는 한 줄만** 실행합니다.
@@ -138,20 +140,28 @@
 
 | 내는 것 | 무엇 |
 |---|---|
-| **필수: 팀 GitHub 저장소 링크** | 저장소 안에 ① 코드 ② README ③ **실행 화면 캡처 또는 시연 영상**이 있어야 합니다 |
+| **필수: 팀 GitHub 저장소 링크** | 저장소 안에<br>① 코드<br>② README<br>③ **실행 화면 캡처 또는 시연 영상**이 있어야 합니다 |
 | 선택: 웹 배포 링크 | Vercel 등에 배포한 주소. 배포하는 길로 간 팀만 냅니다 |
 
 저장소에 갖출 것은 아래와 같습니다.
 
 | 항목 | 기준 |
 |---|---|
-| 동작하는 화면 | 아래 **두 가지 길 중 하나**를 팀이 고릅니다. ① 4일차 템플릿으로 **배포한 서비스**(인터넷 주소) ② **Gradio 화면**을 내 노트북에서 띄워 발표 때 시연. 주제 4·9는 ②와 같은 방법으로 저장소를 만들고, 화면은 Gradio 대신 **Kiro가 우리 도구를 불러 답하는 화면**의 캡처나 영상으로 냅니다 |
+| 동작하는 화면 | 아래 **두 가지 길 중 하나**를 팀이 고릅니다.<br>① 4일차 템플릿으로 **배포한 서비스**(인터넷 주소)<br>② **Gradio 화면**을 내 노트북에서 띄워 발표 때 시연.<br>주제 4·9는 ②와 같은 방법으로 저장소를 만들고, 화면은 Gradio 대신 **Kiro가 우리 도구를 불러 답하는 화면**의 캡처나 영상으로 냅니다 |
 | 저장소 | 팀 **비공개** GitHub 저장소. 다른 사람이 따라 실행할 수 있는 README(저장소 첫 화면에 보이는 설명 글. 쓰는 법은 표 아래) |
 | 실행 화면 캡처 또는 시연 영상 | 주 기능이 보이는 화면 캡처 몇 장(3~5장 정도)이나 짧은 시연 영상(1~2분). 저장소의 `screenshots/` 폴더에 넣고 README에서 보이게 합니다(쓰는 법은 표 아래) |
 | Kiro 활용 | Specs(요구사항·설계·작업 목록), Steering 규칙, Hooks 1개 이상 |
 | 발표 자료 | 아래 '발표 양식' 참고 |
 
-README는 저장소 맨 위 폴더의 `README.md` 파일입니다. Gradio 길은 실습 저장소의 README가 들어 있으니 팀 것으로 바꿔 씁니다. 다섯 가지만 있으면 됩니다. ① 누구의 어떤 문제를 푸는지 한 문장 ② 켜는 명령 ③ 쓴 데이터 ④ 화면 캡처 ⑤ 팀원과 맡은 일. Kiro에게 "이 폴더를 읽고 이 다섯 가지로 README 초안을 써 줘"라고 시킨 뒤, 적힌 명령을 직접 쳐서 맞는지 확인합니다. 더 보기: [README 정보 (GitHub 문서)](https://docs.github.com/ko/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
+README는 저장소 맨 위 폴더의 `README.md` 파일입니다. Gradio 길은 실습 저장소의 README가 들어 있으니 팀 것으로 바꿔 씁니다. 다섯 가지만 있으면 됩니다.
+
+- ① 누구의 어떤 문제를 푸는지 한 문장
+- ② 켜는 명령
+- ③ 쓴 데이터
+- ④ 화면 캡처
+- ⑤ 팀원과 맡은 일
+
+Kiro에게 "이 폴더를 읽고 이 다섯 가지로 README 초안을 써 줘"라고 시킨 뒤, 적힌 명령을 직접 쳐서 맞는지 확인합니다. 더 보기: [README 정보 (GitHub 문서)](https://docs.github.com/ko/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes)
 
 README에 화면 캡처를 넣는 줄은 이렇게 씁니다. 괄호 안은 저장소에 올린 그림 파일의 위치입니다.
 
@@ -176,7 +186,10 @@ Kiro 활용의 Specs는 4일차에, Steering과 Hooks는 2일차에 `labs` 폴�
 
 ## 시작하는 두 가지 길
 
-**고르는 기준**: 주소 하나로 누구나 열어 보게 하고 싶으면 ① 배포하는 길입니다. 대신 예제(Python)의 계산을 템플릿(화면·API는 TypeScript)에 맞게 옮기는 일이 더 듭니다. 모델의 예측도 배포한 화면에서는 그 자리에서 돌릴 수 없어, 미리 계산해 DB에 넣어 둡니다. 예제를 키우는 데 시간을 쓰고 싶으면 ② Gradio 화면입니다. 대신 화면은 발표 때 내 노트북에서만 열립니다.
+**고르는 기준**:
+
+- 주소 하나로 누구나 열어 보게 하고 싶으면 ① 배포하는 길입니다. 대신 예제(Python)의 계산을 템플릿(화면·API는 TypeScript)에 맞게 옮기는 일이 더 듭니다. 모델의 예측도 배포한 화면에서는 그 자리에서 돌릴 수 없어, 미리 계산해 DB에 넣어 둡니다.
+- 예제를 키우는 데 시간을 쓰고 싶으면 ② Gradio 화면입니다. 대신 화면은 발표 때 내 노트북에서만 열립니다.
 
 ### ① 배포하는 길 (4일차 템플릿)
 
@@ -249,7 +262,11 @@ uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
 
 중간에 멈추면 오류를 고친 뒤 **멈춘 줄부터** 칩니다. 처음부터 다시 붙여 넣지 않습니다.
 
-- **API 키는 폴더마다 따로 읽습니다.** 실습 코드는 그 폴더의 `labs/.env`에서 키를 읽고, 이 파일은 git에 올라가지 않습니다. 위의 `cp` 줄을 빼먹으면 `setup.sh`가 키가 빈 `.env`를 새로 만들고, LLM을 쓰는 예제(04·06·07)는 오류 없이 로컬 모델로 답합니다. 터미널에 `[안내] labs/.env 에 GEMINI_API_KEY 가 아직 없어 …`가 한 번 찍히고, 예제 06 화면 맨 위에 `LLM: ollama`라고 나옵니다. Gemini로 돌리려면 여기가 `LLM: gemini`인지 확인합니다.
+- **API 키는 폴더마다 따로 읽습니다.** 실습 코드는 그 폴더의 `labs/.env`에서 키를 읽고, 이 파일은 git에 올라가지 않습니다.
+
+  위의 `cp` 줄을 빼먹으면 `setup.sh`가 키가 빈 `.env`를 새로 만들고, LLM을 쓰는 예제(04·06·07)는 오류 없이 로컬 모델로 답합니다. 터미널에 `[안내] labs/.env 에 GEMINI_API_KEY 가 아직 없어 …`가 한 번 찍히고, 예제 06 화면 맨 위에 `LLM: ollama`라고 나옵니다.
+
+  Gemini로 돌리려면 여기가 `LLM: gemini`인지 확인합니다.
 - 팀원은 초대를 받은 뒤(아래 '팀이 함께 고칠 때') `gh repo clone 만든사람아이디/팀이름`으로 받습니다. `만든사람아이디/`를 빼면 내 계정에서 찾다가 못 찾습니다. 받은 뒤에는 `cd 팀이름/labs`로 들어가 위와 똑같이 `cp ~/dongui-2026-winter-ai-camp-student/labs/.env .env`로 내 키를 옮기고 `NO_LAUNCH=1 bash setup.sh`를 실행합니다.
 - 실제 데이터는 각자 팀 폴더의 `labs/data/power_daton/`에 둡니다. 위 "실제 데이터 받기" 2번에서 `cd`할 폴더만 팀 폴더의 `labs`로 바꾸면 됩니다. 이 폴더는 git에 올라가지 않습니다.
 - Gradio의 공개 링크 기능(`share=True`)은 쓰지 않습니다. 내 노트북의 데이터가 인터넷으로 열립니다.
@@ -272,15 +289,25 @@ uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
 
    ![팀원을 초대하는 곳](../labs/day4/img/github-01-collaborators.jpg)
 
-   ▲ **네모 1**: 저장소 화면 위쪽의 **Settings**를 누릅니다. **네모 2**: 왼쪽의 **Collaborators**를 누릅니다. **네모 3**: **Add people**을 누릅니다.
+   ▲ **네모 1**: 저장소 화면 위쪽의 **Settings**를 누릅니다.<br>**네모 2**: 왼쪽의 **Collaborators**를 누릅니다.<br>**네모 3**: **Add people**을 누릅니다.
 
    ![팀원의 아이디를 넣는 창](../labs/day4/img/github-02-add-people.jpg)
 
    ▲ **네모 1**: 팀원의 GitHub 아이디를 넣고, 나온 목록에서 그 사람을 고릅니다. **네모 2**: **Add to repository**를 누릅니다. 사람을 고르기 전에는 흐리게 보입니다.
 2. 팀원은 `gh repo clone 만든사람아이디/팀이름`으로 받습니다. 배포하는 길이면 받은 폴더에서 `cp .env.example .env.local`로 설정 파일을 만들어 내 값을 넣고(넣을 값은 4일차 README 3-2절) `npm install`을 합니다(`.env.local`과 `node_modules`는 저장소에 올라가지 않습니다).
-3. 고치기 전에 `git pull --no-rebase --no-edit`로 팀원이 올린 것을 먼저 받습니다. 뒤의 두 낱말은 내가 커밋해 둔 것과 팀원 것을 합치라는 뜻입니다. 빼고 `git pull`만 치면 `Need to specify how to reconcile divergent branches`로 멈출 때가 있습니다. `Your local changes ... would be overwritten`이 나오면 내가 고치고 커밋하지 않은 것이 있는 것입니다. `git add . && git commit -m "바꾼 내용"`을 먼저 하고 다시 받습니다. `CONFLICT`가 나오면 아래 5번처럼 풉니다.
+3. 고치기 전에 `git pull --no-rebase --no-edit`로 팀원이 올린 것을 먼저 받습니다. 뒤의 두 낱말은 내가 커밋해 둔 것과 팀원 것을 합치라는 뜻입니다.
+
+   - 두 낱말을 빼고 `git pull`만 치면 `Need to specify how to reconcile divergent branches`로 멈출 때가 있습니다.
+   - `Your local changes ... would be overwritten`이 나오면 내가 고치고 커밋하지 않은 것이 있는 것입니다. `git add . && git commit -m "바꾼 내용"`을 먼저 하고 다시 받습니다.
+   - `CONFLICT`가 나오면 아래 5번처럼 풉니다.
 4. 고친 뒤 `git add . && git commit -m "바꾼 내용" && git push`로 올립니다.
-5. `git push`가 `rejected`로 거절되면 그 사이에 팀원이 먼저 올린 것입니다. `git pull --no-rebase --no-edit`로 받아 합친 뒤 다시 `git push` 합니다. `CONFLICT`(충돌)가 나오면 같은 파일의 같은 곳을 둘이 고친 것입니다. 그 파일을 열면 `<<<<<<<`와 `>>>>>>>` 사이에 두 사람 것이 나란히 들어 있습니다. 어느 쪽을 남길지는 고친 두 사람이 정하고, Kiro에게 "충돌을 풀어 줘. 이 부분은 ○○ 것을 남겨 줘"라고 시킨 뒤 다시 커밋하고 올립니다. 어려우면 화면 캡처와 함께 슬랙에 올립니다. 더 보기: [병합 충돌 해결 (GitHub 문서)](https://docs.github.com/ko/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-using-the-command-line)
+5. `git push`가 `rejected`로 거절되면 그 사이에 팀원이 먼저 올린 것입니다. `git pull --no-rebase --no-edit`로 받아 합친 뒤 다시 `git push` 합니다.
+
+   - `CONFLICT`(충돌)가 나오면 같은 파일의 같은 곳을 둘이 고친 것입니다. 그 파일을 열면 `<<<<<<<`와 `>>>>>>>` 사이에 두 사람 것이 나란히 들어 있습니다.
+   - 어느 쪽을 남길지는 고친 두 사람이 정하고, Kiro에게 "충돌을 풀어 줘. 이 부분은 ○○ 것을 남겨 줘"라고 시킨 뒤 다시 커밋하고 올립니다.
+   - 어려우면 화면 캡처와 함께 슬랙에 올립니다.
+
+   더 보기: [병합 충돌 해결 (GitHub 문서)](https://docs.github.com/ko/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-using-the-command-line)
 6. 같은 파일을 동시에 고치지 않게, 역할별로 맡을 파일을 나눠 둡니다.
 
 ## 발표 양식 (참고)

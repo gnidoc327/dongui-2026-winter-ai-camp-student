@@ -71,7 +71,11 @@ wsl --shutdown
 
 ## 2. 발표(1/15)가 끝난 뒤: 인터넷에 올린 것
 
-위에서부터 차례로 합니다. ②·③은 꼭 합니다. ①은 남길지 지울지 고르고(실제 데이터로 배포한 DB만은 꼭 지웁니다), ④·⑤는 원하면 합니다.
+위에서부터 차례로 합니다.
+
+- ②·③은 꼭 합니다.
+- ①은 남길지 지울지 고릅니다(실제 데이터로 배포한 DB만은 꼭 지웁니다).
+- ④·⑤는 원하면 합니다.
 
 4일차의 예측 서버는 여기서 지울 것이 없습니다. 인터넷에 올리지 않고 내 노트북 안의 가짜 AWS(Floci)에서만 돌렸기 때문입니다. 노트북에 남은 Docker 데이터는 3절에서 지웁니다.
 
@@ -100,7 +104,7 @@ wsl --shutdown
 
    ![DB 삭제 확인 창](img/cleanup-07-db-delete-confirm.jpg)
 
-   ▲ **네모 1**: 따옴표 안의 DB 이름을 적습니다. **네모 2**: 따옴표 안의 팀 이름을 화면에 나온 그대로 적습니다(사람마다 다릅니다). **네모 3**: 되돌릴 수 없다는 확인에 체크합니다. **네모 4**: **Delete Database**를 누릅니다.
+   ▲ **네모 1**: 따옴표 안의 DB 이름을 적습니다.<br>**네모 2**: 따옴표 안의 팀 이름을 화면에 나온 그대로 적습니다(사람마다 다릅니다).<br>**네모 3**: 되돌릴 수 없다는 확인에 체크합니다.<br>**네모 4**: **Delete Database**를 누릅니다.
 
 2. **프로젝트**: 내 프로젝트 → **Settings** → **General** 맨 아래 **Delete Project** → 프로젝트 이름과 `delete my project`를 적고 **Delete Project**.
 
@@ -110,7 +114,7 @@ wsl --shutdown
 
    ![프로젝트 삭제 확인 창](img/cleanup-09-project-delete-confirm.jpg)
 
-   ▲ **네모 1**: 따옴표 안의 내 프로젝트 이름을 적습니다. **네모 2**: `delete my project`를 그대로 적습니다. **네모 3**: **Delete Project**를 누릅니다. 되돌릴 수 없습니다.
+   ▲ **네모 1**: 따옴표 안의 내 프로젝트 이름을 적습니다.<br>**네모 2**: `delete my project`를 그대로 적습니다.<br>**네모 3**: **Delete Project**를 누릅니다. 되돌릴 수 없습니다.
 
 - 수업에서는 무료 플랜(Vercel Hobby, Neon Free)을 썼습니다. 카드를 등록하지 않았다면 남겨 둬도 요금이 청구될 수단이 없습니다.
 - 버튼 이름과 위치는 Vercel이 화면을 바꾸면 조금 다를 수 있습니다.
@@ -261,7 +265,11 @@ wsl --unregister Ubuntu-24.04      # 그 Ubuntu 안의 모든 것을 지움. 되
 | Ollama와 모델, uv, Node.js, AWS CLI, Kiro CLI, `gh` | Kiro IDE (Windows 프로그램) |
 | Ubuntu 안에 만든 내 파일 전부 | Windows 쪽에 저장한 파일 |
 
-순서는 ① 필요한 파일을 Windows 쪽으로 옮기기 → ② `bash cleanup.sh --delete` → ③ `wsl --unregister` 입니다.
+순서는 이렇습니다.
+
+- ① 필요한 파일을 Windows 쪽으로 옮기기
+- ② `bash cleanup.sh --delete`
+- ③ `wsl --unregister`
 
 ---
 

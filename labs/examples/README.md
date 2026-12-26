@@ -31,7 +31,11 @@ uv run python examples/01_dashboard/app.py   # 다른 예제는 폴더 이름만
 3. `app.py`를 Kiro로 열어 계산하는 함수를 찾습니다. 파이썬에서 함수는 `def 이름(…)`으로 시작합니다. 01 `dashboard`, 02 `forecast`, 03 `detect`, 04 `aggregate`, 05 `settle`, 06 `answer`, 07 `run`입니다. 파일 아래쪽의 `with gr.Blocks(…)`부터가 화면입니다.
 4. README의 '이렇게 키워 보세요'에서 하나를 골라 슬랙에 한 줄 적고, 터미널에서 `Ctrl + C`로 끕니다.
 
-실행하면 브라우저가 http://127.0.0.1:7860 을 엽니다. `127.0.0.1`은 `localhost`와 같은 말(이 컴퓨터 자신)이고, `7860`은 포트(프로그램마다 따로 쓰는 문 번호)입니다. 그래서 이 화면은 내 노트북에서만 열립니다. **다른 예제로 바꿀 때는 먼저 터미널에서 `Ctrl + C`로 끕니다.** 끄지 않으면 같은 번호를 쓸 수 없어 다음 예제가 켜지지 않습니다(`Cannot find empty port` 오류). 두 예제를 함께 띄우려면 `GRADIO_SERVER_PORT=7861 uv run python examples/02_forecast/app.py`처럼 번호를 바꿉니다.
+실행하면 브라우저가 http://127.0.0.1:7860 을 엽니다. `127.0.0.1`은 `localhost`와 같은 말(이 컴퓨터 자신)이고, `7860`은 포트(프로그램마다 따로 쓰는 문 번호)입니다. 그래서 이 화면은 내 노트북에서만 열립니다.
+
+**다른 예제로 바꿀 때는 먼저 터미널에서 `Ctrl + C`로 끕니다.** 끄지 않으면 같은 번호를 쓸 수 없어 다음 예제가 켜지지 않습니다(`Cannot find empty port` 오류).
+
+두 예제를 함께 띄우려면 `GRADIO_SERVER_PORT=7861 uv run python examples/02_forecast/app.py`처럼 번호를 바꿉니다.
 
 ## 공통
 
