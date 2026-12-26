@@ -733,7 +733,7 @@ i.osw { font-style: normal; white-space: nowrap; }
     <div class="later">
       <h3><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows</i> 10·11</h3>
       <ul class="plain">
-        <li>PowerShell: <code>wsl --install -d Ubuntu-24.04</code><span>관리자 권한으로 실행 → 재부팅<br><strong>Ubuntu 비밀번호 = sudo 비밀번호, 꼭 적기!</strong><br>오류 <code>0x80370102</code>가 나오면: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/stuck-guide.md#bios에서-가상화-켜기-windows-0x80370102" target="_blank" rel="noopener">BIOS에서 가상화 켜기</a></span></li>
+        <li>PowerShell: <code>wsl --install -d Ubuntu-24.04</code><span>관리자 권한으로 실행 → 재부팅<br><strong>Ubuntu 비밀번호 = sudo 비밀번호, 꼭 적기!</strong><br><code>0x80370102</code> 오류: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/stuck-guide.md#bios에서-가상화-켜기-windows-0x80370102" target="_blank" rel="noopener">BIOS에서 가상화 켜기</a>, 또는 <b>37번 장</b></span></li>
         <li><i class="osw"><svg class="os" role="img" aria-label="리눅스"><use href="#os-linux"/></svg>이후</i> 모든 명령은 WSL2(Ubuntu) 터미널에서<span>PowerShell(Windows 원래 터미널) 아님</span></li>
         <li>Kiro IDE는 Windows에, Kiro CLI는 WSL2에<span>IDE = 편집기, CLI = 터미널에서 쓰는 것<br>폰트도 Windows에 설치</span></li>
       </ul>
@@ -1116,7 +1116,7 @@ python3 check.py
   <div class="crumb"><b>Day 1</b> - 5교시 : 환경 점검</div>
   <h2>막히는 곳 1: <i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows에서</i></h2>
   <div class="fixes">
-    <div class="stuck"><div><h3>WSL이 안 깔림</h3><small>화면에 이렇게 보입니다</small><pre>0x80370102</pre></div><div><small>이렇게 고칩니다</small><span class="bl"><span>까닭: 컴퓨터의 <b>가상화</b> 기능이 꺼져 있음</span><span class="no"><i>1</i>BIOS(켤 때 여는 기본 설정 화면)에서 가상화 켜기</span><span class="no"><i>2</i><b>Windows 기능 켜기/끄기</b> 열기<br>그림 1번 체크<br>아래로 내려 <b>가상 머신 플랫폼</b>도 체크</span><span class="no"><i>3</i>확인 → 재부팅 → 설치 명령 다시</span><span>BIOS 여는 법: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/stuck-guide.md#bios에서-가상화-켜기-windows-0x80370102" target="_blank" rel="noopener">'BIOS에서 가상화 켜기'</a></span></span></div><div><img src="../img/crop-windows-features.jpg" alt="WSL이 안 깔림 화면"></div></div>
+    <div class="stuck"><div><h3>WSL이 안 깔림</h3><small>화면에 이렇게 보입니다</small><pre>0x80370102</pre></div><div><small>이렇게 고칩니다</small><span class="bl"><span>까닭: 컴퓨터의 <b>가상화</b> 기능이 꺼져 있음</span><span class="no"><i>1</i>BIOS(켤 때 여는 기본 설정 화면)에서 가상화 켜기</span><span class="no"><i>2</i><b>Windows 기능 켜기/끄기</b> 열기<br>그림 1번 체크<br>아래로 내려 <b>가상 머신 플랫폼</b>도 체크</span><span class="no"><i>3</i>확인 → 재부팅 → 설치 명령 다시</span><span>BIOS 여는 법: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/stuck-guide.md#bios에서-가상화-켜기-windows-0x80370102" target="_blank" rel="noopener">'BIOS에서 가상화 켜기'</a></span><span>그래도 안 되면: <b>37번 장</b> (브라우저로 실습하기)</span></span></div><div><img src="../img/crop-windows-features.jpg" alt="WSL이 안 깔림 화면"></div></div>
     <div class="stuck nopic"><div><h3>Kiro IDE가 안 열림</h3><small>화면에 이렇게 보입니다</small><pre>스마트 앱 컨트롤이 이 앱의
 일부를 차단했습니다</pre></div><div><small>이렇게 고칩니다</small><span class="bl"><span>까닭: Windows 11이 서명(만든 곳을 증명하는 표시)이 없는 앱을 막음</span><span><b>끄고 쓰기</b>: Windows 보안 → 앱 및 브라우저 컨트롤 → 스마트 앱 컨트롤 설정 → 끄기</span><span><b>켠 채로 쓰기</b>: WSL2(Ubuntu) 터미널의 Kiro CLI + 브라우저 JupyterLab (<a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/kiro-setup-guide.md#3-kiro-ide-설치로그인" target="_blank" rel="noopener">Kiro 가이드 3단계</a>)</span></span></div></div>
   </div>
@@ -1130,7 +1130,34 @@ python3 check.py
     <div class="stuck" style="grid-template-columns:300px 1fr 400px"><div><h3>Kiro에서 노트북이 안 돌아감</h3><small>화면에 이렇게 보입니다</small><pre>Restricted Mode</pre></div><div><small>이렇게 고칩니다</small><span class="bl"><span>까닭: 처음 여는 폴더는<br>Python·Jupyter가 꺼져 있음</span><span class="no"><i>1</i>설정 열기(<b>Ctrl + ,</b>) → 검색 칸에<br><code>workspace trust enabled</code> (그림 1)</span><span class="no"><i>2</i>체크 끄기 (그림 2)</span><span class="no"><i>3</i><b>Ctrl + Shift + P</b> → <b>Reload Window</b></span><span><i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg>macOS는</i> Ctrl 대신 Cmd</span></span></div><div><img src="../img/crop-trust.jpg" alt="Kiro에서 노트북이 안 돌아감 화면"></div></div>
     <div class="stuck nopic"><div><h3>방금 깐 명령을 못 찾음</h3><small>화면에 이렇게 보입니다</small><pre>uv: command not found</pre></div><div><small>이렇게 고칩니다</small><span class="bl"><span class="no"><i>1</i>터미널을 닫았다 다시 열기 (대부분 됩니다)<br>Windows는 WSL2(Ubuntu) 터미널</span><span class="no"><i>2</i><code>brew</code>를 못 찾으면 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/terminal-guide.md#3-homebrew" target="_blank" rel="noopener">터미널 가이드 3단계</a>의 경로 설정</span></span></div></div>
   </div>
-  <div class="tail3"><b>그래도 막히면<br><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/stuck-guide.md" target="_blank" rel="noopener">막혔을 때 가이드</a></b><span><i>1</i>표에서 찾기</span><span><i>2</i>AI에게 묻기</span><span><i>3</i>다른 길로 수업 계속하기</span></div>
+  <div class="tail3"><b>그래도 막히면<br><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/stuck-guide.md" target="_blank" rel="noopener">막혔을 때 가이드</a></b><span><i>1</i>표에서 찾기</span><span><i>2</i>AI에게 묻기</span><span><i>3</i>브라우저로 실습하기 (다음 장)</span></div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <div class="crumb"><b>Day 1</b> - 5교시 : 환경 점검</div>
+  <div class="where"><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
+  <h2>내 노트북에서 안 되면: 브라우저로 실습하기</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
+    <div class="steps" style="gap:18px">
+      <div><div class="n">1</div><div><b>GitHub Codespaces 만들기</b><span><span class="bl"><span><a href='https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student' target='_blank' rel='noopener'>실습 저장소</a>를 열고 GitHub에 로그인</span><span><b>Code → Codespaces → Create codespace on main</b></span><span>3~5분 뒤 편집기와 터미널이 나옴</span></span></span></div></div>
+      <div><div class="n">2</div><div><b>오른쪽 다섯 줄을 칩니다</b><span>아래쪽 터미널에서 한 번만 (3~5분)</span></div></div>
+      <div><div class="n">3</div><div><b>Gemini 키 넣기</b><span>왼쪽 파일 목록의 <code>labs/.env</code>를 열어 붙여 넣기</span></div></div>
+      <div><div class="n">4</div><div><b>쉴 때는 멈추기 (월 60시간 무료)</b><span><a href='https://github.com/codespaces' target='_blank' rel='noopener'>github.com/codespaces</a> → <b>Stop codespace</b></span></div></div>
+    </div>
+    <pre class="code" style="font-size:16px"><span class="c"># Codespaces의 터미널에서 (처음 한 번)</span>
+ln -sfn \
+  /workspaces/dongui-2026-winter-ai-camp-student \
+  ~/dongui-2026-winter-ai-camp-student
+echo 'unset GITHUB_TOKEN' &gt;&gt; ~/.bashrc
+cd ~/dongui-2026-winter-ai-camp-student/labs
+NO_LAUNCH=1 SKIP_MODELS=1 bash setup.sh
+exec bash -l
+
+<span class="c"># 점검의 3단계(Kiro), 4단계(Ollama, 키)가</span>
+<span class="c"># [실패]로 나오는 것은 정상입니다</span></pre>
+  </div>
+  <div class="punch" style="margin-top:20px; font-size:18px"><span class="bl"><span><strong>WSL이나 설치가 끝내 안 될 때</strong> 씁니다 (Intel 칩 맥, 설치 권한이 없는 PC도)</span><span>GPU 없이 노트북과 4일차 배포까지 됩니다 (LLM은 Gemini로)</span><span>날마다 다른 점: <a href='https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/stuck-guide.md#브라우저에서-실습하기-github-codespaces' target='_blank' rel='noopener'>막혔을 때 가이드 '브라우저에서 실습하기'</a></span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
