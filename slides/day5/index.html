@@ -604,11 +604,11 @@ i.osw { font-style: normal; white-space: nowrap; }
 <section class="slide">
   <h2>공장의 기록장 세 권: EMS · MES · ERP</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:19px">
-    <colgroup><col style="width:18.7%"><col style="width:28.3%"><col style="width:19.8%"><col style="width:16.6%"><col style="width:16.6%"></colgroup><thead><tr><th>이름</th><th>무엇을 적나</th><th>빵집으로 치면</th><th>보는 사람</th><th>오늘 쓰는 것</th></tr></thead>
+    <colgroup><col style="width:18.7%"><col style="width:25.6%"><col style="width:17.9%"><col style="width:15.0%"><col style="width:22.8%"></colgroup><thead><tr><th>이름</th><th>무엇을 적나</th><th>빵집으로 치면</th><th>오늘 쓰는 것</th><th>현장에서는</th></tr></thead>
     <tbody>
-      <tr><td><b>EMS</b><br><small>에너지 관리 시스템</small></td><td>전기를 언제, 얼마나 썼나</td><td>오븐의 전기 계량기</td><td>시설 담당</td><td>전력 데이터</td></tr>
-      <tr><td><b>MES</b><br><small>생산 실행 시스템</small></td><td>언제, 무엇을 몇 개 만들었나</td><td>구운 빵을 적는 일지</td><td>생산 담당</td><td>수업용 생산 기록</td></tr>
-      <tr><td><b>ERP</b><br><small>전사 자원 관리</small></td><td>회사의 돈, 원가와 회계</td><td>가게 장부</td><td>회계·경영</td><td>원가표와 전표</td></tr>
+      <tr><td><b>EMS</b><br><small>에너지 관리 시스템</small></td><td>전기를 언제, 얼마나 썼나</td><td>오븐의 전기 계량기</td><td>전력 데이터</td><td><a href="https://www.hellot.net/news/article.html?no=110436" target="_blank" rel="noopener">FEMS</a>(LS ELECTRIC)<br>EcoStruxure(Schneider)</td></tr>
+      <tr><td><b>MES</b><br><small>생산 실행 시스템</small></td><td>언제, 무엇을 몇 개 만들었나</td><td>구운 빵을 적는 일지</td><td>수업용 생산 기록</td><td><a href="https://www.samsungsds.com/kr/mes/nexplant-mes.html" target="_blank" rel="noopener">Nexplant MES</a>(삼성SDS)<br><a href="https://www.siemens.com/en-us/products/opcenter/" target="_blank" rel="noopener">Opcenter</a>(Siemens)</td></tr>
+      <tr><td><b>ERP</b><br><small>전사 자원 관리</small></td><td>회사의 돈, 원가와 회계</td><td>가게 장부</td><td>원가표와 전표</td><td><a href="https://www.sap.com/korea/products/erp.html" target="_blank" rel="noopener">SAP</a>(독일)<br><a href="https://www.douzone.com/" target="_blank" rel="noopener">OmniEsol</a>(더존비즈온)</td></tr>
     </tbody>
   </table>
   <p class="mini" style="margin-top:14px">더 보기: <a href="https://www.ibm.com/kr-ko/think/topics/mes-system" target="_blank" rel="noopener">MES란 (IBM)</a> · <a href="https://www.ibm.com/kr-ko/think/topics/enterprise-resource-planning" target="_blank" rel="noopener">ERP란 (IBM)</a> · <a href="https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171751/view" target="_blank" rel="noopener">유럽 탄소국경조정제도 (산업통상부)</a></p>
@@ -785,6 +785,28 @@ i.osw { font-style: normal; white-space: nowrap; }
     <dt>6교시</dt><dd><ul><li><i>1</i><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/project-guide.md" target="_blank" rel="noopener">프로젝트 안내</a>를 보며 데이터를 받습니다</span></li><li><i>2</i><span>Kiro Specs로 요구사항 초안을 씁니다</span></li></ul></dd>
   </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2>현장에서 AI를 붙이는 순서: DX 먼저, 그다음 AX</h2>
+  <div class="pipe" style="margin-top:20px">
+    <div class="lab">순서</div>
+    <div><b>1. 모으기 (DX)</b>설비, 센서, 종이 기록을 데이터로</div>
+    <div><b>2. 꺼내 쓰게 하기 (DX)</b>DB에 넣고 API로 꺼내기</div>
+    <div><b>3. AI에 꽂기 (AX)</b>MCP로 AI가 쓸 도구 만들기</div>
+    <div><b>4. 맡기기 (AX)</b>에이전트가 보고 알림. 결정은 사람</div>
+  </div>
+  <table class="tbl compact fix" style="margin-top:24px; font-size:17px">
+    <colgroup><col style="width:16.4%"><col style="width:30.9%"><col style="width:52.6%"></colgroup><thead><tr><th>단계</th><th>이 과정에서 한 곳</th><th>현장에서는</th></tr></thead>
+    <tbody>
+      <tr><td>1. 모으기</td><td><a href="http://localhost:8888/lab/tree/day2/2_01_sensor_data.ipynb" target="_blank" rel="noopener" title="labs/day2/2_01_sensor_data.ipynb">노트북 2-1</a></td><td><a href="https://www.aveva.com/en/products/aveva-pi-system/" target="_blank" rel="noopener">PI System</a>(AVEVA). 설비 통신 규격은 OPC UA</td></tr>
+      <tr><td>2. 꺼내 쓰게 하기</td><td>4일차의 DB와 API</td><td>MES, ERP가 있으면 거기서 꺼냄</td></tr>
+      <tr><td>3. AI에 꽂기</td><td>예제 08 (MCP 서버)</td><td>회사 시스템마다 도구를 만들어 붙임</td></tr>
+      <tr><td>4. 맡기기</td><td><a href="http://localhost:8888/lab/tree/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener" title="labs/day3/3_04_multi_agent.ipynb">노트북 3-4</a></td><td><a href="https://press.siemens.com/global/en/pressrelease/siemens-expands-industrial-copilot-new-generative-ai-powered-maintenance-offering" target="_blank" rel="noopener">Industrial Copilot</a>(Siemens)</td></tr>
+    </tbody>
+  </table>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><strong>데이터가 없으면 AI도 볼 것이 없습니다.</strong> DX = 디지털 전환, AX = AI 전환</span><span>API가 없으면 <b>엑셀이나 파일을 바로 읽는 MCP</b>부터 시작해도 됩니다(예제 08이 그렇게 합니다)</span><span><b>읽기(모니터링)부터.</b> 설비를 켜고 끄는 제어는 안전 때문에 맨 마지막, 사람이 결정합니다</span></span></div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 2-1: <a href="http://localhost:8888/lab/tree/day2/2_01_sensor_data.ipynb" target="_blank" rel="noopener" title="labs/day2/2_01_sensor_data.ipynb">labs/day2/2_01_sensor_data.ipynb</a> · 노트북 3-4: <a href="http://localhost:8888/lab/tree/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener" title="labs/day3/3_04_multi_agent.ipynb">labs/day3/3_04_multi_agent.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">

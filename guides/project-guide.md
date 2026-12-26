@@ -38,6 +38,7 @@
 | LLM에게 묻기 / 정해진 모양(JSON)으로 답 받기, 도구 호출 | 노트북 2-3 / 2-6 |
 | 문서를 찾아 답하기(RAG), 에이전트 | 노트북 3-3, 3-4·3-5 |
 | 에이전트 여럿이 토론·협상하게 하기 | [예제 07](../labs/examples/07_agent_team/README.md) |
+| 에이전트에게 인터넷 검색 붙이기 | [예제 09](../labs/examples/09_web_search/README.md) |
 | Kiro에 내 도구 꽂기(MCP), 플러그인(Power) 만들기 | [예제 08](../labs/examples/08_factory_mcp/README.md) |
 | 생산 기록과 잇기, 제품별 원가 | 노트북 5-2 |
 | 파이썬 함수를 화면으로 | 노트북 3-5의 3절, [예제 01 ~ 07](../labs/examples/README.md)의 `app.py` |

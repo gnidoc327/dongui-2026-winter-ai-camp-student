@@ -625,7 +625,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
         <div class="bar"><div class="when">두 모델 평균</div><div class="track"><div class="fill" style="width:250px"></div><div class="val">5.16</div></div></div>
       </div>
       <p class="mini" style="margin-top:14px"><span class="bl"><span>4월 평균은 약 70kW. 5.4kW는 그 8%쯤</span><span>신경망 값은 컴퓨터마다 조금 다름(5.3~5.4)</span></span></p>
-      <div class="punch" style="margin-top:16px; font-size:17.5px"><span class="bl"><span>딥러닝이 늘 이기지는 않습니다</span><span><strong>표 데이터는 트리와 비슷</strong>하고, 둘을 합치면 더 좋아집니다</span></span></div>
+      <div class="punch" style="margin-top:16px; font-size:17.5px"><span class="bl"><span>딥러닝이 늘 이기지는 않습니다</span><span><strong>표 데이터는 트리와 비슷</strong>하고, 둘을 합치면 더 좋아집니다</span><span><b>현장에서는</b>: <a href="https://www.mt.co.kr/stock/2025/08/31/2025082514172091029" target="_blank" rel="noopener">그린OS</a>도 신경망(LSTM 등)으로 전력 예측</span></span></div>
     </div>
   </div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
@@ -651,8 +651,8 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
     <div class="steps" style="gap:16px">
       <div><div class="n">1</div><div><b>Vector (벡터)</b><span><span class="bl"><span>숫자 여러 개를 순서대로 늘어놓은 것</span><span>예: [0.12, -0.50, 0.33, …]</span></span></span></div></div>
       <div><div class="n">2</div><div><b>Embedding (임베딩)</b><span><span class="bl"><span>글의 뜻을 벡터로 바꾸는 일, 또는 그 벡터</span><span>위도·경도처럼 적은 '뜻의 위치'. 비슷하면 가까움</span></span></span></div></div>
-      <div><div class="n">3</div><div><b>Embedding Model (임베딩 모델)</b><span><span class="bl"><span>답을 쓰지 않고 글을 벡터로만 바꾸는 신경망</span><span><code>bge-m3</code>: 글 하나를 숫자 1,024개로(한국어 됨)</span></span></span></div></div>
-      <div><div class="n">4</div><div><b>글을 쓰는 LLM과 다른 모델</b><span><span class="bl"><span><b>LLM</b>(gemma3): 토큰을 하나씩 써 냄</span><span><b>임베딩 모델</b>: 숫자만 한 번에 냄</span></span></span></div></div>
+      <div><div class="n">3</div><div><b>우리가 쓸 Embedding Model: <code>bge-m3</code></b><span><span class="bl"><span>글을 쓰지 않고 <b>벡터로만</b> 바꾸는 신경망. 한국어 됨</span><span>LLM(gemma3)과 달리 숫자만 한 번에 냄</span></span></span></div></div>
+      <div><div class="n">4</div><div><b>1,024는 나오는 숫자의 개수</b><span><span class="bl"><span>낱말 하나도, 긴 글도 <b>똑같이 1,024개</b></span><span>넣는 글은 <b>2,048토큰까지</b>(모델 최대 8,192)</span></span></span></div></div>
     </div>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">Similarity(유사도): 두 글이 얼마나 가까운가</h3>
@@ -668,13 +668,28 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <h2>큰 파일을 통째로 넣으면?</h2>
+  <table class="tbl wide fix" style="margin-top:22px; font-size:19px">
+    <colgroup><col style="width:25.1%"><col style="width:27.7%"><col style="width:47.1%"></colgroup><thead><tr><th>넣은 것</th><th>그냥 넣으면</th><th>이렇게 합니다</th></tr></thead>
+    <tbody>
+      <tr><td>1MB 글 (한글 약 40만 자)</td><td><span class="bl"><span>앞 <b>1%</b>만 읽음(2,048토큰)</span><span>나머지는 <b>오류 없이</b> 버려짐</span></span></td><td><span class="bl"><span>Chunk로 나눠 조각마다 임베딩</span><span>조각 약 1,000개, 40초</span></span></td></tr>
+      <tr><td>1GB 글</td><td>앞 10KB만 읽음</td><td><span class="bl"><span>조각 약 100만 개. 이 맥에서 <b>약 10시간</b></span><span>벡터만 약 4.4GB. DB가 필요한 까닭</span></span></td></tr>
+      <tr><td>PDF, 워드</td><td>파일째로는 못 읽음</td><td>글자를 먼저 뽑고 나눔. 스캔본은 글자 인식(OCR)부터</td></tr>
+      <tr><td>사진, 도면</td><td><code>bge-m3</code>는 글만 읽음</td><td>이미지용 임베딩 모델, 또는 그림을 말로 바꿔 넣기</td></tr>
+    </tbody>
+  </table>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>순서: <strong>글자 뽑기 → Chunk로 나누기 → 조각마다 임베딩 → Vector DB</strong></span><span>오늘 실습의 문서 4개는 조각 27개. 0.7초면 끝납니다</span></span></div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
   <h2>쉬어 가기: 왕 - 남자 + 여자 = ?</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:48px; margin-top:24px; flex:none">
     <div><h3 style="font-size:22px; margin-bottom:12px">낱말로 하는 덧셈과 뺄셈 (2013년)</h3><svg viewBox="0 0 520 290" width="100%" role="img" aria-label="남자에서 여자로 가는 화살표와 왕에서 여왕으로 가는 화살표가 같은 방향인 그림" style="font-family:var(--body)"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0E8A74"/></marker></defs><path d="M100 235L298 205" stroke="#0E8A74" stroke-width="3" marker-end="url(#ah)"/><path d="M190 95L388 65" stroke="#0E8A74" stroke-width="3" marker-end="url(#ah)"/><circle cx="90" cy="236" r="8" fill="#1F4ED8"/><text x="90" y="272" text-anchor="middle" font-size="22" font-weight="700" fill="#1d232b">남자</text><circle cx="310" cy="203" r="8" fill="#1F4ED8"/><text x="310" y="239" text-anchor="middle" font-size="22" font-weight="700" fill="#1d232b">여자</text><circle cx="180" cy="97" r="8" fill="#1F4ED8"/><text x="180" y="81" text-anchor="middle" font-size="22" font-weight="700" fill="#1d232b">왕</text><circle cx="400" cy="63" r="8" fill="#C2362B"/><text x="400" y="47" text-anchor="middle" font-size="22" font-weight="700" fill="#1d232b">여왕</text><text x="205" y="196" text-anchor="middle" font-size="18" fill="#0E8A74">같은 방향</text><text x="285" y="112" text-anchor="middle" font-size="18" fill="#0E8A74">같은 방향</text></svg></div>
-    <div><div class="big" style="font-size:44px">답은 여왕</div><p style="font-size:20px; margin:12px 0 24px">낱말을 숫자로 바꿨더니 <b>방향에도 뜻</b>이 생겼습니다</p><h3 style="font-size:22px; margin-bottom:12px">인터넷에서 돌던 농담</h3><div class="chat"><div class="a">"인생은 속도가 아니라 방향이다"</div><div class="q">속도에는 이미 방향이 들어 있어요. "속력"이라고 해야죠</div></div></div>
+    <div style="display:flex; gap:26px; align-items:flex-start"><img src="../img/meme-vector.jpg" alt="포스트잇 두 장. 노란색: 인생은 속도가 아닌 방향이다. 초록색: 속도는 속력과 방향을 합친 벡터값입니다. 방향을 이미 내포하고 있죠. 속력으로 고쳐야 합니다" style="height:360px; border-radius:8px; box-shadow:0 0 0 1px var(--rule)"><div><div class="big" style="font-size:36px; white-space:nowrap">답은 여왕</div><p style="font-size:19px; margin:10px 0 0">낱말을 숫자로 바꿨더니 <b>방향에도 뜻</b>이 생겼습니다</p></div></div>
   </div>
   <div class="punch" style="margin-top:20px; font-size:19px"><span class="bl"><span>Embedding도 <b>방향을 가진 숫자 묶음(Vector)</b>입니다</span><span>비슷한 글 찾기 = <b>같은 쪽을 가리키는 화살표</b> 찾기</span></span></div>
-  <footer class="foot"><div class="src">출처: <a href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">Word2Vec 논문 (Mikolov 외, 2013)</a> · 그림은 설명용. 실제는 수백 차원</div><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
+  <footer class="foot"><div class="src">출처: <a href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">Word2Vec 논문 (Mikolov 외, 2013)</a> · 그림은 설명용. 실제는 수백 차원 · 사진: 인터넷 유머(원출처 미상)</div><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
@@ -708,7 +723,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
       <tr><td><b>B. 코드가 특징 계산</b></td><td><span class="bl"><span class="no"><i>1</i>코드가 추세·쉬는 날·빈 값을 계산해 문장으로</span><span class="no"><i>2</i>문장을 글 임베딩으로</span></span></td><td><span class="bl"><span><b>5/5</b> 맞힘</span><span>단, 기준값을 이 그래프 6장에 맞춰 정함</span></span></td></tr>
     </tbody>
   </table>
-  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><b>그림만 있으면</b> A를 씁니다(큰 모델로)</span><span><strong>데이터가 있으면 특징은 코드가 계산</strong>하고, LLM은 문장만 씁니다</span></span></div>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><b>그림만 있으면</b> A를 씁니다(큰 모델로)</span><span><strong>데이터가 있으면 특징은 코드가 계산</strong>하고, LLM은 문장만 씁니다</span><span><b>현장에서는</b>: <a href="https://www.neuro-cle.com/" target="_blank" rel="noopener">뉴로클</a>, Cognex = 제품 사진을 딥러닝으로 보고 불량을 찾음(비전 검사)</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -742,7 +757,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
       <tr><td>있는데 답이 틀렸다</td><td>③ 답하기</td><td>지시문(프롬프트), 더 큰 모델</td></tr>
     </tbody>
   </table>
-  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>답이 이상하면 답을 고치기 전에 <strong>찾은 조각부터</strong> 봅니다</span><span>RAG의 품질은 대부분 찾기 단계에서 정해집니다</span></span></div>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>답이 이상하면 답을 고치기 전에 <strong>찾은 조각부터</strong> 봅니다</span><span>RAG의 품질은 대부분 찾기 단계에서 정해집니다</span><span><b>현장에서는</b>: <a href="https://press.siemens.com/global/en/pressrelease/siemens-expands-industrial-copilot-new-generative-ai-powered-maintenance-offering" target="_blank" rel="noopener">Industrial Copilot</a>(Siemens) = 고장 나면 정비사가 AI에게 물어 수리 방법을 안내받음</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -799,7 +814,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
       <tr><td>Routing (라우팅)</td><td>질문을 누구에게 보낼지 고르는 일</td><td>Orchestrator의 첫 번째 일 (5·6교시)</td></tr>
     </tbody>
   </table>
-  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><strong>LLM</strong>은 글로 답만 합니다. <strong>Agent</strong>는 도구를 써서 일을 끝냅니다</span></span></div>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><strong>LLM</strong>은 글로 답만 합니다. <strong>Agent</strong>는 도구를 써서 일을 끝냅니다</span><span><b>현장에서는</b>: 조선소의 규정 검토, 발주 서류를 돕는 <a href="https://zdnet.co.kr/view/?no=20260723105644" target="_blank" rel="noopener">에이전트를 개발 중</a>(솔트룩스, 삼성중공업)</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 2-6: <a href="http://localhost:8888/lab/tree/day2/2_06_llm_report.ipynb" target="_blank" rel="noopener" title="labs/day2/2_06_llm_report.ipynb">labs/day2/2_06_llm_report.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
