@@ -323,6 +323,8 @@ if [ -f "${HOME}/.ollama-installing" ] && ! pgrep -f 'download\.sh' >/dev/null 2
 elif ! command -v ollama >/dev/null 2>&1 && ! ollama_up; then
   if [ "${OS}" = mac ]; then
     warn "Ollama가 없습니다. bash download.sh 를 실행하세요 (설치 화면을 열어 주고, 설치 뒤 다시 치면 모델까지 받습니다)"
+  elif [ -n "${CODESPACES:-}" ]; then
+    ok "Ollama는 없어도 됩니다 (Codespaces에서는 Gemini 키를 씁니다. download.sh 는 저장 공간이 차니 치지 않습니다)"
   else
     warn "Ollama가 없습니다. 아래 명령으로 설치하고 모델까지 받으세요 (sudo 비밀번호 = Ubuntu 처음 열 때 정한 것)"
     info "bash download.sh"

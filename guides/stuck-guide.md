@@ -131,7 +131,8 @@ WSL2와 Docker가 씁니다.
 2. https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student 를 엽니다.
    - 초록색 **Code → Codespaces → Create codespace on main**을 누릅니다.
    - 3~5분 뒤 브라우저에 편집기와 터미널이 나옵니다.
-   - 이 폴더를 믿느냐고 물으면 믿는다(**Trust**)고 답합니다.
+   - 편집기 글자는 브라우저 언어를 따라 한국어나 영어로 나옵니다.
+   - 이 폴더를 믿느냐고 물으면 **폴더 신뢰 및 계속**(Trust)을 누릅니다.
    - Docker, Node.js, `gh`, AWS CLI는 이미 들어 있습니다.
 3. 아래쪽 터미널에 칩니다.  
    3~5분 걸립니다.
@@ -152,10 +153,10 @@ WSL2와 Docker가 씁니다.
 4. 왼쪽 파일 목록에서 `labs/.env`를 열어 Gemini 키를 넣습니다.  
    빌린 컴퓨터에는 그래픽카드가 없어 로컬 모델 대신 Gemini를 씁니다.
 5. `labs/00_check_notebook.ipynb`를 엽니다.
-   - 오른쪽 위 **Select Kernel → Python Environments → dongui-winter-ai-labs (3.12.x)** 를 고릅니다.
+   - 오른쪽 위 **커널 선택**(Select Kernel) → **Python 환경...**(Python Environments...) → **dongui-winter-ai-labs (3.12.x)** 를 고릅니다.
    - 이름 옆에 `labs/.venv/bin/python`이 붙어 있는 것입니다.
    - 안 보이면 브라우저를 새로고침합니다.
-   - **Run All**을 눌러 `실습 환경(.venv) 사용: True`가 나오면 준비가 끝났습니다.
+   - **모두 실행**(Run All)을 눌러 `실습 환경(.venv) 사용: True`가 나오면 준비가 끝났습니다.
 
 ### 수업 자료와 다른 점
 
@@ -181,6 +182,10 @@ sleep 5; ollama pull bge-m3
 ```
 
 **4일차**에는 README의 '4일차 준비' 가운데 `gh auth login`부터 합니다.
+
+- `Failed to copy one-time code to clipboard`가 나와도 정상입니다.  
+  화면에 나온 여덟 글자 코드를 직접 넣으면 됩니다.
+- Enter를 누르면 코드를 넣는 화면이 새 탭으로 열립니다.
 
 아래 가운데 하나가 나오면 위 3번의 `unset GITHUB_TOKEN` 줄이 빠진 것입니다.
 
