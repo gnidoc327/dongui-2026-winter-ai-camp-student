@@ -194,7 +194,7 @@ Neon은 쓰지 않을 때 자동으로 멈추고 요청이 오면 켜지는 **�
 
 **① 계정 준비**
 
-**할 일 1.** GitHub(https://github.com)에 가입하고, 터미널에서 로그인합니다.
+**할 일 1.** [GitHub](https://github.com)에 가입하고, 터미널에서 로그인합니다.
 
 ```bash
 brew install gh          # GitHub 명령 도구 (macOS·WSL 모두 Homebrew로)
@@ -215,6 +215,9 @@ gh auth login            # GitHub.com → Login with a web browser → HTTPS →
 
 **할 일 2.** git에 내 이름과 메일이 등록되어 있는지 봅니다.  
 등록이 없으면 1-1절의 `git commit`이 `Author identity unknown`이라는 말과 함께 멈춥니다.
+
+**첫 줄만 먼저 칩니다.**  
+아래 두 줄은 따옴표 안을 내 것으로 바꿔서 칩니다.
 
 ```bash
 git config --global user.email                         # 메일이 나오면 등록된 것. 아무것도 안 나오면 아래 두 줄을 실행
@@ -476,7 +479,7 @@ push하면 Vercel이 알아서 배포합니다.
 
 ![Neon 설정과 무료 플랜](img/vercel-05-neon-plan.jpg)
 
-▲ **네모 1**: **Region (required)** 칸은 **Washington, D.C., USA (East)** 그대로 둡니다.<br>**네모 2**: **Managed Better Auth**는 처음에 켜져 있습니다.<br>눌러서 그림처럼 끕니다.<br>**네모 3**: **Free**를 고릅니다.<br>그림에 없는 **Realtime** 칸이 보이면 꺼진 채로 둡니다.
+▲ **네모 1**: **Region (required)** 칸은 **Washington, D.C., USA (East)** 그대로 둡니다.<br>**네모 2**: **Managed Better Auth**는 처음에 켜져 있습니다.<br>눌러서 그림처럼 끕니다.<br>**네모 3**: **Free**를 고릅니다.<br>그 아래 **Realtime** 칸은 꺼진 채로 둡니다.
 
 ![DB 이름 넣고 만들기](img/vercel-23-neon-name.jpg)
 
@@ -899,7 +902,7 @@ bash day4/lambda/update_model.sh                # 원래 설정으로 되돌리�
 **할 일**: Kiro 채팅에 아래 두 가지를 차례로 시킵니다.
 
 1. **문서 찾기 (aws-knowledge MCP)**: "Lambda 함수 URL이 무엇인지 aws-knowledge로 찾아 설명해 줘"
-2. **일 시키기 (터미널 명령)**: "가짜 AWS(Floci, http://localhost:4566)에 있는 power-predict Lambda 함수의 상태와 S3 버킷 power-models 의 파일 목록을 aws 명령으로 확인해 줘. 키는 둘 다 test, 리전은 us-east-1 이야. 먼저 export AWS_PAGER="" 를 실행해 줘."
+2. **일 시키기 (터미널 명령)**: "가짜 AWS(Floci, `http://localhost:4566`)에 있는 power-predict Lambda 함수의 상태와 S3 버킷 power-models 의 파일 목록을 aws 명령으로 확인해 줘. 키는 둘 다 test, 리전은 us-east-1 이야. 먼저 export AWS_PAGER="" 를 실행해 줘."
 
    - Kiro가 터미널에서 `aws lambda ...`를 실행하려고 하면 명령을 읽어 보고 허락합니다.
    - 함수 `power-predict`와 파일 `model.joblib`, `model_info.json`이 답에 나오면 된 것입니다.
@@ -1245,7 +1248,7 @@ LLM을 실제로 한 번 부릅니다.
 
 **어디서 되나**
 
-- `npm run dev`로 띄운 화면(http://localhost:3000)에서는 바로 됩니다.
+- `npm run dev`로 띄운 화면(`http://localhost:3000`)에서는 바로 됩니다.
 - 배포한 사이트에서도 됩니다.  
   처음 한 번 아래 두 가지를 허용해야 합니다.
 
@@ -1395,6 +1398,8 @@ SQL은 DB에 일을 시키는 말입니다(노트북 3-2).
 >
 > Kiro에서는 이 기능을 Specs라고 부릅니다([Kiro Specs 문서, 영어](https://kiro.dev/docs/specs/)).
 
+Specs를 처음 써 본다면 [`specs-example/`](specs-example/)의 예시(드롭다운 추가)를 Kiro 프로젝트의 `.kiro/specs/` 에 복사해 보고 시작하세요.
+
 **할 일 1. 요구사항 넣기**
 
 1. Kiro 채팅을 **Spec** 모드로 바꿉니다.
@@ -1495,8 +1500,6 @@ Kiro가 두 번 되묻습니다.
 
 3. 배포가 끝나면 `npm run check -- https://내-주소.vercel.app`로 다시 검사합니다.
 
-Specs를 처음 써 본다면 [`specs-example/`](specs-example/)의 예시(드롭다운 추가)를 Kiro 프로젝트의 `.kiro/specs/` 에 복사해 보고 시작하세요.
-
 **할 일 6. 수업이 끝나기 전에** [`../day5/mini_share.md`](../day5/mini_share.md)의 틀을 채워 슬랙 `#미니프로젝트` 채널(없으면 과정 채널)에 올립니다.
 
 - 다 못 끝냈어도 된 데까지 올립니다.
@@ -1564,7 +1567,7 @@ Specs를 처음 써 본다면 [`specs-example/`](specs-example/)의 예시(드�
 | 챗봇 "API 키가 없습니다" | 챗봇 위의 칸에 내 키를 넣고 저장.<br>내 노트북에서는 `.env.local`에 `LLM_PROVIDER=ollama`를 적어도 됩니다 |
 | 챗봇 "키가 틀렸거나 지워진 키입니다" | **키 지우기**를 누르고 발급 화면에서 다시 복사해 넣기 |
 | `docker compose up -d`에서 `port is already allocated` | 3일차 것이 켜져 있습니다.<br>labs 폴더에서 `(cd day3 && docker compose down)` 후 다시.<br>그래도 `5432`가 겹치면 내 노트북에 설치된 Postgres를 끄기(macOS: `brew services list`로 이름을 보고 `brew services stop postgresql@17`처럼 그 이름으로) |
-| `Port 3000 is in use` | 다른 창에서 켠 `npm run dev`를 `Ctrl + C`로 끄고 다시.<br>끄지 않고 쓰려면: `Another next dev server is already running`이 함께 나왔으면 먼저 켠 것이 돌고 있으니 http://localhost:3000 을 엽니다.<br>그 말이 없으면 새 창의 `Local:` 줄에 나온 주소(예: http://localhost:3001)를 엽니다 |
+| `Port 3000 is in use` | 다른 창에서 켠 `npm run dev`를 `Ctrl + C`로 끄고 다시.<br>끄지 않고 쓰려면: `Another next dev server is already running`이 함께 나왔으면 먼저 켠 것이 돌고 있으니 http://localhost:3000 을 엽니다.<br>그 말이 없으면 새 창의 `Local:` 줄에 나온 주소(예: `http://localhost:3001`)를 엽니다 |
 | `Cannot find module '../server/require-hook'` (macOS) | 폴더를 `cp -r`(소문자)로 복사해 패키지의 바로 가기가 깨진 것입니다.<br>`cd ~/my-energy-service && rm -rf node_modules && npm install` 뒤에 다시.<br>복사할 때는 1-1절처럼 `cp -R`(대문자)을 씁니다 |
 | `next: not found` | `cd ~/my-energy-service && npm install` 뒤에 다시 |
 | `ENOENT ... package.json` | 다른 폴더에서 친 것입니다.<br>`cd ~/my-energy-service` 뒤에 다시 |

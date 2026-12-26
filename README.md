@@ -15,17 +15,25 @@
 2. 이 저장소를 받습니다.
 
 ```bash
+cd ~
 git clone https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student.git
 cd dongui-2026-winter-ai-camp-student/labs
 bash setup.sh      # Python·pip 확인 → 패키지 → 데이터 → Ollama 모델 → 점검 → JupyterLab
 ```
 
-Windows는 **Ubuntu(WSL2) 창**, macOS는 **터미널**에서 실행합니다. 처음엔 5~30분, 다음부터는 몇 초입니다.
-WSL2가 뭔지, 멈췄을 때 어떻게 하는지는 [세팅 가이드](guides/setup-guide.md)에 있습니다.
+- Windows는 **WSL2(Ubuntu) 터미널**, macOS는 **터미널**에서 실행합니다.
+- 처음엔 5~30분, 다음부터는 몇 초입니다.
+- 멈췄을 때 하는 법은 [세팅 가이드](guides/setup-guide.md)에 있습니다.
 
-수업이 끝나면 `bash cleanup.sh`로 켜 둔 것을 끕니다. 무엇을 언제 끄고 지우는지는 [정리 가이드](guides/cleanup-guide.md)에 있습니다.
+**막히면** [막혔을 때](guides/stuck-guide.md)를 보거나, Kiro 채팅에 오류 문구를 그대로 붙여 넣습니다.
 
-수업 중에 자료가 바뀌면 `git pull`로 받습니다. `Your local changes ... would be overwritten`으로 멈추면 `git stash`를 친 뒤 다시 `git pull` 합니다. 내가 고친 것은 따로 치워 둔 것이라 지워지지 않습니다. 다시 꺼내는 법은 [labs/README.md](labs/README.md#안-될-때)에 있습니다. 그 밖에 막히면 [막혔을 때](guides/stuck-guide.md)를 봅니다.
+**수업이 끝나면** `bash cleanup.sh`로 켜 둔 것을 끕니다. 자세한 것은 [정리 가이드](guides/cleanup-guide.md)에 있습니다.
+
+**자료가 바뀌면** `git pull`로 받습니다. `Your local changes ... would be overwritten`으로 멈추면 이렇게 합니다.
+
+1. `git stash`를 칩니다. 내가 고친 것을 따로 치워 두는 명령이라 지워지지 않습니다.
+2. 다시 `git pull` 합니다.
+3. 꺼내는 법은 [labs/README.md](labs/README.md#안-될-때)에 있습니다.
 
 ## 구성
 

@@ -14,7 +14,7 @@ Windows와 macOS가 **같은 순서, 거의 같은 명령**으로 진행됩니�
 
 | 순서 | 내용 | 걸리는 시간 |
 |---|---|---|
-| 0 | 준비: 터미널 앱, 기본 도구, **큰 파일 내려받기 걸어 두기** | Windows 5~10분, macOS 10~30분(개발 도구를 처음 받을 때) |
+| 0 | 준비: 터미널 앱, 기본 도구, **큰 파일 내려받기 걸어 두기** | Windows 5 ~ 10분<br>macOS 10 ~ 30분(개발 도구를 처음 받을 때) |
 | 1 | zsh | 1~3분 |
 | 2 | Oh My Zsh | 2분 |
 | 3 | Homebrew | 5~15분 |
@@ -87,6 +87,10 @@ sudo apt update && sudo apt install -y git curl unzip zstd build-essential procp
 **macOS (터미널)** — git을 설치합니다.  
 창이 뜨면 **설치**를 누르고, "이미 설치되어 있다"고 나오면 넘어갑니다.
 
+```bash
+xcode-select --install
+```
+
 처음이면 Apple 개발 도구(1GB 이상)를 내려받아 **10~30분** 걸립니다.  
 3번 Homebrew도 이 도구가 필요하니 끝날 때까지 기다립니다.
 
@@ -94,10 +98,6 @@ sudo apt update && sudo apt install -y git curl unzip zstd build-essential procp
 
 1. https://ollama.com/download 에서 **Download manually**를 눌러 Ollama 앱을 설치하고 한 번 실행합니다.
 2. 터미널에서 `ollama pull bge-m3`를 쳐 둡니다.
-
-```bash
-xcode-select --install
-```
 
 ### 큰 파일 내려받기 걸어 두기
 

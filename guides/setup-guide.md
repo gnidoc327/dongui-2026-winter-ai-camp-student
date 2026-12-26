@@ -10,11 +10,11 @@
 
 | 단계 | 수업 | 내용 | 걸리는 시간(대략) | 끝났다는 표시 |
 |---|---|---|---|---|
-| 1단계 | 2교시 | 기본 환경: Windows는 WSL2(리눅스) 설치. 이어서 공통으로 **큰 파일 내려받기 걸어 두기**(`download.sh`), 터미널 설정(zsh·Oh My Zsh·Homebrew·플러그인) | Windows 60~90분 (재부팅 포함), macOS 30~40분 | `brew --version`에 버전이 나옴 |
-| 2단계 | 3교시 | Python(uv)과 실습 저장소 | 15~20분 | `✅ 실습 Python 환경 준비 끝` 줄이 나옴 |
-| 3단계 | 3교시 (MCP는 4·5교시) | Kiro IDE·CLI 설치와 로그인, MCP 연결(AWS 지식·브라우저) | 30~40분 | `kiro-cli whoami`에 로그인 정보가 나옴 |
-| 4단계 | 4교시 | LLM: 2교시에 걸어 둔 모델 확인, Gemini·Upstage API 키 만들기와 확인(노트북 1-4) | 20~30분 | 노트북 1-4의 2절에서 `gemini`가 ✅ |
-| 5단계 | 4교시(Docker, 데이터 확인), 5교시(AWS CLI, 4일차 준비) | AWS CLI, Docker, 실습 데이터, GitHub·Vercel 가입 | 40~50분 | `Hello from Docker!`가 나옴 |
+| 1 | 2교시 | 기본 환경<br>Windows는 WSL2(리눅스) 설치<br>공통: **큰 파일 내려받기 걸어 두기**(`download.sh`)<br>공통: 터미널 설정(zsh·Oh My Zsh·Homebrew·플러그인) | Windows<br>60 ~ 90분<br>(재부팅 포함)<br>macOS<br>30 ~ 40분 | `brew --version`에<br>버전이 나옴 |
+| 2 | 3교시 | Python(uv)과 실습 저장소 | 15~20분 | `✅ 실습 Python 환경 준비 끝`<br>줄이 나옴 |
+| 3 | 3교시<br>(MCP는 4·5교시) | Kiro IDE·CLI 설치와 로그인<br>MCP 연결(AWS 지식·브라우저) | 30~40분 | `kiro-cli whoami`에<br>로그인 정보가 나옴 |
+| 4 | 4교시 | LLM: 2교시에 걸어 둔 모델 확인<br>Gemini·Upstage API 키 만들기와 확인(노트북 1-4) | 20~30분 | 노트북 1-4의 2절에서<br>`gemini`가 ✅ |
+| 5 | 4교시(Docker, 데이터 확인)<br>5교시(AWS CLI, 4일차 준비) | AWS CLI, Docker, 실습 데이터, GitHub·Vercel 가입 | 40~50분 | `Hello from Docker!`<br>줄이 나옴 |
 
 한 단계의 표시가 나오면 슬라이드로 돌아옵니다.
 
@@ -70,7 +70,7 @@ Upstage 키는 없어도 수업을 모두 할 수 있습니다.
   - Docker 같은 다른 도구는 막히지 않습니다.
 - 내 노트북 메모리 확인
   - Windows: `설정 → 시스템 → 정보 → 설치된 RAM`
-  - macOS:  ` → 이 Mac에 관하여 → 메모리`
+  - macOS: 화면 왼쪽 위 사과 메뉴 → `이 Mac에 관하여 → 메모리`
 - Kiro 등록 메일(`no-reply@login.awsapps.com`)이 왔으면 [Kiro 가이드](kiro-setup-guide.md) 1단계(비밀번호 설정)를 먼저 해 두세요.  
   링크는 1시간 뒤 만료됩니다.
 
@@ -95,15 +95,11 @@ Upstage 키는 없어도 수업을 모두 할 수 있습니다.
 어떻게 생겼나요?
 
 ```
-┌──────────────── Windows ────────────────┐
-│  Kiro IDE, 브라우저, 탐색기 (평소처럼)    │
-│                                         │
-│  ┌──────── WSL2: Ubuntu ────────┐        │
-│  │ 터미널 창 하나 = 리눅스 컴퓨터  │        │
-│  │ uv · Python · Ollama · 실습 코드 │      │
-│  │ 내 폴더: /home/내이름 (~)      │        │
-│  └───────────────────────────────┘      │
-└─────────────────────────────────────────┘
+Windows
+├─ Kiro IDE, 브라우저, 탐색기 (평소처럼)
+└─ WSL2: Ubuntu (터미널 창 하나 = 리눅스 컴퓨터)
+   ├─ uv · Python · Ollama · 실습 코드
+   └─ 내 폴더: /home/내이름 (~)
 ```
 
 - 가상 머신처럼 리눅스가 따로 돌지만 **켜는 데 몇 초**면 되고, 메모리를 필요한 만큼만 씁니다.
@@ -1616,12 +1612,12 @@ kiro --install-extension ms-toolsai.jupyter
 >
 >   ![uv run jupyter lab --no-browser를 실행한 터미널. 맨 아래에 복사할 주소가 나옵니다](img/setup-12-jupyter-url.jpg)
 >
->   ▲ **빨간 네모**: 1번에서 복사할 주소입니다.  
+>   ▲ **빨간 네모**: WSL2(Ubuntu) 터미널에서 복사할 주소입니다.  
 >   `http://localhost:8888/lab?token=`으로 시작하는 줄을 끝까지 복사합니다(그림은 `token=` 뒤의 긴 글자를 줄여 적었습니다).
 >
 >   ![Select Kernel을 누르면 나오는 목록. Windows에서는 Existing Jupyter Server...를 고릅니다](img/setup-11-kiro-kernel.jpg)
 >
->   ▲ **빨간 네모**: 2번에서 **Existing Jupyter Server...** 를 고릅니다.
+>   ▲ **빨간 네모**: **Select Kernel**을 누른 뒤 **Existing Jupyter Server...** 를 고릅니다.
 >
 > - **터미널과 Kiro가 실행하는 명령**: 터미널 기본값을 **Ubuntu-24.04 (WSL)** 로 바꿔 둡니다.  
 >   방법은 [Kiro 가이드 3단계 'Windows: Kiro가 Ubuntu(WSL2)를 쓰게 맞추기'](kiro-setup-guide.md#windows-kiro가-ubuntuwsl2를-쓰게-맞추기)에 있습니다.  
