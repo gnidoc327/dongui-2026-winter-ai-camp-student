@@ -47,6 +47,7 @@ cd ~/my-energy-service && npm run build && git add . && git commit -m "바꾼 �
 ```
 
 빌드가 오류 없이 끝나야 올라갑니다.  
+중간에 멈추면 [4일차 README의 '문제 해결'](../day4/README.md#문제-해결) 표에서 나온 글을 찾습니다.  
 올리면 Vercel이 저절로 다시 배포합니다.
 
 ## 공유 글 올리기

@@ -979,6 +979,7 @@ ollama run gemma3:4b "공장 전력 데이터를 분석할 때 먼저 볼 것을
 |---|---|
 | `could not connect to ollama` (Windows) | WSL2(Ubuntu) 터미널에서 `sudo systemctl start ollama`를 친 뒤 다시 시도. `System has not been booted with systemd`가 나오면 창을 하나 더 열어 `ollama serve`를 켜 둔다 |
 | `could not connect to ollama` (macOS) | Ollama 앱을 실행(메뉴 막대에 라마 아이콘) |
+| `ollama serve`를 쳤는데 `address already in use` | Ollama가 이미 켜져 있는 것.<br>그대로 쓰면 됩니다 |
 | 답이 너무 느림 | `uv run python -m common.hardware --test`로 속도 확인 → `uv run python -m common.hardware --use gemma3:1b`. 브라우저 탭과 다른 프로그램도 닫기 |
 
 #### 로컬 모델을 돌리면 컴퓨터 수명이 줄어드나요?
@@ -1228,6 +1229,8 @@ uv run python -m common.keycheck
 |---|---|
 | `gemini`가 ✅ | 수업 준비가 끝났습니다 |
 | 키가 틀렸습니다 (`400`, `401`) | 키를 다시 복사해 붙여 넣고 저장합니다. 방금 만든 키면 1분 뒤에 다시 해 봅니다 |
+| 키 자리에 키가 아닌 글자가 있습니다 (노트북 셀에서는 `UnicodeEncodeError`) | `.env`의 그 줄에서 `=` 뒤를 모두 지우고 키만 다시 붙여 넣어 저장합니다.<br>이미 열어 둔 다른 노트북은 커널을 다시 시작합니다 |
+| 연결이 안 됩니다 (노트북 셀에서는 `Connection error`) | 키 문제가 아닙니다.<br>인터넷(학교 Wi-Fi 로그인)을 확인하고 다시 해 봅니다 |
 | 휴대폰 확인을 요구합니다 (`403`) | https://aistudio.google.com/projects 에서 **Verify project**를 누르고 휴대폰 카메라로 QR 코드를 찍습니다 |
 | `upstage`가 크레딧이 없습니다 (`403`) | 그대로 둡니다. Playground로 견줘 봅니다 |
 | Gemini 키를 끝내 못 만들었습니다 | `.env`를 `LLM_PROVIDER=ollama`로 바꿔 로컬 모델로 합니다 |
@@ -1418,7 +1421,7 @@ docker run --rm hello-world      # "Hello from Docker!" 가 나오면 성공
 
 | 증상 | 해결 |
 |---|---|
-| `Cannot connect to the Docker daemon` | Docker Desktop 앱이 켜져 있는지 확인. Rancher Desktop이면 Container Engine이 `dockerd (moby)`인지도 확인 |
+| `Cannot connect to the Docker daemon`, `failed to connect to the docker API` | Docker Desktop 앱이 켜져 있는지 확인. Rancher Desktop이면 Container Engine이 `dockerd (moby)`인지도 확인 |
 | (Windows) Docker Desktop이 안 켜지고 `Virtualization support not detected`, `Unexpected WSL error`, `HCS_E_HYPERV_NOT_INSTALLED` | [Windows 기능 켜기](#windows-기능-켜기-windows-1011-wsl2와-docker가-안-켜질-때) |
 | (Windows) `permission denied while trying to connect to the docker API at unix:///var/run/docker.sock` | WSL 연결을 켜기 **전에** 열어 둔 WSL2(Ubuntu) 터미널이라 권한이 아직 반영 안 됨. WSL2(Ubuntu) 터미널을 **모두 닫고 새로 열기**. 그래도 같으면 PowerShell에서 `wsl --shutdown` 후 Ubuntu 다시 열기 |
 | (Windows) 잘 되던 `docker`가 갑자기 `command not found`, 또는 WSL2(Ubuntu) 터미널을 열 때 `compinit: no such file or directory: .../vendor-completions/_docker` 경고 | Docker Desktop과 Ubuntu의 연결이 끊긴 것. Docker Desktop을 **완전히 종료**(작업 표시줄 오른쪽 고래 아이콘 → Quit)하고 다시 실행 → WSL2(Ubuntu) 터미널을 새로 열기. 그래도 같으면 PowerShell에서 `wsl --shutdown` 후 Docker Desktop 실행 → Ubuntu 열기 |
@@ -1550,6 +1553,12 @@ uv run jupyter lab
 아래쪽 분홍 바탕의 `[안내]` 줄은 오류가 아니라, API 키를 넣기 전이라 로컬 모델이 대신 답했다는 뜻입니다.
 
 > Windows(WSL)에서 브라우저가 자동으로 안 열리면, 터미널에 나온 `http://localhost:8888/lab?token=...` 주소를 Windows 브라우저에 붙여 넣습니다.
+
+| 증상 | 해결 |
+|---|---|
+| 브라우저에 `Password or token` 칸이 나옴 | 비밀번호를 만든 적이 없으니 칠 것도 없습니다.<br>주소에서 `token=` 뒤가 빠졌거나 예전에 켰을 때의 주소입니다.<br>터미널에 나온 주소를 끝까지 복사해 엽니다.<br>주소가 안 보이면 새 터미널의 labs 폴더에서 `uv run jupyter server list`를 치면 다시 나옵니다 |
+| `Server Connection Error` 창이 뜸, 또는 "사이트에 연결할 수 없음"(`ERR_CONNECTION_REFUSED`) | JupyterLab이 꺼진 것입니다(켜 둔 터미널을 닫으면 같이 꺼집니다). 위 명령으로 다시 켜고, 새로 나온 주소를 엽니다 |
+| `The port 8888 is already in use`가 나오고 주소가 `8889`로 바뀜 | 대개 JupyterLab을 이미 켜 두었는데 하나 더 켠 것입니다.<br>이 창에서 `Ctrl + C`를 두 번 눌러 끄고 먼저 켠 것을 씁니다.<br>먼저 켠 창을 못 찾으면 labs 폴더에서 `uv run jupyter server stop 8888`로 끄고 다시 켭니다.<br>슬라이드의 노트북 링크는 `8888`에서만 열립니다 |
 
 ### 방법 2. Kiro IDE
 

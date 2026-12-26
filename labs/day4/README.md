@@ -241,7 +241,7 @@ git config --global user.email "GitHub에 가입한 메일"
 **할 일**: 1일차 2교시에 모델을 받은 명령을 한 번 더 실행합니다.
 
 - **Docker Desktop을 켜고** 합니다.
-- Node.js까지 설치한 뒤에 합니다([세팅 가이드](../../guides/setup-guide.md) 5단계).
+- Node.js까지 설치한 뒤에 합니다([Kiro 가이드 6-1](../../guides/kiro-setup-guide.md#6-1-nodejs-설치-playwright용-5교시)).
 
 ```bash
 cd ~/dongui-2026-winter-ai-camp-student/labs
@@ -608,7 +608,7 @@ npm run check -- https://내-주소.vercel.app    # 내-주소 자리에 Domains
 | 검사 결과 (검사 번호) | 흔한 원인 | 고치는 법 |
 |---|---|---|
 | 1-2·3-1·3-2·4-1이 ⏭️ | 예측 서버는 내 노트북에만 있음 | **고칠 것이 없습니다.**<br>❌가 아니라 건너뜀입니다.<br>예측은 내 노트북의 `http://localhost:3000`에서 봅니다 |
-| 1-1 `DATABASE_URL` 없음 / localhost | Neon을 프로젝트에 연결하지 않음, 연결한 뒤 Redeploy를 하지 않음, 또는 로컬 주소를 손으로 넣음 | Storage에서 Connect, 손으로 넣은 값은 지우고 Redeploy |
+| 1-1 `DATABASE_URL` 없음 / localhost | Neon을 프로젝트에 연결하지 않음, 연결한 뒤 Redeploy를 하지 않음, 또는 로컬 주소를 손으로 넣음 | Storage에서 Connect, 손으로 넣은 값은 지우고 Redeploy.<br>연결했고 Redeploy도 했는데 그대로면 연결할 때 **Connection Name**에 이름을 넣은 것입니다(2-1절).<br>그 연결을 끊고, 이름 칸을 비운 채 다시 Connect한 뒤 Redeploy |
 | 1-3 LLM 설정이 ⏭️ | 이 브라우저에 넣은 키가 없음.<br>터미널 검사에서는 늘 ⏭️ | 5교시 전에는 정상.<br>그 뒤에는 챗봇 화면에 키를 넣고 `/check`를 다시 열기 |
 | 2-2 DB 데이터 없음 | Neon에 아직 안 넣음 | 2-2절 (`load_to_postgres.py --ask`) |
 | 5-1 LLM `API key not valid` | 키가 틀림 또는 폐기됨 | 챗봇 화면에서 **키 지우기** → 맞는 키를 다시 넣기.<br>Redeploy는 필요 없음 |
@@ -1560,7 +1560,10 @@ Kiro가 두 번 되묻습니다.
 | 배포한 사이트에 "DB에 연결하지 못했습니다" | 3교시 전에는 정상입니다.<br>3교시 뒤에도 나오면 2-1절의 Connect와 2-3절의 Redeploy를 했는지 |
 | 내 노트북 화면에 "DB에 연결하지 못했습니다" | labs 폴더에서 `(cd day4 && docker compose ps)` 로 postgres 가 떠 있는지, `load_to_postgres.py` 를 돌렸는지 |
 | "PREDICT_URL 이 설정되지 않았습니다" | `.env.local` 에 PREDICT_URL 넣고 `npm run dev` 다시 실행 |
-| 예측 서버 오류 / 연결 실패 | labs 폴더에서 `uv run python day4/lambda/check_aws.py` (대개 가짜 AWS를 껐다 켜서 함수가 사라진 것 → `bash day4/lambda/deploy_floci.sh` 다시) |
+| 예측 서버 오류 / 연결 실패 / `응답이 JSON 이 아닙니다` | labs 폴더에서 `uv run python day4/lambda/check_aws.py` (대개 가짜 AWS를 껐다 켜서 함수가 사라진 것 → `bash day4/lambda/deploy_floci.sh` 다시).<br>이 검사가 통과하는데도 그러면 주소가 잘린 것입니다.<br>맨 끝의 `PREDICT_URL=` 줄을 `.env.local`에 다시 복사합니다 |
+| `앞쪽 데이터가 부족해 예측할 수 없습니다`, 그래프 자리에 `이 기간에는 데이터가 없습니다` | 날짜를 바꾸지 않았는데 나오면 DB가 비어 있습니다.<br>labs 폴더에서 `uv run python day4/db/load_to_postgres.py` |
+| `update_model.sh`가 `예측 서버가 없습니다`로 멈춤 | 가짜 AWS를 껐다 켜서 올려 둔 것이 사라졌습니다.<br>labs 폴더에서 `bash day4/lambda/deploy_floci.sh`를 한 뒤 다시 |
+| `Cannot connect to the Docker daemon` | Docker Desktop을 켜고 다시 |
 | 배포한 사이트의 예측 칸에 "예측 서버는 내 노트북에서만 동작합니다" | 고장이 아닙니다(3-4절).<br>예측은 내 노트북의 http://localhost:3000 에서 봅니다 |
 | 어디가 안 되는지 모르겠음 | 서비스는 `npm run check` 또는 `/check`, 예측 서버는 `check_aws.py`.<br>**처음 나온 ❌부터** 고치기 |
 | 챗봇 "Ollama에 연결하지 못했습니다" | Ollama가 켜져 있는지 보고, 챗봇 칸의 **Ollama 연결이 안 되나요?** 를 차례로 따라 함 |
@@ -1568,16 +1571,22 @@ Kiro가 두 번 되묻습니다.
 | 챗봇 "시간 초과" 또는 "(503)" | LLM 회사의 서버가 붐빔.<br>**다시 묻기**, 또는 `gemini-3.5-flash-lite`로 바꿈 |
 | 챗봇 "API 키가 없습니다" | 챗봇 위의 칸에 내 키를 넣고 저장.<br>내 노트북에서는 `.env.local`에 `LLM_PROVIDER=ollama`를 적어도 됩니다 |
 | 챗봇 "키가 틀렸거나 지워진 키입니다" | **키 지우기**를 누르고 발급 화면에서 다시 복사해 넣기 |
-| `docker compose up -d`에서 `port is already allocated` | 3일차 것이 켜져 있습니다.<br>labs 폴더에서 `(cd day3 && docker compose down)` 후 다시.<br>그래도 `5432`가 겹치면 내 노트북에 설치된 Postgres를 끄기(macOS: `brew services list`로 이름을 보고 `brew services stop postgresql@17`처럼 그 이름으로) |
+| `docker compose up -d`에서 `port is already allocated` | 3일차 것이 켜져 있습니다.<br>labs 폴더에서 `(cd day3 && docker compose down)`, 이어서 `(cd day4 && docker compose down)`을 치고 다시.<br>둘째 명령을 빼면 `Started`가 나와도 연결이 안 될 수 있습니다.<br>그래도 `5432`가 겹치면 내 노트북에 설치된 Postgres를 끄기(macOS: `brew services list`로 이름을 보고 `brew services stop postgresql@17`처럼 그 이름으로) |
+| `address already in use`, 또는 DB에서 `password authentication failed` | 내 노트북에 설치된 Postgres가 `5432`를 쓰고 있습니다.<br>바로 윗줄처럼 끄고 labs 폴더에서 `(cd day4 && docker compose up -d --wait)` |
 | `Port 3000 is in use` | 다른 창에서 켠 `npm run dev`를 `Ctrl + C`로 끄고 다시.<br>끄지 않고 쓰려면: `Another next dev server is already running`이 함께 나왔으면 먼저 켠 것이 돌고 있으니 http://localhost:3000 을 엽니다.<br>그 말이 없으면 새 창의 `Local:` 줄에 나온 주소(예: `http://localhost:3001`)를 엽니다 |
 | `Cannot find module '../server/require-hook'` (macOS) | 폴더를 `cp -r`(소문자)로 복사해 패키지의 바로 가기가 깨진 것입니다.<br>`cd ~/my-energy-service && rm -rf node_modules && npm install` 뒤에 다시.<br>복사할 때는 1-1절처럼 `cp -R`(대문자)을 씁니다 |
-| `next: not found` | `cd ~/my-energy-service && npm install` 뒤에 다시 |
+| `next: not found`, `next: command not found` | `cd ~/my-energy-service && npm install` 뒤에 다시 |
+| `npm: command not found`, `You are using Node.js 18...` | Node.js가 없거나 오래됐습니다(20.9 이상이어야 합니다).<br>[Kiro 가이드 6-1](../../guides/kiro-setup-guide.md#6-1-nodejs-설치-playwright용-5교시)대로 설치하고 터미널을 새로 엽니다.<br>Windows는 WSL2(Ubuntu) 터미널에서 치는 명령까지 합니다 |
+| `npm install`이 `ECONNREFUSED`, `ENOTFOUND`, `ETIMEDOUT`로 멈춤 | 인터넷이 끊긴 것입니다.<br>학교 Wi-Fi 로그인을 확인하고 `npm install`을 다시 |
 | `ENOENT ... package.json` | 다른 폴더에서 친 것입니다.<br>`cd ~/my-energy-service` 뒤에 다시 |
 | `Build error occurred`, `HTTP 500`, 또는 Vercel 배포가 **Error** | 코드가 깨진 것입니다(따옴표나 괄호를 지운 때가 많음).<br>`npm run build`에 나온 `./src/lib/agent.ts:90:5`가 파일과 줄 번호입니다.<br>그 줄을 고치거나 오류를 Kiro에 붙여 고쳐 달라고 합니다.<br>안 되면 원본으로 되돌립니다: `cp ~/dongui-2026-winter-ai-camp-student/labs/day4/service/src/lib/agent.ts ~/my-energy-service/src/lib/agent.ts` (파일 이름은 오류에 나온 것으로. 그 파일에서 고친 것은 사라집니다) |
 | `git pull`이 `Your local changes ... would be overwritten`으로 멈춤 | 내가 고친 파일과 새 자료가 겹쳤습니다.<br>`git stash`를 친 뒤 다시 `git pull` 합니다.<br>내가 고친 것은 따로 치워 둔 것이라 지워지지 않습니다.<br>예전에 고친 노트북을 다시 보려면 `git show stash@{0}:labs/day2/2_04_forecast.ipynb > ~/옛노트북.ipynb`처럼 따로 꺼냅니다(파일 이름은 내 것으로) |
 | 첫 예측이 몇 초 걸림 | 고장이 아닙니다.<br>가짜 AWS는 5분쯤 안 부르면 예측 서버(Lambda)를 꺼 두었다가, 다음 요청이 올 때 다시 켭니다(콜드 스타트).<br>한 번 더 누르면 빠릅니다 |
 | `git push`에서 아이디·비밀번호를 물음 | `gh auth login`을 먼저 하고 다시 (GitHub 비밀번호로는 push가 안 됩니다) |
-| `git commit`이 `Author identity unknown`으로 멈춤 | git에 내 이름·메일이 없습니다.<br>'4일차 준비' ①의 `git config` 둘째·셋째 줄을 실행하고 `git commit -m "첫 배포"`부터 다시 |
+| `git commit`이 `Author identity unknown`으로 멈춤 | git에 내 이름·메일이 없습니다.<br>'4일차 준비' ①의 `git config` 둘째·셋째 줄을 실행합니다.<br>이어서 `cd ~/my-energy-service && git commit -m "첫 배포" && gh repo create my-energy-service --private --source=. --push` |
+| `git commit`이 `nothing to commit`으로 멈춤 | 이미 커밋한 것입니다.<br>`git push`만 다시 칩니다.<br>`Everything up-to-date`가 나오면 고친 파일을 저장하지 않았거나 다른 폴더에서 고친 것입니다 |
+| `git push`가 `[rejected]`, `fetch first`로 거절됨 | GitHub에 내 노트북에 없는 커밋이 있습니다.<br>`git pull --rebase && git push`.<br>`CONFLICT`가 나오면 `git rebase --abort`로 되돌리고 Kiro에게 합쳐 달라고 합니다 |
+| `git push`가 `No configured push destination`으로 멈춤 | 1-1절의 `gh repo create`가 안 된 것입니다.<br>`gh repo create my-energy-service --private --source=. --push`를 다시.<br>`Name already exists`가 나오면 이름을 `my-energy-service-2`로 바꿔 칩니다 |
 | `git push`는 됐는데 Vercel에 새 배포가 안 생기거나 막힘 | 커밋에 적힌 메일이 GitHub 계정 메일과 다른 경우입니다.<br>`git config user.email`로 보고 '4일차 준비' ①처럼 고친 뒤, 빈 커밋을 하나 더 올립니다: `git commit --allow-empty -m "배포" && git push` |
 | 예측 아래 "모델: image" | Lambda가 S3에서 모델을 못 받아 이미지 안의 모델을 쓰는 중(예측은 됨).<br>labs 폴더에서 `bash day4/lambda/deploy_floci.sh`를 다시 실행 |
 | `docker push` 실패 (HTTPS 오류) | Floci 를 이 폴더의 docker-compose 로 띄웠는지 확인 (`FLOCI_SERVICES_ECR_URI_STYLE=path` 필요) |

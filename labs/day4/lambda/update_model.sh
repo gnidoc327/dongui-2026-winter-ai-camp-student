@@ -11,6 +11,8 @@ NAME=power-predict
 BUCKET=power-models
 PREFIX=models/
 
+aws lambda get-function-configuration --function-name "$NAME" >/dev/null 2>&1 || { echo "❌ 예측 서버가 없습니다(Floci 를 껐다 켜면 사라집니다). labs 폴더에서 bash day4/lambda/deploy_floci.sh 를 먼저 하고 다시."; exit 1; }
+
 echo "1) 다시 학습"
 (cd ../.. && uv run python day4/lambda/train.py)
 

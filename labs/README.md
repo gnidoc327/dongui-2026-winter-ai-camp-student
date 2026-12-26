@@ -139,13 +139,13 @@ AI에게 물어보는 글과, 안 되는 것 없이 수업을 계속하는 길�
 | `setup.sh`가 `❌`로 멈춤 | 메시지대로 고친 뒤 `bash setup.sh` 다시.<br>안 되면 [막혔을 때](../guides/stuck-guide.md)의 순서대로 |
 | `SyntaxError`, `No module named ...`, `externally-managed-environment` | `python3`·`pip`로 실행한 것입니다.<br>`uv run ...`으로 실행하거나 노트북은 `.venv` 커널로 |
 | `[안내] ... 로컬 ollama(...)로 대신 답합니다` | 오류가 아닙니다.<br>`.env`에 키가 아직 없어 로컬 모델이 대신 답하는 중.<br>키를 넣으면(가이드 4-2) 사라집니다.<br>Upstage로 하려면 `.env`를 `LLM_PROVIDER=upstage`로 바꿉니다(크레딧이 있을 때만) |
-| 그 안내 뒤 `model "gemma3:4b" not found` | 로컬 모델을 아직 안 받았습니다.<br>`bash download.sh` 다시(또는 `ollama pull gemma3:4b`) |
+| 그 안내 뒤 `model 'gemma3:4b' not found` | 로컬 모델을 아직 안 받았습니다.<br>`bash download.sh` 다시(또는 `ollama pull gemma3:4b`) |
 | API 키가 되는지 모르겠음, `400`·`401`·`403`·`429` 오류 | `uv run python -m common.keycheck` 또는 노트북 `day1/1_04_api_keys`.<br>까닭과 할 일이 나옵니다 |
 | `.env`에 키를 넣었는데 반영이 안 됨 | 노트북 메뉴 Kernel → Restart Kernel 후 다시 실행 |
-| 그 안내 뒤 `Connection error` | Ollama가 꺼져 있습니다.<br>macOS는 Ollama 앱 실행, Windows는 WSL2(Ubuntu) 터미널에서 `sudo systemctl start ollama`(`System has not been booted with systemd`가 나오면 창을 하나 더 열어 `ollama serve`).<br>또는 키를 넣기 |
+| 그 안내 뒤 `Connection error` | Ollama가 꺼져 있습니다.<br>`[안내]` 없이 이 글만 나오면 인터넷이 끊긴 것입니다(학교 Wi-Fi 로그인 확인).<br>macOS는 Ollama 앱 실행, Windows는 WSL2(Ubuntu) 터미널에서 `sudo systemctl start ollama`(`System has not been booted with systemd`가 나오면 창을 하나 더 열어 `ollama serve`).<br>또는 키를 넣기 |
 | `LLMConfigError: GEMINI_API_KEY ...` | `provider="gemini"`처럼 직접 고른 셀입니다.<br>`.env`에 그 키를 넣기(가이드 4-2) |
 | 노트북 셀이 `[*]`에서 오래 멈춤 | 로컬 모델을 처음 부르는 중입니다.<br>1~2분 기다리기 |
-| `connection refused` (3일차) | `day3` 폴더에서 `docker compose up -d` (Docker Desktop이 켜져 있어야 함) |
+| `PostgreSQL에 연결할 수 없습니다`, `Could not connect to the endpoint URL` (3일차) | Docker Desktop을 켜고 labs 폴더에서 `(cd day3 && docker compose up -d)`.<br>`port is already allocated`가 나오면 노트북 3-2 맨 위의 **안 될 때** 표를 봅니다 |
 | 그래프 한글이 네모(□)로 나옴 | 셀 맨 위의 `import koreanize_matplotlib`을 먼저 실행 |
 | 폴더를 옮긴 뒤 이상함 | `rm -rf .venv` 후 `bash setup.sh` |
 | `git pull`이 `Your local changes ... would be overwritten`으로 멈춤 | 내가 실행해 저장한 노트북과 새 자료가 겹쳤습니다.<br>`git stash`를 친 뒤 다시 `git pull` 합니다.<br>내가 고친 것은 따로 치워 둔 것이라 지워지지 않습니다.<br>예전에 고친 노트북을 다시 보려면 `git show stash@{0}:labs/day2/2_04_forecast.ipynb > ~/옛노트북.ipynb`처럼 따로 꺼냅니다(파일 이름은 내 것으로) |

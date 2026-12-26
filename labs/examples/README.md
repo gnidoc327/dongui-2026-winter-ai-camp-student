@@ -57,6 +57,23 @@ uv run python examples/01_dashboard/app.py   # 다른 예제는 폴더 이름만
 
 두 예제를 함께 띄우려면 `GRADIO_SERVER_PORT=7861 uv run python examples/02_forecast/app.py`처럼 번호를 바꿉니다.
 
+## 안 될 때
+
+여기에 없으면 [labs/README의 '안 될 때'](../README.md#안-될-때) 표를 봅니다.
+
+| 이렇게 나오면 | 이렇게 합니다 |
+|---|---|
+| `Cannot find empty port` | 먼저 켠 예제가 돌고 있습니다.<br>그 창에서 `Ctrl + C`로 끕니다.<br>어느 창인지 모르면 위처럼 `GRADIO_SERVER_PORT=7861`을 앞에 붙입니다 |
+| `can't open file`, `No module named 'pandas'` | labs 폴더가 아니거나 `python3`로 켠 것입니다.<br>위 '실행'의 두 줄을 그대로 칩니다 |
+| `power_1h.parquet 가 없습니다` | 수업용 데이터가 없습니다.<br>labs 폴더에서 `uv run python tools/generate_power.py`를 칩니다 |
+| 화면에 `Error code: 400` | API 키가 틀린 것입니다.<br>`uv run python -m common.keycheck`로 확인하고 `.env`의 키를 고칩니다 |
+| 화면에 `Connection error` | 화면 맨 위의 LLM 이름을 봅니다.<br>`gemini`면 인터넷을, `ollama`면 Ollama가 켜져 있는지 확인합니다 |
+| 화면에 `model '...' not found` | 로컬 모델이 없습니다.<br>`ollama pull gemma3:4b`를 칩니다 |
+| **데이터** 칸에 "데이톤 실제 데이터"가 없음 | 아직 안 받았거나 다른 곳에 푼 것입니다.<br>[프로젝트 안내 '실제 데이터 받기'](../../guides/project-guide.md#실제-데이터-받기)의 표를 봅니다 |
+
+**`.env`를 고쳤거나 데이터를 새로 넣었으면** 예제를 `Ctrl + C`로 끄고 다시 켭니다.  
+켜 둔 채로는 반영되지 않을 수 있습니다.
+
 ## 공통
 
 - `_shared.py`: 예제 01 ~ 07이 함께 쓰는 도우미 파일.  

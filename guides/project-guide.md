@@ -118,6 +118,9 @@
 |---|---|
 | `no matches found` 또는 `No such file` | 파일이 다른 곳에 받아졌거나 이름이 `power_daton (1).zip`처럼 바뀐 것입니다.<br>`ls ~/Downloads/power_daton*`(Windows는 `ls /mnt/c/Users/*/Downloads/power_daton*`)로 찾아, 나온 경로를 따옴표로 감싸 2번 명령에 넣습니다 |
 | macOS에서 zip은 없고 `power_daton` 폴더만 있음 | Safari가 자동으로 푼 것입니다.<br>`mv ~/Downloads/power_daton data/` |
+| `BadZipFile: File is not a zip file` | 받다가 끊긴 파일입니다.<br>`ls -lh ~/Downloads/power_daton*`(Windows는 `ls -lh /mnt/c/Users/*/Downloads/power_daton*`)로 크기를 봅니다.<br>85MB쯤이 아니면 다시 받습니다 |
+| `ls data/power_daton`에 `power_daton` 폴더만 보임 | 폴더가 두 겹이 된 것입니다.<br>`mv data/power_daton/power_daton/* data/power_daton/` |
+| 다 풀었는데 `ls data/power_daton`이 `No such file` | 명령 끝의 `data/`를 빼고 푼 것입니다.<br>labs 폴더에서 `mv power_daton data/`. |
 | 링크를 누르면 `Request has expired`나 `AccessDenied`라는 글이 나옴 | 링크의 시간이 지난 것입니다.<br>슬랙에 적으면 강사가 새 링크를 올립니다 |
 
 받은 뒤 지킬 것:
@@ -274,6 +277,9 @@ gh repo create 팀이름 --private --source=. --push
 ```
 
 `팀이름` 자리에는 영문·숫자·`-`만 씁니다(예: `team-a-energy`).  
+중간에 멈추면 오류를 고친 뒤 **멈춘 줄부터** 칩니다.  
+`cp` 줄을 다시 치면 폴더 안에 `service` 폴더가 하나 더 생깁니다.
+
 이후는 [`labs/day4/README.md`](../labs/day4/README.md)의 1-2 ~ 1-3절(Vercel로 가져오기, 내 주소), 2절(DB 만들기, 다시 배포, 검사), 4-1 ~ 4-2절(LLM 키, 검사)과 같습니다.
 
 내 노트북에서 띄워 보려면 설정 파일을 새 폴더로 복사합니다: `cp ~/my-energy-service/.env.local ~/team-service/`.  
@@ -377,6 +383,13 @@ uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
 중간에 멈추면 오류를 고친 뒤 **멈춘 줄부터** 칩니다.  
 처음부터 다시 붙여 넣지 않습니다.
 
+| 이렇게 나오면 | 이렇게 합니다 |
+|---|---|
+| `destination path 'team-project' already exists` | 처음부터 다시 붙여 넣은 것입니다.<br>`cd ~/team-project`로 들어가 아직 안 한 줄부터 칩니다 |
+| `Author identity unknown` | git에 내 이름과 메일이 없습니다.<br>[4일차 README '문제 해결'](../labs/day4/README.md#문제-해결) 표의 같은 줄대로 등록하고, `git commit -m "시작"`부터 칩니다 |
+| `please run: gh auth login` | GitHub 로그인이 안 된 것입니다.<br>`gh auth login`을 하고, `gh repo create` 줄부터 칩니다 |
+| `git push`에서 `No configured push destination` | GitHub에 아직 저장소를 안 만든 것입니다.<br>`~/team-project`에서 `gh repo create` 줄을 칩니다 |
+
 - **API 키는 폴더마다 따로 읽습니다.**  
   실습 코드는 그 폴더의 `labs/.env`에서 키를 읽고, 이 파일은 git에 올라가지 않습니다.
 
@@ -438,6 +451,7 @@ uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
 
    ▲ **네모 1**: 팀원의 GitHub 아이디를 넣고, 나온 목록에서 그 사람을 고릅니다.<br>**네모 2**: **Add to repository**를 누릅니다.<br>사람을 고르기 전에는 흐리게 보입니다.
 2. 팀원은 `gh repo clone 만든사람아이디/팀이름`으로 받습니다.  
+   `Could not resolve to a Repository`가 나오면 초대를 아직 수락하지 않았거나 이름을 잘못 적은 것입니다.  
    배포하는 길이면 받은 폴더에서 `cp .env.example .env.local`로 설정 파일을 만들어 내 값을 넣고 `npm install`을 합니다.
    - 넣을 값은 4일차 README 3-2절에 있습니다.
    - `.env.local`과 `node_modules`는 저장소에 올라가지 않습니다.
@@ -455,7 +469,13 @@ uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
    - `CONFLICT`(충돌)가 나오면 같은 파일의 같은 곳을 둘이 고친 것입니다.  
      그 파일을 열면 `<<<<<<<`와 `>>>>>>>` 사이에 두 사람 것이 나란히 들어 있습니다.
    - 어느 쪽을 남길지는 고친 두 사람이 정합니다.
-   - Kiro에게 "충돌을 풀어 줘. 이 부분은 ○○ 것을 남겨 줘"라고 시킨 뒤 다시 커밋하고 올립니다.
+   - Kiro에게 "충돌을 풀어 줘. 이 부분은 ○○ 것을 남겨 줘"라고 시킵니다.
+   - 파일에 `<<<<<<<`, `=======`, `>>>>>>>` 줄이 하나도 없는지 봅니다.  
+     남은 채로 올리면 팀원 모두 `SyntaxError`로 멈춥니다.
+   - `git add . && git commit -m "충돌 풀기" && git push`로 올립니다.
+   - `you have unmerged files`가 나오면 아직 충돌을 다 풀고 커밋하지 않은 것입니다.
+   - 풀다가 엉켰으면 `git merge --abort`를 칩니다.  
+     받기 전으로 돌아가고, 내가 커밋한 것은 남습니다.
    - 어려우면 화면 캡처와 함께 슬랙에 올립니다.
 
    더 보기: [병합 충돌 해결 (GitHub 문서)](https://docs.github.com/ko/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-using-the-command-line)

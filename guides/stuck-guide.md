@@ -14,9 +14,13 @@
 |---|---|
 | 실습 명령, 노트북 셀 | [labs/README.md의 "안 될 때"](../labs/README.md#안-될-때) |
 | Windows 설치, WSL, Ollama, API 키, Docker | [세팅 가이드](setup-guide.md)의 각 단계 끝에 있는 표 |
+| JupyterLab이 안 열리거나 끊김 | [세팅 가이드 '방법 1'의 표](setup-guide.md#방법-1-브라우저-jupyterlab) |
+| 3일차 Docker(DB, Floci) | 노트북 3-2 맨 위의 **안 될 때** 표 |
 | zsh, Homebrew | [터미널 가이드](terminal-guide.md) |
 | Kiro 설치·로그인·MCP | [Kiro 가이드의 "문제 해결"](kiro-setup-guide.md#문제-해결) |
 | 4일차 배포, 데이터베이스, 챗봇 | [4일차 README의 "문제 해결"](../labs/day4/README.md#문제-해결) |
+| 5일차 예제 | [예제 README의 "안 될 때"](../labs/examples/README.md#안-될-때) |
+| 팀 저장소, 실제 데이터 | [프로젝트 안내](project-guide.md) |
 
 ## 2. AI에게 물어보기 (3분)
 
