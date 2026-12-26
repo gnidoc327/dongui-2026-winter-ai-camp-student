@@ -569,7 +569,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
       <div><div class="n">1</div><div><b>터미널을 엽니다</b><span><span class="bl"><span><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows:</i> <b>WSL2(Ubuntu) 터미널</b> (PowerShell 아님)</span><span><i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg>macOS:</i> 터미널</span></span></span></div></div>
       <div><div class="n">2</div><div><b>두 줄을 칩니다</b><span><code style="display:inline-block; margin:3px 0">cd ~/dongui-2026-winter-ai-camp-student/labs</code><br><code>uv run jupyter lab</code></span></div></div>
       <div><div class="n">3</div><div><b>주소를 브라우저에 붙여 넣습니다 (그림 1)</b><span><span class="bl"><span>저절로 열리면 그대로 씁니다</span><span>이 터미널은 <b>끄지 않습니다</b></span></span></span></div></div>
-      <div><div class="n">4</div><div><b>슬라이드의 노트북 링크를 누릅니다</b><span><span class="bl"><span>내 JupyterLab에서 바로 열립니다 (그림 2)</span><span>예: <a href="http://localhost:8888/lab/tree/day2/2_01_sensor_data.ipynb" target="_blank" rel="noopener" title="labs/day2/2_01_sensor_data.ipynb">노트북 2-1</a></span></span></span></div></div>
+      <div><div class="n">4</div><div><b>슬라이드의 노트북 링크를 누릅니다</b><span><span class="bl"><span>내 JupyterLab에서 바로 열립니다 (그림 2, 예: <a href="http://localhost:8888/lab/tree/day2/2_01_sensor_data.ipynb" target="_blank" rel="noopener" title="labs/day2/2_01_sensor_data.ipynb">노트북 2-1</a>)</span><span><b>1절, 2절</b> = 노트북의 번호 붙은 큰 제목</span></span></span></div></div>
     </div>
     <div>
       <img src="../img/crop-jupyter-url.jpg" alt="JupyterLab을 켠 터미널. localhost:8888 주소에 빨간 네모" style="display:block; width:100%; height:150px; object-fit:cover; object-position:left bottom; border-radius:8px; box-shadow:0 0 0 1px var(--rule)">
@@ -648,7 +648,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
       <tr><td>6</td><td><a href="http://localhost:8888/lab/tree/day2/2_06_llm_report.ipynb" target="_blank" rel="noopener" title="labs/day2/2_06_llm_report.ipynb"><code>2_06_llm_report.ipynb</code></a></td><td>1 ~ 4절</td><td>3절의 리포트, 4절의 <code>🔧 1단계</code> 줄</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px"><span class="bl"><span>노트북 이름을 누르면 3번 장에서 켠 JupyterLab에서 열립니다</span><span>셀은 위에서부터 <b>Shift + Enter</b>로 실행합니다</span><span><b>🔧 바꿔 보기</b>는 값을 바꿔 다시 실행하기 (표의 숫자와 달라집니다)</span></span></p>
+  <p class="mini" style="margin-top:14px"><span class="bl"><span><b>절</b> = 노트북의 번호 붙은 큰 제목 (예: <b>2. 리샘플링</b>). 셀 여러 개가 한 절입니다</span><span>셀은 위에서부터 <b>Shift + Enter</b>로 실행합니다</span><span><b>🔧 바꿔 보기</b>는 값을 바꿔 다시 실행하기 (표의 숫자와 달라집니다)</span></span></p>
   <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>장 아래에 <b>"이제 실습"</b>이 나오면 노트북으로, 끝나면 다시 슬라이드로</span><span>노트북의 <b>"더 해 보기"</b>는 시간이 남을 때만</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
@@ -778,20 +778,20 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide" style="--z:1.04">
+<section class="slide">
   <div class="crumb"><b>Day 2</b> - 3교시 : LLM 활용</div>
   <h2>Token(토큰): LLM이 읽고 쓰는 단위</h2>
-  <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
-    <colgroup><col style="width:16.1%"><col style="width:31.1%"><col style="width:52.8%"></colgroup><thead><tr><th>토큰으로 세는 것</th><th>어떻게</th><th>이 과정에서</th></tr></thead>
+  <div class="toks"><div class="who"><b>안녕하세요</b></div><div class="row"><span class="t">안녕하세요</span></div><div class="n">1토큰</div><div class="who"><b>동의대학교</b></div><div class="row"><span class="t">동</span><span class="t">의</span><span class="t">대학교</span></div><div class="n">3토큰</div><div class="who"><b>긴 문장</b></div><div class="row"><span class="t">공</span><span class="t">장</span><span class="t"> 전기</span><span class="t">요</span><span class="t">금을</span><span class="t"> 줄</span><span class="t">이는</span><span class="t"> 방법을</span><span class="t"> 한</span><span class="t"> 문</span><span class="t">장</span><span class="t">으로</span><span class="t"> 알려</span><span class="t"> </span><span class="t">줘</span><span class="t">.</span></div><div class="n">16토큰</div></div><p class="mini" style="margin:8px 0 0"><code>gemma3:4b</code>가 실제로 자른 모양입니다. 칸 앞의 빈틈은 띄어쓰기입니다(띄어쓰기도 토큰에 들어갑니다)</p>
+  <table class="tbl wide fix" style="margin-top:22px; font-size:17px">
+    <colgroup><col style="width:15.4%"><col style="width:31.3%"><col style="width:53.3%"></colgroup><thead><tr><th>토큰으로 세는 것</th><th>어떻게</th><th>이 과정에서</th></tr></thead>
     <tbody>
-      <tr><td>답의 길이</td><td><code>max_tokens=200</code></td><td><span class="bl"><span>200토큰 = 한글 300~400글자쯤</span><span>넘으면 중간에서 끊김</span></span></td></tr>
-      <tr><td>속도</td><td>1초에 몇 토큰</td><td><span class="bl"><span>1일차에 모델 속도를 잴 때 본 "초당 …토큰"</span></span></td></tr>
-      <tr><td>요금</td><td>보낸 토큰 + 받은 토큰</td><td><span class="bl"><span>클라우드 LLM은 토큰 수로 요금을 매김</span></span></td></tr>
-      <tr><td>한 번에 읽는 양</td><td>한도가 있음</td><td><span class="bl"><span>gemma3:4b의 최대는 131,072토큰</span><span>수업의 Ollama는 보통 4,096토큰, 넘으면 오류</span></span></td></tr>
+      <tr><td>답의 길이</td><td><code>max_tokens=200</code></td><td>200토큰 = 한글 300~400글자쯤, 넘으면 끊김</td></tr>
+      <tr><td>속도</td><td>1초에 몇 토큰</td><td>1일차에 모델 속도를 잴 때 본 "초당 …토큰"</td></tr>
+      <tr><td>요금</td><td>보낸 토큰 + 받은 토큰</td><td>클라우드 LLM은 토큰 수로 요금을 매김</td></tr>
+      <tr><td>한 번에 읽는 양</td><td>한도가 있음</td><td>수업의 Ollama는 보통 4,096토큰, 넘으면 오류</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px"><span class="bl"><span>1토큰은 <b>한글</b> 두 글자쯤, <b>영어</b> 낱말 하나쯤</span><span>예: "공장 전기요금을 줄이는 방법을 한 문장으로 알려 줘."</span><span>29글자 = 약 16토큰 (gemma3:4b로 센 값)</span></span></p>
-  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>답도 <strong>토큰을 하나씩 이어 붙여</strong> 씁니다</span><span><a href="http://localhost:8888/lab/tree/day2/2_03_llm_basics.ipynb" target="_blank" rel="noopener" title="labs/day2/2_03_llm_basics.ipynb">노트북 2-3</a>에서 직접 세어 봅니다</span></span></div>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><b>자주 쓰는 말은 통째로</b>, 드문 말은 잘게 잘립니다. 한글은 두 글자에 1토큰쯤입니다</span><span>답도 <strong>토큰을 하나씩 이어 붙여</strong> 씁니다 (<a href="http://localhost:8888/lab/tree/day2/2_03_llm_basics.ipynb" target="_blank" rel="noopener" title="labs/day2/2_03_llm_basics.ipynb">노트북 2-3</a>에서 직접 세어 봅니다)</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 2일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 2-3: <a href="http://localhost:8888/lab/tree/day2/2_03_llm_basics.ipynb" target="_blank" rel="noopener" title="labs/day2/2_03_llm_basics.ipynb">labs/day2/2_03_llm_basics.ipynb</a></span><span class="pg"></span></footer>
 </section>
 

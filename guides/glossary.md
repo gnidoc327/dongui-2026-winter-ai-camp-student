@@ -27,6 +27,7 @@
 | **uv** | Python과 패키지를 설치하고 실행해 주는 도구 | 3교시 | [더 보기(영어)](https://docs.astral.sh/uv/) |
 | **가상환경(.venv)** | 이 실습에서만 쓰는 Python과 패키지를 담은 폴더<br>작업마다 따로 두는 공구함 | 2교시 | [더 보기](https://docs.python.org/ko/3/tutorial/venv.html) |
 | **노트북(Jupyter Notebook)·셀(Cell)** | 설명과 코드가 한 화면에 있는 실습 파일<br>셀은 그 안의 칸 하나 | 3교시 |  |
+| **절** | 노트북이나 README 안의 번호 붙은 큰 제목<br>"2절까지"는 번호 2 제목의 셀까지 하라는 뜻입니다 | 3교시 |  |
 | **JupyterLab** | 브라우저에서 노트북(실습 파일)을 열고 실행하는 프로그램<br>`bash setup.sh`가 끝나면 켜집니다 | 3교시 | [더 보기(영어)](https://jupyterlab.readthedocs.io/en/stable/) |
 | **커널(Kernel)** | 노트북의 코드를 실제로 실행해 주는 프로그램<br>노트북 오른쪽 위에서 수업용(`.venv`)을 고릅니다 | 4교시(세팅 가이드) |  |
 | **localhost** | 내 컴퓨터 자신을 가리키는 주소 | 2교시 |  |
