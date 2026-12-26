@@ -122,11 +122,11 @@ wsl --shutdown
    - https://vercel.com 에서 **Storage** → 내 DB(예: `energy-db`) → **Settings** → **Delete Database**를 누릅니다.
    - DB 이름과 팀 이름을 적고 체크한 뒤 **Delete Database**.
 
-   ![Storage에서 지울 DB 고르기](img/cleanup-05-vercel-storage.jpg)
+   ![Storage에서 지울 DB 고르기](img/crop-cleanup-05-vercel-storage.jpg)
 
    ▲ **네모 1**: 왼쪽 메뉴에서 **Storage**를 누릅니다.<br>**네모 2**: 지울 DB(`energy-db`)를 누릅니다.
 
-   ![DB 설정의 삭제 단추](img/cleanup-06-db-delete.jpg)
+   ![DB 설정의 삭제 단추](img/crop-cleanup-06-db-delete.jpg)
 
    ▲ **네모 1**: 왼쪽 메뉴에서 **Settings**를 누릅니다.<br>**네모 2**: 맨 아래로 내려가 **Delete Database**를 누릅니다.
 
@@ -138,7 +138,7 @@ wsl --shutdown
    - 내 프로젝트 → **Settings** → **General** 맨 아래 **Delete Project**를 누릅니다.
    - 프로젝트 이름과 `delete my project`를 적고 **Delete Project**.
 
-   ![프로젝트 설정의 삭제 단추](img/cleanup-08-project-delete.jpg)
+   ![프로젝트 설정의 삭제 단추](img/crop-cleanup-08-project-delete.jpg)
 
    ▲ **네모 1**: 프로젝트 **Settings**의 **General**입니다.<br>**네모 2**: 맨 아래로 내려가 **Delete Project**를 누릅니다.<br>바로 위의 **Pause Project**와 헷갈리지 않습니다.
 

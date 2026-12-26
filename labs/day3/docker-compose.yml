@@ -1,4 +1,4 @@
-# 3일차 실습용: PostgreSQL + pgvector(벡터 DB), Floci(S3 등 AWS를 내 컴퓨터에서 흉내)
+# 3일차 실습용: PostgreSQL + pgvector(벡터 DB), Floci(S3 등을 내 컴퓨터에서 쓰는 오픈소스 AWS 에뮬레이터)
 #   켜기:  docker compose up -d
 #   끄기:  docker compose down        (데이터까지 지우려면 docker compose down -v)
 services:

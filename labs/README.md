@@ -53,7 +53,7 @@ uv run jupyter lab
 - Python 파일은 항상 **`uv run ...`** 으로 실행합니다.  
   `python3 파일.py`는 컴퓨터에 원래 있던 오래된 Python을 씁니다.
 
-![JupyterLab에서 2-2 노트북을 실행한 화면. 왼쪽이 파일 목록, 오른쪽이 셀과 실행 결과(그래프)](img/notebook-run.jpg)
+![JupyterLab에서 2-2 노트북을 실행한 화면. 위가 왼쪽의 파일 목록, 아래가 오른쪽의 셀과 실행 결과(그래프)](img/crop-notebook-run.jpg)
 
 ▲ **네모 1**: 왼쪽 파일 목록에서 노트북을 두 번 눌러 엽니다.<br>**네모 2**: 셀을 눌러 고르고 **Shift + Enter**를 치면 바로 아래에 결과(그래프)가 나옵니다.
 
@@ -151,6 +151,6 @@ AI에게 물어보는 글과, 안 되는 것 없이 수업을 계속하는 길�
 | `git pull`이 `Your local changes ... would be overwritten`으로 멈춤 | 내가 실행해 저장한 노트북과 새 자료가 겹쳤습니다.<br>`git stash`를 친 뒤 다시 `git pull` 합니다.<br>내가 고친 것은 따로 치워 둔 것이라 지워지지 않습니다.<br>예전에 고친 노트북을 다시 보려면 `git show stash@{0}:labs/day2/2_04_forecast.ipynb > ~/옛노트북.ipynb`처럼 따로 꺼냅니다(파일 이름은 내 것으로) |
 | WSL에서 브라우저가 안 열림 | 터미널의 `http://localhost:8888/lab?token=...` 주소를 Windows 브라우저에 붙여 넣기 |
 
-![JupyterLab의 Kernel 메뉴를 연 화면. Restart Kernel…로 커널을 다시 시작합니다](img/kernel-restart.jpg)
+![JupyterLab의 Kernel 메뉴를 연 화면. Restart Kernel…로 커널을 다시 시작합니다](img/crop-kernel-restart.jpg)
 
 ▲ **빨간 네모**: 위쪽 메뉴에서 **Kernel**을 누르면 나오는 목록에서 **Restart Kernel…** 을 누릅니다(위 표의 "Kernel → Restart Kernel").

@@ -49,7 +49,7 @@
 | 로컬 모델(Ollama)이 안 됨 | Gemini 키만 있으면 1·2일차 실습은 됩니다.<br>3일차 2·3교시(3-2, 3-3)와 6교시의 노트북 3-6 3절부터는 옆 사람 화면으로 봅니다.<br>임베딩에 Ollama가 있어야 합니다.<br>4·5교시(3-4, 3-5)는 되고, 문서 담당의 답만 안 나옵니다 |
 | Gemini 키를 못 만듦 | 로컬 모델이 대신 답합니다.<br>`.env`에 `LLM_PROVIDER=ollama`를 적습니다 |
 | Kiro 로그인이 안 됨, 비밀번호 메일이 없음 | [Kiro 계정 문제](#kiro-계정-문제) 대로 글을 남깁니다.<br>그동안 이 표 바로 아래의 **Kiro 없이 실습하기**대로 합니다 |
-| Kiro IDE만 안 열림 (스마트 앱 컨트롤) | Kiro CLI(WSL2 터미널의 labs 폴더에서 `kiro-cli`)와 브라우저 JupyterLab으로 합니다.<br>처음에 이 폴더를 믿느냐고 물으면 믿는다고 답합니다.<br>파일은 `#File` 대신 `@common/data.py`처럼 짚습니다.<br>Hook은 `labs/.kiro/hooks/forecast-check.json`의 `"enabled"`를 `true`로 고치고 `kiro-cli`를 다시 켭니다(`-windows`가 붙은 파일이 아닙니다) |
+| Kiro IDE만 안 열림 (스마트 앱 컨트롤) | Kiro CLI(WSL2 터미널의 labs 폴더에서 `kiro-cli`)와 브라우저 JupyterLab으로 합니다.<br>처음에 이 폴더를 믿느냐고 물으면 믿는다고 답합니다.<br>파일은 `#File` 대신 `@common/data.py`처럼 짚습니다.<br>Hook은 `labs/.kiro/hooks/forecast-check.json`의 `"enabled"`를 `true`로 고칩니다(`-windows`가 붙은 파일이 아닙니다).<br>`kiro-cli`를 끄고 `kiro-cli chat --v3 --trust-workspace`로 다시 켭니다.<br>`--v3`가 없으면 Hook이 돌지 않습니다 |
 | Docker가 안 됨 | 3일차 2교시는 노트북 3-2의 2절까지, 3교시(3-3)와 4일차 4교시는 옆 사람 화면으로 봅니다.<br>3일차 4~6교시와 4일차 2·3·5교시는 Docker 없이 됩니다(3일차 문서 담당의 답만 안 나옵니다).<br>4일차 6교시와 5일차 1교시에는 내 노트북 화면(`localhost:3000`)에 "DB에 연결하지 못했습니다"가 나옵니다.<br>고친 것은 `npm run build`가 통과하면 GitHub에 올려 **배포한 주소**에서 봅니다.<br>배포한 주소에서는 예측이 안 되니 예측 말고 다른 것을 고릅니다 |
 | GitHub나 Vercel 가입이 안 됨 | 4일차는 옆 사람과 한 주소로 같이 합니다.<br>화면을 고치는 실습은 내 노트북에서 `npm run dev`로 합니다 |
 | 노트북의 숫자나 셀이 뒤엉킴 | 처음 파일로 되돌립니다.<br>labs 폴더에서 `git checkout -- day2/2_04_forecast.ipynb`(파일 이름은 내 것으로).<br>**그 노트북에서 고친 것은 사라집니다.**<br>남기려면 먼저 파일을 다른 이름으로 복사합니다 |

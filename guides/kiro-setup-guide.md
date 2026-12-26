@@ -127,7 +127,7 @@ ARM 칩 노트북은 `ARM64` 줄의 **User**를 누릅니다.
    - 기본 브라우저에 Kiro 로그인 화면이 열립니다.
    - 안 열리면 Kiro 창에 나온 `https://app.kiro.dev/signin...` 링크를 누릅니다.
 
-   ![Kiro IDE를 처음 실행한 화면. 가운데 Sign in 단추를 누릅니다](img/kiro-02-signin.jpg)
+   ![Kiro IDE를 처음 실행한 화면. 가운데 Sign in 단추를 누릅니다](img/crop-kiro-02-signin.jpg)
 
    ▲ **빨간 네모**: 가운데 **Sign in**을 누릅니다.
 
@@ -168,19 +168,19 @@ macOS는 건너뜁니다.
    - `내이름`은 Ubuntu 사용자 이름입니다.
    - WSL2(Ubuntu) 터미널에서 실습 폴더로 가서 `explorer.exe .`를 치면 탐색기가 열려 주소를 복사할 수 있습니다.
 
-   ![Kiro의 폴더 열기 창 (Windows)](img/kiro-14-open-folder.jpg)
+   ![Kiro의 폴더 열기 창 (Windows)](img/crop-kiro-14-open-folder.jpg)
 
    ▲ **네모 1**: 아래쪽 **폴더** 칸에 주소를 넣습니다.  
    `내이름` 자리는 내 Ubuntu 사용자 이름입니다.
 
-   **네모 2**: **Select folder**를 누릅니다.
+   **네모 2**: 창의 오른쪽 아래 **Select folder**를 누릅니다.
 
    한글 Windows에서는 `\`가 `₩`로 보이지만 같은 글자입니다.
 2. **터미널 기본값을 Ubuntu로**: `Ctrl + Shift + P`를 누르고 `Terminal: Select Default Profile`을 입력해 고릅니다.
    - 목록에서 **Ubuntu-24.04 (WSL)** 을 고릅니다.
    - 수업용 Ubuntu를 다른 이름으로 만들었다면 그 이름을 고릅니다.
 
-   ![터미널 기본값을 고르는 목록](img/kiro-11-terminal-profile.jpg)
+   ![터미널 기본값을 고르는 목록](img/crop-kiro-11-terminal-profile.jpg)
 
    ▲ **빨간 네모**: Ubuntu 줄을 고릅니다.
 
@@ -220,7 +220,7 @@ CLI는 터미널에서 Kiro와 대화하며 코드를 만드는 도구입니다.
 
 | Windows | macOS |
 |---|---|
-| 수업용 **Ubuntu-24.04** 창 열기.<br>Windows Terminal 탭 옆 `∨`, 또는 시작 메뉴의 Ubuntu 24.04.<br>(1일차 2교시에 WSL2 설치 완료 상태) | **터미널** 앱 실행 |
+| **WSL2(Ubuntu) 터미널** 열기(수업용 Ubuntu-24.04).<br>Windows Terminal 탭 옆 `∨`, 또는 시작 메뉴의 Ubuntu 24.04.<br>(1일차 2교시에 WSL2 설치 완료 상태) | **터미널** 앱 실행 |
 
 **Windows(WSL)만**: 먼저 Ubuntu 버전을 확인합니다.  
 Kiro CLI는 glibc 2.34 이상이 필요해서 **Ubuntu 22.04 이상**이어야 합니다.
@@ -360,7 +360,7 @@ node --version     # v20 이상이면 OK
 ▲ **빨간 네모**: https://nodejs.org 첫 화면의 **Get Node.js®** 를 누릅니다.  
 설치 파일(.pkg, .msi)을 받는 화면으로 갑니다.
 
-![Node.js 내려받기 화면을 Windows에서 연 모습. 맨 아래에 Windows 설치 프로그램 (.msi) 단추가 있습니다](img/kiro-08-node-download.jpg)
+![Node.js 내려받기 화면을 Windows에서 연 모습. 맨 아래에 Windows 설치 프로그램 (.msi) 단추가 있습니다](img/crop-kiro-08-node-download.jpg)
 
 ▲ **빨간 네모**: 맨 위 칸에 **LTS**가 보이는지 확인하고, 아래쪽의 **Windows 설치 프로그램 (.msi)** 를 눌러 받습니다.  
 가운데 검은 상자의 명령은 쓰지 않습니다.

@@ -31,7 +31,7 @@ uv run python examples/02_forecast/app.py
 
 ## 화면
 
-!["예측하기"를 누른 화면: 4월 예측 vs 실제 표, 평균 오차, 실제·예측 그래프](screenshot.jpg)
+!["예측하기"를 누른 화면: 4월 예측 vs 실제 표, 평균 오차, 실제·예측 그래프](crop-screen.jpg)
 
 ▲ **빨간 네모**: 예측 시작일과 기간을 고른 뒤 **예측하기**를 누릅니다.
 

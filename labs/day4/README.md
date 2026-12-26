@@ -315,6 +315,8 @@ gh repo create my-energy-service --private --source=. --push
 > 아래 화면은 강사가 실제로 배포하며 찍은 것입니다(계정 이름 등은 가림).
 >
 > - 버튼 위치는 Vercel이 화면을 바꾸면 조금 달라질 수 있습니다.
+> - 글씨가 읽히게 볼 곳만 잘라 키웠습니다.  
+>   흰 띠로 나뉜 그림은 한 화면에서 떨어져 있는 곳을 모은 것입니다.
 > - 강사의 노트북에서 따로 띄워 찍은 그림에는 그렇다고 적어 두었습니다.
 
 **① 가져오기(Import)**
@@ -350,7 +352,7 @@ gh repo create my-energy-service --private --source=. --push
 
 ▲ **네모 1**: **Root Directory**는 `./` 그대로 둡니다.<br>**네모 2**: **Application Preset**이 **Next.js**인지 봅니다.<br>**네모 3**: **Environment Variables**는 접힌 채 그대로 둡니다.<br>**네모 4**: **Deploy**를 누릅니다.<br>(그림의 Project Name 끝에 붙은 `-htxy`는 강사가 같은 이름의 프로젝트를 이미 만들어 두어서 붙은 글자입니다)
 
-![첫 배포 완료](img/vercel-03-deployed.jpg)
+![첫 배포 완료](img/crop-vercel-03-deployed.jpg)
 
 ▲ **네모 1**: **Deployed to Production**이 나오면 첫 배포가 끝난 것입니다.<br>**네모 2**: **Continue to Project**를 누릅니다.<br>(가운데 미리보기는 예전 화면이라 내 화면과 조금 다릅니다)
 
@@ -403,17 +405,17 @@ push하면 Vercel이 알아서 배포합니다.
 > - 내 주소에는 대개 이름 뒤에 다른 글자가 더 붙어 있습니다.
 > - 아직 DB를 붙이지 않았는데 그래프가 나오면 강사의 사이트를 보고 있는 것입니다.
 
-![Domains에서 내 주소 보기](img/vercel-21-domains.jpg)
+![Domains에서 내 주소 보기](img/crop-vercel-21-domains.jpg)
 
 ▲ **네모 1**: 왼쪽 메뉴에서 **Domains**를 누릅니다.<br>**네모 2**: 이것이 내 사이트 주소입니다.
 
 **할 일 2.** 복사한 주소를 브라우저로 엽니다.
 
-![첫 배포 바로 뒤의 사이트](img/vercel-17-first-site.jpg)
+![첫 배포 바로 뒤의 사이트](img/crop-vercel-17-first-site.jpg)
 
 ▲ **네모 1**: 아직 DB가 없어 "DB에 연결하지 못했습니다"가 나옵니다.<br>지금은 이것이 정상입니다.<br>**네모 2**: **배포 검사**를 누르면 검사 화면(`/check`)이 열립니다.
 
-> - 오른쪽 챗봇은 강사가 키를 넣어 둔 상태입니다.  
+> - 챗봇(실제 화면에서는 오른쪽)은 강사가 키를 넣어 둔 상태입니다.  
 >   내 화면에는 키를 넣는 칸이 나오고, 키는 5교시에 넣습니다.
 > - 같은 코드를 강사의 노트북에서 배포한 환경처럼 띄워 찍은 화면입니다.  
 >   시간은 다르게 나올 수 있습니다.
@@ -423,7 +425,7 @@ push하면 Vercel이 알아서 배포합니다.
 
 > 배포 검사는 설정, 데이터, 모델, LLM을 차례로 보고 어디가 안 되는지 알려 줍니다.
 
-![첫 배포 바로 뒤의 검사 화면](img/vercel-18-first-check.jpg)
+![첫 배포 바로 뒤의 검사 화면](img/crop-vercel-18-first-check.jpg)
 
 ▲ **네모 1**: 배포한 사이트의 검사 화면에는 **Vercel**이라고 나옵니다.<br>첫 배포 뒤에는 ✅ 0, ❌ 2, ⏭️ 7입니다.<br>**네모 2**: 처음 고칠 것은 **1-1 DATABASE_URL**입니다.<br>(같은 코드를 강사의 노트북에서 배포한 환경처럼 띄워 찍은 화면입니다. 시간은 다르게 나올 수 있습니다)
 
@@ -459,11 +461,11 @@ push하면 Vercel이 알아서 배포합니다.
    옆의 **Connect Database**는 다른 단추입니다.
 3. **Neon**을 고르고 **Continue**를 누릅니다.
 
-![Storage에서 새로 만들기](img/vercel-22-create-storage.jpg)
+![Storage에서 새로 만들기](img/crop-vercel-22-create-storage.jpg)
 
-▲ **네모 1**: 왼쪽 메뉴에서 **Storage**를 누릅니다.<br>**네모 2**: **Create Database**를 누릅니다.<br>(목록의 `energy-db`는 강사가 전에 만들어 둔 것이라 내 화면에는 없습니다)
+▲ **네모 1**: 왼쪽 메뉴에서 **Storage**를 누릅니다.<br>**네모 2**: **Create Database**를 누릅니다.<br>(목록에 있는 DB 한 줄은 강사가 전에 만들어 둔 것이라 내 화면에는 없습니다)
 
-![Storage에서 Neon 고르기](img/vercel-04-storage-neon.jpg)
+![Storage에서 Neon 고르기](img/crop-vercel-04-storage-neon.jpg)
 
 ▲ **네모 1**: 왼쪽 메뉴에서 **Storage**를 누릅니다.<br>**네모 2**: **Browse Storage** 창에서 **Neon**을 고릅니다.<br>**네모 3**: **Continue**를 누릅니다.
 
@@ -477,7 +479,7 @@ push하면 Vercel이 알아서 배포합니다.
 4. **Free** 플랜을 고르고 Continue를 누릅니다.
 5. **Resource Name**에 `energy-db`를 적고 **Create**를 누릅니다.
 
-![Neon 설정과 무료 플랜](img/vercel-05-neon-plan.jpg)
+![Neon 설정과 무료 플랜](img/crop-vercel-05-neon-plan.jpg)
 
 ▲ **네모 1**: **Region (required)** 칸은 **Washington, D.C., USA (East)** 그대로 둡니다.<br>**네모 2**: **Managed Better Auth**는 처음에 켜져 있습니다.<br>눌러서 그림처럼 끕니다.<br>**네모 3**: **Free**를 고릅니다.<br>그 아래 **Realtime** 칸은 꺼진 채로 둡니다.
 
@@ -509,7 +511,7 @@ push하면 Vercel이 알아서 배포합니다.
    비밀번호가 든 값이라 한 번 더 묻는 것입니다.
 3. `DATABASE_URL=` 뒤의 값(`postgresql://`로 시작)을 복사합니다.
 
-![DB 화면의 연결 주소](img/vercel-07-neon-env.jpg)
+![DB 화면의 연결 주소](img/crop-vercel-07-neon-env.jpg)
 
 ▲ **네모 1**: **.env.local** 탭을 고릅니다.<br>**네모 2**: **Show secret**을 누르면 별표(`*`)로 가려진 값이 보입니다.<br>**네모 3**: `DATABASE_URL=` 뒤의 값을 복사합니다.
 
@@ -537,11 +539,11 @@ uv run python day4/db/load_to_postgres.py --ask    # 복사한 주소를 붙여 
 
 **할 일**: **Deployments** → 맨 위 배포의 **⋯** → **Redeploy** → 창에서 **Redeploy**.
 
-![Redeploy 메뉴](img/vercel-11-redeploy-menu.jpg)
+![Redeploy 메뉴](img/crop-vercel-11-redeploy-menu.jpg)
 
 ▲ **네모 1**: 왼쪽 메뉴에서 **Deployments**를 누릅니다.<br>**네모 2**: 맨 위 배포 줄 오른쪽 끝의 **⋯** 를 누릅니다.<br>**네모 3**: 메뉴에서 **Redeploy**를 누릅니다.<br>오른쪽 아래의 파란 알림은 변수를 넣은 바로 뒤에만 뜹니다.<br>지금은 없는 것이 정상입니다.
 
-![Redeploy 창. 아래쪽 Assigned domains에 나온 주소가 내 사이트 주소](img/vercel-12-redeploy.jpg)
+![Redeploy 창. 아래쪽 Assigned domains에 나온 주소가 내 사이트 주소](img/crop-vercel-12-redeploy.jpg)
 
 ▲ **네모 1**: **Assigned domains** 아래의 주소가 내 사이트 주소입니다.<br>**네모 2**: **Redeploy**를 누릅니다.
 
@@ -596,7 +598,7 @@ npm run check -- https://내-주소.vercel.app    # 내-주소 자리에 Domains
 모두 통과 (LLM 까지 보려면 브라우저의 /check 화면에서 "LLM까지 검사")
 ```
 
-![배포한 사이트의 검사 화면 (데이터 연결 뒤)](img/vercel-13-check.jpg)
+![배포한 사이트의 검사 화면 (데이터 연결 뒤)](img/crop-vercel-13-check.jpg)
 
 ▲ **네모 1**: 데이터를 연결한 뒤에는 ✅ 3, ❌ 0, ⏭️ 6입니다.<br>**네모 2**: **모두 통과**가 나오면 된 것입니다.<br>LLM 키는 5교시에 화면에서 넣습니다.<br>(시간은 다르게 나올 수 있습니다)
 
@@ -765,7 +767,7 @@ npm run dev                                        # http://localhost:3000
 
 **할 일 4.** 브라우저에서 `http://localhost:3000`을 열고 **예측하기**를 누릅니다.
 
-![내 노트북에서 띄운 서비스 화면: 그래프와 설비별 표, 예측 칸, 챗봇](img/local-05-site.jpg)
+![내 노트북에서 띄운 서비스 화면에서 예측 칸과 챗봇만 모은 그림](img/crop-local-05-site.jpg)
 
 ▲ **네모 1**: **예측하기**를 누릅니다.<br>**네모 2**: 예측과 실제 kW가 나오면 된 것입니다.<br>**네모 3**: 챗봇에는 여기에 질문을 적고 **보내기**를 누릅니다.<br>**네모 4**: **배포 검사**를 누르면 검사 화면(`/check`)이 열립니다.
 
@@ -791,7 +793,7 @@ cd ~/my-energy-service && npm run check
 
 LLM 검사는 5교시에 합니다.
 
-![내 노트북의 검사 화면(/check)](img/local-06-check.jpg)
+![내 노트북의 검사 화면(/check)](img/crop-local-06-check.jpg)
 
 ▲ **빨간 네모**: LLM까지 확인하려면 **LLM까지 검사**를 누릅니다.<br>단추 아래에 **모두 통과**가 나오면 된 것입니다.
 
@@ -871,7 +873,7 @@ bash day4/lambda/update_model.sh                # 원래 설정으로 되돌리�
 - 배포한 사이트에서 "예측하기"를 누르면 오류가 아니라 **"예측 서버는 내 노트북에서만 동작합니다"** 라는 안내가 나옵니다.  
   Vercel에는 `PREDICT_URL`을 넣지 않습니다.
 
-![배포한 사이트에서 예측하기를 누른 화면](img/vercel-16-predict-notice.jpg)
+![배포한 사이트에서 예측하기를 누른 화면](img/crop-vercel-16-predict-notice.jpg)
 
 ▲ **네모 1**: 배포한 사이트에서 **예측하기**를 누르면, **네모 2**: 이 안내가 나옵니다.<br>오류가 아닙니다.
 
@@ -961,21 +963,21 @@ LLM을 부르려면 API 키가 필요합니다.
 2. **저장**을 누릅니다.  
    Redeploy는 필요 없습니다.
 
-![챗봇 위의 키 넣는 칸](img/vercel-20-key-panel.jpg)
+![챗봇 위의 키 넣는 칸](img/crop-vercel-20-key-panel.jpg)
 
 ▲ **네모 1**: 쓸 LLM을 고릅니다(그대로 두면 Gemini).<br>**네모 2**: 키를 붙여 넣습니다.<br>글자는 점으로 가려집니다.<br>**네모 3**: **저장**을 누릅니다.
 
 **할 일 2.** 저장하면 이름 옆에 ✓가 붙습니다.  
 그 아래에서 **모델**과 **노력치**를 고르고 **연결 테스트**를 누릅니다.
 
-![모델과 노력치 고르기](img/vercel-21-model-effort.jpg)
+![모델과 노력치 고르기](img/crop-vercel-21-model-effort.jpg)
 
 ▲ **네모 1**: 모델을 고릅니다.<br>맨 위(`gemini-3.5-flash-lite`)가 수업에서 쓰는 기본입니다.<br>**네모 2**: 노력치를 고릅니다.<br>**네모 3**: **연결 테스트**를 누르면 지금 고른 모델을 짧게 한 번 불러 봅니다.
 
 **답이 안 나올 때는 연결 테스트부터 누릅니다.**  
 안 되는 것인지, 되는데 느린 것인지 알려 줍니다.
 
-![연결 테스트를 누른 화면](img/vercel-24-model-test.jpg)
+![연결 테스트를 누른 화면](img/crop-vercel-24-model-test.jpg)
 
 ▲ **네모 1**: Gemini, Upstage, Ollama를 눌러 바꿉니다.<br>키는 저마다 따로 기억하므로 지우고 다시 넣지 않아도 됩니다.<br>**네모 2**: **연결 테스트**를 누릅니다.<br>**네모 3**: 결과가 나옵니다.<br>(내 노트북의 Ollama로 찍은 화면입니다)
 
@@ -1117,9 +1119,9 @@ LLM을 실제로 한 번 부릅니다.
 
 1. "지난주 전기를 가장 많이 쓴 설비 3개와 역률이 낮은 설비를 알려 줘"
 
-   ![배포한 사이트와 챗봇](img/vercel-14-site.jpg)
+   ![배포한 사이트와 챗봇](img/crop-vercel-14-site.jpg)
 
-   ▲ **네모 1**: **총 사용량**과 **최대 전력**이 나오면 DB에서 데이터를 읽어 온 것입니다.<br>**네모 2**: **조회 과정 보기**를 누르면 도우미가 어느 기간을 읽었는지 나옵니다.<br>✅ 줄을 누르면 LLM이 본 숫자가 펼쳐집니다.<br>**네모 3**: 답의 숫자가 왼쪽 표와 같으면 LLM까지 된 것입니다.<br>(내 노트북의 `qwen3:4b`로 답을 받은 화면입니다. Gemini로 하면 문장이 다릅니다)
+   ▲ **네모 1**: **총 사용량**과 **최대 전력**이 나오면 DB에서 데이터를 읽어 온 것입니다.<br>**네모 2**: **조회 과정 보기**를 누르면 도우미가 어느 기간을 읽었는지 나옵니다.<br>✅ 줄을 누르면 LLM이 본 숫자가 펼쳐집니다.<br>**네모 3**: 답의 숫자가 설비별 사용량 표(실제 화면에서는 왼쪽)와 같으면 LLM까지 된 것입니다.<br>(내 노트북의 `qwen3:4b`로 답을 받은 화면입니다. Gemini로 하면 문장이 다릅니다)
 
 2. **지난주 사용량 리포트를 쓰게 합니다.**
 
@@ -1178,7 +1180,7 @@ LLM을 실제로 한 번 부릅니다.
 
    도우미는 앞에서 읽은 숫자를 기억하고 있어서 그 값으로 표를 만듭니다.
 
-   ![1개월 단추와 이어서 묻는 단추](img/vercel-26-month-table.jpg)
+   ![1개월 단추와 이어서 묻는 단추](img/crop-vercel-26-month-table.jpg)
 
    ▲ **네모 1**: **1개월**을 누르면 왼쪽 그래프와 챗봇이 함께 그 기간을 봅니다.<br>**네모 2**: 답이 나온 뒤 **표로 정리해 줘**를 누릅니다.
 
@@ -1228,7 +1230,7 @@ LLM을 실제로 한 번 부릅니다.
      내 노트북에서 Ollama가 듣고 있는 주소입니다.
    - 넣어 둔 Gemini 키는 그대로 남아 있어 언제든 돌아갈 수 있습니다.
 
-   ![Ollama를 고르고 연결하기](img/vercel-25-ollama-connect.jpg)
+   ![Ollama를 고르고 연결하기](img/crop-vercel-25-ollama-connect.jpg)
 
    ▲ **네모 1**: **Ollama**를 누릅니다.<br>**네모 2**: 주소는 그대로 두고 **연결**을 누릅니다.
 
@@ -1337,7 +1339,7 @@ API 키는 비밀번호와 같습니다.
   - 우리 앱은 그 가운데 `DATABASE_URL`만 씁니다.
   - 나머지도 지우지 않습니다.
 
-  ![Neon이 넣은 환경변수](img/vercel-08-env-list.jpg)
+  ![Neon이 넣은 환경변수](img/crop-vercel-08-env-list.jpg)
 
   ▲ **네모 1**: 왼쪽 메뉴의 **Environment Variables**에서 봅니다.<br>**네모 2**: 직접 넣을 때 쓰는 단추인데, 오늘은 넣을 것이 없습니다.
 

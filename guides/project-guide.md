@@ -430,7 +430,7 @@ uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
    - GitHub 저장소 화면의 **Settings → Collaborators → Add people**에서 팀원의 GitHub 아이디를 넣고 **Add to repository**를 누릅니다.
    - 팀원은 메일이나 GitHub 알림으로 온 초대를 수락합니다.
 
-   ![팀원을 초대하는 곳](../labs/day4/img/github-01-collaborators.jpg)
+   ![팀원을 초대하는 곳](../labs/day4/img/crop-github-01-collaborators.jpg)
 
    ▲ **네모 1**: 저장소 화면 위쪽의 **Settings**를 누릅니다.<br>**네모 2**: 왼쪽의 **Collaborators**를 누릅니다.<br>**네모 3**: **Add people**을 누릅니다.
 

@@ -610,7 +610,7 @@ setup.sh가 끝에 그림의 명령(`uv run jupyter lab --no-browser`)을 실행
 
 | 메시지 | 해결 |
 |---|---|
-| `Git Bash(또는 MSYS)에서 실행했습니다` | 수업용 **Ubuntu-24.04** 창(Windows Terminal 탭 옆 `∨`, 또는 시작 메뉴의 Ubuntu 24.04)을 열고 그 창에서 실행 |
+| `Git Bash(또는 MSYS)에서 실행했습니다` | **WSL2(Ubuntu) 터미널**(Windows Terminal 탭 옆 `∨` -> **Ubuntu-24.04**, 또는 시작 메뉴의 Ubuntu 24.04)을 열고 거기서 실행 |
 | `WSL 1에서 실행 중입니다` | PowerShell(관리자)에서 `wsl --set-version Ubuntu-24.04 2` (이름이 다르면 `wsl -l -v`로 확인해 그 이름으로) |
 | `Windows 드라이브(/mnt/c/...) 안에서 실행했습니다` | `cd ~` 후 저장소를 다시 받기 (화면 안내 그대로) |
 | `'curl'(또는 git) 명령이 없습니다` | Ubuntu: `sudo apt update && sudo apt install -y curl git` / macOS: `xcode-select --install` |
@@ -816,7 +816,7 @@ bash download.sh
 |---|---|---|---|---|
 | `gemma3:1b` | 약 10억 개 | 약 0.8GB | 약 2GB | 가장 가볍습니다. 이미지는 못 읽습니다 |
 | `gemma3:4b` | 약 40억 개 | 약 3.3GB | 약 4GB | 수업 기준 모델입니다. 한국어·이미지 |
-| `gemma3:12b` | 약 120억 개 | 약 8.1GB | 약 14GB | 더 똑똑하지만 무겁고 느립니다. 그래픽카드 메모리 11GB 이상일 때 |
+| `gemma3:12b` | 약 120억 개 | 약 8.1GB | 약 14GB | 더 똑똑하지만 무겁고 느립니다. 그래픽카드 메모리 12GB쯤부터 |
 | `gemma3:27b` | 약 270억 개 | 약 17GB | 약 32GB | 가장 똑똑합니다. 그래픽카드 메모리 24GB 이상일 때 |
 
 - **숫자가 많을수록** 잘 답하지만, 파일이 크고 메모리를 많이 쓰고 느립니다.
@@ -1060,7 +1060,7 @@ Upstage 키는 시간이 남을 때만 만듭니다.
    - 처음 쓰는 계정이면 키가 이미 하나 만들어져 있기도 합니다.
    - 그러면 그 키를 써도 됩니다.
 
-   ![Google AI Studio의 API 키 화면. 오른쪽 위 "API 키 만들기"를 누릅니다(키 값은 가렸습니다)](img/setup-05-gemini-apikey.jpg)
+   ![Google AI Studio의 API 키 화면. 오른쪽 위 "API 키 만들기"를 누릅니다(키 값은 가렸습니다)](img/crop-gemini-apikey.jpg)
 
    ▲ **빨간 네모**: 오른쪽 위의 **API 키 만들기**를 누릅니다.
 
@@ -1091,7 +1091,7 @@ Upstage 키는 시간이 남을 때만 만듭니다.
 1. https://console.upstage.ai/api-keys 를 열고 **Continue**를 눌러 가입하거나 로그인합니다.  
    이메일로 가입하면 인증 번호가 메일로 옵니다(24시간 안에 넣습니다).
 
-   ![Upstage 콘솔의 로그인 화면. 가운데 Continue를 누릅니다](img/setup-15-upstage-login.jpg)
+   ![Upstage 콘솔의 로그인 화면. 가운데 Continue를 누릅니다](img/crop-upstage-login.jpg)
 
    ▲ **빨간 네모**: 가운데의 **Continue**를 누릅니다.  
    가입도 여기서 시작합니다.
@@ -1106,7 +1106,7 @@ Upstage 키는 시간이 남을 때만 만듭니다.
 2. API keys 화면에서 키를 만들고, **목록에서** 복사합니다.  
    만든 직후의 창에는 키가 나오지 않습니다.
 
-   ![Upstage API keys 화면](img/setup-22-upstage-create.jpg)
+   ![Upstage API keys 화면](img/crop-upstage-create.jpg)
 
    ▲ **빨간 네모**: 오른쪽 위의 **Create new key**를 누릅니다.
 
@@ -1131,11 +1131,13 @@ Upstage 키는 시간이 남을 때만 만듭니다.
    - 설문에 답하면 크레딧을 준다는 안내가 보이면 답해도 됩니다.
    - 크레딧이 들어왔는지는 [Billing → Credit](https://console.upstage.ai/billing/credit)에서 봅니다.
 
-   ![Upstage 크레딧 화면](img/setup-26-upstage-credit.jpg)
+   ![Upstage 콘솔의 왼쪽 메뉴](img/crop-upstage-credit-menu.jpg)
 
    ▲ **네모 1**: 왼쪽 메뉴의 **Credit**을 누릅니다.
 
-   **네모 2**: 남은 크레딧입니다.  
+   ![Upstage 크레딧 화면](img/crop-upstage-credit.jpg)
+
+   ▲ **네모 2**: 남은 크레딧입니다.  
    **$0.00**이면 키를 불렀을 때 `403`이 나옵니다.
 
    **Purchase credits**와 **Start auto-recharge**는 돈을 내는 단추이니 누르지 않습니다.
@@ -1145,7 +1147,7 @@ Upstage 키는 시간이 남을 때만 만듭니다.
 
 개인 정보나 회사 자료는 넣지 않습니다.
 
-![Upstage Playground 화면. 오른쪽에서 모델을 고르고 아래 칸에 질문을 씁니다](img/setup-16-upstage-playground.jpg)
+![Upstage Playground 화면. 오른쪽에서 모델을 고르고 아래 칸에 질문을 씁니다](img/crop-upstage-playground.jpg)
 
 ▲ **네모 1**: 쓸 모델입니다.  
 **Solar Mini 4.5** 그대로 둡니다.
@@ -1210,7 +1212,7 @@ Upstage가 "건너뜀"이면 정상입니다.
 
 같은 질문을 세 모델에 보내 견주는 3절은 시간이 남을 때 합니다.
 
-![JupyterLab에서 day1 폴더의 1_04_api_keys.ipynb를 연 화면](img/setup-17-jupyter-keys.jpg)
+![JupyterLab에서 day1 폴더의 1_04_api_keys.ipynb를 연 화면](img/crop-jupyter-keys.jpg)
 
 ▲ **네모 1**: 왼쪽 목록에서 `day1` 폴더로 들어갑니다.
 
@@ -1259,11 +1261,13 @@ Gemini로 하면 그림을 더 잘게 세어 5만 토큰 안팎이 됩니다.
 
 1분 한도는 **RPM** 칸입니다.
 
-![AI Studio의 비율 제한 화면](img/setup-18-gemini-limit.jpg)
+![AI Studio의 왼쪽 메뉴](img/crop-gemini-limit-menu.jpg)
 
 ▲ **네모 1**: 왼쪽 메뉴의 **비율 제한**을 누릅니다.
 
-**네모 2**: `Gemini 3.5 Flash Lite` 줄에서 앞 숫자가 내가 쓴 가장 많은 양, 뒤 숫자가 한도입니다.
+![비율 제한 화면의 모델 표. 가운데 카테고리 칸은 빼고 붙였습니다](img/crop-gemini-limit.jpg)
+
+▲ **네모 2**: `Gemini 3.5 Flash Lite` 줄에서 앞 숫자가 내가 쓴 가장 많은 양, 뒤 숫자가 한도입니다.
 
 - 예제 06은 질문 하나에 LLM을 3번쯤 부릅니다(2번에서 많으면 11번).
 - 예제 07(에이전트 팀)은 6~15번쯤 부릅니다.
@@ -1387,7 +1391,7 @@ macOS는 할 일이 없습니다.
    - `uv run jupyter lab --no-browser`를 치고 새로 나온 주소를 엽니다.
    - 모델을 덜 받았으면 탭을 하나 더 열어 `bash download.sh`도 다시 칩니다
 
-![Docker Desktop 설정 → WSL integration. Enable integration with additional distros에서 Ubuntu(수업용은 Ubuntu-24.04)를 고르고 Apply & Restart Engine을 누릅니다](img/setup-10-docker-wsl.jpg)
+![Docker Desktop 설정 → WSL integration. Enable integration with additional distros에서 Ubuntu(수업용은 Ubuntu-24.04)를 고르고 Apply & Restart Engine을 누릅니다](img/crop-docker-wsl.jpg)
 
 ▲ **네모 1**: 오른쪽 위 톱니바퀴(Settings)를 누릅니다.
 
@@ -1538,7 +1542,7 @@ uv run jupyter lab
 
 끝낼 때는 터미널에서 `Ctrl + C`.
 
-![JupyterLab에서 00_check_notebook을 실행한 화면. "실습 환경(.venv) 사용: True"가 보이면 준비 완료](img/setup-08-jupyterlab.jpg)
+![JupyterLab에서 00_check_notebook을 실행한 화면. "실습 환경(.venv) 사용: True"가 보이면 준비 완료](img/crop-jupyterlab.jpg)
 
 ▲ **네모 1**: 왼쪽 목록에서 `00_check_notebook.ipynb`를 두 번 눌러 엽니다.
 
@@ -1580,12 +1584,14 @@ kiro --install-extension ms-toolsai.jupyter
 6. 셀을 **Shift + Enter**로 실행해 `실습 환경(.venv) 사용: True`가 나오면 완료입니다.  
    막히면 같은 화면에서 Kiro 채팅으로 바로 질문할 수 있습니다.
 
-![Kiro IDE에서 labs 폴더를 열고 00_check_notebook을 실행한 화면(Windows). 왼쪽이 파일 목록, 오른쪽 위에 고른 커널 이름이 보입니다](img/setup-09-kiro-notebook.jpg)
+![Kiro IDE에서 노트북을 연 화면의 오른쪽 위. 고른 커널 이름이 보입니다](img/crop-kiro-kernel-name.jpg)
 
 ▲ **네모 1**: 오른쪽 위의 이 자리를 눌러 커널을 고릅니다.  
 그림은 고른 뒤라서 커널 이름(**Python 3 (ipykernel)**)이 보입니다.
 
-**네모 2**: `실습 환경(.venv) 사용: True`가 나오면 완료입니다.
+![Kiro IDE에서 00_check_notebook의 첫 셀을 실행한 화면(Windows)](img/crop-kiro-true.jpg)
+
+▲ **네모 2**: `실습 환경(.venv) 사용: True`가 나오면 완료입니다.
 
 | 증상 | 해결 |
 |---|---|
@@ -1594,7 +1600,7 @@ kiro --install-extension ms-toolsai.jupyter
 | 목록에 `.venv`가 없음 | 터미널에서 `uv sync --inexact` 후 Reload Window. 그래도 없으면 `Python: Select Interpreter` → Enter interpreter path → `labs/.venv/bin/python` |
 
 > **Windows**: Kiro IDE는 Windows에, 실습 폴더는 WSL(Ubuntu) 안에 있습니다.
-> - Kiro IDE에서 File → Open Folder → 주소창에 `\\wsl.localhost\Ubuntu-24.04\home\내이름\dongui-2026-winter-ai-camp-student\labs` 를 넣어 엽니다.
+> - Kiro IDE에서 File → Open Folder → 아래쪽 **폴더** 칸에 `\\wsl.localhost\Ubuntu-24.04\home\내이름\dongui-2026-winter-ai-camp-student\labs` 를 넣어 엽니다.
 >   - `내이름`은 Ubuntu 사용자 이름입니다.
 >   - WSL2 터미널에서 `explorer.exe .`를 치면 지금 폴더가 탐색기로 열려 주소를 복사할 수 있습니다.
 > - 폴더를 열자마자 **"An Invalid Python interpreter is selected"** 알림이 뜨면 닫습니다.  
@@ -1615,7 +1621,7 @@ kiro --install-extension ms-toolsai.jupyter
 >   ▲ **빨간 네모**: WSL2(Ubuntu) 터미널에서 복사할 주소입니다.  
 >   `http://localhost:8888/lab?token=`으로 시작하는 줄을 끝까지 복사합니다(그림은 `token=` 뒤의 긴 글자를 줄여 적었습니다).
 >
->   ![Select Kernel을 누르면 나오는 목록. Windows에서는 Existing Jupyter Server...를 고릅니다](img/setup-11-kiro-kernel.jpg)
+>   ![Select Kernel을 누르면 나오는 목록. Windows에서는 Existing Jupyter Server...를 고릅니다](img/crop-kiro-kernel.jpg)
 >
 >   ▲ **빨간 네모**: **Select Kernel**을 누른 뒤 **Existing Jupyter Server...** 를 고릅니다.
 >
@@ -1654,7 +1660,7 @@ JupyterLab 왼쪽 파일 목록에서 `day1` → `1_05_missions.ipynb`입니다.
 여는 법은 위 "실습 노트북 여는 법"에 있습니다.  
 미션 네 개가 들어 있고, 셀을 위에서부터 실행하면 됩니다.
 
-![JupyterLab에서 day1 폴더에 들어가 1_05_missions.ipynb를 연 화면](img/setup-13-jupyter-day1.jpg)
+![JupyterLab에서 day1 폴더에 들어가 1_05_missions.ipynb를 연 화면](img/crop-jupyter-day1.jpg)
 
 ▲ **네모 1**: 왼쪽 목록에서 `day1` 폴더를 두 번 눌러 들어가면 목록 위에 `/ day1 /`이 보입니다.
 

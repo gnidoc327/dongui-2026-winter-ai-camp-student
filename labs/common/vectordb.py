@@ -1,6 +1,6 @@
 """PostgreSQL + pgvector 로 벡터 저장·검색.
 
-    cd day3 && docker compose up -d      # 처음 한 번 (PostgreSQL + pgvector, S3 흉내 Floci)
+    cd day3 && docker compose up -d      # 처음 한 번 (PostgreSQL + pgvector, Floci의 S3)
 
     from common.vectordb import connect, reset_table, insert_chunks, search
     conn = connect()
