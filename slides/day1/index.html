@@ -821,7 +821,7 @@ python3 check.py
 <section class="slide">
   <h2>LLM이 뭔가요? 로컬과 클라우드</h2>
   <div class="cols3" style="margin-top:34px">
-    <div><h3>무엇</h3><p><span class="bl"><span><strong>LLM</strong> = 큰 언어 모델(Large Language Model)</span><span>글을 아주 많이 읽고 <b>다음에 올 조각</b>을 맞히도록 배운 모델</span><span>예: "공장 전기요금을" → "절감하는 방법"</span><span>글로 물으면 글로 답함</span><span>ChatGPT와 Gemini가 LLM으로 돎</span></span></p></div>
+    <div><h3>무엇</h3><p><span class="bl"><span><strong>LLM</strong> = 큰 언어 모델(Large Language Model)</span><span>글을 아주 많이 읽고 <b>다음에 나올 말</b>을 예측하도록 배운 모델</span><span>예: "공장 전기요금을" → "절감하는 방법"</span><span>글로 물으면 글로 답함</span><span>ChatGPT와 Gemini가 LLM으로 돎</span></span></p></div>
     <div><h3>로컬 LLM</h3><p><span class="bl"><span><strong>내 노트북</strong>이 계산 (Ollama + gemma3)</span><span><b>좋은 점</b>: 무료, 인터넷 없어도 됨, 데이터가 밖으로 안 나감</span><span><b>아쉬운 점</b>: 모델이 작아 사실을 틀릴 때가 있음</span><span><b>주의</b>: 오래 쉬지 않고 돌리면 열 때문에 배터리와 부품이 빨리 낡음</span><span><b>쓰는 곳</b>: 연습·초안</span></span></p></div>
     <div><h3>클라우드 LLM</h3><p><span class="bl"><span><strong>회사의 큰 컴퓨터</strong>가 계산 (Gemini, Upstage)</span><span><b>좋은 점</b>: 더 큰 모델이라 대체로 더 정확</span><span><b>필요한 것</b>: API 키(출입증). API는 프로그램이 다른 회사 서비스를 부르는 창구</span><span><b>주의</b>: 무료로 쓰는 양에 한도가 있음</span><span><b>쓰는 곳</b>: 정확해야 하는 리포트</span></span></p></div>
   </div>
@@ -835,7 +835,7 @@ python3 check.py
     <colgroup><col style="width:21%"><col style="width:36%"><col style="width:43%"></colgroup><thead><tr><th>용어</th><th>뜻</th><th>이 과정에서</th></tr></thead>
     <tbody>
       <tr><td>Prompt (프롬프트)</td><td>LLM에게 보내는 글</td><td>"지난주 전력을 세 줄로 요약해 줘"</td></tr>
-      <tr><td>Token (토큰)</td><td>LLM이 글을 읽고 쓰는 단위(글 조각)</td><td>한글은 대략 두 글자에 하나. 속도와 한도를 이것으로 셉니다</td></tr>
+      <tr><td>Token (토큰)</td><td>LLM이 글을 읽고 쓰는 단위(낱말이나 글자 몇 개)</td><td>한글은 대략 두 글자에 하나. 속도와 한도를 이것으로 셉니다</td></tr>
       <tr><td>Parameter (파라미터)</td><td>모델 속에 든 숫자</td><td><code>gemma3:4b</code>는 약 40억 개(다음 장)</td></tr>
       <tr><td>CPU / GPU</td><td>컴퓨터의 기본 계산 장치 / 같은 계산을 한꺼번에 하는 장치</td><td>GPU(그래픽카드에 든 것)가 있으면 LLM이 빨라집니다</td></tr>
       <tr><td>Memory (메모리)</td><td>켜 둔 프로그램을 올려 두는 자리</td><td>모델 파일이 통째로 들어가야 돕니다</td></tr>
@@ -872,7 +872,7 @@ python3 check.py
       <tr><td>동의대는 어느 도시?</td><td><b class="no">✕ 서울</b></td><td><b class="no">✕ 대전</b></td><td><b class="ok">○ 부산</b></td></tr>
       <tr><td>일주일 전기 계산 (정답 1,776kWh)</td><td><b class="no">✕ 틀림</b></td><td><b class="no">✕ 틀림</b></td><td><b class="ok">○ 맞음</b></td></tr>
       <tr><td>정확히 세 줄로 요약</td><td><b class="no">✕ 형식 놓침</b></td><td><b class="ok">○ 지킴</b></td><td><b class="ok">○ 지킴</b></td></tr>
-      <tr><td>1초에 쓰는 토큰(글 조각)</td><td>약 150</td><td>약 50~60</td><td>약 14~20</td></tr>
+      <tr><td>1초에 쓰는 토큰</td><td>약 150</td><td>약 50~60</td><td>약 14~20</td></tr>
       <tr><td>쓰는 메모리</td><td>1GB</td><td>2.4GB</td><td>8.1GB</td></tr>
     </tbody>
   </table>
@@ -894,7 +894,7 @@ python3 check.py
     </tbody>
   </table>
   <p class="mini" style="margin-top:14px"><span class="bl"><span><b>따라 할 문서</b>: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md#4-2-클라우드-llm-api-키-gemini-upstage" target="_blank" rel="noopener">세팅 가이드 4-2</a> · <b>확인</b>: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day1/1_04_api_keys.ipynb" target="_blank" rel="noopener">노트북 1-4</a>(<a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day1/1_04_api_keys.ipynb" target="_blank" rel="noopener"><code>day1/1_04_api_keys.ipynb</code></a>) 2절까지</span><span><b>gemini가 ✅면</b>: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md#5단계-aws-cli-docker-실습-데이터" target="_blank" rel="noopener">세팅 가이드 5단계</a>의 Docker → <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/kiro-setup-guide.md#6-2-mcp-등록--kiro-cli" target="_blank" rel="noopener">Kiro 가이드 6-2</a>(MCP). Upstage 키는 시간이 남을 때</span><span>한도는 2026-12-22에 본 값이고 바뀔 수 있습니다</span></span></p>
-  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><strong>5일 실습 한 번 = 질문 약 95번, 약 45,000토큰</strong>(글 조각). 무료 한도로 <strong>하루에 5번쯤</strong> 돌릴 수 있는 양입니다</span><span><strong>카드는 등록하지 않습니다.</strong></span></span></div>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><strong>5일 실습 한 번 = 질문 약 95번, 약 45,000토큰</strong>. 무료 한도로 <strong>하루에 5번쯤</strong> 돌릴 수 있는 양입니다</span><span><strong>카드는 등록하지 않습니다.</strong></span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
@@ -1041,7 +1041,7 @@ python3 check.py
       <li style="font-size:20px"><strong>AI (Artificial Intelligence, 인공지능)</strong><span>사람처럼 판단하는 프로그램 전체</span></li>
       <li style="font-size:20px"><strong>ML (Machine Learning, 머신러닝)</strong><span>규칙을 사람이 짜지 않고 <b>데이터에서 배움</b></span></li>
       <li style="font-size:20px"><strong>DL (Deep Learning, 딥러닝)</strong><span>신경망(간단한 계산을 여러 층 쌓은 모델)으로 배우는 머신러닝 (3일차)</span></li>
-      <li style="font-size:20px"><strong>LLM (Large Language Model, 큰 언어 모델)</strong><span>글을 아주 많이 읽고 다음에 올 조각을 맞히도록 배운 큰 딥러닝 모델. 글·그림을 새로 만드는 <b>생성형 AI</b>의 대표 (2일차)</span></li>
+      <li style="font-size:20px"><strong>LLM (Large Language Model, 큰 언어 모델)</strong><span>글을 아주 많이 읽고 다음에 나올 말을 예측하도록 배운 큰 딥러닝 모델. 글·그림을 새로 만드는 <b>생성형 AI</b>의 대표 (2일차)</span></li>
     </ul>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">이 과정에서 쓰는 순서</h3>
