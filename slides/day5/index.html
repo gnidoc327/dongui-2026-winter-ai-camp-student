@@ -1039,6 +1039,7 @@ i.osw { font-style: normal; white-space: nowrap; }
   function markSeen() {
     if (document.prerendering || document.visibilityState !== 'visible') return;   // 미리 불러만 둔 화면은 아직 본 것이 아니다
     try {
+      if (localStorage.getItem('dongui-seen-off')) return;   // 일차 목록에서 읽음 표시를 끈 상태
       const k = 'dongui-seen-' + DAY, seen = JSON.parse(localStorage.getItem(k) || '[]'), t = titleOf(slides[i]).replace(/\s+/g, '');
       if (t && !seen.includes(t)) { seen.push(t); localStorage.setItem(k, JSON.stringify(seen)); }
     } catch (e) {}
