@@ -16,7 +16,11 @@
 @font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url(../fonts/mono-400.woff2) format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url(../fonts/mono-500.woff2) format("woff2"); }
 /* 아래가 비는 장은 글자를 키운다. 배율은 tools/slides/fit.py 가 잰다 (2026-12-26 강사 요청) */
-.slide[style*="--z"] > :not(h2, footer, .where, .part) { zoom: var(--z); }
+.slide[style*="--z"] > :not(h2, footer, .where, .part, .crumb) { zoom: var(--z); }
+/* 장마다 맨 위: Day 1 - 1교시 : 오리엔테이션 */
+.crumb { position: absolute; top: 15px; left: 88px; font-size: 16px; line-height: 1.3; color: var(--muted); letter-spacing: .01em; }
+.part .pd { color: var(--hema); }
+.crumb b { font-family: var(--display); font-weight: 700; color: var(--hema); }
 /* 이론/실습 표시 */
 .kinds { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 .agenda .kinds { display: flex; margin-top: 10px; }
@@ -540,6 +544,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 .big { font-family: var(--display); font-weight: 900; font-size: 56px; line-height: 1; color: var(--hema); }
 </style>
 <section class="slide" style="--z:1.04">
+  <div class="crumb"><b>Day 3</b> - 1교시 : 딥러닝 시계열 예측</div>
   <h2>오늘 6교시 순서</h2>
   <div class="agenda">
     <div><div class="n">10:00~11:00</div><b>딥러닝 시계열 예측</b><span>Neural Network(신경망)<br><a href="http://localhost:8888/lab/tree/day3/3_01_deep_learning.ipynb" target="_blank" rel="noopener" title="labs/day3/3_01_deep_learning.ipynb">노트북 3-1</a></span><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: <a href="http://localhost:8888/lab/tree/day3/3_01_deep_learning.ipynb" target="_blank" rel="noopener" title="labs/day3/3_01_deep_learning.ipynb">노트북 3-1</a></em></div></div>
@@ -554,6 +559,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 3</b> - 1교시 : 딥러닝 시계열 예측</div>
   <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>먼저 JupyterLab부터 켭니다</h2>
   <div class="cols" style="grid-template-columns: 1.15fr 1fr; gap:44px; margin-top:22px; flex:none">
@@ -575,7 +581,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide divider" style="--z:1.26">
-  <div class="part">1교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-1</em></div></span></div>
+  <div class="part"><b class="pd">Day 3</b> - 1교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-1</em></div></span></div>
   <div class="where"><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>Deep Learning(딥러닝) 시계열 예측</h2>
   <p class="lede">어제의 예측을 신경망으로 다시 풀어 트리 모델과 견줍니다.</p>
@@ -589,6 +595,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide" style="--z:1.2">
+  <div class="crumb"><b>Day 3</b> - 1교시 : 딥러닝 시계열 예측</div>
   <h2>Neural Network(신경망)이란</h2>
   <p class="mini" style="margin-top:18px; font-size:20px">숫자를 받아 <b>곱하고 더하는 층</b>을 이어 붙인 모델입니다<br>사람의 신경 세포가 이어진 모양에서 이름을 땄습니다</p>
   <svg viewBox="0 0 1090 268" role="img" aria-label="입력 13개, 뉴런 64개 층, 32개 층, 출력 1개로 이어지는 신경망 그림" style="display:block; width:100%; max-width:1090px; margin:18px auto 0; font-family:var(--body); "><path d="M110 40L400 20" stroke="#C7D6F7" stroke-width="1.5"/><path d="M110 40L400 62" stroke="#C7D6F7" stroke-width="1.5"/><path d="M110 40L400 104" stroke="#C7D6F7" stroke-width="1.5"/><path d="M110 40L400 146" stroke="#C7D6F7" stroke-width="1.5"/><path d="M110 40L400 188" stroke="#C7D6F7" stroke-width="1.5"/><path d="M110 85L400 20" stroke="#C7D6F7" stroke-width="1.5"/><path d="M110 85L400 62" stroke="#C7D6F7" stroke-width="1.5"/><path d="M110 85L400 104" stroke="#C7D6F7" stroke-width="1.5"/><path d="M110 85L400 146" stroke="#C7D6F7" stroke-width="1.5"/><path d="M110 85L400 188" stroke="#C7D6F7" stroke-width="1.5"/><path d="M110 130L400 20" stroke="#C7D6F7" stroke-width="1.5"/><path d="M110 130L400 62" stroke="#C7D6F7" stroke-width="1.5"/><path d="M110 130L400 104" stroke="#C7D6F7" stroke-width="1.5"/><path d="M110 130L400 146" stroke="#C7D6F7" stroke-width="1.5"/><path d="M110 130L400 188" stroke="#C7D6F7" stroke-width="1.5"/><path d="M110 175L400 20" stroke="#C7D6F7" stroke-width="1.5"/><path d="M110 175L400 62" stroke="#C7D6F7" stroke-width="1.5"/><path d="M110 175L400 104" stroke="#C7D6F7" stroke-width="1.5"/><path d="M110 175L400 146" stroke="#C7D6F7" stroke-width="1.5"/><path d="M110 175L400 188" stroke="#C7D6F7" stroke-width="1.5"/><path d="M400 20L690 40" stroke="#C7D6F7" stroke-width="1.5"/><path d="M400 20L690 85" stroke="#C7D6F7" stroke-width="1.5"/><path d="M400 20L690 130" stroke="#C7D6F7" stroke-width="1.5"/><path d="M400 20L690 175" stroke="#C7D6F7" stroke-width="1.5"/><path d="M400 62L690 40" stroke="#C7D6F7" stroke-width="1.5"/><path d="M400 62L690 85" stroke="#C7D6F7" stroke-width="1.5"/><path d="M400 62L690 130" stroke="#C7D6F7" stroke-width="1.5"/><path d="M400 62L690 175" stroke="#C7D6F7" stroke-width="1.5"/><path d="M400 104L690 40" stroke="#C7D6F7" stroke-width="1.5"/><path d="M400 104L690 85" stroke="#C7D6F7" stroke-width="1.5"/><path d="M400 104L690 130" stroke="#C7D6F7" stroke-width="1.5"/><path d="M400 104L690 175" stroke="#C7D6F7" stroke-width="1.5"/><path d="M400 146L690 40" stroke="#C7D6F7" stroke-width="1.5"/><path d="M400 146L690 85" stroke="#C7D6F7" stroke-width="1.5"/><path d="M400 146L690 130" stroke="#C7D6F7" stroke-width="1.5"/><path d="M400 146L690 175" stroke="#C7D6F7" stroke-width="1.5"/><path d="M400 188L690 40" stroke="#C7D6F7" stroke-width="1.5"/><path d="M400 188L690 85" stroke="#C7D6F7" stroke-width="1.5"/><path d="M400 188L690 130" stroke="#C7D6F7" stroke-width="1.5"/><path d="M400 188L690 175" stroke="#C7D6F7" stroke-width="1.5"/><path d="M690 40L980 106" stroke="#C7D6F7" stroke-width="1.5"/><path d="M690 85L980 106" stroke="#C7D6F7" stroke-width="1.5"/><path d="M690 130L980 106" stroke="#C7D6F7" stroke-width="1.5"/><path d="M690 175L980 106" stroke="#C7D6F7" stroke-width="1.5"/><circle cx="110" cy="40" r="13" fill="#8EA8EC"/><circle cx="110" cy="85" r="13" fill="#8EA8EC"/><circle cx="110" cy="130" r="13" fill="#8EA8EC"/><circle cx="110" cy="175" r="13" fill="#8EA8EC"/><circle cx="400" cy="20" r="13" fill="#1F4ED8"/><circle cx="400" cy="62" r="13" fill="#1F4ED8"/><circle cx="400" cy="104" r="13" fill="#1F4ED8"/><circle cx="400" cy="146" r="13" fill="#1F4ED8"/><circle cx="400" cy="188" r="13" fill="#1F4ED8"/><circle cx="690" cy="40" r="13" fill="#1F4ED8"/><circle cx="690" cy="85" r="13" fill="#1F4ED8"/><circle cx="690" cy="130" r="13" fill="#1F4ED8"/><circle cx="690" cy="175" r="13" fill="#1F4ED8"/><circle cx="980" cy="106" r="13" fill="#0E8A74"/><text x="110" y="232" font-size="20" text-anchor="middle" fill="#1d232b" font-weight="700">입력: Feature 13개</text><text x="110" y="258" font-size="18" text-anchor="middle" fill="#5b6573">시각, 요일, 지난 값</text><text x="400" y="232" font-size="20" text-anchor="middle" fill="#1d232b" font-weight="700">Layer(층) 1</text><text x="400" y="258" font-size="18" text-anchor="middle" fill="#5b6573">Neuron 64개</text><text x="690" y="232" font-size="20" text-anchor="middle" fill="#1d232b" font-weight="700">Layer(층) 2</text><text x="690" y="258" font-size="18" text-anchor="middle" fill="#5b6573">Neuron 32개</text><text x="980" y="232" font-size="20" text-anchor="middle" fill="#1d232b" font-weight="700">출력 1개</text><text x="980" y="258" font-size="18" text-anchor="middle" fill="#5b6573">예측 kW</text></svg>
@@ -602,6 +609,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 3</b> - 1교시 : 딥러닝 시계열 예측</div>
   <h2>신경망이 배우는 방식</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
@@ -624,6 +632,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide" style="--z:1.1">
+  <div class="crumb"><b>Day 3</b> - 1교시 : 딥러닝 시계열 예측</div>
   <h2>어제 트리 모델과 비교 <span style="font-size:26px; color:var(--muted); font-weight:500"><a href="http://localhost:8888/lab/tree/day3/3_01_deep_learning.ipynb" target="_blank" rel="noopener" title="labs/day3/3_01_deep_learning.ipynb">노트북 3-1</a></span></h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px">
     <div class="steps" style="gap:16px">
@@ -649,7 +658,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide divider" style="--z:1.06">
-  <div class="part">2교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-2</em></div></span></div>
+  <div class="part"><b class="pd">Day 3</b> - 2교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-2</em></div></span></div>
   <div class="where"><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>Embedding(임베딩)과 벡터 검색</h2>
   <p class="lede">글의 뜻을 숫자 여러 개(벡터)로 바꿔, 뜻이 비슷한 글을 찾습니다.</p>
@@ -663,6 +672,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 3</b> - 2교시 : 임베딩과 벡터 검색</div>
   <h2>Embedding(임베딩): 뜻을 숫자로</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
@@ -685,6 +695,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide" style="--z:1.18">
+  <div class="crumb"><b>Day 3</b> - 2교시 : 임베딩과 벡터 검색</div>
   <h2>큰 파일을 통째로 넣으면?</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:19px">
     <colgroup><col style="width:25.1%"><col style="width:27.7%"><col style="width:47.1%"></colgroup><thead><tr><th>넣은 것</th><th>그냥 넣으면</th><th>이렇게 합니다</th></tr></thead>
@@ -700,6 +711,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 3</b> - 2교시 : 임베딩과 벡터 검색</div>
   <h2>쉬어 가기: 왕 - 남자 + 여자 = ?</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:48px; margin-top:24px; flex:none">
     <div><h3 style="font-size:22px; margin-bottom:12px">낱말로 하는 덧셈과 뺄셈 (2013년)</h3><svg viewBox="0 0 520 290" width="100%" role="img" aria-label="남자에서 여자로 가는 화살표와 왕에서 여왕으로 가는 화살표가 같은 방향인 그림" style="font-family:var(--body)"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0E8A74"/></marker></defs><path d="M100 235L298 205" stroke="#0E8A74" stroke-width="3" marker-end="url(#ah)"/><path d="M190 95L388 65" stroke="#0E8A74" stroke-width="3" marker-end="url(#ah)"/><circle cx="90" cy="236" r="8" fill="#1F4ED8"/><text x="90" y="272" text-anchor="middle" font-size="22" font-weight="700" fill="#1d232b">남자</text><circle cx="310" cy="203" r="8" fill="#1F4ED8"/><text x="310" y="239" text-anchor="middle" font-size="22" font-weight="700" fill="#1d232b">여자</text><circle cx="180" cy="97" r="8" fill="#1F4ED8"/><text x="180" y="81" text-anchor="middle" font-size="22" font-weight="700" fill="#1d232b">왕</text><circle cx="400" cy="63" r="8" fill="#C2362B"/><text x="400" y="47" text-anchor="middle" font-size="22" font-weight="700" fill="#1d232b">여왕</text><text x="205" y="196" text-anchor="middle" font-size="18" fill="#0E8A74">같은 방향</text><text x="285" y="112" text-anchor="middle" font-size="18" fill="#0E8A74">같은 방향</text></svg></div>
@@ -710,6 +722,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 3</b> - 2교시 : 임베딩과 벡터 검색</div>
   <h2>저장은 어디에: 원본은 S3, 벡터는 PostgreSQL</h2>
   <div class="pipe" style="margin-top:20px">
     <div class="lab">구조</div>
@@ -731,6 +744,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 3</b> - 2교시 : 임베딩과 벡터 검색</div>
   <h2>Floci: 내 컴퓨터에서 돌리는 AWS 에뮬레이터</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
@@ -753,6 +767,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide" style="--z:1.04">
+  <div class="crumb"><b>Day 3</b> - 2교시 : 임베딩과 벡터 검색</div>
   <h2>S3에도 벡터를 넣을 수 있습니다: S3 Vectors</h2>
   <dl class="same"><dt>같은 점</dt><dd><span class="bl"><span>벡터를 넣어 두고 가까운 것부터 찾아 줍니다</span></span></dd></dl>
   <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
@@ -770,6 +785,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 3</b> - 2교시 : 임베딩과 벡터 검색</div>
   <h2>그래프 이미지 임베딩: 그림을 말로 찾기</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
     <colgroup><col style="width:26.2%"><col style="width:35.1%"><col style="width:38.7%"></colgroup><thead><tr><th>방법</th><th>어떻게</th><th>결과 (A·B는 <a href="http://localhost:8888/lab/tree/day3/3_02_embedding.ipynb" target="_blank" rel="noopener" title="labs/day3/3_02_embedding.ipynb">노트북 3-2</a>의 그래프 6장, 질문 5개)</th></tr></thead>
@@ -784,7 +800,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide divider">
-  <div class="part">3교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-3</em></div></span></div>
+  <div class="part"><b class="pd">Day 3</b> - 3교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-3</em></div></span></div>
   <div class="where"><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>RAG: 찾아서 보여 주고 답하게</h2>
   <p class="lede">질문과 비슷한 문서 조각을 찾아, LLM에게 같이 보여 주고 답하게 합니다.</p>
@@ -798,6 +814,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide" style="--z:1.14">
+  <div class="crumb"><b>Day 3</b> - 3교시 : RAG</div>
   <h2>RAG 세 단계와 틀렸을 때 볼 곳</h2>
   <div class="pipe" style="margin-top:20px">
     <div class="lab">RAG</div>
@@ -818,6 +835,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide" style="--z:1.06">
+  <div class="crumb"><b>Day 3</b> - 3교시 : RAG</div>
   <h2>RAG 없이 vs RAG로 <span style="font-size:26px; color:var(--muted); font-weight:500">로컬 gemma3:4b의 실제 답</span></h2>
   <div class="split">
     <div class="later">
@@ -843,7 +861,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide divider" style="--z:1.12">
-  <div class="part">4교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-4</em></div></span></div>
+  <div class="part"><b class="pd">Day 3</b> - 4교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-4</em></div></span></div>
   <div class="where"><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>Multi-agent(멀티에이전트) 1: 전문가</h2>
   <p class="lede">문서에 없는 답은 데이터에 있습니다.<br>도구를 골라 쓰는 LLM에게 맡깁니다.</p>
@@ -858,6 +876,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 3</b> - 4교시 : 멀티에이전트 1</div>
   <h2>에이전트에 나오는 말</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:19px">
     <colgroup><col style="width:26.3%"><col style="width:40.1%"><col style="width:33.6%"></colgroup><thead><tr><th>영어 (한국어)</th><th>한 줄 뜻</th><th>오늘 실습에서</th></tr></thead>
@@ -875,6 +894,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 3</b> - 4교시 : 멀티에이전트 1</div>
   <h2>Agent(에이전트): LLM + 도구 + 반복</h2>
   <div class="pipe" style="margin-top:20px">
     <div class="lab">한 바퀴</div>
@@ -897,6 +917,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 3</b> - 4교시 : 멀티에이전트 1</div>
   <h2>예측도 도구로: 잘 맞는 대상, 안 맞는 대상</h2>
   <div class="split">
     <div class="later">
@@ -921,6 +942,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 3</b> - 4교시 : 멀티에이전트 1</div>
   <h2>쉬어 가기: 에이전트가 친 사고 두 가지</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:44px; margin-top:18px; flex:none">
     <div><h3 style="font-size:21px; margin-bottom:10px">"고치지 마" 했는데 DB를 지운 에이전트 (2025년 7월)</h3>
@@ -935,7 +957,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide divider" style="--z:1.14">
-  <div class="part">5교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-5</em></div></span></div>
+  <div class="part"><b class="pd">Day 3</b> - 5교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-5</em></div></span></div>
   <div class="where"><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>Multi-agent(멀티에이전트) 2: 전문가 팀</h2>
   <p class="lede">전문가 세 명을 Orchestrator(지휘자)가 이끄는 하나의 팀으로 묶습니다.</p>
@@ -949,6 +971,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 3</b> - 5교시 : 멀티에이전트 2</div>
   <h2>공장 에너지 분석 팀</h2>
   <div class="pipe" style="margin-top:20px">
     <div class="lab">팀</div>
@@ -971,6 +994,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide" style="--z:1.22">
+  <div class="crumb"><b>Day 3</b> - 5교시 : 멀티에이전트 2</div>
   <h2>작은 로컬 모델로 팀을 돌려 보며 겪은 일</h2>
   <ul class="events" style="margin-top:28px">
     <li><b>숫자를 지어낸다</b><span><span class="bl"><span>도구를 안 부르고 숫자를 말함</span><span>그래서 처음 한 번은 꼭 도구를 부르게 코드로 정함</span><span>그 뒤에 지어내는 숫자는 못 막아 🔧 줄과 답을 사람이 견줌</span></span></span></li>
@@ -982,7 +1006,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide divider">
-  <div class="part">6교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-6</em></div></span></div>
+  <div class="part"><b class="pd">Day 3</b> - 6교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-6</em></div></span></div>
   <div class="where"><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>Distillation(증류):<br>큰 모델의 판단을 작은 모델에</h2>
   <p class="lede">LLM(Teacher)의 답을 모아 훨씬 작은 모델(Student)을 가르칩니다.</p>
@@ -996,6 +1020,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide" style="--z:1.08">
+  <div class="crumb"><b>Day 3</b> - 6교시 : 증류</div>
   <h2>Distillation(증류)이란</h2>
   <div class="pipe" style="margin-top:20px">
     <div class="lab">증류</div>
@@ -1017,6 +1042,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide" style="--z:1.04">
+  <div class="crumb"><b>Day 3</b> - 6교시 : 증류</div>
   <h2>쉬어 가기: 남의 AI로 내 AI를 가르치면?</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:48px; margin-top:24px; flex:none">
     <div><h3 style="font-size:22px; margin-bottom:12px">2026년 2월, 한 AI 회사의 발표</h3><div class="big">1,600만 번</div><p style="font-size:20px; margin:8px 0 20px">경쟁사들이 이 회사 모델에 묻고 답을 모아 간 횟수</p><div class="big">2만 4천 개</div><p style="font-size:20px; margin-top:8px">그때 쓴 가짜 계정 (약)</p><p style="font-size:18px; color:var(--muted); margin-top:14px">Anthropic 한쪽의 주장입니다</p></div>
@@ -1027,6 +1053,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 3</b> - 6교시 : 증류</div>
   <h2>쉬어 가기: 최신 AI의 문이 좁아지면?</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:48px; margin-top:14px; flex:none">
     <div><h3 style="font-size:22px; margin-bottom:8px">2026년에 있던 일</h3><div class="cases" style="gap:8px"><div style="padding:7px 18px"><b>6월: 새 모델을 일부에게만</b><span>OpenAI GPT-5.6 Sol, Anthropic Mythos 5.<br>미국 정부의 보안 검토로 승인된 곳만 먼저 씀</span></div><div style="padding:7px 18px"><b>12월 18일: 연구 도움을 막음</b><span>Anthropic, 다음 Opus부터 LLM을 만드는 연구를 막겠다고 발표.<br>일반 코딩은 대상이 아님</span></div><div style="padding:7px 18px"><b>그 뒤: DeClaude(디클로드)</b><span>"Claude를 끊자"는 온라인 불매 운동</span></div></div></div>
@@ -1037,6 +1064,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide" style="--z:1.12">
+  <div class="crumb"><b>Day 3</b> - 6교시 : 증류</div>
   <h2>왜 하필 Orchestrator의 "고르기"를 증류하나</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
@@ -1059,6 +1087,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide" style="--z:1.04">
+  <div class="crumb"><b>Day 3</b> - 6교시 : 증류</div>
   <div class="where"><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>Distillation(증류)의 네 단계</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
@@ -1082,6 +1111,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 3</b> - 6교시 : 증류</div>
   <h2>Student는 Teacher를 얼마나 따라 하나 <span style="font-size:26px; color:var(--muted); font-weight:500"><a href="http://localhost:8888/lab/tree/day3/3_06_distill.ipynb" target="_blank" rel="noopener" title="labs/day3/3_06_distill.ipynb">노트북 3-6</a></span></h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px">
     <div class="steps" style="gap:16px">
@@ -1108,6 +1138,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide" style="--z:1.06">
+  <div class="crumb"><b>Day 3</b> - 6교시 : 증류</div>
   <h2>Distillation(증류)의 빈틈과 메우는 법</h2>
   <div class="pipe" style="margin-top:20px">
     <div class="lab">보강</div>
@@ -1130,6 +1161,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide" style="--z:1.08">
+  <div class="crumb"><b>Day 3</b> - 6교시 : 증류</div>
   <h2>오늘 배운 기술, 왜 나왔고 어디에 쓰이나</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
     <colgroup><col style="width:16.5%"><col style="width:42.9%"><col style="width:40.6%"></colgroup><thead><tr><th>기술</th><th>왜 나왔나</th><th>요즘 쓰이는 곳</th></tr></thead>
@@ -1146,6 +1178,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide" style="--z:1.04">
+  <div class="crumb"><b>Day 3</b> - 6교시 : 증류</div>
   <h2>오늘 기억할 세 가지</h2>
   <div class="cols3" style="margin-top:40px">
     <div><h3>임베딩으로 찾고, RAG로 답한다</h3><p><span class="bl"><span>찾은 문서를 주면 근거를 대며 답함</span><span>없으면 없다고 말함</span></span></p></div>
@@ -1157,6 +1190,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide" style="--z:1.06">
+  <div class="crumb"><b>Day 3</b> - 6교시 : 증류</div>
   <h2>부록: 작은 LLM을 직접 증류 (선택)</h2>
   <div class="cols3" style="margin-top:34px">
     <div><h3>Google Colab · Kaggle</h3><p><span class="bl"><span><b>가장 쉬운 방법</b>(무료 GPU)</span><span>0.5B~1B(5억~10억 개) LLM</span><span><b>LoRA</b>: 덧붙인 작은 가중치만 학습</span></span></p></div>
@@ -1168,6 +1202,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide" style="--z:1.3">
+  <div class="crumb"><b>Day 3</b> - 6교시 : 증류</div>
   <h2>출처와 실습에 쓴 것</h2>
   <ul class="refs">
     <li>실습 <a href="http://localhost:8888/lab/tree/day3/3_01_deep_learning.ipynb" target="_blank" rel="noopener" title="labs/day3/3_01_deep_learning.ipynb">노트북 3-1</a> ~ 3-6: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/tree/main/labs/day3" target="_blank" rel="noopener"><code>labs/day3/</code></a><br>pgvector(5433), Floci 켜기: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/docker-compose.yml" target="_blank" rel="noopener"><code>labs/day3/docker-compose.yml</code></a></li>

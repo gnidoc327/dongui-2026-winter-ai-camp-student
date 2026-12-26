@@ -16,7 +16,11 @@
 @font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url(../fonts/mono-400.woff2) format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url(../fonts/mono-500.woff2) format("woff2"); }
 /* 아래가 비는 장은 글자를 키운다. 배율은 tools/slides/fit.py 가 잰다 (2026-12-26 강사 요청) */
-.slide[style*="--z"] > :not(h2, footer, .where, .part) { zoom: var(--z); }
+.slide[style*="--z"] > :not(h2, footer, .where, .part, .crumb) { zoom: var(--z); }
+/* 장마다 맨 위: Day 1 - 1교시 : 오리엔테이션 */
+.crumb { position: absolute; top: 15px; left: 88px; font-size: 16px; line-height: 1.3; color: var(--muted); letter-spacing: .01em; }
+.part .pd { color: var(--hema); }
+.crumb b { font-family: var(--display); font-weight: 700; color: var(--hema); }
 /* 이론/실습 표시 */
 .kinds { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 .agenda .kinds { display: flex; margin-top: 10px; }
@@ -541,6 +545,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 .big { font-family: var(--display); font-weight: 900; font-size: 56px; line-height: 1; color: var(--hema); }
 </style>
 <section class="slide" style="--z:1.04">
+  <div class="crumb"><b>Day 2</b> - 1교시 : 센서 데이터 다루기</div>
   <h2>오늘 6교시 순서</h2>
   <div class="agenda">
     <div><div class="n">10:00~11:00</div><b>센서 데이터 다루기</b><span>5초 → 1분 → 1시간, Kiro Steering</span><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: <a href="http://localhost:8888/lab/tree/day2/2_01_sensor_data.ipynb" target="_blank" rel="noopener" title="labs/day2/2_01_sensor_data.ipynb">노트북 2-1</a></em></div></div>
@@ -555,6 +560,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 2</b> - 1교시 : 센서 데이터 다루기</div>
   <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>먼저 JupyterLab부터 켭니다</h2>
   <div class="cols" style="grid-template-columns: 1.15fr 1fr; gap:44px; margin-top:22px; flex:none">
@@ -576,6 +582,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide" style="--z:1.04">
+  <div class="crumb"><b>Day 2</b> - 1교시 : 센서 데이터 다루기</div>
   <h2>언제 JupyterLab, 언제 Kiro?</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:19px">
     <colgroup><col style="width:26.3%"><col style="width:27.3%"><col style="width:46.4%"></colgroup><thead><tr><th>하는 일</th><th>여는 곳</th><th>5일 가운데 언제</th></tr></thead>
@@ -591,6 +598,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 2</b> - 1교시 : 센서 데이터 다루기</div>
   <h2>실습 데이터: 공장 설비 13대, 5개월</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
     <colgroup><col style="width:14.4%"><col style="width:85.6%"></colgroup><thead><tr><th>항목</th><th>내용</th></tr></thead>
@@ -608,6 +616,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 2</b> - 1교시 : 센서 데이터 다루기</div>
   <h2>전력 데이터를 읽는 말 여섯 가지</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
     <colgroup><col style="width:16.5%"><col style="width:36.1%"><col style="width:47.3%"></colgroup><thead><tr><th>말</th><th>뜻</th><th>기억할 것</th></tr></thead>
@@ -625,6 +634,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 2</b> - 1교시 : 센서 데이터 다루기</div>
   <h2>오늘 실습: 어디까지 하고, 무엇이 보이면 되나</h2>
   <table class="tbl wide fix" style="margin-top:12px; font-size:18px">
     <colgroup><col style="width:5.7%"><col style="width:25.5%"><col style="width:25.5%"><col style="width:43.3%"></colgroup><thead><tr><th>교시</th><th>여는 노트북 (labs/day2/ 폴더)</th><th>수업에서 할 곳</th><th>이것이 보이면 된 것</th></tr></thead>
@@ -643,7 +653,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide divider" style="--z:1.3">
-  <div class="part">1교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 2-1</em></div></span></div>
+  <div class="part"><b class="pd">Day 2</b> - 1교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 2-1</em></div></span></div>
   <h2>센서 데이터 다루기</h2>
   <p class="lede">센서는 5초마다 값을 보냅니다.<br>설비 13대가 5개월이면 3,000만 줄이 넘습니다.</p>
   <dl class="todo">
@@ -654,6 +664,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 2</b> - 1교시 : 센서 데이터 다루기</div>
   <h2>Time Series(시계열) 데이터의 특징</h2>
   <div class="cols3" style="margin-top:34px">
     <div><h3>순서가 의미다</h3><p><span class="bl"><span>시간 순서대로 쌓인 값</span><span>어제가 오늘에 영향을 줌</span><span>섞으면 정보가 사라짐</span></span></p></div>
@@ -666,6 +677,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 2</b> - 1교시 : 센서 데이터 다루기</div>
   <div class="where"><span><svg class="os" role="img" aria-label="Kiro"><use href="#app-kiro"/></svg>Kiro</span><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>Kiro Steering: 규칙을 한 번만 알려 주기</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
@@ -690,7 +702,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
 </section>
 
 <section class="slide divider" style="--z:1.3">
-  <div class="part">2교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 2-2</em></div></span></div>
+  <div class="part"><b class="pd">Day 2</b> - 2교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 2-2</em></div></span></div>
   <h2>전력 데이터 탐색과 전기요금</h2>
   <p class="lede">1시간 단위로 묶어 둔 데이터를 씁니다.<br>공장 전기요금은 시간대마다 단가가 다릅니다.</p>
   <dl class="todo">
@@ -701,6 +713,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
 </section>
 
 <section class="slide" style="--z:1.12">
+  <div class="crumb"><b>Day 2</b> - 2교시 : 전력 데이터 탐색</div>
   <h2>같은 1kWh도 언제 쓰느냐에 따라 값이 다릅니다</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:19px">
     <colgroup><col style="width:9.5%"><col style="width:21.1%"><col style="width:25.9%"><col style="width:17.6%"><col style="width:25.9%"></colgroup><thead><tr><th>구분</th><th>겨울 단가 (11~2월)</th><th>겨울 시간대</th><th>봄 단가 (3~5월)</th><th>봄 시간대</th></tr></thead>
@@ -716,6 +729,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 2</b> - 2교시 : 전력 데이터 탐색</div>
   <div class="where"><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>실습에서 보는 것</h2>
   <div class="cols3" style="margin-top:26px">
@@ -730,7 +744,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
 </section>
 
 <section class="slide divider" style="--z:1.3">
-  <div class="part">3교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 2-3</em></div></span></div>
+  <div class="part"><b class="pd">Day 2</b> - 3교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 2-3</em></div></span></div>
   <h2>LLM 활용</h2>
   <p class="lede">6교시에 LLM이 리포트를 쓰게 합니다.<br>그 전에 LLM을 다루는 법부터 익힙니다.</p>
   <dl class="todo">
@@ -741,6 +755,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 2</b> - 3교시 : LLM 활용</div>
   <h2>LLM이 답을 만드는 방식</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
@@ -763,6 +778,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
 </section>
 
 <section class="slide" style="--z:1.04">
+  <div class="crumb"><b>Day 2</b> - 3교시 : LLM 활용</div>
   <h2>Token(토큰): LLM이 읽고 쓰는 단위</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
     <colgroup><col style="width:16.1%"><col style="width:31.1%"><col style="width:52.8%"></colgroup><thead><tr><th>토큰으로 세는 것</th><th>어떻게</th><th>이 과정에서</th></tr></thead>
@@ -779,6 +795,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
 </section>
 
 <section class="slide" style="--z:1.12">
+  <div class="crumb"><b>Day 2</b> - 3교시 : LLM 활용</div>
   <h2>Prompt, Context, 그리고 Hallucination</h2>
   <div class="cols3" style="margin-top:34px">
     <div><h3>Prompt (프롬프트)</h3><p><span class="bl"><span>LLM에게 보내는 글 전체</span><span>질문, 역할, 형식, 참고 자료</span></span></p></div>
@@ -791,6 +808,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
 </section>
 
 <section class="slide" style="--z:1.04">
+  <div class="crumb"><b>Day 2</b> - 3교시 : LLM 활용</div>
   <div class="where"><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>쉬어 가기: 세종대왕이 맥북을 던졌다고요?</h2>
   <div class="cols tight18" style="grid-template-columns: 1fr 1fr; gap:48px; margin-top:20px; flex:none">
@@ -803,6 +821,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
 </section>
 
 <section class="slide" style="--z:1.14">
+  <div class="crumb"><b>Day 2</b> - 3교시 : LLM 활용</div>
   <h2>작은 로컬 모델은 이렇게 틀립니다 <span style="font-size:26px; color:var(--muted); font-weight:500">실제로 겪은 일</span></h2>
   <ul class="events" style="margin-top:28px">
     <li><b>숫자 비교를 틀림</b><span><span class="bl"><span><b>질문</b>: "설비 A 1,200kWh, B 800kWh, 어디부터 절감?"</span><span>gemma3:4b는 B가 더 많다고 답함</span><span>Gemini는 A라고 맞게 답함</span></span></span></li>
@@ -814,6 +833,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
 </section>
 
 <section class="slide" style="--z:1.22">
+  <div class="crumb"><b>Day 2</b> - 3교시 : LLM 활용</div>
   <h2>쉬어 가기: 이 시연 영상, 진짜일까?</h2>
   <p style="font-size:21px; margin-top:22px"><b>먼저 1분만 봅니다</b>: <a href="https://www.youtube.com/watch?v=UIZAiXYceBI" target="_blank" rel="noopener">그림을 보며 말로 대화하는 AI (Google 공식, 6분 22초 중 앞 1분, 영어)</a></p>
   <table class="tbl wide" style="margin-top:20px; font-size:20px"><thead><tr><th style="width:50%">영상에서는 (2023년 12월)</th><th>실제로는</th></tr></thead><tbody><tr><td>사람이 말을 걸면 바로 말로 대답</td><td>글로 쓴 지시문을 넣고 받은 답</td></tr><tr><td>그림을 그리는 손을 계속 지켜봄</td><td>영상에서 뽑은 정지 화면 여러 장을 넣음</td></tr><tr><td>기다림 없이 이어지는 대화</td><td>답이 나오는 시간을 줄여 편집</td></tr></tbody></table>
@@ -822,7 +842,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
 </section>
 
 <section class="slide divider" style="--z:1.3">
-  <div class="part">4교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 2-4</em></div></span></div>
+  <div class="part"><b class="pd">Day 2</b> - 4교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 2-4</em></div></span></div>
   <h2>사용량 예측</h2>
   <p class="lede">2교시에 본 요일·시간 패턴으로 공장 전체 전력을 1시간 앞서 예측합니다.</p>
   <dl class="todo">
@@ -834,6 +854,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 2</b> - 4교시 : 사용량 예측</div>
   <h2>예측에 나오는 말</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:19px">
     <colgroup><col style="width:26.3%"><col style="width:35.7%"><col style="width:38.1%"></colgroup><thead><tr><th>영어 (한국어)</th><th>한 줄 뜻</th><th>오늘 실습에서</th></tr></thead>
@@ -851,6 +872,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 2</b> - 4교시 : 사용량 예측</div>
   <h2>쉬어 가기: 강화 10번 실패, 이제 평균회귀?</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:48px; margin-top:24px; flex:none">
     <div><div class="chat" style="margin-bottom:12px"><div class="a">"메이플스토리 강화가 계속 터졌으니 이제 평균회귀할 때 됐다"</div></div><h3 style="font-size:22px; margin-bottom:12px">아닙니다, 30%라면 다음 판도 30% (예시 숫자)</h3><svg viewBox="0 0 540 118" width="100%" role="img" aria-label="실패 열 칸 뒤에도 다음 칸의 성공 확률은 30%" style="font-family:var(--body)"><g><rect x="12" y="18" width="36" height="46" rx="6" fill="#F1F3F6"/><text x="30" y="49" text-anchor="middle" font-size="22" font-weight="700" fill="#C2362B">X</text></g><g><rect x="54" y="18" width="36" height="46" rx="6" fill="#F1F3F6"/><text x="72" y="49" text-anchor="middle" font-size="22" font-weight="700" fill="#C2362B">X</text></g><g><rect x="96" y="18" width="36" height="46" rx="6" fill="#F1F3F6"/><text x="114" y="49" text-anchor="middle" font-size="22" font-weight="700" fill="#C2362B">X</text></g><g><rect x="138" y="18" width="36" height="46" rx="6" fill="#F1F3F6"/><text x="156" y="49" text-anchor="middle" font-size="22" font-weight="700" fill="#C2362B">X</text></g><g><rect x="180" y="18" width="36" height="46" rx="6" fill="#F1F3F6"/><text x="198" y="49" text-anchor="middle" font-size="22" font-weight="700" fill="#C2362B">X</text></g><g><rect x="222" y="18" width="36" height="46" rx="6" fill="#F1F3F6"/><text x="240" y="49" text-anchor="middle" font-size="22" font-weight="700" fill="#C2362B">X</text></g><g><rect x="264" y="18" width="36" height="46" rx="6" fill="#F1F3F6"/><text x="282" y="49" text-anchor="middle" font-size="22" font-weight="700" fill="#C2362B">X</text></g><g><rect x="306" y="18" width="36" height="46" rx="6" fill="#F1F3F6"/><text x="324" y="49" text-anchor="middle" font-size="22" font-weight="700" fill="#C2362B">X</text></g><g><rect x="348" y="18" width="36" height="46" rx="6" fill="#F1F3F6"/><text x="366" y="49" text-anchor="middle" font-size="22" font-weight="700" fill="#C2362B">X</text></g><g><rect x="390" y="18" width="36" height="46" rx="6" fill="#F1F3F6"/><text x="408" y="49" text-anchor="middle" font-size="22" font-weight="700" fill="#C2362B">X</text></g><rect x="440" y="8" width="90" height="66" rx="8" fill="#EAF0FF" stroke="#1F4ED8" stroke-width="3"/><text x="485" y="49" text-anchor="middle" font-size="25" font-weight="900" fill="#1F4ED8">30%</text><text x="219" y="98" text-anchor="middle" font-size="18" fill="#5b6573">10번 내리 실패 (100번 중 3번쯤 있는 일)</text><text x="485" y="98" text-anchor="middle" font-size="18" font-weight="700" fill="#1F4ED8">그대로</text></svg><p style="font-size:19px; margin-top:8px">게임은 지난 실패를 기억하지 않습니다<br>이 착각의 이름은 <b>Gambler's Fallacy(도박사의 오류)</b></p></div>
@@ -861,6 +883,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
 </section>
 
 <section class="slide" style="--z:1.3">
+  <div class="crumb"><b>Day 2</b> - 4교시 : 사용량 예측</div>
   <h2>트리 모델: 앞 트리의 실수를 고쳐 갑니다</h2>
   <p class="mini" style="margin-top:20px; font-size:20px">어제 본 <b>Decision Tree</b> = 질문을 이어 가며 답을 정하는 모델<br>이것을 여러 개 이어 남은 오차를 줄여 갑니다 (숫자는 예시)</p>
   <svg viewBox="0 0 1084 224" role="img" aria-label="실제 100kW를 트리 세 개가 80, 95, 99로 차례로 맞혀 가고 남은 오차가 20, 5, 1로 줄어드는 그림" style="display:block; width:100%; max-width:1084px; margin:18px auto 0; font-family:var(--body); "><rect x="4" y="14" width="190" height="196" rx="10" fill="#E1F2EC"/><text x="99" y="52" text-anchor="middle" font-size="19" font-weight="700" fill="#0B7A5E">맞혀야 할 값</text><text x="99" y="122" text-anchor="middle" font-size="36" font-weight="700" fill="#1d232b">100 kW</text><text x="99" y="160" text-anchor="middle" font-size="18" font-weight="500" fill="#5b6573">실제 전력</text><path d="M206 112h26m-9 -8l9 8l-9 8" fill="none" stroke="#1F4ED8" stroke-width="3"/><rect x="246" y="14" width="236" height="196" rx="10" fill="#EAF0FF"/><text x="364" y="48" text-anchor="middle" font-size="20" font-weight="700" fill="#1F4ED8">Tree 1</text><text x="364" y="96" text-anchor="middle" font-size="36" font-weight="700" fill="#1d232b">80</text><text x="364" y="134" text-anchor="middle" font-size="19" font-weight="500" fill="#1d232b">지금까지 80</text><rect x="284" y="154" width="160" height="38" rx="19" fill="#FBE9E7"/><text x="364" y="179" text-anchor="middle" font-size="19" font-weight="700" fill="#C2362B">남은 오차 20</text><path d="M492 112h26m-9 -8l9 8l-9 8" fill="none" stroke="#1F4ED8" stroke-width="3"/><rect x="532" y="14" width="236" height="196" rx="10" fill="#EAF0FF"/><text x="650" y="48" text-anchor="middle" font-size="20" font-weight="700" fill="#1F4ED8">Tree 2</text><text x="650" y="96" text-anchor="middle" font-size="36" font-weight="700" fill="#1d232b">+15</text><text x="650" y="134" text-anchor="middle" font-size="19" font-weight="500" fill="#1d232b">지금까지 80 + 15 = 95</text><rect x="570" y="154" width="160" height="38" rx="19" fill="#FBE9E7"/><text x="650" y="179" text-anchor="middle" font-size="19" font-weight="700" fill="#C2362B">남은 오차 5</text><path d="M778 112h26m-9 -8l9 8l-9 8" fill="none" stroke="#1F4ED8" stroke-width="3"/><rect x="818" y="14" width="236" height="196" rx="10" fill="#EAF0FF"/><text x="936" y="48" text-anchor="middle" font-size="20" font-weight="700" fill="#1F4ED8">Tree 3</text><text x="936" y="96" text-anchor="middle" font-size="36" font-weight="700" fill="#1d232b">+4</text><text x="936" y="134" text-anchor="middle" font-size="19" font-weight="500" fill="#1d232b">지금까지 95 + 4 = 99</text><rect x="856" y="154" width="160" height="38" rx="19" fill="#FBE9E7"/><text x="936" y="179" text-anchor="middle" font-size="19" font-weight="700" fill="#C2362B">남은 오차 1</text></svg>
@@ -869,6 +892,7 @@ fileMatchPattern: <span class="k">"**/*.ipynb"</span>
 </section>
 
 <section class="slide" style="--z:1.12">
+  <div class="crumb"><b>Day 2</b> - 4교시 : 사용량 예측</div>
   <h2>예측의 세 단계</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
@@ -891,6 +915,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 </section>
 
 <section class="slide" style="--z:1.16">
+  <div class="crumb"><b>Day 2</b> - 4교시 : 사용량 예측</div>
   <div class="where"><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>Baseline(견줄 기준)보다 나은가? <span style="font-size:26px; color:var(--muted); font-weight:500"><a href="http://localhost:8888/lab/tree/day2/2_04_forecast.ipynb" target="_blank" rel="noopener" title="labs/day2/2_04_forecast.ipynb">노트북 2-4</a></span></h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px">
@@ -915,6 +940,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 2</b> - 4교시 : 사용량 예측</div>
   <div class="where"><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span><span><svg class="os" role="img" aria-label="Kiro"><use href="#app-kiro"/></svg>Kiro</span></div>
   <h2>Kiro Hooks: 저장할 때마다 품질 자동 점검</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
@@ -938,7 +964,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 </section>
 
 <section class="slide divider" style="--z:1.3">
-  <div class="part">5교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 2-5</em></div></span></div>
+  <div class="part"><b class="pd">Day 2</b> - 5교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 2-5</em></div></span></div>
   <h2>Anomaly Detection(이상탐지)</h2>
   <p class="lede">4교시에는 '얼마나 쓸지'를 맞혔습니다.<br>이번에는 '평소와 다른 때'를 찾습니다.</p>
   <dl class="todo">
@@ -950,6 +976,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 2</b> - 5교시 : 이상탐지</div>
   <h2>이상탐지에 나오는 말</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
     <colgroup><col style="width:26.3%"><col style="width:31.0%"><col style="width:42.7%"></colgroup><thead><tr><th>영어 (한국어)</th><th>한 줄 뜻</th><th>오늘 실습에서</th></tr></thead>
@@ -967,6 +994,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 2</b> - 5교시 : 이상탐지</div>
   <div class="where"><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>이상을 찾는 두 방법</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:24px; flex:none">
@@ -983,6 +1011,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 2</b> - 5교시 : 이상탐지</div>
   <h2>두 방법으로 찾고, 정답표로 채점하기 <span style="font-size:26px; color:var(--muted); font-weight:500"><a href="http://localhost:8888/lab/tree/day2/2_05_anomaly.ipynb" target="_blank" rel="noopener" title="labs/day2/2_05_anomaly.ipynb">노트북 2-5</a>의 결과</span></h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
     <colgroup><col style="width:13.7%"><col style="width:26.8%"><col style="width:22.1%"><col style="width:37.5%"></colgroup><thead><tr><th>누가 찾았나</th><th>숨겨 둔 이상</th><th>z-점수 (전력만)</th><th>IsolationForest (전력·역률·전류)</th></tr></thead>
@@ -1002,7 +1031,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 </section>
 
 <section class="slide divider" style="--z:1.3">
-  <div class="part">6교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 2-6</em></div></span></div>
+  <div class="part"><b class="pd">Day 2</b> - 6교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 2-6</em></div></span></div>
   <h2>LLM 리포트 자동화</h2>
   <p class="lede">오늘 다룬 사용량·요금, 예측, 이상탐지를 모아 매일 아침 받는 리포트를 만듭니다.</p>
   <dl class="todo">
@@ -1015,6 +1044,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 </section>
 
 <section class="slide" style="--z:1.04">
+  <div class="crumb"><b>Day 2</b> - 6교시 : LLM 리포트 자동화</div>
   <h2>쉬어 가기: 피자 치즈가 떨어지면 접착제를?</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:48px; margin-top:24px; flex:none">
     <div><h3 style="font-size:22px; margin-bottom:12px">검색 결과를 요약하는 AI (2024년 5월)</h3><div class="chat"><div class="q">치즈가 피자에서 자꾸 떨어져요</div><div class="a">소스에 <b>무독성 접착제</b>를 조금 섞어 보세요.</div><div class="q">돌은 몇 개나 먹어야 해?</div><div class="a">하루에 <b>작은 돌 하나</b>를 드세요.</div><small>보도된 내용을 줄여 옮긴 글 (실제 화면 아님)<br>따라 하지 않습니다</small></div></div>
@@ -1025,6 +1055,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 2</b> - 6교시 : LLM 리포트 자동화</div>
   <div class="where"><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>Tool Calling(도구 호출): 실행은 우리 코드가</h2>
   <div class="pipe" style="margin-top:20px">
@@ -1048,6 +1079,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 </section>
 
 <section class="slide" style="--z:1.08">
+  <div class="crumb"><b>Day 2</b> - 6교시 : LLM 리포트 자동화</div>
   <h2>오늘 기억할 세 가지</h2>
   <div class="cols3" style="margin-top:40px">
     <div><h3>목적에 맞는 단위</h3><p><span class="bl"><span>요금은 1시간, 순간 이상은 1분</span><span>묶으면 흐름이 보이고 순간은 사라짐</span></span></p></div>
@@ -1059,6 +1091,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 </section>
 
 <section class="slide" style="--z:1.08">
+  <div class="crumb"><b>Day 2</b> - 6교시 : LLM 리포트 자동화</div>
   <h2>출처와 실습에 쓴 것</h2>
   <ul class="refs">
     <li>실습 노트북: <a href="http://localhost:8888/lab/tree/day2" target="_blank" rel="noopener">labs/day2/2_01 ~ 2_06</a></li>

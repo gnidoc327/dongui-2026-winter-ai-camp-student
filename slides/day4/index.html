@@ -16,7 +16,11 @@
 @font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url(../fonts/mono-400.woff2) format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url(../fonts/mono-500.woff2) format("woff2"); }
 /* 아래가 비는 장은 글자를 키운다. 배율은 tools/slides/fit.py 가 잰다 (2026-12-26 강사 요청) */
-.slide[style*="--z"] > :not(h2, footer, .where, .part) { zoom: var(--z); }
+.slide[style*="--z"] > :not(h2, footer, .where, .part, .crumb) { zoom: var(--z); }
+/* 장마다 맨 위: Day 1 - 1교시 : 오리엔테이션 */
+.crumb { position: absolute; top: 15px; left: 88px; font-size: 16px; line-height: 1.3; color: var(--muted); letter-spacing: .01em; }
+.part .pd { color: var(--hema); }
+.crumb b { font-family: var(--display); font-weight: 700; color: var(--hema); }
 /* 이론/실습 표시 */
 .kinds { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 .agenda .kinds { display: flex; margin-top: 10px; }
@@ -541,6 +545,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 4</b> - 1교시 : 서비스 구조와 Kiro Specs</div>
   <h2>오늘 6교시 순서</h2>
   <div class="agenda">
     <div><div class="n">10:00~11:00</div><b>서비스 구조와 Kiro Specs</b><span>3계층 구조, 예제 시연<br>만들 기능 정하기</span><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 요구사항 쓰기</em></div></div>
@@ -555,7 +560,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 </section>
 
 <section class="slide divider" style="--z:1.3">
-  <div class="part">1교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 요구사항 쓰기</em></div></span></div>
+  <div class="part"><b class="pd">Day 4</b> - 1교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 요구사항 쓰기</em></div></span></div>
   <h2>서비스 구조와 Kiro Specs</h2>
   <p class="lede">3일차까지 만든 것은 내 노트북 안에만 있습니다.<br>오늘은 남도 쓸 수 있게 인터넷에 올립니다(<strong>배포</strong>).</p>
   <dl class="todo">
@@ -566,6 +571,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 4</b> - 1교시 : 서비스 구조와 Kiro Specs</div>
   <h2>지금까지 만든 것이 오늘 서비스가 됩니다</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:18.5px">
     <colgroup><col style="width:26.3%"><col style="width:27.3%"><col style="width:46.4%"></colgroup><thead><tr><th>3일차까지 만든 것</th><th>어디서</th><th>오늘 서비스의 어디에</th></tr></thead>
@@ -582,6 +588,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 </section>
 
 <section class="slide" style="--z:1.16">
+  <div class="crumb"><b>Day 4</b> - 1교시 : 서비스 구조와 Kiro Specs</div>
   <h2>오늘 나오는 말 여섯 개 <span style="font-size:26px; color:var(--muted); font-weight:500">나머지는 <a href='https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#오늘-나오는-말-한-줄-설명' target='_blank' rel='noopener'>4일차 README의 '오늘 나오는 말'</a></span></h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
     <colgroup><col style="width:21.3%"><col style="width:30.2%"><col style="width:48.5%"></colgroup><thead><tr><th>말</th><th>한 줄 뜻</th><th>오늘은</th></tr></thead>
@@ -598,6 +605,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 4</b> - 1교시 : 서비스 구조와 Kiro Specs</div>
   <h2>3계층 구조: 화면 · API · 데이터</h2>
   <div class="pipe" style="margin-top:20px">
     <div class="lab">서비스</div>
@@ -620,6 +628,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 </section>
 
 <section class="slide" style="--z:1.1">
+  <div class="crumb"><b>Day 4</b> - 1교시 : 서비스 구조와 Kiro Specs</div>
   <h2>왜 나눠서 만들까</h2>
   <div class="cols3" style="margin-top:34px">
     <div><h3>각자 따로 바꾼다</h3><p><span class="bl"><span>화면을 고쳐도 모델은 그대로</span><span>모델을 새로 학습해도 화면은 그대로</span></span></p></div>
@@ -632,6 +641,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 </section>
 
 <section class="slide" style="--z:1.04">
+  <div class="crumb"><b>Day 4</b> - 1교시 : 서비스 구조와 Kiro Specs</div>
   <div class="where"><span><svg class="os" role="img" aria-label="Kiro"><use href="#app-kiro"/></svg>Kiro</span></div>
   <h2>Kiro Specs: 만들기 전에 적는다</h2>
   <div class="cols" style="grid-template-columns:1fr 1fr; gap:44px; margin-top:24px; flex:none">
@@ -651,7 +661,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 </section>
 
 <section class="slide divider" style="--z:1.3">
-  <div class="part">2교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 배포</em></div></span></div>
+  <div class="part"><b class="pd">Day 4</b> - 2교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 배포</em></div></span></div>
   <h2>첫 배포</h2>
   <p class="lede">템플릿을 고치지 않은 그대로 인터넷에 먼저 올립니다.<br>그러면 다음 교시부터 하나 붙일 때마다 내 주소에서 바로 확인할 수 있습니다.</p>
   <dl class="todo">
@@ -663,6 +673,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 </section>
 
 <section class="slide" style="--z:1.16">
+  <div class="crumb"><b>Day 4</b> - 2교시 : 첫 배포</div>
   <h2>코드를 인터넷에 올릴 때 나오는 말</h2>
   <table class="tbl wide fix calm" style="margin-top:22px; font-size:19px">
     <colgroup><col style="width:20.8%"><col style="width:34.7%"><col style="width:44.5%"></colgroup><thead><tr><th>말</th><th>한 줄 뜻</th><th>오늘 실습에서</th></tr></thead>
@@ -680,6 +691,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 4</b> - 2교시 : 첫 배포</div>
   <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span></div>
   <h2>첫 배포: 복사 → GitHub → Vercel</h2>
   <div class="cols" style="grid-template-columns:1fr 1fr; gap:44px; margin-top:16px; flex:none">
@@ -700,6 +712,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 4</b> - 2교시 : 첫 배포</div>
   <div class="where"><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
   <h2>어디가 안 됐는지 바로 보이게: 검사 도구</h2>
   <div class="cols" style="grid-template-columns:1fr 1.25fr; gap:44px; margin-top:24px; flex:none">
@@ -718,6 +731,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 </section>
 
 <section class="slide" style="--z:1.3">
+  <div class="crumb"><b>Day 4</b> - 2교시 : 첫 배포</div>
   <h2>쉬어 가기: 새어 나간 키, 몇 초면 쓰일까</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div><div class="big">7.86초</div>
@@ -730,7 +744,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 </section>
 
 <section class="slide divider" style="--z:1.3">
-  <div class="part">3교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: DB</em></div></span></div>
+  <div class="part"><b class="pd">Day 4</b> - 3교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: DB</em></div></span></div>
   <h2>데이터 연결</h2>
   <p class="lede">인터넷에 있는 Vercel은 내 노트북의 DB를 부를 수 없습니다.<br>그래서 인터넷 쪽에 DB(Neon)를 만들고, 1시간 단위로 묶은 전력 데이터를 넣습니다.</p>
   <dl class="todo">
@@ -741,6 +755,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 </section>
 
 <section class="slide" style="--z:1.04">
+  <div class="crumb"><b>Day 4</b> - 3교시 : 데이터 연결</div>
   <div class="where"><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
   <h2>데이터 연결: DB 만들기 → 넣기 → 다시 배포</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
@@ -767,6 +782,7 @@ npm run check -- \
 </section>
 
 <section class="slide" style="--z:1.08">
+  <div class="crumb"><b>Day 4</b> - 3교시 : 데이터 연결</div>
   <h2>Vercel 검사에서 자주 나오는 ❌ (⏭️는 정상)</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:19px">
     <colgroup><col style="width:18.4%"><col style="width:38.1%"><col style="width:43.5%"></colgroup><thead><tr><th>검사 결과 (번호)</th><th>흔한 원인</th><th>고치는 법</th></tr></thead>
@@ -784,7 +800,7 @@ npm run check -- \
 </section>
 
 <section class="slide divider" style="--z:1.26">
-  <div class="part">4교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 예측 서버</em></div></span></div>
+  <div class="part"><b class="pd">Day 4</b> - 4교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 예측 서버</em></div></span></div>
   <h2>모델 연결</h2>
   <p class="lede"><a href="http://localhost:8888/lab/tree/day2/2_04_forecast.ipynb" target="_blank" rel="noopener" title="labs/day2/2_04_forecast.ipynb">노트북 2-4</a>의 예측 모델을 예측 서버로 올리고, 화면의 '예측하기'가 부르게 합니다.</p>
   <dl class="todo">
@@ -795,6 +811,7 @@ npm run check -- \
 </section>
 
 <section class="slide" style="--z:1.12">
+  <div class="crumb"><b>Day 4</b> - 4교시 : 모델 연결</div>
   <h2>모델을 서버로 올릴 때 나오는 말</h2>
   <table class="tbl wide fix calm" style="margin-top:22px; font-size:18.5px">
     <colgroup><col style="width:22.2%"><col style="width:41.0%"><col style="width:36.8%"></colgroup><thead><tr><th>말</th><th>한 줄 뜻</th><th>오늘 실습에서</th></tr></thead>
@@ -813,6 +830,7 @@ npm run check -- \
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 4</b> - 4교시 : 모델 연결</div>
   <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="Kiro"><use href="#app-kiro"/></svg>Kiro</span></div>
   <h2>내 노트북에서 예측 서버 올리고 화면 띄우기</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:16px; flex:none">
@@ -843,6 +861,7 @@ cd ~/my-energy-service &amp;&amp; npm run check</pre>
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 4</b> - 4교시 : 모델 연결</div>
   <h2>Docker 이미지로 예측 서버 만들기</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
@@ -870,6 +889,7 @@ CMD [<span class="k">"app.handler"</span>]</pre>
 </section>
 
 <section class="slide" style="--z:1.18">
+  <div class="crumb"><b>Day 4</b> - 4교시 : 모델 연결</div>
   <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
   <h2>S3 연동: 이미지는 그대로, 모델만 바꾸기</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
@@ -894,6 +914,7 @@ bash day4/lambda/update_model.sh</pre>
 </section>
 
 <section class="slide" style="--z:1.04">
+  <div class="crumb"><b>Day 4</b> - 4교시 : 모델 연결</div>
   <h2>배포한 사이트에서는 왜 예측이 안 되나</h2>
   <div class="cols" style="grid-template-columns:1fr 1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:16px">
@@ -911,6 +932,7 @@ bash day4/lambda/update_model.sh</pre>
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 4</b> - 4교시 : 모델 연결</div>
   <div class="where"><span><svg class="os" role="img" aria-label="Kiro"><use href="#app-kiro"/></svg>Kiro</span></div>
   <h2>Kiro Powers(MCP)로 AWS 다루기 (가짜 AWS)</h2>
   <div class="cols3" style="margin-top:34px">
@@ -923,7 +945,7 @@ bash day4/lambda/update_model.sh</pre>
 </section>
 
 <section class="slide divider" style="--z:1.26">
-  <div class="part">5교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 챗봇</em></div></span></div>
+  <div class="part"><b class="pd">Day 4</b> - 5교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 챗봇</em></div></span></div>
   <h2>LLM 기능과 키 관리</h2>
   <p class="lede">배포한 사이트에 LLM 기능을 켭니다.<br>사용량을 묻고 리포트를 받는 챗봇입니다.</p>
   <dl class="todo">
@@ -936,6 +958,7 @@ bash day4/lambda/update_model.sh</pre>
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 4</b> - 5교시 : LLM 기능과 키 관리</div>
   <div class="where"><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span><span><svg class="os" role="img" aria-label="Kiro"><use href="#app-kiro"/></svg>Kiro</span></div>
   <h2>서비스에 LLM 리포트 붙이기</h2>
   <div class="cols" style="grid-template-columns:1.25fr 1fr; gap:44px; margin-top:16px; flex:none">
@@ -956,6 +979,7 @@ bash day4/lambda/update_model.sh</pre>
 </section>
 
 <section class="slide" style="--z:1.08">
+  <div class="crumb"><b>Day 4</b> - 5교시 : LLM 기능과 키 관리</div>
   <h2>키 관리 규칙</h2>
   <ul class="events" style="margin-top:28px">
     <li><b>LLM 키는 화면에서,<br>내 브라우저에만</b><span><span class="bl"><span>코드, 슬랙, 캡처에 넣지 않습니다(비밀번호와 같음)</span><span>서버에 넣어 두면 주소를 아는 사람이 모두 내 한도를 씀</span></span></span></li>
@@ -968,6 +992,7 @@ bash day4/lambda/update_model.sh</pre>
 </section>
 
 <section class="slide" style="--z:1.06">
+  <div class="crumb"><b>Day 4</b> - 5교시 : LLM 기능과 키 관리</div>
   <h2>쉬어 가기: 말로 챗봇을 속인 사람들</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:32px; margin-top:18px; flex:none">
     <div class="talk"><h3>7만 6천 달러짜리 차를 1달러에 (2023.12)</h3>
@@ -988,6 +1013,7 @@ bash day4/lambda/update_model.sh</pre>
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 4</b> - 5교시 : LLM 기능과 키 관리</div>
   <h2>브라우저 MCP 두 가지: Playwright vs Aside <span style="font-size:26px; color:var(--muted); font-weight:500">시간이 남으면</span></h2>
   <dl class="same"><dt>같은 점</dt><dd><span class="bl"><span>Kiro가 브라우저를 열어 보고 누르게 해 주는 MCP</span></span></dd></dl>
   <table class="tbl wide fix" style="margin-top:14px; font-size:19px">
@@ -1005,6 +1031,7 @@ bash day4/lambda/update_model.sh</pre>
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 4</b> - 5교시 : LLM 기능과 키 관리</div>
   <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="Kiro"><use href="#app-kiro"/></svg>Kiro</span></div>
   <h2>Aside MCP 설치 (선택)</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:16px; flex:none">
@@ -1036,7 +1063,7 @@ kiro-cli mcp add --name playwright \
 </section>
 
 <section class="slide divider" style="--z:1.3">
-  <div class="part">6교시<span class="pk"><div class="kinds"><em class="kind p">실습: 내 주제</em></div></span></div>
+  <div class="part"><b class="pd">Day 4</b> - 6교시<span class="pk"><div class="kinds"><em class="kind p">실습: 내 주제</em></div></span></div>
   <div class="where"><span><svg class="os" role="img" aria-label="Kiro"><use href="#app-kiro"/></svg>Kiro</span></div>
   <h2>개인 미니 프로젝트</h2>
   <p class="lede">Kiro에게 시켜 내 주제로 <strong>한 가지만</strong> 바꾸고 다시 배포합니다.</p>
@@ -1048,6 +1075,7 @@ kiro-cli mcp add --name playwright \
 </section>
 
 <section class="slide">
+  <div class="crumb"><b>Day 4</b> - 6교시 : 개인 미니 프로젝트</div>
   <div class="where"><span><svg class="os" role="img" aria-label="Kiro"><use href="#app-kiro"/></svg>Kiro</span></div>
   <h2>Kiro로 바꿔 보기: 이렇게 시킵니다</h2>
   <table class="tbl wide fix" style="margin-top:14px; font-size:18px">
@@ -1066,6 +1094,7 @@ kiro-cli mcp add --name playwright \
 </section>
 
 <section class="slide" style="--z:1.22">
+  <div class="crumb"><b>Day 4</b> - 6교시 : 개인 미니 프로젝트</div>
   <h2>참고: 같은 역할, 다른 선택지 (오픈소스와 AWS)</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:19px">
     <colgroup><col style="width:17.4%"><col style="width:29.4%"><col style="width:27.4%"><col style="width:25.8%"></colgroup><thead><tr><th>역할</th><th>수업에서</th><th>오픈소스로 직접</th><th>AWS에서</th></tr></thead>
@@ -1082,6 +1111,7 @@ kiro-cli mcp add --name playwright \
 </section>
 
 <section class="slide" style="--z:1.08">
+  <div class="crumb"><b>Day 4</b> - 6교시 : 개인 미니 프로젝트</div>
   <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
   <h2>수업이 끝나면: 끄기 (지우기는 발표 뒤)</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
@@ -1104,6 +1134,7 @@ kiro-cli mcp add --name playwright \
 </section>
 
 <section class="slide" style="--z:1.08">
+  <div class="crumb"><b>Day 4</b> - 6교시 : 개인 미니 프로젝트</div>
   <h2>오늘 기억할 세 가지</h2>
   <div class="cols3" style="margin-top:40px">
     <div><h3>역할을 나눈다</h3><p><span class="bl"><span>화면·API·데이터로 나눔</span><span>따로 고치고, 따로 늘릴 수 있음</span></span></p></div>
@@ -1115,6 +1146,7 @@ kiro-cli mcp add --name playwright \
 </section>
 
 <section class="slide" style="--z:1.3">
+  <div class="crumb"><b>Day 4</b> - 6교시 : 개인 미니 프로젝트</div>
   <h2>출처와 실습에 쓴 것</h2>
   <ul class="refs">
     <li>템플릿과 절차: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md" target="_blank" rel="noopener"><code>labs/day4/README.md</code></a></li>
