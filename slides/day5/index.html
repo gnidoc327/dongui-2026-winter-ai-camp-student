@@ -45,7 +45,10 @@ body {
 }
 body.scroll { overflow: auto; height: auto; padding-block: 16px; }
 
-.stage { position: fixed; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: center; }
+/* 창이 세로로 길면 맨 위에 붙인다. 뒷자리에서 아래쪽 글이 앞사람에 가리지 않게 (2026-12-26 강사 요청). T 를 누르면 가운데(body.mid) */
+.stage { position: fixed; left: 50%; top: 0; width: 1280px; height: 720px; transform-origin: top center; }
+body.mid .stage { top: 50%; transform-origin: center; }
+body.mid .divider { justify-content: center; }
 .slide {
   position: absolute; inset: 0; display: none;
   padding: 52px 88px 104px; box-sizing: border-box;
@@ -145,7 +148,7 @@ ul.plain li span { display: block; font-size: 17px; color: var(--muted); line-he
 .case .small { color: var(--hema-pale); margin-top: 16px; }
 
 /* divider + question */
-.divider { background: var(--paper); justify-content: center; box-shadow: inset 12px 0 0 var(--hema); }
+.divider { background: var(--paper); justify-content: flex-start; box-shadow: inset 12px 0 0 var(--hema); }
 .divider .part { font-family: var(--display); font-size: 22px; color: var(--eosin); font-weight: 700; }
 .divider h2 { color: var(--hema); font-size: 60px; margin-top: 14px; }
 .divider blockquote { margin: 34px 0 0; padding: 18px 24px; border-left: 4px solid var(--eosin); background: var(--eosin-pale); color: var(--ink); font-size: 21px; line-height: 1.7; max-width: 46em; }
@@ -472,7 +475,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline
 /* 운영체제 로고: 글자 크기를 따라간다 */
 svg.os { width: .95em; height: .95em; vertical-align: -.12em; margin-right: .28em; }
 /* 여기서 하는 곳: 장 오른쪽 위 (tools/slides/where.py) */
-.where { position: absolute; top: 20px; right: 88px; display: flex; gap: 8px; font-size: 16px; font-weight: 700; color: var(--ink); }
+.where { position: absolute; top: 14px; right: 88px; display: flex; gap: 8px; font-size: 16px; font-weight: 700; color: var(--ink); }
 .where span { display: inline-flex; align-items: center; padding: 4px 12px 4px 10px; border-radius: 999px; background: #F1F3F6; }
 .where svg.os { width: 1.2em; height: 1.2em; margin-right: .4em; }
 i.osw { font-style: normal; white-space: nowrap; }
@@ -909,7 +912,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 <div id="notepane" hidden></div>
 <div id="ovbar"><b id="ovtitle"></b><span>장을 누르거나 방향키로 골라 Enter · 숫자 + Enter 그 장으로 · Esc 닫기</span><a id="ovdays" href="../index.html">일차 목록 (D)</a></div>
 <div id="jump" hidden></div>
-<div id="help"><button id="btnov" type="button">▦ 펼쳐 보기 (G)</button><a href="../index.html">일차 목록 (D)</a><span>← → 이동 · 숫자 + Enter 그 장으로 · F 전체화면</span></div>
+<div id="help"><button id="btnov" type="button">▦ 펼쳐 보기 (G)</button><button id="btnpos" type="button"></button><a href="../index.html">일차 목록 (D)</a><span>← → 이동 · 숫자 + Enter 그 장으로 · F 전체화면</span></div>
 
 <script>
 (() => {
@@ -936,7 +939,7 @@ i.osw { font-style: normal; white-space: nowrap; }
     }
     slides.forEach(s => s.style.zoom = '');
     const k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
-    stage.style.transform = `translate(-50%, -50%) scale(${k})`;
+    stage.style.transform = `translate(-50%, ${document.body.classList.contains('mid') ? '-50%' : '0'}) scale(${k})`;
     if (ov) layoutOv();
   }
 
@@ -1090,12 +1093,24 @@ i.osw { font-style: normal; white-space: nowrap; }
     else if (k === 'g' || k === 'o') openOv();
     else if (k === 'd') location.href = DAYS;
     else if (k === 'n') openNotes();
+    else if (k === 't') setPos(!document.body.classList.contains('mid'), true);
     else if (k === 'f') {
       const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
       p?.catch?.(() => {});
     }
   });
 
+
+  // 화면 위치: 위(기본) / 가운데. 창이 세로로 길 때만 달라 보인다. 고른 것은 이 브라우저가 기억한다
+  const btnpos = document.getElementById('btnpos');
+  function setPos(mid, save) {
+    document.body.classList.toggle('mid', mid);
+    btnpos.textContent = mid ? '↑ 위로 붙이기 (T)' : '↕ 가운데로 (T)';
+    if (save) try { localStorage.setItem('dongui-pos', mid ? 'mid' : 'top'); } catch (e) {}
+    fit();
+  }
+  btnpos.addEventListener('click', () => { setPos(!document.body.classList.contains('mid'), true); btnpos.blur(); });
+  try { setPos(localStorage.getItem('dongui-pos') === 'mid'); } catch (e) { setPos(false); }
 
   const m = /^#s(\d+)$/.exec(location.hash);
   const all = location.hash === '#all';   // 일차 목록의 "펼쳐 보기": 지난번에 본 장이 보이게 펼친다
