@@ -15,6 +15,8 @@
 @font-face { font-family: "IBM Plex Sans KR"; font-weight: 700; font-display: swap; src: url(../fonts/plex-700.woff2) format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url(../fonts/mono-400.woff2) format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url(../fonts/mono-500.woff2) format("woff2"); }
+/* 아래가 비는 장은 글자를 키운다. 배율은 tools/slides/fit.py 가 잰다 (2026-12-26 강사 요청) */
+.slide[style*="--z"] > :not(h2, footer, .where, .part) { zoom: var(--z); }
 /* 이론/실습 표시 */
 .kinds { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 .agenda .kinds { display: flex; margin-top: 10px; }
@@ -517,7 +519,7 @@ i.osw { font-style: normal; white-space: nowrap; }
     <div class="date"><b>5</b> / 5</div>
     <div class="datecap">교육 마지막 날</div>
     <h1>데이터를 돈으로 잇고,<br>프로젝트를 시작한다</h1>
-    <div class="sub">미니 프로젝트 공유, MES·ERP 연계와 원가 정산, 예제 프로젝트 8개 시연, 팀 구성과 프로젝트 OT<style>
+    <div class="sub">미니 프로젝트 공유, MES·ERP 연계와 원가 정산<br>예제 프로젝트 8개 시연, 팀 구성과 프로젝트 OT<style>
 .steps b { font-size: 20px; }
 .steps span { font-size: 18px; line-height: 1.42; }
 .mini, .agenda span, .tbl th, .tbl small, ul.plain li span { font-size: 18px; }
@@ -531,16 +533,16 @@ i.osw { font-style: normal; white-space: nowrap; }
   <div class="bigribbon" aria-hidden="true"><i style="background:var(--hema-pale)"></i><i style="background:#C7D6F7"></i><i style="background:#8EA8EC"></i><i style="background:var(--eosin)"></i></div>
 </section>
 
-<section class="slide">
+<section class="slide" style="--z:1.04">
   <h2>오늘 6교시 순서</h2>
   <div class="agenda">
     <div><div class="n">10:00~11:00</div><b>미니 프로젝트 공유</b><span>마무리, 결과물 공유와 피드백</span><div class="kinds"><em class="kind p">실습: 마무리와 공유</em></div></div>
     <div><div class="n">11:00~12:00</div><b>제조 데이터 연계</b><span>전력 × 생산(MES)<br>→ 원가(ERP)</span><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: <a href="http://localhost:8888/lab/tree/day5/5_02_mes_erp.ipynb" target="_blank" rel="noopener" title="labs/day5/5_02_mes_erp.ipynb">노트북 5-2</a></em></div></div>
     <div class="lunch"><div class="n rest">12:00~13:00</div><b>점심시간</b></div>
-    <div><div class="n">13:00~14:00</div><b>예제 프로젝트 1</b><span>대시보드, 예측, 이상탐지 알리미</span><div class="kinds"><em class="kind p">실습: 예제 01~03</em></div></div>
+    <div><div class="n">13:00~14:00</div><b>예제 프로젝트 1</b><span>대시보드, 예측,<br>이상탐지 알리미</span><div class="kinds"><em class="kind p">실습: 예제 01~03</em></div></div>
     <div><div class="n">14:00~15:00</div><b>예제 프로젝트 2</b><span>리포트, 원가 정산,<br>AI 어시스턴트, 에이전트 팀</span><div class="kinds"><em class="kind p">실습: 예제 04~08</em></div></div>
     <div><div class="n">15:00~16:00</div><b>팀 구성</b><span>팀, 주제 선정</span><div class="kinds"><em class="kind g">팀 활동</em></div></div>
-    <div><div class="n">16:00~17:00</div><b>프로젝트 OT</b><span>일정, 피드백, 발표 양식, Specs 시작</span><div class="kinds"><em class="kind g">안내</em><em class="kind p">실습: Specs 초안</em></div></div>
+    <div><div class="n">16:00~17:00</div><b>프로젝트 OT</b><span>일정, 피드백, 발표 양식<br>Specs 시작</span><div class="kinds"><em class="kind g">안내</em><em class="kind p">실습: Specs 초안</em></div></div>
   </div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 5-2: <a href="http://localhost:8888/lab/tree/day5/5_02_mes_erp.ipynb" target="_blank" rel="noopener" title="labs/day5/5_02_mes_erp.ipynb">labs/day5/5_02_mes_erp.ipynb</a></span><span class="pg"></span></footer>
 </section>
@@ -552,21 +554,21 @@ i.osw { font-style: normal; white-space: nowrap; }
     <div class="steps" style="gap:13px">
       <div><div class="n">1</div><div><b>터미널을 엽니다</b><span><span class="bl"><span><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows:</i> <b>WSL2(Ubuntu) 터미널</b> (PowerShell 아님)</span><span><i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg>macOS:</i> 터미널</span></span></span></div></div>
       <div><div class="n">2</div><div><b>두 줄을 칩니다</b><span><code style="display:inline-block; margin:3px 0">cd ~/dongui-2026-winter-ai-camp-student/labs</code><br><code>uv run jupyter lab</code></span></div></div>
-      <div><div class="n">3</div><div><b>주소를 브라우저에 붙여 넣습니다 (그림 1)</b><span><span class="bl"><span>저절로 열리면 그대로 씁니다</span><span>주소는 켤 때마다 바뀝니다. 이 터미널은 <b>끄지 않습니다</b></span></span></span></div></div>
-      <div><div class="n">4</div><div><b>슬라이드의 노트북 링크를 누릅니다</b><span><span class="bl"><span>예: <a href="http://localhost:8888/lab/tree/day5/5_02_mes_erp.ipynb" target="_blank" rel="noopener" title="labs/day5/5_02_mes_erp.ipynb">노트북 5-2</a>. 내 JupyterLab에서 바로 열립니다 (그림 2)</span></span></span></div></div>
+      <div><div class="n">3</div><div><b>주소를 브라우저에 붙여 넣습니다 (그림 1)</b><span><span class="bl"><span>저절로 열리면 그대로 씁니다</span><span>이 터미널은 <b>끄지 않습니다</b></span></span></span></div></div>
+      <div><div class="n">4</div><div><b>슬라이드의 노트북 링크를 누릅니다</b><span><span class="bl"><span>내 JupyterLab에서 바로 열립니다 (그림 2)</span><span>예: <a href="http://localhost:8888/lab/tree/day5/5_02_mes_erp.ipynb" target="_blank" rel="noopener" title="labs/day5/5_02_mes_erp.ipynb">노트북 5-2</a></span></span></span></div></div>
     </div>
     <div>
-      <img src="../img/setup-12-jupyter-url.jpg" alt="JupyterLab을 켠 터미널. localhost:8888 주소에 빨간 네모" style="display:block; width:100%; height:176px; object-fit:cover; object-position:left bottom; border-radius:8px; box-shadow:0 0 0 1px var(--rule)">
+      <img src="../img/setup-12-jupyter-url.jpg" alt="JupyterLab을 켠 터미널. localhost:8888 주소에 빨간 네모" style="display:block; width:100%; height:150px; object-fit:cover; object-position:left bottom; border-radius:8px; box-shadow:0 0 0 1px var(--rule)">
       <p class="mini" style="margin:6px 0 12px">그림 1. 빨간 네모를 <b>token 뒤까지</b> 복사</p>
-      <img src="../img/setup-08-jupyterlab.jpg" alt="JupyterLab에서 노트북을 연 화면" style="display:block; width:100%; height:176px; object-fit:cover; object-position:left top; border-radius:8px; box-shadow:0 0 0 1px var(--rule)">
+      <img src="../img/setup-08-jupyterlab.jpg" alt="JupyterLab에서 노트북을 연 화면" style="display:block; width:100%; height:150px; object-fit:cover; object-position:left top; border-radius:8px; box-shadow:0 0 0 1px var(--rule)">
       <p class="mini" style="margin:6px 0 0">그림 2. 왼쪽 목록에서 두 번 눌러도 열립니다</p>
     </div>
   </div>
-  <div class="punch" style="margin-top:14px; font-size:18px"><span class="bl"><span><b>링크를 눌렀는데 로그인 화면이 나오면</b>: 3번 주소를 이 브라우저에서 먼저 엽니다</span><span><b>Kiro에서 하려면</b>: Select Kernel에서 <i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Existing</i> Jupyter Server... → 3번 주소, <i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg>Python</i> Environments... → .venv</span></span></div>
+  <div class="punch" style="margin-top:14px; font-size:18px"><span class="bl"><span><b>링크를 눌렀는데 로그인 화면이 나오면</b>: 3번 주소를 이 브라우저에서 먼저 엽니다</span><span><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg></i><b>Kiro에서 하려면</b>: Select Kernel → Existing Jupyter Server... → 3번 주소</span><span><i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg></i><b>Kiro에서 하려면</b>: Select Kernel → Python Environments... → .venv</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 5-2: <a href="http://localhost:8888/lab/tree/day5/5_02_mes_erp.ipynb" target="_blank" rel="noopener" title="labs/day5/5_02_mes_erp.ipynb">labs/day5/5_02_mes_erp.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
-<section class="slide divider">
+<section class="slide divider" style="--z:1.3">
   <div class="part">1교시<span class="pk"><div class="kinds"><em class="kind p">실습: 마무리와 공유</em></div></span></div>
   <h2>미니 프로젝트 공유</h2>
   <p class="lede">어제까지 데이터 → 예측 → 판단 → 행동을 끝까지 한 번 갔습니다.<br>오늘은 그것을 팀 프로젝트로 넘기는 날입니다.</p>
@@ -578,7 +580,7 @@ i.osw { font-style: normal; white-space: nowrap; }
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide">
+<section class="slide" style="--z:1.06">
   <div class="where"><span><svg class="os" role="img" aria-label="Kiro"><use href="#app-kiro"/></svg>Kiro</span><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span></div>
   <h2>마저 끝내고, 서로 열어 보기</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
@@ -597,11 +599,11 @@ i.osw { font-style: normal; white-space: nowrap; }
       </ul>
     </div>
   </div>
-  <div class="punch" style="margin-top:22px; font-size:18px"><span class="bl"><span><strong>발표하는 시간이 아닙니다.</strong> 막힌 경험이 제일 좋은 소재입니다</span><span>다시 켜는 순서와 글 틀: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day5/mini_share.md" target="_blank" rel="noopener"><code>labs/day5/mini_share.md</code></a></span></span></div>
+  <div class="punch" style="margin-top:22px; font-size:18px"><span class="bl"><span><strong>발표하는 시간이 아닙니다</strong></span><span>막힌 경험이 제일 좋은 소재입니다</span><span>다시 켜는 순서와 글 틀: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day5/mini_share.md" target="_blank" rel="noopener"><code>labs/day5/mini_share.md</code></a></span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide divider">
+<section class="slide divider" style="--z:1.3">
   <div class="part">2교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 5-2</em></div></span></div>
   <h2>제조 데이터 연계: 전기요금을 제품 원가로</h2>
   <p class="lede">전기요금 청구서는 공장 전체에 한 장이라, 어느 제품이 전기를 많이 먹는지 모릅니다.<br>생산 기록을 이어 붙이면 <strong>제품 하나 만드는 데 전기료가 얼마</strong>인지 나옵니다.</p>
@@ -611,7 +613,7 @@ i.osw { font-style: normal; white-space: nowrap; }
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 5-2: <a href="http://localhost:8888/lab/tree/day5/5_02_mes_erp.ipynb" target="_blank" rel="noopener" title="labs/day5/5_02_mes_erp.ipynb">labs/day5/5_02_mes_erp.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
-<section class="slide">
+<section class="slide" style="--z:1.14">
   <h2>공장의 기록장 세 권: EMS · MES · ERP</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:19px">
     <colgroup><col style="width:18.7%"><col style="width:25.6%"><col style="width:17.9%"><col style="width:15.0%"><col style="width:22.8%"></colgroup><thead><tr><th>이름</th><th>무엇을 적나</th><th>빵집으로 치면</th><th>오늘 쓰는 것</th><th>현장에서는</th></tr></thead>
@@ -622,7 +624,7 @@ i.osw { font-style: normal; white-space: nowrap; }
     </tbody>
   </table>
   <p class="mini" style="margin-top:14px">더 보기: <a href="https://www.ibm.com/kr-ko/think/topics/mes-system" target="_blank" rel="noopener">MES란 (IBM)</a> · <a href="https://www.ibm.com/kr-ko/think/topics/enterprise-resource-planning" target="_blank" rel="noopener">ERP란 (IBM)</a> · <a href="https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171751/view" target="_blank" rel="noopener">유럽 탄소국경조정제도 (산업통상부)</a></p>
-  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>기록장이 따로라서 <strong>이어 붙여야</strong> 제품별 숫자가 나옵니다</span><span><b>탄소국경조정제도</b>: 유럽연합은 2026년부터 철강, 알루미늄 같은 수입품에 탄소만큼 비용을 매깁니다</span></span></div>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>기록장이 따로라서 <strong>이어 붙여야</strong> 제품별 숫자가 나옵니다</span><span><b>탄소국경조정제도</b>: 유럽연합이 2026년부터 시행합니다</span><span>철강, 알루미늄 같은 수입품에 탄소만큼 비용을 매깁니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
@@ -643,11 +645,11 @@ i.osw { font-style: normal; white-space: nowrap; }
       <tr><td>개당 전기원가</td><td><span class="bl"><span>브래킷 38.7원, 커버 50.2원</span><span>하우징 63.2원(브래킷의 1.6배)</span></span></td><td>(직접 + 공용) ÷ 만든 개수</td></tr>
     </tbody>
   </table>
-  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>공용 요금을 나누는 <strong>규칙을 바꾸면 원가가 달라집니다</strong>. 규칙은 회사가 정합니다</span><span>예: 가동 시간으로 나누면 브래킷 38.7 → 34.9원</span></span></div>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>공용 요금을 나누는 <strong>규칙을 바꾸면 원가가 달라집니다</strong></span><span>규칙은 회사가 정합니다</span><span>예: 가동 시간으로 나누면 브래킷 38.7 → 34.9원</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide">
+<section class="slide" style="--z:1.06">
   <div class="where"><span><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>JupyterLab</span></div>
   <h2>실습: 노트북 5-2를 5절까지</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
@@ -655,7 +657,7 @@ i.osw { font-style: normal; white-space: nowrap; }
       <div><div class="n">1</div><div><b>1·2절: 이어 붙이기</b><span><span class="bl"><span><a href="http://localhost:8888/lab/tree/day5/5_02_mes_erp.ipynb" target="_blank" rel="noopener" title="labs/day5/5_02_mes_erp.ipynb"><code>labs/day5/5_02_mes_erp.ipynb</code></a>를 위에서부터 실행</span><span>생산 기록 옆에 전기요금(<code>cost</code>)이 붙으면 성공</span></span></span></div></div>
       <div><div class="n">2</div><div><b>3절: 공용 요금 나누기</b><span><span class="bl"><span><code>RULE</code>을 <code>"hours"</code>로 바꿔 다시 실행</span><span>어느 제품이 몇 원 달라지나요?</span></span></span></div></div>
       <div><div class="n">3</div><div><b>4절: 전표 만들기</b><span>전표 합계와 전체 요금이 <b>둘 다 642.3만원</b>이면 성공</span></div></div>
-      <div><div class="n">4</div><div><b>5절: 월별로 보기</b><span>3월에 개당 원가가 내려간 까닭: 덜 써서? 단가가 싸져서?</span></div></div>
+      <div><div class="n">4</div><div><b>5절: 월별로 보기</b><span><span class="bl"><span>3월에 개당 원가가 내려갔습니다</span><span>덜 써서일까요, 단가가 싸져서일까요?</span></span></span></div></div>
     </div>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">실습에 나오는 회계 말</h3>
@@ -670,25 +672,25 @@ i.osw { font-style: normal; white-space: nowrap; }
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide divider">
+<section class="slide divider" style="--z:1.16">
   <div class="part">3·4교시<span class="pk"><b>3교시</b><div class="kinds"><em class="kind p">실습: 예제 01~03</em></div></span><span class="pk"><b>4교시</b><div class="kinds"><em class="kind p">실습: 예제 04~08</em></div></span></div>
   <h2>예제 프로젝트 8개</h2>
-  <p class="lede">앞에서 한 노트북을 바로 실행되게 옮긴 것입니다.<br>그대로 내지 않고, <strong>무엇을 키울지</strong> 고르는 시간입니다. <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/project-topics.md" target="_blank" rel="noopener">주제 10선</a>이 모두 여기서 시작합니다.</p>
+  <p class="lede">앞에서 한 노트북을 바로 실행되게 옮긴 것입니다.<br>그대로 내지 않고, <strong>무엇을 키울지</strong> 고르는 시간입니다.<br><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/project-topics.md" target="_blank" rel="noopener">주제 10선</a>이 모두 여기서 시작합니다.</p>
   <dl class="todo">
     <dt>3교시</dt><dd><ul><li><span>01 ~ 03</span></li></ul></dd>
-    <dt>4교시</dt><dd><ul><li><span>04 ~ 08. <b>LLM이나 에이전트</b>가 들어갑니다(05만 계산)</span></li></ul></dd>
-    <dt>09는</dt><dd><ul><li><span>웹 검색. 팀 프로젝트에 붙이는 부품이라 수업에서는 돌리지 않습니다</span></li></ul></dd>
+    <dt>4교시</dt><dd><ul><li><span>04 ~ 08</span></li><li><span><b>LLM이나 에이전트</b>가 들어갑니다(05만 계산)</span></li></ul></dd>
+    <dt>09는</dt><dd><ul><li><span>팀 프로젝트에 붙이는 웹 검색 부품입니다</span></li><li><span>수업에서는 돌리지 않습니다</span></li></ul></dd>
     <dt>따라 할 문서</dt><dd><ul><li><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/README.md" target="_blank" rel="noopener"><code>labs/examples/README.md</code></a></span></li></ul></dd>
   </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide">
+<section class="slide" style="--z:1.06">
   <h2>예제에 나오는 말</h2>
   <table class="tbl wide fix calm" style="margin-top:22px; font-size:18.5px">
-    <colgroup><col style="width:26.3%"><col style="width:32.9%"><col style="width:40.9%"></colgroup><thead><tr><th>말</th><th>한 줄 뜻</th><th>예제에서</th></tr></thead>
+    <colgroup><col style="width:26.3%"><col style="width:40.5%"><col style="width:33.2%"></colgroup><thead><tr><th>말</th><th>한 줄 뜻</th><th>예제에서</th></tr></thead>
     <tbody>
-      <tr><td>Gradio (그라디오)</td><td>파이썬 함수를 웹 화면으로 바꿔 주는 도구</td><td>01 ~ 07의 화면. <a href="http://localhost:8888/lab/tree/day1/1_05_missions.ipynb" target="_blank" rel="noopener" title="labs/day1/1_05_missions.ipynb">노트북 1-5</a>, <a href="http://localhost:8888/lab/tree/day3/3_05_multi_agent_team.ipynb" target="_blank" rel="noopener" title="labs/day3/3_05_multi_agent_team.ipynb">노트북 3-5</a>에서 써 봄</td></tr>
+      <tr><td>Gradio (그라디오)</td><td>파이썬 함수를 웹 화면으로 바꿔 주는 도구</td><td><span class="bl"><span>01 ~ 07의 화면</span><span><a href="http://localhost:8888/lab/tree/day1/1_05_missions.ipynb" target="_blank" rel="noopener" title="labs/day1/1_05_missions.ipynb">노트북 1-5</a>, <a href="http://localhost:8888/lab/tree/day3/3_05_multi_agent_team.ipynb" target="_blank" rel="noopener" title="labs/day3/3_05_multi_agent_team.ipynb">노트북 3-5</a>에서 써 봄</span></span></td></tr>
       <tr><td>Dashboard (대시보드)</td><td>여러 숫자와 그래프를 한 화면에 모은 것</td><td>01: 설비별 사용량과 요금</td></tr>
       <tr><td>Threshold (임계값)</td><td>이만큼 벗어나면 경보를 울리는 기준</td><td>03: 평소 흔들림의 2 ~ 4.5배</td></tr>
       <tr><td>AI Assistant (AI 어시스턴트)</td><td>말로 물으면 도구를 골라 답하는 챗봇</td><td>06: 에이전트 하나</td></tr>
@@ -709,7 +711,7 @@ i.osw { font-style: normal; white-space: nowrap; }
       <div><div class="n">1</div><div><b>예제 하나 실행</b><span><span class="bl"><span>labs 폴더에서</span><span><code>uv run python examples/03_anomaly/app.py</code></span><span>다른 예제는 Ctrl+C로 끄고 폴더 이름만 바꾸기</span></span></span></div></div>
       <div><div class="n">2</div><div><b>입력을 바꿔 보기</b><span>설비, 기간, 기준값을 바꾸면 무엇이 달라지나요?</span></div></div>
       <div><div class="n">3</div><div><b><code>app.py</code> 열어 보기</b><span>계산하는 함수(<code>def</code>로 시작)를 찾고, 모르면 Kiro에게 묻기</span></div></div>
-      <div><div class="n">4</div><div><b>키울 것 하나 적기</b><span><a href='https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/tree/main/labs/examples' target='_blank' rel='noopener'>예제 README</a>의 "이렇게 키워 보세요" 참고. 슬랙에 한 줄</span></div></div>
+      <div><div class="n">4</div><div><b>키울 것 하나 적기</b><span><span class="bl"><span><a href='https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/tree/main/labs/examples' target='_blank' rel='noopener'>예제 README</a>의 "이렇게 키워 보세요" 참고</span><span>슬랙에 한 줄</span></span></span></div></div>
     </div>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">바꿔 볼 것 (예)</h3>
@@ -717,15 +719,16 @@ i.osw { font-style: normal; white-space: nowrap; }
         <li style="font-size:19px"><strong>01 대시보드</strong><span>설비를 하나씩 골라, 최대부하 비중이 절반을 넘는 곳 찾기</span></li>
         <li style="font-size:19px"><strong>03 이상탐지 알리미</strong><span>3호기에서 기준을 2, 4.5로 바꾸면 경보 수는?</span></li>
         <li style="font-size:19px"><strong>06 어시스턴트</strong><span>날짜 없이 "3호기 역률이 낮았던 날은?"</span></li>
-        <li style="font-size:19px"><strong>07 에이전트 팀</strong><span>'절감 토론'. 반박을 듣고 제안이 바뀌나요?</span></li>
+        <li style="font-size:19px"><strong>07 에이전트 팀</strong><span><span class="bl"><span>'절감 토론 팀'을 골라 실행</span><span>반박을 듣고 제안이 바뀌나요?</span></span></span></li>
       </ul>
     </div>
   </div>
-  <div class="punch" style="margin-top:22px; font-size:18px"><span class="bl"><span>화면이 안 열리면 브라우저에서 <a href='http://127.0.0.1:7860' target='_blank' rel='noopener'><code>http://127.0.0.1:7860</code></a></span><span>예제는 출발점입니다. <strong>무엇을 더 키웠는지</strong>가 프로젝트입니다</span></span></div>
+  <div class="punch" style="margin-top:22px; font-size:18px"><span class="bl"><span>화면이 안 열리면 브라우저에서 <a href='http://127.0.0.1:7860' target='_blank' rel='noopener'><code>http://127.0.0.1:7860</code></a></span><span>예제는 출발점입니다</span><span><strong>무엇을 더 키웠는지</strong>가 프로젝트입니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
+  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
   <h2>예제 프로젝트 1: 보고, 예측하고, 경보하기</h2>
   <div class="pics" style="grid-template-columns:1fr 1fr 1fr">
     <div><h3>01 설비 대시보드</h3><img src="../img/preview-ex1.jpg" alt="01 설비 대시보드"><span class="bl"><span>설비별 사용량과 요금을 한눈에</span><span>설비 3대 한 주 <b>4,234kWh, 55만 원</b></span><span>배운 곳: <a href="http://localhost:8888/lab/tree/day2/2_01_sensor_data.ipynb" target="_blank" rel="noopener" title="labs/day2/2_01_sensor_data.ipynb">노트북 2-1</a>, <a href="http://localhost:8888/lab/tree/day2/2_02_eda_cost.ipynb" target="_blank" rel="noopener" title="labs/day2/2_02_eda_cost.ipynb">노트북 2-2</a></span></span></div>
@@ -743,28 +746,28 @@ i.osw { font-style: normal; white-space: nowrap; }
     <div><h3>05 원가 정산</h3><img src="../img/preview-ex5.jpg" alt="05 원가 정산"><span class="bl"><span>제품 한 개의 전기 원가</span><span>브래킷 38.8 / 커버 50.3 / 하우징 62.9원</span><span>배운 곳: <a href="http://localhost:8888/lab/tree/day5/5_02_mes_erp.ipynb" target="_blank" rel="noopener" title="labs/day5/5_02_mes_erp.ipynb">노트북 5-2</a></span></span></div>
     <div><h3>06 AI 어시스턴트</h3><img src="../img/preview-ex6.jpg" alt="06 AI 어시스턴트"><span class="bl"><span>물으면 LLM이 <b>도구를 골라</b> 답함</span><span>"3호기 역률이 지난주랑 비교해 어땠어?"</span><span>배운 곳: <a href="http://localhost:8888/lab/tree/day2/2_06_llm_report.ipynb" target="_blank" rel="noopener" title="labs/day2/2_06_llm_report.ipynb">노트북 2-6</a>, <a href="http://localhost:8888/lab/tree/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener" title="labs/day3/3_04_multi_agent.ipynb">노트북 3-4</a></span></span></div>
   </div>
-  <div class="punch" style="margin-top:18px; font-size:19px"><span class="bl"><span>LLM 예제는 <b>Gemini 권장</b>. 작은 로컬 모델은 날짜나 숫자를 틀릴 때가 있습니다</span><span>무료 등급은 1분에 15번까지. 넘으면 화면이 1분쯤 멈춥니다</span><span>05의 원가가 <a href="http://localhost:8888/lab/tree/day5/5_02_mes_erp.ipynb" target="_blank" rel="noopener" title="labs/day5/5_02_mes_erp.ipynb">노트북 5-2</a>와 0.1~0.3원 다른 것은 공용 요금을 나누는 비율이 달라서입니다</span></span></div>
+  <div class="punch" style="margin-top:12px; font-size:18px"><span class="bl"><span><b>Gemini 권장</b>: 작은 로컬 모델은 날짜나 숫자를 틀릴 때가 있습니다</span><span>무료 한도(1분에 15번)를 넘으면 화면이 1분쯤 멈춥니다</span><span>05와 <a href="http://localhost:8888/lab/tree/day5/5_02_mes_erp.ipynb" target="_blank" rel="noopener" title="labs/day5/5_02_mes_erp.ipynb">노트북 5-2</a>의 0.1~0.3원 차이는 공용 요금을 나누는 비율 때문입니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
   <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="Kiro"><use href="#app-kiro"/></svg>Kiro</span></div>
   <h2>예제 프로젝트 2: 에이전트가 팀으로 일하기</h2>
-  <table class="tbl wide fix" style="margin-top:22px; font-size:18.5px">
-    <colgroup><col style="width:24.9%"><col style="width:27.8%"><col style="width:47.3%"></colgroup><thead><tr><th>예제</th><th>누가 일하나</th><th>시연 결과</th></tr></thead>
+  <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
+    <colgroup><col style="width:24.3%"><col style="width:28.1%"><col style="width:47.7%"></colgroup><thead><tr><th>예제</th><th>누가 일하나</th><th>시연 결과 (답은 매번 조금 다름)</th></tr></thead>
     <tbody>
-      <tr><td>07 에이전트 팀: 토론<br><small>주제 5</small></td><td>제안 → 반박 → 고친 제안 → 결정</td><td><span class="bl"><span>PM-3을 밤으로 옮겨 49,566원 절약</span><span>반박: "이미 하루 16시간 돌아 여유가 없다"</span><span>6호기로 바꿔 다시 계산: 36,103원 절약</span></span></td></tr>
+      <tr><td>07 에이전트 팀: 토론<br><small>주제 5</small></td><td>제안 → 반박 → 고친 제안 → 결정</td><td><span class="bl"><span>첫 제안: PM-3을 밤으로 옮겨 49,566원 절약</span><span>반박 뒤: 6호기로 바꿔 36,103원 절약</span></span></td></tr>
       <tr><td>07 에이전트 팀: 협상·분석<br><small>주제 7 · 10</small></td><td><span class="bl"><span>협상: 에너지 담당과 생산 담당</span><span>분석: Orchestrator와 전문가</span></span></td><td>분석: "분쇄기(1)이 이상한데?" → 베어링 마모 의심, 조치 방법</td></tr>
       <tr><td>08 MCP 서버<br><small>주제 4</small></td><td>Kiro가 우리 도구 11개를 골라 씀</td><td>"1월 분쇄기(1) 전기를 절반만 밤으로 옮기면?" → 약 54,778원 절약</td></tr>
       <tr><td>08 Kiro Power<br><small>주제 9</small></td><td>MCP + 일하는 요령(스킬)</td><td>"3월 14일 점검 보고서 써 줘" → 정해진 양식으로</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px">답은 할 때마다 조금 다릅니다. 07은 질문 하나에 LLM을 6~15번쯤 불러 한도에 걸리면 1분쯤 멈춥니다</p>
-  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>07의 6호기 결정, 믿어도 될까요? <a href='https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/data/docs/02_설비_운전_매뉴얼.md' target='_blank' rel='noopener'>매뉴얼</a>에는 <strong>6호기가 24시간 돈다</strong>고 적혀 있습니다</span><span>에이전트가 여럿이어도 마지막 확인은 사람이 합니다</span></span></div>
+  <p class="mini" style="margin-top:14px">07은 질문 하나에 LLM을 6~15번쯤 불러 1분쯤 멈출 수 있습니다</p>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>07의 6호기 결정, 믿어도 될까요?</span><span><a href='https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/data/docs/02_설비_운전_매뉴얼.md' target='_blank' rel='noopener'>매뉴얼</a>에는 <strong>6호기가 24시간 돈다</strong>고 적혀 있습니다</span><span>에이전트가 여럿이어도 마지막 확인은 사람이 합니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide">
+<section class="slide" style="--z:1.18">
   <h2>예제를 만들며 실제로 겪은 일</h2>
   <ul class="events" style="margin-top:28px">
     <li><b>LLM이 숫자를 지어낸다</b><span><span class="bl"><span><b>겪은 일</b>: 탄소 리포트에서 달 이름과 배출계수(전기 1kWh당 나오는 탄소)를 틀리게 씀</span><span><b>고친 것</b>: 숫자·표는 코드가 만들고 LLM은 문장만</span></span></span></li>
@@ -775,22 +778,22 @@ i.osw { font-style: normal; white-space: nowrap; }
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide">
+<section class="slide" style="--z:1.14">
   <h2>쉬어 가기: 개발자들이 묻던 곳이 비었습니다</h2>
-  <p class="mini" style="margin-top:16px; font-size:20px"><b><a href='https://stackoverflow.com' target='_blank' rel='noopener'>Stack Overflow</a>(스택 오버플로)</b>: 개발자들이 막힐 때 묻던 질문 게시판. 한 달 동안 올라온 새 질문 수</p>
+  <p class="mini" style="margin-top:16px; font-size:20px"><b><a href='https://stackoverflow.com' target='_blank' rel='noopener'>Stack Overflow</a>(스택 오버플로)</b>: 개발자들이 막힐 때 묻던 질문 게시판<br>막대는 한 달 동안 올라온 새 질문 수입니다</p>
   <div style="margin-top:22px">
-    <div style="display:flex; align-items:center; gap:16px; margin-bottom:14px; font-size:20px"><span style="width:290px">2014년 3월 (가장 많던 달)</span><i style="display:block; height:34px; width:600px; background:var(--hema); border-radius:3px"></i><b style="font-size:24px">207,169개</b></div>
-    <div style="display:flex; align-items:center; gap:16px; margin-bottom:14px; font-size:20px"><span style="width:290px">2022년 11월 (ChatGPT 공개)</span><i style="display:block; height:34px; width:316px; background:var(--hema); border-radius:3px"></i><b style="font-size:24px">109,110개</b></div>
-    <div style="display:flex; align-items:center; gap:16px; margin-bottom:14px; font-size:20px"><span style="width:290px">2026년 11월</span><i style="display:block; height:34px; width:4px; background:var(--hema); border-radius:3px"></i><b style="font-size:24px">714개</b></div>
+    <div style="display:flex; align-items:center; gap:16px; margin-bottom:14px; font-size:20px"><span style="flex:none; width:290px">2014년 3월 (가장 많던 달)</span><i style="display:block; flex:none; height:34px; width:520px; background:var(--hema); border-radius:3px"></i><b style="font-size:24px">207,169개</b></div>
+    <div style="display:flex; align-items:center; gap:16px; margin-bottom:14px; font-size:20px"><span style="flex:none; width:290px">2022년 11월 (ChatGPT 공개)</span><i style="display:block; flex:none; height:34px; width:274px; background:var(--hema); border-radius:3px"></i><b style="font-size:24px">109,110개</b></div>
+    <div style="display:flex; align-items:center; gap:16px; margin-bottom:14px; font-size:20px"><span style="flex:none; width:290px">2026년 11월</span><i style="display:block; flex:none; height:34px; width:3px; background:var(--hema); border-radius:3px"></i><b style="font-size:24px">714개</b></div>
   </div>
-  <div class="punch" style="margin-top:20px; font-size:19px"><span class="bl"><span>절반 가까이는 ChatGPT가 나오기 <b>전에</b> 줄었습니다. 까닭이 AI 하나는 아닙니다</span><span>AI는 그 질문과 답으로 배웠습니다. 아무도 묻지 않으면 새 지식은 어디서 나올까요?</span><span>그래서 프로젝트에서는 <b>막힌 곳과 푼 방법</b>을 README에 남깁니다</span></span></div>
+  <div class="punch" style="margin-top:20px; font-size:19px"><span class="bl"><span>절반 가까이는 ChatGPT가 나오기 <b>전에</b> 줄었습니다</span><span>AI는 이 게시판에 쌓인 질문과 답으로 배웠습니다</span><span>그래서 프로젝트에서는 <b>막힌 곳과 푼 방법</b>을 README에 남깁니다</span></span></div>
   <footer class="foot"><div class="src">출처: <a href='https://api.stackexchange.com/docs' target='_blank' rel='noopener'>Stack Exchange API</a>(강사가 2026-12-26에 셈) · <a href='https://ppc.land/stack-overflow-drops-to-1-442-questions-in-july-down-99-from-2014-peak/' target='_blank' rel='noopener'>PPC Land, 2026-08 (영어)</a></div><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide divider">
+<section class="slide divider" style="--z:1.3">
   <div class="part">5·6교시<span class="pk"><b>5교시</b><div class="kinds"><em class="kind g">팀 활동</em></div></span><span class="pk"><b>6교시</b><div class="kinds"><em class="kind g">안내</em><em class="kind p">실습: Specs 초안</em></div></span></div>
   <h2>팀 구성과 프로젝트 OT</h2>
-  <p class="lede">팀과 주제를 정하고, 1/6부터 1/14까지 온라인으로 진행해 1/15에 발표합니다.</p>
+  <p class="lede">오늘 팀과 주제를 정합니다.<br>1/6부터 1/14까지 온라인으로 진행하고, 1/15에 발표합니다.</p>
   <dl class="todo">
     <dt>5교시</dt><dd><ul><li><i>1</i><span>팀을 짭니다</span></li><li><i>2</i><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/project-topics.md" target="_blank" rel="noopener">주제 10선</a>에서 후보를 두 개 고릅니다</span></li><li><i>3</i><span>하나로 정해 슬랙에 올립니다(같은 주제는 먼저 올린 팀이 우선)</span></li><li><i>4</i><span>한 명이 팀 저장소를 만듭니다(배포할 팀은 <b>배포 담당</b>이)</span></li></ul></dd>
     <dt>6교시</dt><dd><ul><li><i>1</i><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/project-guide.md" target="_blank" rel="noopener">프로젝트 안내</a>를 보며 데이터를 받습니다</span></li><li><i>2</i><span>Kiro Specs로 요구사항 초안을 씁니다</span></li></ul></dd>
@@ -802,21 +805,21 @@ i.osw { font-style: normal; white-space: nowrap; }
   <h2>현장에서 AI를 붙이는 순서: DX 먼저, 그다음 AX</h2>
   <div class="pipe" style="margin-top:20px">
     <div class="lab">순서</div>
-    <div><b>1. 모으기 (DX)</b>설비, 센서, 종이 기록을 데이터로</div>
+    <div><b>1. 모으기 (DX)</b>설비, 센서, 종이 기록을<br>데이터로</div>
     <div><b>2. 꺼내 쓰게 하기 (DX)</b>DB에 넣고 API로 꺼내기</div>
-    <div><b>3. AI에 꽂기 (AX)</b>MCP로 AI가 쓸 도구 만들기</div>
-    <div><b>4. 맡기기 (AX)</b>에이전트가 보고 알림. 결정은 사람</div>
+    <div><b>3. AI에 꽂기 (AX)</b>MCP로 AI가 쓸<br>도구 만들기</div>
+    <div><b>4. 맡기기 (AX)</b>에이전트가 보고 알림<br>결정은 사람</div>
   </div>
   <table class="tbl compact fix" style="margin-top:24px; font-size:17px">
     <colgroup><col style="width:16.4%"><col style="width:30.9%"><col style="width:52.6%"></colgroup><thead><tr><th>단계</th><th>이 과정에서 한 곳</th><th>현장에서는</th></tr></thead>
     <tbody>
       <tr><td>1. 모으기</td><td><a href="http://localhost:8888/lab/tree/day2/2_01_sensor_data.ipynb" target="_blank" rel="noopener" title="labs/day2/2_01_sensor_data.ipynb">노트북 2-1</a></td><td><a href="https://www.aveva.com/en/products/aveva-pi-system/" target="_blank" rel="noopener">PI System</a>(AVEVA): 설비 값을 시간순으로 모아 두는 프로그램</td></tr>
       <tr><td>2. 꺼내 쓰게 하기</td><td>4일차의 DB와 API</td><td>MES, ERP가 있으면 거기서 꺼냄</td></tr>
-      <tr><td>3. AI에 꽂기</td><td><a href='https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/tree/main/labs/examples/08_factory_mcp' target='_blank' rel='noopener'>예제 08</a> (MCP 서버)</td><td>회사 시스템마다 도구를 만들어 붙임</td></tr>
+      <tr><td>3. AI에 꽂기</td><td><a href='https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/tree/main/labs/examples/08_factory_mcp' target='_blank' rel='noopener'>예제 08</a> (MCP 서버)</td><td><span class="bl"><span>회사 시스템마다 도구를 만들어 붙임</span><span>API가 없으면 엑셀이나 파일부터 읽게 함(예제 08)</span></span></td></tr>
       <tr><td>4. 맡기기</td><td><a href="http://localhost:8888/lab/tree/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener" title="labs/day3/3_04_multi_agent.ipynb">노트북 3-4</a></td><td><a href="https://press.siemens.com/global/en/pressrelease/siemens-expands-industrial-copilot-new-generative-ai-powered-maintenance-offering" target="_blank" rel="noopener">Industrial Copilot</a>(Siemens): 설비 정비를 돕는 AI</td></tr>
     </tbody>
   </table>
-  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><b>DX(디지털 전환)</b>: 일을 데이터로 바꾸기. <b>AX(AI 전환)</b>: 그 데이터로 AI에게 일 맡기기</span><span><strong>데이터가 없으면 AI도 볼 것이 없습니다</strong></span><span>API가 없으면 <b>엑셀이나 파일을 바로 읽는 MCP</b>부터 시작해도 됩니다(예제 08이 그렇게 합니다)</span><span><b>읽기(모니터링)부터.</b> 설비를 켜고 끄는 제어는 안전 때문에 맨 마지막, 사람이 결정합니다</span></span></div>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><b>DX(디지털 전환)</b>: 일을 데이터로 바꾸기</span><span><b>AX(AI 전환)</b>: 그 데이터로 AI에게 일 맡기기</span><span><b>읽기(모니터링)부터</b> 하고, 설비를 켜고 끄는 제어는 맨 마지막입니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 2-1: <a href="http://localhost:8888/lab/tree/day2/2_01_sensor_data.ipynb" target="_blank" rel="noopener" title="labs/day2/2_01_sensor_data.ipynb">labs/day2/2_01_sensor_data.ipynb</a> · 노트북 3-4: <a href="http://localhost:8888/lab/tree/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener" title="labs/day3/3_04_multi_agent.ipynb">labs/day3/3_04_multi_agent.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
@@ -826,7 +829,7 @@ i.osw { font-style: normal; white-space: nowrap; }
     <div><h3 style="font-size:24px">생물학을 전공한 동네 치과 원장</h3>
       <div style="margin-top:12px; font-size:19px"><span class="bl"><span><b>가장 귀찮은 일</b>: 보험 서류를 병원 기록과 맞춰 보기</span><span>AI 코딩 도구에게 시켜서 직접 만들었습니다</span><span>서류 3,389쪽을 AI가 읽는 데 <b>69분</b></span><span>77%는 자동으로 확정, 사람은 <b>나머지 23%만</b> 확인</span><span>환자 정보가 나가지 않게 <b>로컬 LLM</b>으로 돌립니다</span><span>화면을 본 직원의 첫마디: '저 이제 잘리나요?'</span></span></div></div>
     <div><h3 style="font-size:24px">엉뚱해도 됩니다: 게임 속 초파리</h3>
-      <div style="margin-top:12px; font-size:19px"><span class="bl"><span>초파리의 신경 연결 지도(뉴런 16만 6,700개)가 공개됐습니다</span><span>대학원생이 내려받아 <b>마인크래프트</b>에 연결했습니다</span><span>진짜 뇌를 복제한 것은 아닙니다. 공개 데이터로 한 실험입니다</span></span></div>
+      <div style="margin-top:12px; font-size:19px"><span class="bl"><span>초파리의 신경 연결 지도(뉴런 16만 6,700개)가 공개됐습니다</span><span>대학원생이 내려받아 <b>마인크래프트</b>에 연결했습니다</span><span>진짜 뇌를 복제한 것은 아닙니다</span><span>공개 데이터로 한 실험입니다</span></span></div>
       <div class="vids" style="margin-top:16px"><a style="font-size:18px" href="https://www.youtube.com/watch?v=d7hGpiHLSRI" target="_blank" rel="noopener">초파리에게 운전 가르치기 <small style="font-size:18px">코딩애플, 앞 2분만</small></a></div></div>
   </div>
   <div class="punch" style="margin-top:24px; font-size:19px"><span class="bl"><span>좋은 주제는 기술이 아니라 <b>누군가의 귀찮은 일</b>에서 나옵니다</span><span>전부 맡기지 않고 <b>애매한 것은 사람이 확인</b>하게 만든 점도 배울 만합니다</span></span></div>
@@ -844,44 +847,46 @@ i.osw { font-style: normal; white-space: nowrap; }
       <tr><td>Deep Learning (딥러닝)<br><small><a href="http://localhost:8888/lab/tree/day3/3_01_deep_learning.ipynb" target="_blank" rel="noopener" title="labs/day3/3_01_deep_learning.ipynb">노트북 3-1</a></small></td><td>트리 모델과 견줘 보고 싶을 때</td><td>주제 2: 신경망으로도 예측해 오차를 견줌</td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px"><span class="bl"><span>붙이는 방법: <a href='https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/project-topics.md#3일차에-배운-것을-붙이려면' target='_blank' rel='noopener'>주제 10선의 '3일차에 배운 것을 붙이려면'</a></span><span>문서 검색은 내 노트북에서만 돕니다. 배포한 사이트에서는 그대로 못 씁니다</span></span></p>
+  <p class="mini" style="margin-top:14px"><span class="bl"><span>붙이는 방법: <a href='https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/project-topics.md#3일차에-배운-것을-붙이려면' target='_blank' rel='noopener'>주제 10선의 '3일차에 배운 것을 붙이려면'</a></span><span>배포한 사이트에서는 문서 검색을 그대로 못 씁니다</span></span></p>
   <div class="punch" style="margin-top:18px; font-size:18px"><strong>전부 붙이는 것이 아니라, 주제에 필요한 것만 골라 붙입니다</strong></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide">
+<section class="slide" style="--z:1.08">
   <h2>프로젝트에서 계속 쓰는 말</h2>
   <table class="tbl wide fix calm" style="margin-top:22px; font-size:19px">
-    <colgroup><col style="width:23.5%"><col style="width:32.3%"><col style="width:44.2%"></colgroup><thead><tr><th>말</th><th>한 줄 뜻</th><th>우리 팀이 할 일</th></tr></thead>
+    <colgroup><col style="width:23.5%"><col style="width:34.6%"><col style="width:41.9%"></colgroup><thead><tr><th>말</th><th>한 줄 뜻</th><th>우리 팀이 할 일</th></tr></thead>
     <tbody>
       <tr><td>Spec (스펙)</td><td>무엇을 만들지 먼저 적은 글</td><td>Kiro로 요구사항, 설계, 작업 목록을 씀</td></tr>
-      <tr><td>Requirement (요구사항)</td><td>무엇이 되어야 하는지 한 줄</td><td>오늘 3~5줄. "언제 ... 하면 ... 해야 한다"</td></tr>
+      <tr><td>Requirement (요구사항)</td><td>무엇이 되어야 하는지 한 줄</td><td><span class="bl"><span>오늘 3~5줄을 씀</span><span>"언제 ... 하면 ... 해야 한다"</span></span></td></tr>
       <tr><td>Steering (스티어링)</td><td>Kiro가 늘 먼저 읽는 규칙 파일</td><td>팀 규칙을 한 번만 적어 둠(2일차)</td></tr>
       <tr><td>Hook (훅)</td><td>어떤 일이 생기면 자동으로 할 일</td><td>저장할 때마다 점검(2일차)</td></tr>
       <tr><td>README (리드미)</td><td>저장소 첫 화면에 보이는 설명 글</td><td>무엇을 만들었고 어떻게 켜는지</td></tr>
       <tr><td>Demo (데모)</td><td>실제로 켜서 보여 주는 시연</td><td>발표에서 화면을 직접 눌러 보임</td></tr>
     </tbody>
   </table>
-  <div class="punch" style="margin-top:18px; font-size:18px"><strong>Spec을 먼저 쓰고</strong> 만들기 시작합니다. 글이 있어야 팀원 모두가 같은 것을 만듭니다</div>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><strong>Spec을 먼저 쓰고</strong> 만들기 시작합니다</span><span>글이 있어야 팀원 모두가 같은 것을 만듭니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
   <h2>프로젝트 일정과 결과물</h2>
   <table class="tbl wide fix calm" style="margin-top:22px; font-size:18.5px">
-    <colgroup><col style="width:7.6%"><col style="width:92.4%"></colgroup><thead><tr><th>항목</th><th>내용</th></tr></thead>
+    <colgroup><col style="width:12.0%"><col style="width:88.0%"></colgroup><thead><tr><th>항목</th><th>내용</th></tr></thead>
     <tbody>
-      <tr><td>기간</td><td><b>1/6(수) ~ 1/14(목)</b> 온라인, <b>1/15(금) 발표회</b></td></tr>
-      <tr><td>피드백</td><td><span class="bl"><span>Google Meet(화상 회의) <b>2회</b>, 팀마다 10분쯤. 시간과 주소는 슬랙으로</span><span>1주차는 주제와 데이터, 2주차는 데모와 결과물</span></span></td></tr>
-      <tr><td>데이터</td><td><span class="bl"><span>실제 수집 데이터(데이톤 데이터)가 기본. <b>지금 받습니다</b></span><span>받는 법: 슬랙 공지의 링크 → <a href='https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/project-guide.md#실제-데이터-받기' target='_blank' rel='noopener'>프로젝트 안내 "실제 데이터 받기"</a></span><span><b>원본은 밖에 올리지 않습니다. Kiro 채팅에도 붙이지 않습니다</b></span></span></td></tr>
-      <tr><td>결과물</td><td><span class="bl"><span><b>꼭 내는 것: 팀 GitHub 저장소 링크</b>(코드, README, 화면 캡처나 영상)</span><span>화면은 배포한 서비스나 Gradio 중 하나. 웹 배포는 선택</span><span>Kiro Specs, Steering, Hooks, 발표 자료</span></span></td></tr>
-      <tr><td>발표</td><td><span class="bl"><span>문제 → 데이터에서 찾은 것 → 데모 → 무엇을 더 키웠나 → Kiro 활용 → 다음</span><span>1/15의 시간과 방식은 데이톤이 알립니다</span></span></td></tr>
+      <tr><td>기간</td><td><span class="bl"><span><b>1/6(수) ~ 1/14(목)</b> 온라인</span><span><b>1/15(금) 발표회</b>: 시간과 방식은 데이톤이 알립니다</span></span></td></tr>
+      <tr><td>피드백</td><td><span class="bl"><span>Google Meet(화상 회의) <b>2회</b>, 팀마다 10분쯤</span><span>1주차는 주제와 데이터, 2주차는 데모와 결과물</span></span></td></tr>
+      <tr><td>데이터</td><td><span class="bl"><span>실제 수집 데이터(데이톤 데이터)가 기본입니다</span><span><b>지금 받기</b>: 슬랙 공지의 링크 → <a href='https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/project-guide.md#실제-데이터-받기' target='_blank' rel='noopener'>프로젝트 안내 "실제 데이터 받기"</a></span></span></td></tr>
+      <tr><td>데이터 규칙</td><td><b>원본은 밖에 올리거나 Kiro 채팅에 붙이지 않습니다</b></td></tr>
+      <tr><td>꼭 낼 것</td><td><span class="bl"><span><b>팀 GitHub 저장소 링크</b>(코드, README, 화면 캡처나 영상)</span><span>Kiro Specs, Steering, Hooks, 발표 자료</span></span></td></tr>
+      <tr><td>화면</td><td>배포한 서비스나 Gradio 중 하나(웹 배포는 선택)</td></tr>
+      <tr><td>발표 순서</td><td>문제 → 데이터에서 찾은 것 → 데모 → 무엇을 더 키웠나 → Kiro 활용 → 다음</td></tr>
     </tbody>
   </table>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide">
+<section class="slide" style="--z:1.12">
   <div class="where"><span><svg class="os" role="img" aria-label="Kiro"><use href="#app-kiro"/></svg>Kiro</span></div>
   <h2>오늘 끝날 때 팀이 가진 것</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
@@ -906,32 +911,32 @@ i.osw { font-style: normal; white-space: nowrap; }
 
 <section class="slide">
   <h2>발표(1/15)가 끝난 뒤: 정리</h2>
-  <table class="tbl wide fix" style="margin-top:22px; font-size:18.5px">
-    <colgroup><col style="width:26.3%"><col style="width:41.6%"><col style="width:32.2%"></colgroup><thead><tr><th>무엇</th><th>어떻게</th><th>안 하면</th></tr></thead>
+  <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
+    <colgroup><col style="width:24%"><col style="width:35%"><col style="width:25%"><col style="width:16%"></colgroup><thead><tr><th>무엇</th><th>어떻게</th><th>안 하면</th><th>순서와 명령</th></tr></thead>
     <tbody>
-      <tr><td>① Vercel 사이트와 DB (고르기)</td><td><span class="bl"><span>남길지 지울지 고르기</span><span>실제 데이터를 넣은 DB는 <b>꼭 지움</b></span></span></td><td>누구나 여는 주소가 남습니다</td></tr>
-      <tr><td>② API 키 <b>(꼭)</b></td><td>Gemini·Upstage 키를 발급한 곳에서 삭제</td><td>붙여 넣은 키가 계속 살아 있습니다</td></tr>
-      <tr><td>③ 받은 실제 데이터 <b>(꼭)</b></td><td><span class="bl"><span>받은 zip과 복사본을 모두 삭제</span><span>내 노트북 DB에 넣었다면 그것도</span></span></td><td>교육용으로 받은 데이터가 남습니다</td></tr>
-      <tr><td>Docker 데이터 (원하면)</td><td><span class="bl"><span>labs 폴더에서 <code>bash cleanup.sh --delete</code></span><span>다른 일에도 Docker를 쓰면 <b>하지 않습니다</b></span></span></td><td>약 4GB가 남습니다</td></tr>
-      <tr><td>스마트 앱 컨트롤 (원하면)</td><td><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows</i> 11. Kiro IDE를 안 쓰면 다시 켬</td><td>보호가 꺼진 채로 남습니다</td></tr>
+      <tr><td>① Vercel 사이트와 DB (고르기)</td><td><span class="bl"><span>남길지 지울지 고르기</span><span>실제 데이터를 넣은 DB는 <b>꼭 지움</b></span></span></td><td>누구나 여는 주소가 남습니다</td><td><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/cleanup-guide.md#2-발표115가-끝난-뒤-인터넷에-올린-것" target="_blank" rel="noopener">정리 가이드 2절</a></td></tr>
+      <tr><td>② API 키 <b>(꼭)</b></td><td>Gemini·Upstage 키를 발급한 곳에서 삭제</td><td>붙여 넣은 키가 계속 살아 있습니다</td><td><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/cleanup-guide.md#2-발표115가-끝난-뒤-인터넷에-올린-것" target="_blank" rel="noopener">정리 가이드 2절</a></td></tr>
+      <tr><td>③ 받은 실제 데이터 <b>(꼭)</b></td><td><span class="bl"><span>받은 zip과 복사본을 모두 삭제</span><span>내 노트북 DB에 넣었다면 그것도</span></span></td><td>교육용으로 받은 데이터가 남습니다</td><td><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/cleanup-guide.md#2-발표115가-끝난-뒤-인터넷에-올린-것" target="_blank" rel="noopener">정리 가이드 2절</a></td></tr>
+      <tr><td>Docker 데이터 (원하면)</td><td><span class="bl"><span>labs 폴더에서 <code>bash cleanup.sh --delete</code></span><span>다른 일에도 Docker를 쓰면 <b>하지 않습니다</b></span></span></td><td>약 4GB가 남습니다</td><td><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/cleanup-guide.md#3-발표-뒤-원하는-만큼-노트북에서-지우기" target="_blank" rel="noopener">정리 가이드 3절</a></td></tr>
+      <tr><td>스마트 앱 컨트롤 (원하면)</td><td><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows</i> 11에서 Kiro IDE를 안 쓰면 다시 켬</td><td>보호가 꺼진 채로 남습니다</td><td><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/cleanup-guide.md#4-바꾼-설정-되돌리기" target="_blank" rel="noopener">정리 가이드 4절</a></td></tr>
     </tbody>
   </table>
-  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><strong>발표 전에는 지우지 않습니다.</strong> ②·③은 꼭 합니다</span><span>순서와 명령: ①~③은 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/cleanup-guide.md#2-발표115가-끝난-뒤-인터넷에-올린-것" target="_blank" rel="noopener">정리 가이드 2절</a>, Docker는 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/cleanup-guide.md#3-발표-뒤-원하는-만큼-노트북에서-지우기" target="_blank" rel="noopener">정리 가이드 3절</a>, 스마트 앱 컨트롤은 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/cleanup-guide.md#4-바꾼-설정-되돌리기" target="_blank" rel="noopener">정리 가이드 4절</a></span></span></div>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><strong>발표 전에는 지우지 않습니다</strong></span><span>②·③은 꼭 합니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide">
+<section class="slide" style="--z:1.08">
   <h2>5일 동안 만든 것</h2>
   <div class="cols3" style="margin-top:40px">
     <div><h3>데이터 → 예측 → 판단</h3><p><span class="bl"><span>전력 데이터 다루기</span><span>예측하고, 이상 찾기</span><span>LLM으로 리포트 쓰기</span></span></p></div>
     <div><h3>AI를 팀으로</h3><p><span class="bl"><span><b>RAG</b>: 문서를 찾아 답하기</span><span><b>에이전트</b>: 전문가 팀</span><span><b>증류</b>: 되풀이하는 판단을 작은 모델로</span></span></p></div>
     <div><h3>서비스로</h3><p><span class="bl"><span>3계층 서비스 만들기</span><span>화면·API와 DB를 인터넷에</span><span>전력 데이터를 돈(원가)으로</span></span></p></div>
   </div>
-  <div class="aws" style="margin-top:36px"><b>프로젝트 기간에는 슬랙에서 만납니다</b><span><span class="bl"><span><b>막히면 먼저</b>: <a href='https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/project-guide.md#막히면-돌아갈-곳' target='_blank' rel='noopener'>프로젝트 안내의 '막히면 돌아갈 곳' 표</a></span><span><b>그래도 안 되면</b>: 혼자 오래 붙잡지 말고 화면 캡처와 함께 슬랙에</span><span><b>피드백</b>: 시간과 Google Meet 주소는 강사가 슬랙으로 알립니다. 팀마다 10분쯤</span></span></span></div>
+  <div class="aws" style="margin-top:36px"><b>프로젝트 기간에는 슬랙에서 만납니다</b><span><span class="bl"><span><b>막히면 먼저</b>: <a href='https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/project-guide.md#막히면-돌아갈-곳' target='_blank' rel='noopener'>프로젝트 안내의 '막히면 돌아갈 곳' 표</a></span><span><b>그래도 안 되면</b>: 혼자 오래 붙잡지 말고 화면 캡처와 함께 슬랙에</span><span><b>피드백</b>: 팀마다 10분쯤, 시간과 Google Meet 주소는 슬랙으로 알립니다</span></span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide">
+<section class="slide" style="--z:1.3">
   <h2>출처와 실습에 쓴 것</h2>
   <ul class="refs">
     <li>실습: <a href="http://localhost:8888/lab/tree/day5/5_02_mes_erp.ipynb" target="_blank" rel="noopener" title="labs/day5/5_02_mes_erp.ipynb"><code>labs/day5/5_02_mes_erp.ipynb</code></a></li>
@@ -1028,6 +1033,17 @@ i.osw { font-style: normal; white-space: nowrap; }
   function remember() {
     try { localStorage.setItem('dongui-last-' + DAY, i + 1); localStorage.setItem('dongui-last-title-' + DAY, titleOf(slides[i])); } catch (e) {}
   }
+
+  // 읽은 장: 화면에 1초 넘게 떠 있던 장의 제목을 이 브라우저에만 적어 둔다. 일차 목록에 "읽음"으로 나온다 (2026-12-26 강사 요청)
+  let stay = -1;
+  setInterval(() => {
+    if (document.visibilityState !== 'visible' || document.prerendering || ov) { stay = -1; return; }
+    if (stay !== i) { stay = i; return; }
+    try {
+      const k = 'dongui-seen-' + DAY, seen = JSON.parse(localStorage.getItem(k) || '[]'), t = titleOf(slides[i]).replace(/\s+/g, '');
+      if (t && !seen.includes(t)) { seen.push(t); localStorage.setItem(k, JSON.stringify(seen)); }
+    } catch (e) {}
+  }, 1000);
 
   // 마지막 장에 오거나, 거기서 더 넘기려 하면 알린다. 8초 뒤 사라지고 앞 장으로 가면 바로 사라진다
   const last = document.getElementById('lastmsg');
