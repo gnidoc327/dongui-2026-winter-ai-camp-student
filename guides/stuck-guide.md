@@ -1,10 +1,14 @@
 # 막혔을 때: 혼자 푸는 순서
 
-수업은 한 단계에서 멈추지 않습니다. 아래 순서로 5분만 해 보고, 안 풀리면 **3번의 돌아가는 길로 수업을 계속합니다.** 안 된 설치는 쉬는 시간에 다시 합니다.
+수업은 한 단계에서 멈추지 않습니다.  
+아래 순서로 5분만 해 보고, 안 풀리면 **3번의 돌아가는 길로 수업을 계속합니다.**
+
+안 된 설치는 쉬는 시간에 다시 합니다.
 
 ## 1. 화면의 글을 표에서 찾기 (1분)
 
-오류가 길어도 **맨 아래 줄**과 `→`, `❌`가 붙은 줄만 봅니다. 그 줄에서 영어 몇 단어를 골라 `Ctrl + F`(macOS는 `Cmd + F`)로 찾습니다.
+오류가 길어도 **맨 아래 줄**과 `→`, `❌`가 붙은 줄만 봅니다.  
+그 줄에서 영어 몇 단어를 골라 `Ctrl + F`(macOS는 `Cmd + F`)로 찾습니다.
 
 | 어디서 막혔나 | 볼 표 |
 |---|---|
@@ -28,9 +32,12 @@
 파일을 지우는 명령이나 다시 설치하는 명령이면 무엇이 지워지는지 먼저 말해 줘.
 ```
 
-- **붙여 넣기 전에 비밀을 지웁니다.** API 키, `postgresql://`로 시작하는 주소, 비밀번호, 이메일입니다.
-- `rm -rf`, `wsl --unregister`, `git reset --hard`, `docker ... -v`가 들어간 답은 **파일이나 데이터가 지워지는 명령**이라 그대로 치지 않습니다.
-- 답대로 했는데 다른 글이 나오면 그 글을 이어서 붙여 넣습니다. 두 번 해도 안 되면 3번으로 갑니다.
+- **붙여 넣기 전에 비밀을 지웁니다.**  
+  API 키, `postgresql://`로 시작하는 주소, 비밀번호, 이메일입니다.
+- 아래가 들어간 답은 **파일이나 데이터가 지워지는 명령**이라 그대로 치지 않습니다.
+  - `rm -rf`, `wsl --unregister`, `git reset --hard`, `docker ... -v`
+- 답대로 했는데 다른 글이 나오면 그 글을 이어서 붙여 넣습니다.
+- 두 번 해도 안 되면 3번으로 갑니다.
 
 ## 3. 돌아가는 길: 안 되는 것 없이 수업 계속하기
 
@@ -39,53 +46,94 @@
 | WSL이 안 깔림, Intel 칩 맥, macOS를 올릴 수 없음, ARM 칩 Windows, 설치 권한이 없는 노트북 | 아래 [브라우저에서 실습하기](#브라우저에서-실습하기-github-codespaces) |
 | C:가 좁은데 다른 드라이브(D:, E: 등)가 있음, 재부팅하면 설치한 것이 사라지는 PC | [다른 드라이브에 설치하기와 다시 연결하기](setup-guide.md#다른-드라이브에-설치하기-c가-좁거나-재부팅하면-초기화되는-pc) |
 | 저장 공간이나 메모리가 모자람 | `gemma3:1b`로 바꾸거나(`uv run python -m common.hardware --use gemma3:1b`) Gemini 키만 씁니다 |
-| 로컬 모델(Ollama)이 안 됨 | Gemini 키만 있으면 1·2일차 실습은 됩니다. 3일차 2·3교시(3-2, 3-3)와 6교시의 노트북 3-6 3절부터는 임베딩에 Ollama가 있어야 해서 옆 사람 화면으로 봅니다. 4·5교시(3-4, 3-5)는 되고, 문서 담당의 답만 안 나옵니다 |
-| Gemini 키를 못 만듦 | 로컬 모델이 대신 답합니다. `.env`에 `LLM_PROVIDER=ollama`를 적습니다 |
-| Kiro 로그인이 안 됨, 비밀번호 메일이 없음 | [Kiro 계정 문제](#kiro-계정-문제) 대로 글을 남기고, 노트북은 **브라우저 JupyterLab**으로 합니다.<br>Kiro에게 시키는 실습은 https://gemini.google.com 에 같은 말을 붙여 넣습니다. Gemini는 내 파일을 못 보니, 말에 파일 이름이 나오면 **그 파일의 내용도 함께** 붙이고, 받은 코드는 새 셀이나 그 파일에 넣습니다(`.env`와 `.env.local`은 붙이지 않습니다).<br>Steering과 Specs는 옆 사람 화면으로 봅니다.<br>2-4의 Hook은 JupyterLab에서 `tools/check_forecast.py`를 열어 `FEATURES`의 `roll_24`를 직접 지우고, labs 폴더에서 `uv run python tools/check_forecast.py --max 7`을 치면 같은 결과를 봅니다(되돌리기: `git checkout tools/check_forecast.py`) |
-| Kiro IDE만 안 열림 (스마트 앱 컨트롤) | Kiro CLI(WSL2 터미널의 labs 폴더에서 `kiro-cli`)와 브라우저 JupyterLab. 처음에 이 폴더를 믿느냐고 물으면 믿는다고 답합니다. 파일은 `#File` 대신 `@common/data.py`처럼 짚습니다. Hook은 `labs/.kiro/hooks/forecast-check.json`의 `"enabled"`를 `true`로 고치고 `kiro-cli`를 다시 켭니다(`-windows`가 붙은 파일이 아닙니다) |
-| Docker가 안 됨 | 3일차 2교시는 노트북 3-2의 2절까지, 3교시(3-3)와 4일차 4교시는 옆 사람 화면으로 봅니다.<br>3일차 4~6교시와 4일차 2·3·5교시는 Docker 없이 됩니다(3일차 문서 담당의 답만 안 나옵니다).<br>4일차 6교시와 5일차 1교시에는 내 노트북 화면(`localhost:3000`)에 "DB에 연결하지 못했습니다"가 나옵니다.<br>고친 것은 `npm run build`가 통과하면 GitHub에 올려 **배포한 주소**에서 봅니다. 배포한 주소에서는 예측이 안 되니 예측 말고 다른 것을 고릅니다 |
-| GitHub나 Vercel 가입이 안 됨 | 4일차는 옆 사람과 한 주소로 같이 합니다. 화면을 고치는 실습은 내 노트북에서 `npm run dev`로 합니다 |
-| 노트북의 숫자나 셀이 뒤엉킴 | 처음 파일로 되돌립니다. labs 폴더에서 `git checkout -- day2/2_04_forecast.ipynb`(파일 이름은 내 것으로). **그 노트북에서 고친 것은 사라집니다.** 남기려면 먼저 파일을 다른 이름으로 복사합니다 |
-| 실습 환경이 통째로 이상함 | labs 폴더에서 `rm -rf .venv` 뒤 `bash setup.sh`. `.venv`는 설치한 패키지 폴더라 지워도 노트북, `.env`, 데이터는 그대로입니다 |
+| 로컬 모델(Ollama)이 안 됨 | Gemini 키만 있으면 1·2일차 실습은 됩니다.<br>3일차 2·3교시(3-2, 3-3)와 6교시의 노트북 3-6 3절부터는 옆 사람 화면으로 봅니다.<br>임베딩에 Ollama가 있어야 합니다.<br>4·5교시(3-4, 3-5)는 되고, 문서 담당의 답만 안 나옵니다 |
+| Gemini 키를 못 만듦 | 로컬 모델이 대신 답합니다.<br>`.env`에 `LLM_PROVIDER=ollama`를 적습니다 |
+| Kiro 로그인이 안 됨, 비밀번호 메일이 없음 | [Kiro 계정 문제](#kiro-계정-문제) 대로 글을 남깁니다.<br>그동안 이 표 바로 아래의 **Kiro 없이 실습하기**대로 합니다 |
+| Kiro IDE만 안 열림 (스마트 앱 컨트롤) | Kiro CLI(WSL2 터미널의 labs 폴더에서 `kiro-cli`)와 브라우저 JupyterLab으로 합니다.<br>처음에 이 폴더를 믿느냐고 물으면 믿는다고 답합니다.<br>파일은 `#File` 대신 `@common/data.py`처럼 짚습니다.<br>Hook은 `labs/.kiro/hooks/forecast-check.json`의 `"enabled"`를 `true`로 고치고 `kiro-cli`를 다시 켭니다(`-windows`가 붙은 파일이 아닙니다) |
+| Docker가 안 됨 | 3일차 2교시는 노트북 3-2의 2절까지, 3교시(3-3)와 4일차 4교시는 옆 사람 화면으로 봅니다.<br>3일차 4~6교시와 4일차 2·3·5교시는 Docker 없이 됩니다(3일차 문서 담당의 답만 안 나옵니다).<br>4일차 6교시와 5일차 1교시에는 내 노트북 화면(`localhost:3000`)에 "DB에 연결하지 못했습니다"가 나옵니다.<br>고친 것은 `npm run build`가 통과하면 GitHub에 올려 **배포한 주소**에서 봅니다.<br>배포한 주소에서는 예측이 안 되니 예측 말고 다른 것을 고릅니다 |
+| GitHub나 Vercel 가입이 안 됨 | 4일차는 옆 사람과 한 주소로 같이 합니다.<br>화면을 고치는 실습은 내 노트북에서 `npm run dev`로 합니다 |
+| 노트북의 숫자나 셀이 뒤엉킴 | 처음 파일로 되돌립니다.<br>labs 폴더에서 `git checkout -- day2/2_04_forecast.ipynb`(파일 이름은 내 것으로).<br>**그 노트북에서 고친 것은 사라집니다.**<br>남기려면 먼저 파일을 다른 이름으로 복사합니다 |
+| 실습 환경이 통째로 이상함 | labs 폴더에서 `rm -rf .venv` 뒤 `bash setup.sh`.<br>`.venv`는 설치한 패키지 폴더입니다.<br>지워도 노트북, `.env`, 데이터는 그대로입니다 |
+
+**Kiro 없이 실습하기**
+
+- **노트북**은 브라우저 JupyterLab으로 합니다.
+- **Kiro에게 시키는 실습**은 https://gemini.google.com 에 같은 말을 붙여 넣습니다.
+  - Gemini는 내 파일을 못 봅니다.  
+    말에 파일 이름이 나오면 **그 파일의 내용도 함께** 붙입니다.
+  - 받은 코드는 새 셀이나 그 파일에 넣습니다.
+  - `.env`와 `.env.local`은 붙이지 않습니다.
+- **Steering과 Specs**는 옆 사람 화면으로 봅니다.
+- **2-4의 Hook**은 직접 고쳐서 같은 결과를 봅니다.
+  1. JupyterLab에서 `tools/check_forecast.py`를 열어 `FEATURES`의 `roll_24`를 직접 지웁니다.
+  2. labs 폴더에서 `uv run python tools/check_forecast.py --max 7`을 칩니다.
+  3. 되돌릴 때는 `git checkout tools/check_forecast.py`를 칩니다.
 
 ## 빠졌다가 온 날: 여기서 시작합니다
 
-노트북은 앞 날에 만든 파일을 쓰지 않습니다. `bash setup.sh`가 끝나 있으면 그날 것부터 바로 합니다.
+노트북은 앞 날에 만든 파일을 쓰지 않습니다.  
+`bash setup.sh`가 끝나 있으면 그날 것부터 바로 합니다.
 
 | 빠진 때 | 시작할 곳 |
 |---|---|
-| 1일차 오전 | [세팅 가이드](setup-guide.md) 1단계부터. 터미널 가이드는 3번(Homebrew)까지만 |
-| 2일차, 3일차 | 그날 노트북부터. 빠진 날의 노트북은 나중에 봅니다. 3일차 3교시에 왔으면 labs 폴더에서 `(cd day3 && docker compose up -d)`를 치고 3-3부터 |
+| 1일차 오전 | [세팅 가이드](setup-guide.md) 1단계부터.<br>터미널 가이드는 3번(Homebrew)까지만 |
+| 2일차, 3일차 | 그날 노트북부터.<br>빠진 날의 노트북은 나중에 봅니다.<br>3일차 3교시에 왔으면 labs 폴더에서 `(cd day3 && docker compose up -d)`를 치고 3-3부터 |
 | 4일차 2교시 | [4일차 README](../labs/day4/README.md) 1절(첫 배포)을 먼저, 이어서 2절 |
-| 4일차 하루 | 5일차 1교시에 4일차 README 1절과 2절. 2교시부터는 4일차 것 없이 됩니다 |
+| 4일차 하루 | 5일차 1교시에 4일차 README 1절과 2절.<br>2교시부터는 4일차 것 없이 됩니다 |
 
 ## BIOS에서 가상화 켜기 (Windows, `0x80370102`)
 
-가상화는 컴퓨터 안에서 다른 컴퓨터를 하나 더 돌리는 CPU 기능입니다. WSL2와 Docker가 씁니다.
+가상화는 컴퓨터 안에서 다른 컴퓨터를 하나 더 돌리는 CPU 기능입니다.  
+WSL2와 Docker가 씁니다.
 
 먼저 **작업 관리자**(`Ctrl + Shift + Esc`) → **성능** → **CPU**에서 오른쪽 아래 **가상화**를 봅니다.
 
 - `사용`이면 BIOS는 그대로 두고 [Windows 기능 켜기](setup-guide.md#windows-기능-켜기-windows-1011-wsl2와-docker가-안-켜질-때)를 합니다.
 - `사용 안 함`이면 아래를 합니다.
 
-1. 하던 일을 저장하고 충전기를 꽂습니다. 이 안내는 **휴대폰으로 열어 둡니다**(노트북이 꺼집니다).
-2. **BitLocker 복구 키를 확인합니다.** BIOS를 바꾼 뒤 Windows가 복구 키를 물을 수 있습니다. 휴대폰으로 https://account.microsoft.com/devices/recoverykey 에 로그인해 내 키가 보이는지 봅니다. 물어보지 않으면 쓸 일이 없습니다.
-3. **설정 → 시스템 → 복구**(Windows 10은 **설정 → 업데이트 및 보안 → 복구**)에서 고급 시작 옵션의 **지금 다시 시작**을 누릅니다.
+1. 하던 일을 저장하고 충전기를 꽂습니다.  
+   이 안내는 **휴대폰으로 열어 둡니다**(노트북이 꺼집니다).
+2. **BitLocker 복구 키를 확인합니다.**
+   - BIOS를 바꾼 뒤 Windows가 복구 키를 물을 수 있습니다.
+   - 휴대폰으로 https://account.microsoft.com/devices/recoverykey 에 로그인해 내 키가 보이는지 봅니다.
+   - 물어보지 않으면 쓸 일이 없습니다.
+3. **설정 → 시스템 → 복구**에서 고급 시작 옵션의 **지금 다시 시작**을 누릅니다.
+   - Windows 10은 **설정 → 업데이트 및 보안 → 복구**입니다.
 4. 파란 화면에서 **문제 해결 → 고급 옵션 → UEFI 펌웨어 설정 → 다시 시작**을 누릅니다.
-5. BIOS 화면에서 `Virtualization`이 들어간 항목을 찾아 **Enabled**로 바꿉니다. 메뉴는 대개 **Advanced**, **Configuration**, **Security**, **CPU** 가운데 있습니다. 이름은 Intel은 `Intel Virtualization Technology`나 `VT-x`, AMD는 `SVM Mode`입니다. 다른 항목은 건드리지 않습니다.
-6. **F10**(Save and Exit)으로 저장하고 나옵니다. Windows가 켜지면 하던 명령을 다시 칩니다.
+5. BIOS 화면에서 `Virtualization`이 들어간 항목을 찾아 **Enabled**로 바꿉니다.
+   - 메뉴는 대개 **Advanced**, **Configuration**, **Security**, **CPU** 가운데 있습니다.
+   - 이름은 Intel은 `Intel Virtualization Technology`나 `VT-x`, AMD는 `SVM Mode`입니다.
+   - 다른 항목은 건드리지 않습니다.
+6. **F10**(Save and Exit)으로 저장하고 나옵니다.  
+   Windows가 켜지면 하던 명령을 다시 칩니다.
 
-노트북 회사별 공식 순서: [ASUS](https://www.asus.com/support/FAQ/1043181) · [Dell](https://www.dell.com/support/kbdoc/000195978/) · [HP](https://support.hp.com/us-en/document/ish_5637142-5637191-16) · [Lenovo](https://support.lenovo.com/solutions/ht500006) · [Acer](https://community.acer.com/kb/articles/14750) ([Microsoft 안내](https://support.microsoft.com/ko-kr/windows/enable-virtualization-on-windows-c5578302-6e43-4b4b-a449-8ced115f58e1)에 모아 둔 것). 거기에도 없으면 휴대폰으로 `노트북 모델 이름 + 가상화 켜기`를 찾습니다. 학교나 회사 노트북이라 BIOS에 비밀번호가 걸려 있으면 아래 '브라우저에서 실습하기'로 갑니다.
+노트북 회사별 공식 순서입니다([Microsoft 안내](https://support.microsoft.com/ko-kr/windows/enable-virtualization-on-windows-c5578302-6e43-4b4b-a449-8ced115f58e1)에 모아 둔 것).
+
+[ASUS](https://www.asus.com/support/FAQ/1043181) · [Dell](https://www.dell.com/support/kbdoc/000195978/) · [HP](https://support.hp.com/us-en/document/ish_5637142-5637191-16) · [Lenovo](https://support.lenovo.com/solutions/ht500006) · [Acer](https://community.acer.com/kb/articles/14750)
+
+- 거기에도 없으면 휴대폰으로 `노트북 모델 이름 + 가상화 켜기`를 찾습니다.
+- 학교나 회사 노트북이라 BIOS에 비밀번호가 걸려 있으면 아래 '브라우저에서 실습하기'로 갑니다.
 
 ## 브라우저에서 실습하기 (GitHub Codespaces)
 
-내 노트북에 아무것도 설치하지 않고, GitHub이 빌려 주는 리눅스 컴퓨터를 브라우저로 쓰는 방법입니다. GitHub 무료 계정은 한 달에 120코어시간(2코어로 60시간)과 저장 공간 15GB가 무료입니다(2026년 12월 기준). 카드를 등록하지 않으면 한도를 넘어도 요금이 나오지 않고 멈춥니다.
+내 노트북에 아무것도 설치하지 않고, GitHub이 빌려 주는 리눅스 컴퓨터를 브라우저로 쓰는 방법입니다.
+
+- GitHub 무료 계정은 한 달에 120코어시간(2코어로 60시간)과 저장 공간 15GB가 무료입니다(2026년 12월 기준).
+- 카드를 등록하지 않으면 한도를 넘어도 요금이 나오지 않고 멈춥니다.
 
 ### 처음 한 번
 
 1. https://github.com 에 가입하고 로그인합니다.
-2. https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student 에서 초록색 **Code → Codespaces → Create codespace on main**을 누릅니다. 3~5분 뒤 브라우저에 편집기와 터미널이 나옵니다. 이 폴더를 믿느냐고 물으면 믿는다(**Trust**)고 답합니다. Docker, Node.js, `gh`, AWS CLI는 이미 들어 있습니다.
-3. 아래쪽 터미널에 칩니다. 3~5분 걸립니다. 첫 줄은 수업 자료의 폴더 이름(`~/dongui-…`)을 그대로 쓸 수 있게 이어 주고, 둘째 줄은 4일차에 내 저장소로 올릴 수 있게 해 줍니다. 마지막 줄은 방금 설치한 `uv` 명령을 이 창에서 바로 쓰게 합니다.
+2. https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student 를 엽니다.
+   - 초록색 **Code → Codespaces → Create codespace on main**을 누릅니다.
+   - 3~5분 뒤 브라우저에 편집기와 터미널이 나옵니다.
+   - 이 폴더를 믿느냐고 물으면 믿는다(**Trust**)고 답합니다.
+   - Docker, Node.js, `gh`, AWS CLI는 이미 들어 있습니다.
+3. 아래쪽 터미널에 칩니다.  
+   3~5분 걸립니다.
+   - 첫 줄은 수업 자료의 폴더 이름(`~/dongui-…`)을 그대로 쓸 수 있게 이어 줍니다.
+   - 둘째 줄은 4일차에 내 저장소로 올릴 수 있게 해 줍니다.
+   - 마지막 줄은 방금 설치한 `uv` 명령을 이 창에서 바로 쓰게 합니다.
 
    ```bash
    ln -sfn /workspaces/dongui-2026-winter-ai-camp-student ~/dongui-2026-winter-ai-camp-student
@@ -97,21 +145,29 @@
 
    점검에서 3단계(Kiro)와 4단계(Ollama, 키)가 `[실패]`로 나오는 것은 정상입니다.
 
-4. 왼쪽 파일 목록에서 `labs/.env`를 열어 Gemini 키를 넣습니다. 빌린 컴퓨터에는 그래픽카드가 없어 로컬 모델 대신 Gemini를 씁니다.
-5. `labs/00_check_notebook.ipynb`를 열고 오른쪽 위 **Select Kernel → Python Environments → dongui-winter-ai-labs (3.12.x)**를 고릅니다. 이름 옆에 `labs/.venv/bin/python`이 붙어 있는 것입니다. 안 보이면 브라우저를 새로고침합니다. **Run All**을 눌러 `실습 환경(.venv) 사용: True`가 나오면 준비가 끝났습니다.
+4. 왼쪽 파일 목록에서 `labs/.env`를 열어 Gemini 키를 넣습니다.  
+   빌린 컴퓨터에는 그래픽카드가 없어 로컬 모델 대신 Gemini를 씁니다.
+5. `labs/00_check_notebook.ipynb`를 엽니다.
+   - 오른쪽 위 **Select Kernel → Python Environments → dongui-winter-ai-labs (3.12.x)** 를 고릅니다.
+   - 이름 옆에 `labs/.venv/bin/python`이 붙어 있는 것입니다.
+   - 안 보이면 브라우저를 새로고침합니다.
+   - **Run All**을 눌러 `실습 환경(.venv) 사용: True`가 나오면 준비가 끝났습니다.
 
 ### 수업 자료와 다른 점
 
 | 수업 자료에 나오는 것 | Codespaces에서는 |
 |---|---|
 | WSL, zsh, Homebrew, Docker, Node.js, AWS CLI, `gh` 설치 | 하지 않습니다 |
-| Kiro IDE로 폴더 열기 | 지금 보는 브라우저 편집기를 씁니다. Kiro에게 시키는 실습은 위 표의 'Kiro 로그인이 안 됨' 줄대로 합니다 |
-| `bash download.sh` | 치지 않습니다. 빌린 컴퓨터의 저장 공간(32GB)이 거의 다 찹니다 |
-| `http://localhost:3000`, `http://127.0.0.1:7860` 열기 | 편집기 아래쪽 **포트(PORTS)** 탭에서 그 번호 줄의 주소를 누릅니다. 처음에는 확인 화면이 나옵니다. **Continue**를 누릅니다. 이 주소는 나만 열 수 있습니다 |
-| 슬라이드의 노트북 링크(`노트북 2-1`) | 내 컴퓨터의 JupyterLab을 여는 링크라 열리지 않습니다. 편집기 왼쪽 목록에서 장 맨 아래에 적힌 경로(`labs/day2/...`)의 파일을 엽니다 |
+| Kiro IDE로 폴더 열기 | 지금 보는 브라우저 편집기를 씁니다.<br>Kiro에게 시키는 실습은 위 표의 'Kiro 로그인이 안 됨' 줄대로 합니다 |
+| `bash download.sh` | 치지 않습니다.<br>빌린 컴퓨터의 저장 공간(32GB)이 거의 다 찹니다 |
+| `http://localhost:3000`, `http://127.0.0.1:7860` 열기 | 편집기 아래쪽 **포트(PORTS)** 탭에서 그 번호 줄의 주소를 누릅니다.<br>처음에는 확인 화면이 나옵니다.<br>**Continue**를 누릅니다.<br>이 주소는 나만 열 수 있습니다 |
+| 슬라이드의 노트북 링크(`노트북 2-1`) | 내 컴퓨터의 JupyterLab을 여는 링크라 열리지 않습니다.<br>편집기 왼쪽 목록에서 장 맨 아래에 적힌 경로(`labs/day2/...`)의 파일을 엽니다 |
 | 4일차 `.env.local`의 `LLM_PROVIDER=ollama` | 그대로 두고, 챗봇 칸에서 **Gemini**를 골라 내 키를 넣습니다 |
 
-**3일차 2·3·6교시**(노트북 3-2, 3-3, 3-6)에는 임베딩 모델이 필요합니다. 그 전에 한 번 칩니다(3분쯤). 큰 대화 모델은 받지 않습니다.
+**3일차 2·3·6교시**(노트북 3-2, 3-3, 3-6)에는 임베딩 모델이 필요합니다.  
+그 전에 한 번 칩니다(3분쯤).
+
+큰 대화 모델은 받지 않습니다.
 
 ```bash
 sudo apt-get update -q && sudo apt-get install -y -q zstd
@@ -120,17 +176,46 @@ nohup ollama serve > ~/.ollama-serve.log 2>&1 &
 sleep 5; ollama pull bge-m3
 ```
 
-**4일차**에는 README의 '4일차 준비' 가운데 `gh auth login`부터 합니다. `The value of the GITHUB_TOKEN environment variable is being used`가 나오거나 push가 `403`으로 막히면, 위 3번의 `unset GITHUB_TOKEN` 줄이 빠진 것입니다. 그 줄을 치고 터미널을 새로 엽니다.
+**4일차**에는 README의 '4일차 준비' 가운데 `gh auth login`부터 합니다.
+
+아래 가운데 하나가 나오면 위 3번의 `unset GITHUB_TOKEN` 줄이 빠진 것입니다.
+
+- `The value of the GITHUB_TOKEN environment variable is being used`
+- push가 `403`으로 막힘
+
+그 줄을 치고 터미널을 새로 엽니다.
 
 ### 쉴 때와 다시 켤 때
 
-- **쉴 때는 멈춥니다.** https://github.com/codespaces 에서 내 것의 `…` → **Stop codespace**. 켜 두면 무료 시간이 줄어듭니다. 30분 동안 쓰지 않으면 저절로 멈추고, 파일은 남습니다.
-- **다시 켤 때**는 같은 화면에서 이름을 누릅니다. 새로 만들지 않습니다. 켜 둔 프로그램은 꺼져 있으니 그날 쓰는 것만 다시 켭니다: Ollama는 `nohup ollama serve > ~/.ollama-serve.log 2>&1 &`, 3·4일차 Docker는 `labs/day3`이나 `labs/day4` 폴더에서 `docker compose up -d`, 4일차 예측 서버는 labs 폴더에서 `bash day4/lambda/deploy_floci.sh`(가짜 AWS는 꺼지면 비므로 다시 올립니다. 1분쯤), 서비스 화면은 `~/my-energy-service`에서 `npm run dev`.
-- **과정이 끝나면** 같은 메뉴의 **Delete**로 지웁니다. 안의 파일과 키가 모두 지워집니다. 남길 것은 먼저 내 GitHub 저장소에 올립니다.
+- **쉴 때는 멈춥니다.**  
+  https://github.com/codespaces 에서 내 것의 `…` → **Stop codespace**를 누릅니다.
+  - 켜 두면 무료 시간이 줄어듭니다.
+  - 30분 동안 쓰지 않으면 저절로 멈추고, 파일은 남습니다.
+- **다시 켤 때**는 같은 화면에서 이름을 누릅니다.  
+  새로 만들지 않습니다.
+  - 켜 둔 프로그램은 꺼져 있으니 그날 쓰는 것만 다시 켭니다.
+
+  | 다시 켤 것 | 어디서 | 명령 |
+  |---|---|---|
+  | Ollama | 아무 폴더 | `nohup ollama serve > ~/.ollama-serve.log 2>&1 &` |
+  | 3·4일차 Docker | `labs/day3`이나 `labs/day4` | `docker compose up -d` |
+  | 4일차 예측 서버 | labs 폴더 | `bash day4/lambda/deploy_floci.sh`<br>가짜 AWS는 꺼지면 비므로 다시 올립니다.<br>1분쯤 걸립니다 |
+  | 서비스 화면 | `~/my-energy-service` | `npm run dev` |
+- **과정이 끝나면** 같은 메뉴의 **Delete**로 지웁니다.
+  - 안의 파일과 키가 모두 지워집니다.
+  - 남길 것은 먼저 내 GitHub 저장소에 올립니다.
 
 ## Kiro 계정 문제
 
-Kiro 계정은 과정을 운영하는 데이톤에서 만들어 줍니다. 비밀번호 메일이 없거나, 링크가 만료됐거나, 비밀번호를 잊었거나, 월 크레딧이 1,000이 아니면 **과정 슬랙 채널**에 아래처럼 한 번만 남기고 수업을 계속합니다.
+Kiro 계정은 과정을 운영하는 데이톤에서 만들어 줍니다.  
+아래 가운데 하나면 글을 남깁니다.
+
+- 비밀번호 메일이 없음
+- 링크가 만료됨
+- 비밀번호를 잊음
+- 월 크레딧이 1,000이 아님
+
+**과정 슬랙 채널**에 아래처럼 한 번만 남기고 수업을 계속합니다.
 
 ```
 Kiro 계정 요청: 이름 / [메일이 안 옴 | 링크 만료 | 비밀번호 초기화 | 크레딧이 다름]

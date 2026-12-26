@@ -690,7 +690,7 @@ i.osw { font-style: normal; white-space: nowrap; }
   <footer class="foot"><span>동의대 동계 AI 교육 · 4일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide">
+<section class="slide" style="--z:1.04">
   <div class="crumb"><b>Day 4</b> - 2교시 : 첫 배포</div>
   <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span></div>
   <h2>첫 배포: 복사 → GitHub → Vercel</h2>
@@ -703,7 +703,7 @@ i.osw { font-style: normal; white-space: nowrap; }
       <div><div class="n">5</div><div><b>내 주소 열기</b><span><b>Domains</b>에서 복사 → <b>배포 검사</b></span></div></div>
     </div>
     <div>
-      <img class="shot" src="../img/d4-deployed.jpg" alt="Vercel의 Deployed to Production 화면" style="max-height:345px">
+      <img class="shot" src="../img/crop-deployed.jpg" alt="Vercel의 Deployed to Production 화면" style="max-height:345px">
       <p class="mini">▲ <b>1</b> 이 글이 나오면 성공 <b>2</b> 눌러서 프로젝트 화면으로</p>
     </div>
   </div>
@@ -722,7 +722,7 @@ i.osw { font-style: normal; white-space: nowrap; }
       <div><div class="n">3</div><div><b><code>check_aws.py</code></b><span>예측 서버 검사(4교시)</span></div></div>
     </div>
     <div>
-      <img class="shot" src="../img/d4-first-check.jpg" alt="첫 배포 바로 뒤의 검사 화면. ❌가 두 개">
+      <img class="shot" src="../img/crop-first-check.jpg" alt="첫 배포 바로 뒤의 검사 화면. ❌가 두 개">
       <p class="mini"><span class="bl"><span>✅ 통과 · ❌ 고칠 것(고치는 법이 바로 아래에) · ⚠️ 확인할 것</span><span>⏭️ 건너뛴 것(<b>실패가 아님</b>)</span></span></p>
     </div>
   </div>
@@ -923,7 +923,7 @@ bash day4/lambda/update_model.sh</pre>
       <div><div class="n">3</div><div><b>그래서 그래프와 챗봇만 됨</b><span><span class="bl"><span>예측 칸에는 안내가 나옴(오류 아님)</span><span>검사의 예측 네 줄은 ⏭️</span></span></span></div></div>
     </div>
     <div>
-      <img class="shot" src="../img/d4-predict-notice.jpg" alt="배포한 사이트에서 예측하기를 누르면 나오는 안내">
+      <img class="shot" src="../img/crop-predict.jpg" alt="배포한 사이트에서 예측하기를 누르면 나오는 안내">
       <p class="mini">▲ <b>1</b> 예측하기를 누르면 <b>2</b> 안내가 나옵니다<br><b>실제 서비스라면</b><span class="bl"><span>예측 서버도 인터넷에 올립니다(AWS Lambda 등)</span><span>같은 이미지, 같은 종류의 명령을 씁니다</span><span>이 과정에서는 올리지 않고, 내 노트북에서 시연합니다</span></span></p>
     </div>
   </div>
@@ -970,7 +970,7 @@ bash day4/lambda/update_model.sh</pre>
       <div><div class="n">5</div><div><b>답의 모양 정하기</b><span><span class="bl"><span><b>System Prompt</b>(챗봇에게 미리 주는 지시)를 "세 줄로만"으로 바꾸기</span><span>고칠 파일: <code>src/lib/agent.ts</code>(바꿀 문장: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#4-4-리포트-형식을-서비스에-붙이기" target="_blank" rel="noopener">4일차 README 4-4절</a>)</span><span>push하고 다시 배포되면 "지난주 어땠어?"라고 묻기</span></span></span></div></div>
     </div>
     <div>
-      <img class="shot" src="../img/d4-key-panel.jpg" alt="챗봇 위의 키 넣는 칸" style="max-height:340px">
+      <img class="shot" src="../img/crop-key-panel.jpg" alt="챗봇 위의 키 넣는 칸" style="max-height:340px">
       <p class="mini">▲ <b>1</b> Gemini 고르기 <b>2</b> 키 붙여 넣기 <b>3</b> 저장</p>
     </div>
   </div>
