@@ -507,7 +507,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
     <div class="lunch"><div class="n rest">12:00~13:00</div><b>점심시간</b></div>
     <div><div class="n">13:00~14:00</div><b>RAG</b><span>문서를 찾아 보여 주고 답하게<br><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_03_rag.ipynb" target="_blank" rel="noopener">노트북 3-3</a></span></div>
     <div><div class="n">14:00~15:00</div><b>멀티에이전트 1</b><span>도구를 쓰는 전문가 에이전트<br><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener">노트북 3-4</a></span></div>
-    <div><div class="n">15:00~16:00</div><b>멀티에이전트 2</b><span>지휘자와 전문가 팀, 리포트<br><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_05_multi_agent_team.ipynb" target="_blank" rel="noopener">노트북 3-5</a></span></div>
+    <div><div class="n">15:00~16:00</div><b>멀티에이전트 2</b><span>Orchestrator와 전문가 팀, 리포트<br><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_05_multi_agent_team.ipynb" target="_blank" rel="noopener">노트북 3-5</a></span></div>
     <div><div class="n">16:00~17:00</div><b>증류</b><span>큰 모델의 판단을 작은 모델에<br><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_06_distill.ipynb" target="_blank" rel="noopener">노트북 3-6</a></span></div>
   </div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
@@ -530,10 +530,10 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
   <h2>신경망이 배우는 방식</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
-      <div><div class="n">1</div><div><b>뉴런</b><span><span class="bl"><span>입력마다 가중치(얼마나 반영할지)를 곱해 더함</span><span>꺾어서(활성화) 다음 층으로 넘김</span></span></span></div></div>
-      <div><div class="n">2</div><div><b>손실</b><span>예측이 정답과 얼마나 다른가. 작을수록 좋음</span></div></div>
-      <div><div class="n">3</div><div><b>경사하강</b><span><span class="bl"><span>손실이 줄어드는 쪽으로 가중치를 조금씩 고침</span><span>한 걸음의 크기가 <b>학습률</b></span></span></span></div></div>
-      <div><div class="n">4</div><div><b>반복 (에포크)</b><span>데이터를 여러 번 보며 1~3을 반복</span></div></div>
+      <div><div class="n">1</div><div><b>뉴런</b><span><span class="bl"><span>입력마다 가중치(얼마나 반영할지)를 곱해 더함</span><span>활성화 함수(ReLU)를 거쳐 다음 층으로</span></span></span></div></div>
+      <div><div class="n">2</div><div><b>손실 (Loss)</b><span>예측이 정답과 얼마나 다른가. 작을수록 좋음</span></div></div>
+      <div><div class="n">3</div><div><b>경사하강 (Gradient Descent)</b><span><span class="bl"><span>손실이 줄어드는 쪽으로 가중치를 조금씩 고침</span><span>한 걸음의 크기가 <b>학습률</b>(Learning rate)</span></span></span></div></div>
+      <div><div class="n">4</div><div><b>에포크 (Epoch)</b><span>데이터를 여러 번 보며 1~3을 반복</span></div></div>
     </div>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">트리 모델과 비교하면</h3>
@@ -554,9 +554,9 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
     <div class="steps" style="gap:16px">
       <div><div class="n">1</div><div><b>피처는 어제와 같게</b><span>시각, 요일, 어제·지난주 같은 시각 등</span></div></div>
       <div><div class="n">2</div><div><b>작은 시계열 예측 신경망</b><span><span class="bl"><span>층 두 개, CPU로 몇 초 학습</span><span>파라미터 3,009개 (<code>gemma3:4b</code>는 약 39억 개)</span></span></span></div></div>
-      <div><div class="n">3</div><div><b>같은 4월로 평가</b><span>'지난주 같은 시각'이 단순 기준</span></div></div>
+      <div><div class="n">3</div><div><b>같은 4월로 평가</b><span>'지난주 같은 시각'이 Baseline</span></div></div>
       <div><div class="n">4</div><div><b>두 모델 평균</b><span>서로 다른 실수를 상쇄</span></div></div>
-      <div><div class="n">5</div><div><b>요즘은</b><span><span class="bl"><span>미리 학습해 둔 모델도 씀: <a href="https://github.com/google-research/timesfm" target="_blank" rel="noopener">TimesFM</a>, <a href="https://github.com/amazon-science/chronos-forecasting" target="_blank" rel="noopener">Chronos</a>(영어)</span><span>그때도 단순 기준과 견줌</span></span></span></div></div>
+      <div><div class="n">5</div><div><b>요즘은</b><span><span class="bl"><span>미리 학습해 둔 모델도 씀: <a href="https://github.com/google-research/timesfm" target="_blank" rel="noopener">TimesFM</a>, <a href="https://github.com/amazon-science/chronos-forecasting" target="_blank" rel="noopener">Chronos</a>(영어)</span><span>그때도 Baseline과 견줌</span></span></span></div></div>
     </div>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">4월 평균 오차 MAE (kW, 작을수록 좋음)</h3>
@@ -625,7 +625,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
       <tr><td>임베딩 모델</td><td><span class="bl"><span>Ollama의 bge-m3</span></span></td><td><span class="bl"><span>클라우드 임베딩 서비스도 가능</span></span></td></tr>
     </tbody>
   </table>
-  <p class="mini" style="margin-top:14px"><span class="bl"><span><b>벡터 DB</b>: 벡터를 넣어 두고 가까운 것을 찾아 주는 DB(자료 보관 프로그램)</span><span><b>조각(청크)</b>: 문서를 한 이야기씩 자른 덩어리 (2일차의 토큰과 다른 것)</span><span><b>'배포' 칸</b>은 참고. 팀 프로젝트에서는 문서 검색을 내 노트북의 채팅 화면(Gradio, 5교시)에 붙입니다</span></span></p>
+  <p class="mini" style="margin-top:14px"><span class="bl"><span><b>벡터 DB</b>: 벡터를 넣어 두고 가까운 것을 찾아 주는 DB(자료 보관 프로그램)</span><span><b>Chunk(조각)</b>: 문서를 한 이야기씩 자른 덩어리 (2일차의 토큰과 다른 것)</span><span><b>'배포' 칸</b>은 참고. 팀 프로젝트에서는 문서 검색을 내 노트북의 채팅 화면(Gradio, 5교시)에 붙입니다</span></span></p>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -707,7 +707,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
   <p class="lede">문서에 없는 답은 데이터에 있습니다. 도구를 골라 쓰는 LLM에게 맡깁니다.</p>
   <dl class="todo">
     <dt>에이전트란</dt><dd><ul><li><span>도구를 스스로 골라 여러 단계로 일을 끝내는 LLM 프로그램(LLM + 도구 + 반복)</span></li></ul></dd>
-    <dt>4·5·6교시</dt><dd><ul><li><span>4교시 에이전트 한 명 → 5교시 지휘자가 이끄는 팀 → 6교시 한 자리를 작은 모델로</span></li></ul></dd>
+    <dt>4·5·6교시</dt><dd><ul><li><span>4교시 에이전트 한 명 → 5교시 Orchestrator가 이끄는 팀 → 6교시 한 자리를 작은 모델로</span></li></ul></dd>
     <dt>실습</dt><dd><ul><li><i>1</i><span>다음 장(에이전트)까지 봅니다</span></li><li><i>2</i><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener">노트북 3-4</a>를 엽니다 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener"><code>day3/3_04_multi_agent.ipynb</code></a></span></li><li><i>3</i><span>1~3절을 합니다</span></li></ul></dd>
     <dt>성공</dt><dd><ul><li><span>2절에 🔧 줄과 답이, 3절에 전문가 세 명의 답이 나옵니다</span></li></ul></dd>
     <dt>그다음</dt><dd><ul><li><span>슬라이드로 돌아와 '예측도 도구로' 장을 봅니다</span></li></ul></dd>
@@ -763,12 +763,12 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 
 <section class="slide divider">
   <div class="part">5교시</div>
-  <h2>멀티에이전트 2: 지휘자와 전문가 팀</h2>
-  <p class="lede">전문가 세 명을 지휘자(orchestrator)가 이끄는 하나의 팀으로 묶습니다.</p>
+  <h2>멀티에이전트 2: Orchestrator와 전문가 팀</h2>
+  <p class="lede">전문가 세 명을 Orchestrator(지휘자)가 이끄는 하나의 팀으로 묶습니다.</p>
   <dl class="todo">
-    <dt>왜 하나</dt><dd><ul><li><span>질문마다 세 명 모두에게 물으면 시간이 더 듭니다</span></li><li><span>지휘자가 필요한 전문가만 고르고, 답을 모아 리포트를 씁니다</span></li></ul></dd>
+    <dt>왜 하나</dt><dd><ul><li><span>질문마다 세 명 모두에게 물으면 시간이 더 듭니다</span></li><li><span>Orchestrator가 필요한 전문가만 고르고, 답을 모아 리포트를 씁니다</span></li></ul></dd>
     <dt>실습</dt><dd><ul><li><i>1</i><span>다음 장(공장 에너지 분석 팀)까지 봅니다</span></li><li><i>2</i><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_05_multi_agent_team.ipynb" target="_blank" rel="noopener">노트북 3-5</a>를 엽니다 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_05_multi_agent_team.ipynb" target="_blank" rel="noopener"><code>day3/3_05_multi_agent_team.ipynb</code></a></span></li><li><i>3</i><span>1~3절을 합니다</span></li></ul></dd>
-    <dt>성공</dt><dd><ul><li><span>2절에 🧭 지휘자 줄과 리포트가 나옵니다</span></li><li><span>3절의 채팅창이 질문에 답합니다</span></li></ul></dd>
+    <dt>성공</dt><dd><ul><li><span>2절에 🧭 Orchestrator 줄과 리포트가 나옵니다</span></li><li><span>3절의 채팅창이 질문에 답합니다</span></li></ul></dd>
     <dt>그다음</dt><dd><ul><li><span>슬라이드로 돌아와 작은 모델이 틀린 곳을 같이 봅니다</span></li></ul></dd>
   </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
@@ -779,9 +779,9 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
   <div class="pipe" style="margin-top:20px">
     <div class="lab">팀</div>
     <div><b>질문</b>"분쇄기(1)가 이상한 것 같아. 조치까지 알려 줘"</div>
-    <div><b>지휘자 ① 고르기</b>누구에게 보낼지 고름 (라우팅)</div>
+    <div><b>Orchestrator ① 고르기</b>누구에게 보낼지 고름 (라우팅)</div>
     <div><b>전문가들</b>고른 사람만 도구를 써서 답함</div>
-    <div><b>지휘자 ② 리포트</b>전문가 답을 모아 원인과 조치를 정리</div>
+    <div><b>Orchestrator ② 리포트</b>전문가 답을 모아 원인과 조치를 정리</div>
   </div>
   <table class="tbl compact fix" style="margin-top:24px; font-size:17px">
     <colgroup><col style="width:12.9%"><col style="width:35.7%"><col style="width:51.4%"></colgroup><thead><tr><th>전문가</th><th>쓰는 도구</th><th>답하는 것</th></tr></thead>
@@ -810,22 +810,22 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 <section class="slide divider">
   <div class="part">6교시</div>
   <h2>증류: 큰 모델의 판단을 작은 모델에</h2>
-  <p class="lede">LLM(스승)의 답을 모아 훨씬 작은 모델(제자)을 가르칩니다.</p>
+  <p class="lede">LLM(Teacher)의 답을 모아 훨씬 작은 모델(Student)을 가르칩니다. Distillation이라고 합니다.</p>
   <dl class="todo">
-    <dt>증류란</dt><dd><ul><li><span>큰 모델의 판단을 작은 모델에게 가르치는 방법(distillation)</span></li><li><span>오늘 가르칠 것은 지휘자의 '누구에게 보낼지' 고르기. 열 배 넘게 빨라집니다</span></li></ul></dd>
+    <dt>증류란</dt><dd><ul><li><span>큰 모델의 판단을 작은 모델에게 가르치는 방법(distillation)</span></li><li><span>오늘 가르칠 것은 Orchestrator의 '누구에게 보낼지' 고르기. 열 배 넘게 빨라집니다</span></li></ul></dd>
     <dt>실습</dt><dd><ul><li><i>1</i><span>다음 두 장(왜 고르기인가, 네 단계)까지 봅니다</span></li><li><i>2</i><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_06_distill.ipynb" target="_blank" rel="noopener">노트북 3-6</a>을 엽니다 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_06_distill.ipynb" target="_blank" rel="noopener"><code>day3/3_06_distill.ipynb</code></a></span></li><li><i>3</i><span>1~5절을 합니다</span></li></ul></dd>
-    <dt>성공</dt><dd><ul><li><span>3절에 제자 점수 표가 나옵니다</span></li><li><span>5절에 스승과 제자가 고른 전문가가 나옵니다</span></li></ul></dd>
+    <dt>성공</dt><dd><ul><li><span>3절에 Student 점수 표가 나옵니다</span></li><li><span>5절에 Teacher와 Student가 고른 전문가가 나옵니다</span></li></ul></dd>
     <dt>그다음</dt><dd><ul><li><span>슬라이드로 돌아와 점수를 같이 읽습니다</span></li></ul></dd>
   </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
-  <h2>왜 하필 지휘자의 "고르기"를 증류하나</h2>
+  <h2>왜 하필 Orchestrator의 "고르기"를 증류하나</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
       <div><div class="n">1</div><div><b>답이 보기 중 하나다</b><span><span class="bl"><span>세 명 중 누구에게 보낼지만 정함</span><span>답이 7가지(한 명 3 + 두 명 3 + 세 명 1)뿐</span></span></span></div></div>
-      <div><div class="n">2</div><div><b>학습 자료를 스승이 만들어 준다</b><span><span class="bl"><span>질문 234개에 약 2.5분 만에 답을 달았음</span><span>정답이 아니라 스승의 판단</span></span></span></div></div>
+      <div><div class="n">2</div><div><b>학습 자료를 Teacher가 만들어 준다</b><span><span class="bl"><span>질문 234개에 약 2.5분 만에 답을 달았음</span><span>정답이 아니라 Teacher의 판단</span></span></span></div></div>
       <div><div class="n">3</div><div><b>모든 질문이 거치는 자리다</b><span><span class="bl"><span>어떤 질문이든 꼭 한 번 거침</span><span>고르기 한 번 0.69초 → 0.018초</span></span></span></div></div>
       <div><div class="n">4</div><div><b>전문가의 일과 리포트는 그대로 둔다</b><span>글을 써야 해서 분류기로는 대신할 수 없음</span></div></div>
     </div>
@@ -847,17 +847,17 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
       <div><div class="n">1</div><div><b>질문 모으기</b><span>질문 틀로 다양한 질문 234개를 만듦</span></div></div>
-      <div><div class="n">2</div><div><b>스승이 답 달기</b><span><span class="bl"><span>LLM 지휘자(gemma3:4b)가 누구에게 보낼지 판단</span><span>미리 만들어 두었음</span></span></span></div></div>
-      <div><div class="n">3</div><div><b>제자 학습</b><span><span class="bl"><span>임베딩 모델(bge-m3)은 그대로 씀</span><span>작은 분류기(보기 중 하나를 고르는 모델)만 학습</span></span></span></div></div>
-      <div><div class="n">4</div><div><b>비교</b><span>스승과 같은 판단을 한 비율, 속도</span></div></div>
+      <div><div class="n">2</div><div><b>Teacher가 답 달기</b><span><span class="bl"><span>LLM Orchestrator(gemma3:4b)가 누구에게 보낼지 판단</span><span>미리 만들어 두었음</span></span></span></div></div>
+      <div><div class="n">3</div><div><b>Student 학습</b><span><span class="bl"><span>임베딩 모델(bge-m3)은 그대로 씀</span><span>작은 분류기(보기 중 하나를 고르는 모델)만 학습</span></span></span></div></div>
+      <div><div class="n">4</div><div><b>비교</b><span>Teacher와 같은 판단을 한 비율, 속도</span></div></div>
     </div>
     <div>
-      <h3 style="font-size:21px; color:var(--ink)">제자를 숫자로 보면</h3>
+      <h3 style="font-size:21px; color:var(--ink)">Student를 숫자로 보면</h3>
       <ul class="plain" style="gap:12px; margin-top:16px">
         <li style="font-size:19px"><strong>속도</strong><span><span class="bl"><span>판단 0.69초 → 0.018초(강사 컴퓨터)</span><span>글을 써 내려가지 않고 한 번 읽고 끝</span></span></span></li>
         <li style="font-size:19px"><strong>새로 배운 것</strong><span><span class="bl"><span>분류기 숫자 3,075개</span><span>임베딩 모델(약 5.7억 개)은 그대로</span></span></span></li>
-        <li style="font-size:19px"><strong>한계</strong><span><span class="bl"><span>스승만큼만 함</span><span>스승이 틀리게 고른 질문은 제자도 틀림</span></span></span></li>
-        <li style="font-size:19px"><strong>스승의 크기</strong><span><span class="bl"><span>gemma3:4b, 약 39억 개</span><span>실제 일에서는 더 큰 모델을 스승으로</span></span></span></li>
+        <li style="font-size:19px"><strong>한계</strong><span><span class="bl"><span>Teacher만큼만 함</span><span>Teacher가 틀리게 고른 질문은 Student도 틀림</span></span></span></li>
+        <li style="font-size:19px"><strong>Teacher의 크기</strong><span><span class="bl"><span>gemma3:4b, 약 39억 개</span><span>실제 일에서는 더 큰 모델을 Teacher로</span></span></span></li>
       </ul>
     </div>
   </div>
@@ -865,17 +865,17 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 </section>
 
 <section class="slide">
-  <h2>제자는 스승을 얼마나 따라 하나 <span style="font-size:26px; color:var(--muted); font-weight:500">노트북 3-6</span></h2>
+  <h2>Student는 Teacher를 얼마나 따라 하나 <span style="font-size:26px; color:var(--muted); font-weight:500">노트북 3-6</span></h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px">
     <div class="steps" style="gap:16px">
       <div><div class="n">1</div><div><b>학습 전</b><span>가장 흔한 답만 되풀이한 점수. 이보다 높아야 배운 것</span></div></div>
-      <div><div class="n">2</div><div><b>TF-IDF 제자</b><span>글자 모양만 보는 비교 상대. 뜻은 모름</span></div></div>
-      <div><div class="n">3</div><div><b>임베딩 제자</b><span><span class="bl"><span>뜻으로 배워 처음 보는 유형에 강함</span><span>TF-IDF 37% → 임베딩 66%</span></span></span></div></div>
+      <div><div class="n">2</div><div><b>TF-IDF Student</b><span>글자 모양만 보는 비교 상대. 뜻은 모름</span></div></div>
+      <div><div class="n">3</div><div><b>임베딩 Student</b><span><span class="bl"><span>뜻으로 배워 처음 보는 유형에 강함</span><span>TF-IDF 37% → 임베딩 66%</span></span></span></div></div>
       <div><div class="n">4</div><div><b>본 유형 / 처음 보는 유형</b><span><span class="bl"><span>학습 때 본 질문 틀 / 못 본 질문 틀 5개</span><span>사용자는 틀대로 묻지 않아 따로 잼</span></span></span></div></div>
       <div><div class="n">5</div><div><b>더 잘하려면</b><span>질문을 더 다양하게, 또는 LoRA(심화)</span></div></div>
     </div>
     <div>
-      <h3 style="font-size:21px; color:var(--ink)">스승과 같은 판단을 한 비율 (%, 다섯 번 평균)</h3>
+      <h3 style="font-size:21px; color:var(--ink)">Teacher와 같은 판단을 한 비율 (%, 다섯 번 평균)</h3>
       <div class="bars sm" style="margin-top:16px">
         <div class="bar"><div class="when">학습 전</div><div class="track"><div class="fill" style="width:142px; background:var(--rule)"></div><div class="val">37</div></div></div>
         <div class="bar"><div class="when">본 유형<br>TF-IDF</div><div class="track"><div class="fill" style="width:300px"></div><div class="val">78</div></div></div>
@@ -883,8 +883,8 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
         <div class="bar"><div class="when">처음 보는 유형<br>TF-IDF</div><div class="track"><div class="fill" style="width:142px"></div><div class="val">37</div></div></div>
         <div class="bar"><div class="when">처음 보는 유형<br>임베딩</div><div class="track"><div class="fill" style="width:253px"></div><div class="val">66</div></div></div>
       </div>
-      <p class="mini" style="margin-top:14px"><span class="bl"><span>질문 234개, 스승은 gemma3:4b</span><span>본 유형은 돌릴 때마다 66~87%로 흔들림</span></span></p>
-      <div class="punch" style="margin-top:16px; font-size:17.5px"><span class="bl"><span><strong>처음 보는 말투에는 아직 약합니다</strong></span><span>학습 자료가 다양해야 제자가 잘합니다</span></span></div>
+      <p class="mini" style="margin-top:14px"><span class="bl"><span>질문 234개, Teacher는 gemma3:4b</span><span>본 유형은 돌릴 때마다 66~87%로 흔들림</span></span></p>
+      <div class="punch" style="margin-top:16px; font-size:17.5px"><span class="bl"><span><strong>처음 보는 말투에는 아직 약합니다</strong></span><span>학습 자료가 다양해야 Student가 잘합니다</span></span></div>
     </div>
   </div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
@@ -910,7 +910,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
   <h2>오늘 기억할 세 가지</h2>
   <div class="cols3" style="margin-top:40px">
     <div><h3>임베딩으로 찾고, RAG로 답한다</h3><p><span class="bl"><span>찾은 문서를 주면 근거를 대며 답함</span><span>없으면 없다고 말함</span></span></p></div>
-    <div><h3>에이전트는 팀으로</h3><p><span class="bl"><span>지휘자가 고르고 전문가가 답함</span><span>숫자는 도구 결과만 씀</span></span></p></div>
+    <div><h3>에이전트는 팀으로</h3><p><span class="bl"><span>Orchestrator가 고르고 전문가가 답함</span><span>숫자는 도구 결과만 씀</span></span></p></div>
     <div><h3>단순한 판단은 증류로</h3><p><span class="bl"><span>보기 고르기는 작은 모델로</span><span>한 번은 열 배 넘게 빨라짐</span><span>팀 전체 시간은 거의 그대로</span></span></p></div>
   </div>
   <div class="aws" style="margin-top:36px"><b>4일차 준비 확인</b><span><span class="bl"><span><b>1/4(4일차)</b>: 2일차에 만든 것을 서비스로 묶어 인터넷에 올립니다. 3일차 것은 팀 프로젝트에서 붙입니다</span><span class="no"><i>1</i><b>GitHub</b>: <code>gh auth status</code>에 내 아이디, <code>git config --global user.email</code>에 GitHub 가입 메일</span><span class="no"><i>2</i><b>Vercel</b>: GitHub 계정으로 가입</span><span class="no"><i>3</i><b>Docker Desktop</b>을 켜고 <code>cd ~/dongui-2026-winter-ai-camp-student/labs</code></span><span class="no"><i>4</i><code>git pull</code> 뒤 <code>bash download.sh</code> → <code>✅ 내려받기 끝</code>이 나오면 끝</span><span><b>막히면</b>: <code>git pull</code>이 <code>Aborting</code>이면 <code>git stash</code> 뒤 다시. 못 끝낸 사람은 슬랙으로</span></span></span></div>
@@ -922,9 +922,9 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
   <div class="cols3" style="margin-top:34px">
     <div><h3>Google Colab · Kaggle</h3><p><span class="bl"><span><b>가장 쉬운 방법.</b> 무료 GPU</span><span>0.5B~1B(5억~10억 개) LLM</span><span><b>LoRA</b>: 덧붙인 작은 가중치만 학습</span></span></p></div>
     <div><h3>AWS EC2 GPU</h3><p><span class="bl"><span>실제 회사 방식. 내 계정이 있을 때만</span><span><b>비용</b>: 시간당 약 1달러 안팎</span><span><b>끝나면 반드시</b> 인스턴스를 꺼야 함</span></span></p></div>
-    <div><h3>순서는 같다</h3><p><span class="bl"><span class="no"><i>1</i>학습 자료 옮기기</span><span class="no"><i>2</i>모델 고르기</span><span class="no"><i>3</i>LoRA</span><span class="no"><i>4</i>스승과 같은 판단 비율·속도 비교</span><span class="no"><i>5</i>환경 끄기</span></span></p></div>
+    <div><h3>순서는 같다</h3><p><span class="bl"><span class="no"><i>1</i>학습 자료 옮기기</span><span class="no"><i>2</i>모델 고르기</span><span class="no"><i>3</i>LoRA</span><span class="no"><i>4</i>Teacher와 같은 판단 비율·속도 비교</span><span class="no"><i>5</i>환경 끄기</span></span></p></div>
   </div>
-  <div class="punch"><span class="bl"><span>원본 공장 데이터는 올리지 않습니다</span><span><strong>스승이 만든 학습 자료(질문 → 스승의 판단)</strong>만 옮깁니다</span></span></div>
+  <div class="punch"><span class="bl"><span>원본 공장 데이터는 올리지 않습니다</span><span><strong>Teacher가 만든 학습 자료(질문 → Teacher의 판단)</strong>만 옮깁니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 

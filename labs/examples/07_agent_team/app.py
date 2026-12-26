@@ -1,6 +1,6 @@
 """예제 7. 에이전트 팀 (역할이 다른 에이전트 여럿이 도구를 쓰고, 서로 따지고, 하나로 정리)
 
-팀 세 개가 들어 있다. 분석 팀은 노트북 3-5의 지휘자 + 전문가이고, 나머지 둘은 제안 -> 반박 -> 고친 제안 -> 판정 순서로 토론한다.
+팀 세 개가 들어 있다. 분석 팀은 노트북 3-5의 Orchestrator + 전문가이고, 나머지 둘은 제안 -> 반박 -> 고친 제안 -> 판정 순서로 토론한다.
 
 실행:  labs 폴더에서  uv run python examples/07_agent_team/app.py
 LLM:   labs/.env 의 LLM_PROVIDER (gemini 권장. 질문 하나에 LLM을 6~15번 부른다)
@@ -85,7 +85,7 @@ def run(team_name: str, question: str):
     if team_name.startswith("분석"):
         boss = A.Orchestrator(analysis_team())
         chosen = boss.route(question)
-        yield say("🧭 지휘자", "이 질문은 " + ", ".join(chosen) + "에게 맡깁니다.")
+        yield say("🧭 Orchestrator(지휘자)", "이 질문은 " + ", ".join(chosen) + "에게 맡깁니다.")
         answers = {}
         for name in chosen:
             agent = boss.experts[name]

@@ -1,10 +1,10 @@
-"""증류 실습용: 질문 만들기와 스승(지휘자) 판단 저장.
+"""증류 실습용: 질문 만들기와 Teacher(Orchestrator) 판단 저장.
 
     from common.distill import make_questions, load_or_label
     qs = make_questions()                       # [{question, template, category, split}]
-    data = load_or_label(qs, teacher=team.route)  # labels.jsonl 이 있으면 그대로, 없으면 스승에게 물어 저장
+    data = load_or_label(qs, teacher=team.route)  # labels.jsonl 이 있으면 그대로, 없으면 Teacher에게 물어 저장
 
-학습 자료(labels.jsonl)는 미리 만들어 두었습니다. 지우면 다시 스승에게 묻습니다(로컬 모델로 수 분).
+학습 자료(labels.jsonl)는 미리 만들어 두었습니다. 지우면 다시 Teacher에게 묻습니다(로컬 모델로 수 분).
 원래 학습 자료로 돌아가려면 labs 폴더에서 `git checkout data/distill/labels.jsonl`.
 """
 from __future__ import annotations
@@ -84,7 +84,7 @@ def make_questions(per_template: int = 10, seed: int = 0) -> list[dict]:
 
 def load_or_label(questions: list[dict], teacher: Callable[[str], list[str]], path: Path = LABELS,
                   verbose: bool = True) -> list[dict]:
-    """저장된 스승 판단을 읽고, 없는 질문만 스승에게 물어 추가 저장한다."""
+    """저장된 Teacher 판단을 읽고, 없는 질문만 Teacher에게 물어 추가 저장한다."""
     cache = {}
     if path.is_file():
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -99,5 +99,5 @@ def load_or_label(questions: list[dict], teacher: Callable[[str], list[str]], pa
                 cache[q["question"]] = experts
                 f.write(json.dumps({"question": q["question"], "experts": experts}, ensure_ascii=False) + "\n")
                 if verbose and (i + 1) % 25 == 0:
-                    print(f"  스승 판단 {i + 1}/{len(todo)}")
+                    print(f"  Teacher 판단 {i + 1}/{len(todo)}")
     return [{**q, "experts": cache[q["question"]]} for q in questions]

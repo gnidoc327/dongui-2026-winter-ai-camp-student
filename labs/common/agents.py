@@ -6,7 +6,7 @@
     boss.route("3월 12일에 분쇄기(1)이 이상했어?")   # 누구에게 보낼지 (JSON)
     boss.ask("3월 12일에 분쇄기(1)이 이상했어?")     # 전문가들에게 시키고 합친 리포트
 
-도구 호출은 JSON 형식({"tool": ..., "args": ...})으로 주고받는 방식이라
+Tool Calling은 JSON 형식({"tool": ..., "args": ...})으로 주고받는 방식이라
 Gemini, Upstage, 작은 로컬 모델(Ollama) 어디서나 같은 코드로 돕니다.
 """
 from __future__ import annotations
@@ -270,7 +270,7 @@ class Orchestrator:
     provider: str | None = None
 
     def route(self, question: str) -> list[str]:
-        """질문을 보고 필요한 전문가 이름 목록을 고른다 (지휘자의 판단 — 3-6에서 증류할 대상)."""
+        """질문을 보고 필요한 전문가 이름 목록을 고른다 (Orchestrator의 판단 — 3-6에서 증류할 대상)."""
         guide = "\n".join(f"- {k}: {EXPERT_GUIDE.get(k, a.role)}" for k, a in self.experts.items())   # 새로 더한 전문가는 역할 설명으로 소개
         out = _ask_json(
             f"""당신은 공장 에너지 팀의 지휘자입니다. 질문에 답하는 데 필요한 전문가를 1~3명 고르세요.
@@ -290,7 +290,7 @@ class Orchestrator:
     def ask(self, question: str, verbose: bool = True) -> dict:
         chosen = self.route(question)
         if verbose:
-            print(f"🧭 지휘자: {chosen}에게 보냄")
+            print(f"🧭 Orchestrator(지휘자): {chosen}에게 보냄")
         answers = {name: self.experts[name].run(question, verbose=verbose) for name in chosen}
         report = chat(
             f"""질문: {question}

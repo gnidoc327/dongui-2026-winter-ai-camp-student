@@ -54,7 +54,7 @@ def forecast(source: str, split: str, days: int, weeks: int = 4):
     pred = pd.Series(model.predict(test[FEATURES]), index=test.index)
 
     mae_model = mean_absolute_error(test.y, pred)
-    # 단순 기준: 학습 마지막 1주를 그대로 되풀이 (한 달 앞이라 지난주 실제값은 모름)
+    # Baseline: 학습 마지막 1주를 그대로 되풀이 (한 달 앞이라 지난주 실제값은 모름)
     last_week = train.y.iloc[-168:]
     naive = pd.Series([last_week.iloc[i % 168] for i in range(len(test))], index=test.index)
     mae_naive = mean_absolute_error(test.y, naive)

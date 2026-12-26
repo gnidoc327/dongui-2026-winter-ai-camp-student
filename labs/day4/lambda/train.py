@@ -33,7 +33,7 @@ d["roll_24"] = d.y.shift(1).rolling(24).mean()
 d = d.dropna()
 train, test = d[d.index < "2025-04-01"], d[d.index >= "2025-04-01"]
 
-MAX_ITER = int(os.environ.get("MAX_ITER", 300))          # 나무를 몇 번 더해 가며 배울지
+MAX_ITER = int(os.environ.get("MAX_ITER", 300))          # Decision Tree를 몇 개까지 더해 가며 배울지
 LEARNING_RATE = float(os.environ.get("LEARNING_RATE", 0.05))
 model = HistGradientBoostingRegressor(max_iter=MAX_ITER, learning_rate=LEARNING_RATE, random_state=0)
 model.fit(train[FEATURES], train.y)

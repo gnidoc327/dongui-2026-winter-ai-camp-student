@@ -46,13 +46,13 @@
 | **Gradio** | 파이썬 함수 하나를 웹 화면으로 바꿔 주는 도구 | 5교시, 노트북 1-5 | [더 보기(영어)](https://www.gradio.app/guides/quickstart) |
 | **머신러닝** | 규칙을 사람이 짜지 않고 데이터에서 배우는 방법 | 6교시 | [더 보기](https://developers.google.com/machine-learning/intro-to-ml/what-is-ml?hl=ko) |
 | **모델·학습** | 모델: 입력을 넣으면 답이 나오는 계산식. 학습: 오차가 줄도록 그 속의 숫자를 고치는 일 | 6교시 |  |
-| **피처** | 모델에 넣는 입력 정보 | 6교시, 노트북 1-6 |  |
+| **피처(Feature)** | 모델에 넣는 입력 정보 | 6교시, 노트북 1-6 |  |
 | **지도·비지도 학습** | 지도: 정답이 있는 데이터로 배움. 비지도: 정답 없이 평소 모습을 익힘 | 6교시 |  |
 | **학습·검증·평가 데이터** | 문제집, 모의고사, 본시험 | 6교시 |  |
 | **데이터 누수** | 맞힐 때 알 수 없는 미래 정보가 학습에 섞여 실력이 부풀려지는 것 | 6교시(자세히는 2일차) |  |
 | **MAE** | 예측과 실제의 차이를 평균 낸 값. 작을수록 좋음 | 6교시 |  |
 | **과적합** | 학습 데이터만 외워서 새 데이터에서 틀리는 것 | 6교시, 노트북 1-6 | [더 보기](https://developers.google.com/machine-learning/crash-course/overfitting/overfitting?hl=ko) |
-| **결정 트리(나무)** | 스무고개처럼 질문을 이어 가며 답을 정하는 모델 | 6교시, 노트북 1-6 | [더 보기(영어)](https://scikit-learn.org/stable/modules/tree.html) |
+| **Decision Tree(결정 트리)** | 질문을 이어 가며 답을 정하는 모델 | 6교시, 노트북 1-6 | [더 보기(영어)](https://scikit-learn.org/stable/modules/tree.html) |
 | **scikit-learn** | 머신러닝 모델을 모아 둔 파이썬 패키지 | 노트북 1-6 | [더 보기(영어)](https://scikit-learn.org/stable/modules/tree.html) |
 
 ## 2일차: 전력 데이터와 LLM
@@ -77,24 +77,24 @@
 | **system(역할)** | 대화 내내 지킬 역할과 규칙을 적는 자리 | 2-3 |  |
 | **컨텍스트** | 프롬프트에 함께 넣어 주는 참고 자료 | 3교시 · 2-3 | [더 보기(영어)](https://docs.ollama.com/context-length) |
 | **컨텍스트 엔지니어링** | LLM에게 무엇을 골라 넣어 줄지 정하는 일 | 2-3 | [더 보기(영어)](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) |
-| **환각** | LLM이 모르는 것도 그럴듯하게 지어내는 것 | 3교시 · 2-3 |  |
+| **환각(Hallucination)** | LLM이 모르는 것도 그럴듯하게 지어내는 것 | 3교시 · 2-3 |  |
 | **temperature** | 다음 조각을 고를 때 1등만 고를지, 2·3등도 고를지 정하는 값 | 3교시 · 2-3 |  |
 | **추론 모델** | 답을 쓰기 전에 풀이 과정을 먼저 만드는 LLM. 어려운 문제에 강하지만 토큰과 시간이 더 듦 | 2-3 | [더 보기](https://ko.wikipedia.org/wiki/추론_모델) |
 | **멀티모달** | 글과 그림을 함께 읽는 것 | 3교시 · 2-3 |  |
-| **회귀** | 숫자를 맞히는 문제 | 4교시 · 2-4 |  |
-| **단순 기준(베이스라인)** | 모델이 쓸모 있는지 견줄, 정해진 규칙대로만 답하는 방법 | 4교시 · 2-4 |  |
-| **앙상블** | 모델 여러 개를 합치는 것 | 2-4 |  |
-| **그래디언트 부스팅** | 앞 나무가 틀린 만큼을 다음 나무가 고치도록 차례로 배우는 방법 | 2-4 | [더 보기](https://developers.google.com/machine-learning/decision-forests/intro-to-gbdt?hl=ko) |
+| **회귀(Regression)** | 숫자를 맞히는 문제 | 4교시 · 2-4 |  |
+| **Baseline(견줄 기준)** | 모델이 쓸모 있는지 견줄, 정해진 규칙대로만 답하는 방법 | 4교시 · 2-4 |  |
+| **앙상블(Ensemble)** | 모델 여러 개를 합치는 것 | 2-4 |  |
+| **Gradient Boosting(그래디언트 부스팅)** | 앞 트리가 틀린 만큼을 다음 트리가 고치도록 차례로 배우는 방법 | 2-4 | [더 보기](https://developers.google.com/machine-learning/decision-forests/intro-to-gbdt?hl=ko) |
 | **Hook** | "어떤 일이 생기면 자동으로 이걸 해라"를 정해 두는 기능 | 4교시 · 2-4 | [더 보기(영어)](https://kiro.dev/docs/hooks/) |
-| **이상치** | 평소와 크게 다른 값 | 5교시 |  |
+| **이상치(Outlier)** | 평소와 크게 다른 값 | 5교시 |  |
 | **z-점수** | 평소 흔들림의 몇 배나 벗어났는지 잰 값 | 5교시 · 2-5 |  |
-| **임계값** | 경보를 울릴 기준 | 5교시 · 2-5 |  |
+| **임계값(Threshold)** | 경보를 울릴 기준 | 5교시 · 2-5 |  |
 | **IsolationForest** | 값을 아무 데서나 잘라 나눌 때 빨리 혼자 떨어지는 점을 이상으로 보는 모델 | 5교시 · 2-5 | [더 보기(영어)](https://scikit-learn.org/stable/auto_examples/ensemble/plot_isolation_forest.html) |
-| **재현율** | 진짜 이상 가운데 찾아낸 비율 | 1일차 6교시, 5교시 · 2-5 | [더 보기](https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=ko) |
-| **정밀도 / 오탐** | 정밀도는 경보 가운데 진짜의 비율, 오탐은 헛경보 | 5교시 · 2-5 |  |
+| **재현율(Recall)** | 진짜 이상 가운데 찾아낸 비율 | 1일차 6교시, 5교시 · 2-5 | [더 보기](https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=ko) |
+| **정밀도(Precision) / 오탐** | 정밀도는 경보 가운데 진짜의 비율, 오탐은 헛경보 | 5교시 · 2-5 |  |
 | **예지보전** | 고장 나기 전에 조짐을 찾아 미리 손보는 일 | 5교시 · 2-5 |  |
 | **JSON** | 중괄호 안에 "이름": 값을 짝지어 적는 글 형식 | 6교시 · 2-6 |  |
-| **도구 호출(function calling)** | LLM이 부를 함수와 넣을 값을 고르고, 실행은 우리 코드가 하는 방식 | 6교시 · 2-6 | [더 보기(영어)](https://ai.google.dev/gemini-api/docs/function-calling) |
+| **Tool Calling(Function Calling, 도구 호출)** | LLM이 부를 함수와 넣을 값을 고르고, 실행은 우리 코드가 하는 방식 | 6교시 · 2-6 | [더 보기(영어)](https://ai.google.dev/gemini-api/docs/function-calling) |
 | **예약 실행** | 정해진 시각에 컴퓨터가 코드를 알아서 실행하게 걸어 두는 것 | 2-6 |  |
 | **인자** | 함수나 도구를 부를 때 넣는 값 | 6교시 · 2-6 |  |
 | **%p(퍼센트포인트)** | 퍼센트 값끼리의 차이. 85%와 87%의 차이는 2%p | 2-2 더 해 보기, 6교시 · 2-6 |  |
@@ -103,24 +103,24 @@
 
 | 말 | 뜻 | 처음 나오는 곳 | 더 보기 |
 |---|---|---|---|
-| **신경망** | 숫자를 받아 곱하고 더하고 꺾는 층을 이어 붙인 모델 | 1교시 · 3-1 | [더 보기(영어)](https://playground.tensorflow.org/) |
+| **신경망** | 숫자를 받아 곱하고 더하고 활성화 함수를 거치는 층을 이어 붙인 모델 | 1교시 · 3-1 | [더 보기(영어)](https://playground.tensorflow.org/) |
 | **딥러닝** | 층을 여러 겹 쌓은 신경망으로 배우는 방법 | 1교시 · 3-1 |  |
-| **뉴런** | 입력마다 가중치를 곱해 더하고 꺾어서 내보내는 계산 한 칸 | 1교시 · 3-1 |  |
-| **층** | 뉴런 여러 개를 나란히 둔 것 | 1교시 · 3-1 |  |
-| **가중치** | 입력 하나를 얼마나 크게 반영할지 정하는 숫자 | 1교시 · 3-1 |  |
-| **편향** | 곱해서 더한 뒤 마지막에 한 번 더하는 숫자 | 1교시 · 3-1 |  |
-| **활성화 함수(ReLU)** | 계산한 값을 꺾는 단계. ReLU는 0보다 작으면 0으로 바꿈 | 1교시 · 3-1 |  |
-| **손실** | 예측이 정답과 얼마나 다른지 나타내는 숫자. 작을수록 좋음 | 1교시 · 3-1 |  |
-| **경사하강** | 손실이 줄어드는 쪽으로 가중치를 조금씩 고치는 방법 | 1교시 · 3-1 | [더 보기](https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent?hl=ko) |
-| **학습률** | 가중치를 한 번에 얼마나 고칠지 정하는 걸음 크기 | 1교시 · 3-1 |  |
-| **에포크** | 학습 데이터를 처음부터 끝까지 한 번 다 보는 것 | 1교시 · 3-1 |  |
+| **뉴런(Neuron)** | 입력마다 가중치를 곱해 더하고 활성화 함수를 거쳐 내보내는 계산 한 칸 | 1교시 · 3-1 |  |
+| **층(Layer)** | 뉴런 여러 개를 나란히 둔 것 | 1교시 · 3-1 |  |
+| **가중치(Weight)** | 입력 하나를 얼마나 크게 반영할지 정하는 숫자 | 1교시 · 3-1 |  |
+| **편향(Bias)** | 곱해서 더한 뒤 마지막에 한 번 더하는 숫자 | 1교시 · 3-1 |  |
+| **활성화 함수(Activation, ReLU)** | 층 사이에서 값을 한 번 바꿔 주는 단계. ReLU는 0보다 작으면 0으로 바꿈 | 1교시 · 3-1 |  |
+| **손실(Loss)** | 예측이 정답과 얼마나 다른지 나타내는 숫자. 작을수록 좋음 | 1교시 · 3-1 |  |
+| **경사하강(Gradient Descent)** | 손실이 줄어드는 쪽으로 가중치를 조금씩 고치는 방법 | 1교시 · 3-1 | [더 보기](https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent?hl=ko) |
+| **학습률(Learning rate)** | 가중치를 한 번에 얼마나 고칠지 정하는 걸음 크기 | 1교시 · 3-1 |  |
+| **에포크(Epoch)** | 학습 데이터를 처음부터 끝까지 한 번 다 보는 것 | 1교시 · 3-1 |  |
 | **LSTM** | 최근 값을 시간 순서대로 읽는 시계열용 신경망 | 1교시 · 3-1 |  |
 | **미리 학습된 시계열 모델** | 여러 분야의 시계열을 많이 배워 두어, 새로 학습하지 않고 예측하는 모델 | 1교시 비교 장 · 3-1 정리 | [더 보기(영어)](https://research.google/blog/a-decoder-only-foundation-model-for-time-series-forecasting/) |
 | **벡터** | 숫자 여러 개를 순서대로 늘어놓은 것 | 2교시 · 3-2 |  |
-| **임베딩** | 글이나 그림의 뜻을 벡터로 바꾸는 일, 또는 그 벡터 | 2교시 · 3-2 | [더 보기](https://developers.google.com/machine-learning/crash-course/embeddings?hl=ko) |
+| **임베딩(Embedding)** | 글이나 그림의 뜻을 벡터로 바꾸는 일, 또는 그 벡터 | 2교시 · 3-2 | [더 보기](https://developers.google.com/machine-learning/crash-course/embeddings?hl=ko) |
 | **임베딩 모델** | 답을 쓰지 않고 글을 벡터로만 바꾸는 모델(예: bge-m3) | 2교시 · 3-2 | [더 보기(영어)](https://ollama.com/library/bge-m3) |
 | **유사도(코사인 유사도)** | 두 글의 뜻이 얼마나 가까운지 나타낸 숫자. 1에 가까울수록 비슷 | 2교시 · 3-2 |  |
-| **조각(청크)** | 검색해서 꺼내 오려고 문서를 한 이야기씩 자른 덩어리 | 2교시 · 3-2 |  |
+| **Chunk(청크, 조각)** | 검색해서 꺼내 오려고 문서를 한 이야기씩 자른 덩어리 | 2교시 · 3-2 |  |
 | **키워드 검색** | 같은 글자가 들어 있는지로 찾는 방법 | 2교시 · 3-2 |  |
 | **하이브리드 검색** | 키워드 검색과 임베딩 검색을 함께 쓰는 것 | 2교시 · 3-2 |  |
 | **벡터 DB** | 벡터를 넣어 두고 가장 가까운 것을 찾아 주는 DB | 2교시 · 3-2 | [더 보기](https://aws.amazon.com/ko/what-is/vector-databases/) |
@@ -131,15 +131,15 @@
 | **boto3** | 파이썬에서 AWS에 일을 시킬 때 쓰는 라이브러리 | 2교시 · 3-2 |  |
 | **CLIP류 모델** | 그림과 글을 서로 견줄 수 있게 벡터로 바꾸는 모델 | 2교시 · 3-2의 5절 |  |
 | **RAG** | 질문과 비슷한 문서 조각을 찾아 LLM에게 보여 주고 답하게 하는 방법 | 3교시 · 3-3 | [더 보기](https://aws.amazon.com/ko/what-is/retrieval-augmented-generation/) |
-| **파인튜닝** | 이미 배운 모델을 내 자료로 조금 더 학습시키는 일 | 3교시 · 3-3 | [더 보기](https://www.ibm.com/kr-ko/think/topics/rag-vs-fine-tuning) |
+| **파인튜닝(Fine-tuning)** | 이미 배운 모델을 내 자료로 조금 더 학습시키는 일 | 3교시 · 3-3 | [더 보기](https://www.ibm.com/kr-ko/think/topics/rag-vs-fine-tuning) |
 | **에이전틱 RAG** | 에이전트가 필요할 때 스스로 문서를 검색해 답하는 방식 | 3교시 · 3-3 정리 |  |
 | **에이전트** | 도구를 스스로 골라 여러 단계로 일을 끝내는 LLM 프로그램 | 4교시 · 3-4 (2-6에서 한 줄) | [더 보기](https://aws.amazon.com/ko/what-is/ai-agents/) |
 | **docstring** | 함수가 무엇을 하는지 맨 앞에 적어 둔 글. LLM이 이것을 보고 도구를 고름 | 4교시 · 3-4 |  |
 | **멀티에이전트** | 역할이 다른 에이전트 여럿이 나눠 일하는 방식 | 5교시 · 3-5 | [더 보기](https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system?hl=ko) |
-| **지휘자(오케스트레이터)** | 질문을 어느 전문가에게 보낼지 고르고 답을 모아 리포트를 쓰는 에이전트 | 5교시 · 3-5 |  |
-| **라우팅** | 질문을 누구에게 보낼지 고르는 일 | 5교시 · 3-5 |  |
-| **증류** | 큰 모델(스승)의 답을 모아 작은 모델(제자)에게 가르치는 방법 | 6교시 · 3-6 | [더 보기](https://www.ibm.com/kr-ko/think/topics/knowledge-distillation) |
-| **분류기** | 보기 중 하나를 고르는 모델 | 6교시 · 3-6 |  |
+| **Orchestrator(오케스트레이터, 지휘자)** | 질문을 어느 전문가에게 보낼지 고르고 답을 모아 리포트를 쓰는 에이전트 | 5교시 · 3-5 |  |
+| **라우팅(Routing)** | 질문을 누구에게 보낼지 고르는 일 | 5교시 · 3-5 |  |
+| **Distillation(증류)** | 큰 모델(Teacher)의 답을 모아 작은 모델(Student)에게 가르치는 방법 | 6교시 · 3-6 | [더 보기](https://www.ibm.com/kr-ko/think/topics/knowledge-distillation) |
+| **분류기(Classifier)** | 보기 중 하나를 고르는 모델 | 6교시 · 3-6 |  |
 | **로지스틱 회귀** | 숫자에 가중치를 곱해 더한 값이 기준을 넘는지로 고르는 작은 분류기 | 6교시 · 3-6 |  |
 | **TF-IDF** | 글자 묶음이 몇 번 나오는지 세고, 흔한 묶음은 덜 치는 방법. 뜻은 모름 | 6교시 · 3-6 |  |
 | **LoRA · 어댑터** | 원래 모델은 두고 덧붙인 작은 가중치만 학습하는 방법과, 그 가중치 파일 | 6교시 · 부록 장, 심화 문서 | [더 보기](https://huggingface.co/docs/transformers/ko/peft) |
