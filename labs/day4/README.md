@@ -315,6 +315,7 @@ Vercel 프로젝트 화면에서 왼쪽 **Storage** → **Create Database** → 
 ▲ **네모 1**: **Resource Name**에 저절로 붙은 이름을 지우고 `energy-db`를 적습니다. **네모 2**: **Create**를 누릅니다.
 
 - 다 만들면 **Connect a Project** 창이 나옵니다. Project가 내 프로젝트인지 보고, **Connection Name은 비운 채** **Connect**. (이름을 넣으면 변수 이름 앞에 붙어서 `DATABASE_URL`을 못 찾습니다)
+- 만들어졌다는 화면에서 **Continue**를 누르면 이 창이 나옵니다. 창을 닫아 버렸다면 DB를 또 만들지 않습니다. **Storage** 목록에서 방금 만든 DB 옆의 **Connect** → **Connect Project**를 누릅니다.
 
 ![프로젝트에 연결](img/vercel-06-neon-connect.jpg)
 
