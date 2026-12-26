@@ -120,7 +120,7 @@ LLM 답 문장은 실행할 때마다, 그리고 모델(Gemini·Upstage·Ollama)
 | 그 안내 뒤 `model "gemma3:4b" not found` | 로컬 모델을 아직 안 받았습니다. `bash download.sh` 다시(또는 `ollama pull gemma3:4b`) |
 | API 키가 되는지 모르겠음, `400`·`401`·`403`·`429` 오류 | `uv run python -m common.keycheck` 또는 노트북 `day1/1_04_api_keys`. 까닭과 할 일이 나옵니다 |
 | `.env`에 키를 넣었는데 반영이 안 됨 | 노트북 메뉴 Kernel → Restart Kernel 후 다시 실행 |
-| 그 안내 뒤 `Connection error` | Ollama가 꺼져 있습니다. macOS는 Ollama 앱 실행, Windows는 Ubuntu 창에서 `sudo systemctl start ollama`(`System has not been booted with systemd`가 나오면 창을 하나 더 열어 `ollama serve`). 또는 키를 넣기 |
+| 그 안내 뒤 `Connection error` | Ollama가 꺼져 있습니다. macOS는 Ollama 앱 실행, Windows는 WSL2(Ubuntu) 터미널에서 `sudo systemctl start ollama`(`System has not been booted with systemd`가 나오면 창을 하나 더 열어 `ollama serve`). 또는 키를 넣기 |
 | `LLMConfigError: GEMINI_API_KEY ...` | `provider="gemini"`처럼 직접 고른 셀입니다. `.env`에 그 키를 넣기(가이드 4-2) |
 | 노트북 셀이 `[*]`에서 오래 멈춤 | 로컬 모델을 처음 부르는 중입니다. 1~2분 기다리기 |
 | `connection refused` (3일차) | `day3` 폴더에서 `docker compose up -d` (Docker Desktop이 켜져 있어야 함) |

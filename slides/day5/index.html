@@ -581,7 +581,7 @@ i.osw { font-style: normal; white-space: nowrap; }
     <div class="lab">연계</div>
     <div><b>EMS (전력)</b>설비별 전기요금</div>
     <div><b>MES (생산)</b>설비별 생산 수량</div>
-    <div><b>배분 규칙</b>공용 요금을 나눔</div>
+    <div><b>Cost Allocation (배부)</b>공용 요금을 규칙대로 나눔</div>
     <div><b>ERP (원가)</b>제품 한 개의 원가</div>
   </div>
   <table class="tbl compact fix" style="margin-top:24px; font-size:17px">
@@ -608,9 +608,9 @@ i.osw { font-style: normal; white-space: nowrap; }
     <div>
       <h3 style="font-size:21px; color:var(--ink)">실습에 나오는 회계 말</h3>
       <ul class="plain" style="gap:12px; margin-top:16px">
-        <li style="font-size:19px"><strong>원가</strong><span><span class="bl"><span>제품 하나를 만드는 데 든 돈</span><span>오늘은 그중 전기료만</span></span></span></li>
-        <li style="font-size:19px"><strong>간접비 배부 (배분)</strong><span><span class="bl"><span>누구 몫인지 모르는 돈을 나누는 일</span><span>자취방의 공용 전기료 나누기와 같음</span></span></span></li>
-        <li style="font-size:19px"><strong>전표</strong><span><span class="bl"><span>언제, 무엇에, 얼마를 적은 기록 한 건</span><span>ERP에 이 모양으로 들어감</span></span></span></li>
+        <li style="font-size:19px"><strong>Cost (원가)</strong><span><span class="bl"><span>제품 하나를 만드는 데 든 돈</span><span>오늘은 그중 전기료만</span></span></span></li>
+        <li style="font-size:19px"><strong>Cost Allocation (간접비 배부)</strong><span><span class="bl"><span>누구 몫인지 모르는 돈을 나누는 일</span><span>자취방의 공용 전기료 나누기와 같음</span></span></span></li>
+        <li style="font-size:19px"><strong>Voucher (전표)</strong><span><span class="bl"><span>언제, 무엇에, 얼마를 적은 기록 한 건</span><span>ERP에 이 모양으로 들어감</span></span></span></li>
       </ul>
     </div>
   </div>
@@ -625,9 +625,26 @@ i.osw { font-style: normal; white-space: nowrap; }
   <dl class="todo">
     <dt>3교시</dt><dd><ul><li><span>01 ~ 03</span></li></ul></dd>
     <dt>4교시</dt><dd><ul><li><span>04 ~ 08. <b>LLM이나 에이전트</b>가 들어갑니다(05만 계산)</span></li></ul></dd>
-    <dt>Gradio란</dt><dd><ul><li><span>파이썬 함수를 웹 화면으로 바꿔 주는 도구(<a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day1/1_05_missions.ipynb" target="_blank" rel="noopener">노트북 1-5</a>와 3-5에서 써 봄)</span></li></ul></dd>
     <dt>따라 할 문서</dt><dd><ul><li><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/README.md" target="_blank" rel="noopener"><code>labs/examples/README.md</code></a></span></li></ul></dd>
   </dl>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2>예제에 나오는 말</h2>
+  <table class="tbl wide fix calm" style="margin-top:22px; font-size:18.5px">
+    <colgroup><col style="width:26.3%"><col style="width:35.3%"><col style="width:38.5%"></colgroup><thead><tr><th>말</th><th>한 줄 뜻</th><th>예제에서</th></tr></thead>
+    <tbody>
+      <tr><td>Gradio (그라디오)</td><td>파이썬 함수를 웹 화면으로 바꿔 주는 도구</td><td>01 ~ 07의 화면. <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day1/1_05_missions.ipynb" target="_blank" rel="noopener">노트북 1-5</a>와 3-5에서 써 봄</td></tr>
+      <tr><td>Dashboard (대시보드)</td><td>여러 숫자와 그래프를 한 화면에 모은 것</td><td>01: 설비별 사용량과 요금</td></tr>
+      <tr><td>Threshold (임계값)</td><td>이만큼 벗어나면 경보를 울리는 기준</td><td>03: 평소 흔들림의 2 ~ 4.5배</td></tr>
+      <tr><td>AI Assistant (AI 어시스턴트)</td><td>말로 물으면 도구를 골라 답하는 챗봇</td><td>06: 에이전트 하나</td></tr>
+      <tr><td>Multi-Agent (에이전트 팀)</td><td>역할을 나눈 AI 여럿이 함께 답하는 것</td><td>07: 제안, 반박, 결정</td></tr>
+      <tr><td>MCP Server (MCP 서버)</td><td>우리 도구를 AI에게 꽂아 주는 프로그램</td><td>08: Kiro가 공장 데이터를 조회</td></tr>
+      <tr><td>Kiro Power (파워)</td><td>MCP와 일하는 요령을 묶은 것</td><td>08: 점검 보고서 양식까지 지킴</td></tr>
+    </tbody>
+  </table>
+  <div class="punch" style="margin-top:18px; font-size:18px">모르는 말이 나오면 이 장이나 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/glossary.md" target="_blank" rel="noopener">용어집</a>에서 찾습니다</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
@@ -695,7 +712,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 <section class="slide">
   <h2>예제를 만들며 실제로 겪은 일</h2>
   <ul class="events" style="margin-top:28px">
-    <li><b>LLM이 숫자를 지어낸다</b><span><span class="bl"><span><b>겪은 일</b>: 탄소 리포트에서 달 이름과 배출계수를 틀리게 씀</span><span><b>고친 것</b>: 숫자·표는 코드가 만들고 LLM은 문장만</span></span></span></li>
+    <li><b>LLM이 숫자를 지어낸다</b><span><span class="bl"><span><b>겪은 일</b>: 탄소 리포트에서 달 이름과 배출계수(전기 1kWh당 나오는 탄소)를 틀리게 씀</span><span><b>고친 것</b>: 숫자·표는 코드가 만들고 LLM은 문장만</span></span></span></li>
     <li><b>작은 모델이 도구를 안 부른다</b><span><span class="bl"><span><b>겪은 일</b>: 어시스턴트가 도구 없이 답을 지어냄</span><span><b>고친 것</b>: 첫 답 전에 도구를 꼭 부르게 함</span></span></span></li>
     <li><b>실제 데이터는 다르다</b><span><span class="bl"><span><b>겪은 일</b>: 값이 거의 일정해 이상 경보가 거의 없음</span><span><b>배운 것</b>: 데이터부터 살펴봐야 함</span></span></span></li>
     <li class="key"><b>그래서 팀 프로젝트에서는</b><span><span class="bl"><span class="no"><i>1</i>데이터부터 살펴보기</span><span class="no"><i>2</i>숫자는 코드가, 문장은 LLM이</span><span class="no"><i>3</i>작은 모델로 연습하고 마지막 결과는 Gemini로</span></span></span></li>
@@ -717,16 +734,33 @@ i.osw { font-style: normal; white-space: nowrap; }
 <section class="slide">
   <h2>3일차에 배운 것은 골라 붙입니다</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:18.5px">
-    <colgroup><col style="width:17.3%"><col style="width:38.6%"><col style="width:44.1%"></colgroup><thead><tr><th>3일차에 배운 것</th><th>이럴 때 붙입니다</th><th>어디에, 어떻게</th></tr></thead>
+    <colgroup><col style="width:25.7%"><col style="width:27.5%"><col style="width:46.8%"></colgroup><thead><tr><th>3일차에 배운 것</th><th>이럴 때 붙입니다</th><th>어디에, 어떻게</th></tr></thead>
     <tbody>
-      <tr><td>RAG<br><small><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_02_embedding.ipynb" target="_blank" rel="noopener">노트북 3-2</a> · 3-3</small></td><td>답에 문서의 근거를 붙이고 싶을 때</td><td><span class="bl"><span>주제 3, 10: 문서를 뜻으로 찾게</span><span>주제 6: 리포트에 요금 규정의 근거를</span></span></td></tr>
-      <tr><td>에이전트 팀<br><small><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener">노트북 3-4</a> · 3-5</small></td><td>역할을 나누거나 서로 검토하게 할 때</td><td><span class="bl"><span>예제 07의 담당을 복사해 고침</span><span>주제 2, 3, 5, 6, 7, 10</span></span></td></tr>
-      <tr><td>증류<br><small><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_06_distill.ipynb" target="_blank" rel="noopener">노트북 3-6</a></small></td><td>같은 판단을 아주 많이 되풀이할 때만</td><td>예: 질문을 어느 전문가에게 보낼지 고르기</td></tr>
-      <tr><td>딥러닝<br><small><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_01_deep_learning.ipynb" target="_blank" rel="noopener">노트북 3-1</a></small></td><td>트리 모델과 견줘 보고 싶을 때</td><td>주제 2: 신경망으로도 예측해 오차를 견줌</td></tr>
+      <tr><td>RAG (문서를 찾아 답하기)<br><small><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_02_embedding.ipynb" target="_blank" rel="noopener">노트북 3-2</a> · 3-3</small></td><td>답에 문서의 근거를 붙이고 싶을 때</td><td><span class="bl"><span>주제 3, 10: 문서를 뜻으로 찾게</span><span>주제 6: 리포트에 요금 규정의 근거를</span></span></td></tr>
+      <tr><td>Multi-Agent (에이전트 팀)<br><small><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener">노트북 3-4</a> · 3-5</small></td><td>역할을 나누거나 서로 검토하게 할 때</td><td><span class="bl"><span>예제 07의 담당을 복사해 고침</span><span>주제 2, 3, 5, 6, 7, 10</span></span></td></tr>
+      <tr><td>Distillation (증류)<br><small><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_06_distill.ipynb" target="_blank" rel="noopener">노트북 3-6</a></small></td><td>같은 판단을 아주 많이 되풀이할 때만</td><td>큰 모델의 판단을 작은 모델에게 가르침. 예: 질문을 어느 전문가에게 보낼지 고르기</td></tr>
+      <tr><td>Deep Learning (딥러닝)<br><small><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_01_deep_learning.ipynb" target="_blank" rel="noopener">노트북 3-1</a></small></td><td>트리 모델과 견줘 보고 싶을 때</td><td>주제 2: 신경망으로도 예측해 오차를 견줌</td></tr>
     </tbody>
   </table>
   <p class="mini" style="margin-top:14px"><span class="bl"><span>붙이는 방법: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/project-topics.md" target="_blank" rel="noopener">주제 10선</a>의 '3일차에 배운 것을 붙이려면'</span><span>문서 검색은 내 노트북에서만 돕니다. 배포한 사이트에서는 그대로 못 씁니다</span></span></p>
   <div class="punch" style="margin-top:18px; font-size:18px"><strong>전부 붙이는 것이 아니라, 주제에 필요한 것만 골라 붙입니다</strong></div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2>프로젝트에서 계속 쓰는 말</h2>
+  <table class="tbl wide fix calm" style="margin-top:22px; font-size:19px">
+    <colgroup><col style="width:23.5%"><col style="width:32.3%"><col style="width:44.2%"></colgroup><thead><tr><th>말</th><th>한 줄 뜻</th><th>우리 팀이 할 일</th></tr></thead>
+    <tbody>
+      <tr><td>Spec (스펙)</td><td>무엇을 만들지 먼저 적은 글</td><td>Kiro로 요구사항, 설계, 작업 목록을 씀</td></tr>
+      <tr><td>Requirement (요구사항)</td><td>무엇이 되어야 하는지 한 줄</td><td>오늘 3~5줄. "언제 ... 하면 ... 해야 한다"</td></tr>
+      <tr><td>Steering (스티어링)</td><td>Kiro가 늘 먼저 읽는 규칙 파일</td><td>팀 규칙을 한 번만 적어 둠(2일차)</td></tr>
+      <tr><td>Hook (훅)</td><td>어떤 일이 생기면 자동으로 할 일</td><td>저장할 때마다 점검(2일차)</td></tr>
+      <tr><td>README (리드미)</td><td>저장소 첫 화면에 보이는 설명 글</td><td>무엇을 만들었고 어떻게 켜는지</td></tr>
+      <tr><td>Demo (데모)</td><td>실제로 켜서 보여 주는 시연</td><td>발표에서 화면을 직접 눌러 보임</td></tr>
+    </tbody>
+  </table>
+  <div class="punch" style="margin-top:18px; font-size:18px"><strong>Spec을 먼저 쓰고</strong> 만들기 시작합니다. 글이 있어야 넷이 같은 것을 만듭니다</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
@@ -736,7 +770,7 @@ i.osw { font-style: normal; white-space: nowrap; }
     <colgroup><col style="width:7.6%"><col style="width:92.4%"></colgroup><thead><tr><th>항목</th><th>내용</th></tr></thead>
     <tbody>
       <tr><td>기간</td><td><b>1/6(수) ~ 1/14(목)</b> 온라인, <b>1/15(금) 발표회</b></td></tr>
-      <tr><td>피드백</td><td><span class="bl"><span>Google Meet <b>2회</b>, 팀마다 10분쯤. 시간과 주소는 슬랙으로</span><span>1주차는 주제와 데이터, 2주차는 데모와 결과물</span></span></td></tr>
+      <tr><td>피드백</td><td><span class="bl"><span>Google Meet(화상 회의) <b>2회</b>, 팀마다 10분쯤. 시간과 주소는 슬랙으로</span><span>1주차는 주제와 데이터, 2주차는 데모와 결과물</span></span></td></tr>
       <tr><td>데이터</td><td><span class="bl"><span>실제 수집 데이터(데이톤 데이터)가 기본. <b>지금 받습니다</b></span><span>받는 법: 슬랙 공지의 링크 → <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/project-guide.md" target="_blank" rel="noopener">프로젝트 안내</a> "실제 데이터 받기"</span><span><b>원본은 밖에 올리지 않습니다. Kiro 채팅에도 붙이지 않습니다</b></span></span></td></tr>
       <tr><td>결과물</td><td><span class="bl"><span><b>꼭 내는 것: 팀 GitHub 저장소 링크</b>(코드, README, 화면 캡처나 영상)</span><span>화면은 배포한 서비스나 Gradio 중 하나. 웹 배포는 선택</span><span>Kiro Specs, Steering, Hooks, 발표 자료</span></span></td></tr>
       <tr><td>발표</td><td><span class="bl"><span>문제 → 데이터에서 찾은 것 → 데모 → 무엇을 더 키웠나 → Kiro 활용 → 다음</span><span>1/15의 시간과 방식은 데이톤이 알립니다</span></span></td></tr>

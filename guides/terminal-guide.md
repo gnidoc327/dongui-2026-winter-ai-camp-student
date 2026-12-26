@@ -1,6 +1,6 @@
 # 터미널 설정 (zsh · Oh My Zsh · Homebrew · 플러그인)
 
-1일차 2교시에 모두 진행합니다. Windows는 WSL2(Ubuntu) 설치가 끝난 뒤 Ubuntu 창에서, macOS는 터미널에서 합니다.
+1일차 2교시에 모두 진행합니다. Windows는 WSL2(Ubuntu) 설치가 끝난 뒤 WSL2(Ubuntu) 터미널에서, macOS는 터미널에서 합니다.
 Windows와 macOS가 **같은 순서, 거의 같은 명령**으로 진행됩니다. 다른 부분만 따로 표시했습니다.
 
 > **이 가이드를 개발환경 세팅 2단계(uv 설치)보다 먼저 하세요.** Oh My Zsh가 `~/.zshrc` 파일(zsh 설정 파일)을 새로 만들기 때문에, 먼저 설치한 프로그램의 경로 설정(터미널이 프로그램을 찾는 위치 목록)이 사라질 수 있습니다.
@@ -42,7 +42,7 @@ Windows와 macOS가 **같은 순서, 거의 같은 명령**으로 진행됩니�
 
 ### 기본 도구
 
-**Windows (Ubuntu 창)** — git, curl, 컴파일 도구를 설치합니다.
+**Windows (WSL2 터미널)** — git, curl, 컴파일 도구를 설치합니다.
 
 > ⚠️ `[sudo] password for 내이름:`이 나오면 **WSL 설치 때(Ubuntu 첫 실행) 정한 비밀번호**를 칩니다. Windows 로그인 비밀번호·PIN이 아닙니다. 쳐도 화면에 안 보이는 게 정상입니다.
 > 이 가이드와 세팅 가이드에서 `sudo`를 여러 번 씁니다. 잊었다면 [세팅 가이드](setup-guide.md)의 "Windows에서 자주 생기는 문제 → sudo 비밀번호를 잊음"을 보고 다시 정하세요.
@@ -61,7 +61,7 @@ xcode-select --install
 
 ### 큰 파일 내려받기 걸어 두기
 
-5일 동안 쓸 AI 모델과 그것을 돌리는 프로그램(Ollama)을 합쳐 6GB쯤입니다. 여러 명이 같이 받으면 오래 걸리므로 **다른 설치보다 먼저 걸어 둡니다.** Windows(Ubuntu 창)와 macOS가 같은 명령입니다.
+5일 동안 쓸 AI 모델과 그것을 돌리는 프로그램(Ollama)을 합쳐 6GB쯤입니다. 여러 명이 같이 받으면 오래 걸리므로 **다른 설치보다 먼저 걸어 둡니다.** Windows(WSL2 터미널)와 macOS가 같은 명령입니다.
 
 ```bash
 cd ~
@@ -100,7 +100,7 @@ zsh 설정·테마·플러그인을 쉽게 관리하는 도구입니다. Windows
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 ```
 
-- **Windows**: "기본 셸을 zsh로 바꿀까요?"라고 물으면 `Y` → 비밀번호 입력. 이제 Ubuntu 창을 열면 zsh로 시작합니다.
+- **Windows**: "기본 셸을 zsh로 바꿀까요?"라고 물으면 `Y` → 비밀번호 입력. 이제 WSL2(Ubuntu) 터미널을 열면 zsh로 시작합니다.
 - 설치가 끝나면 프롬프트 모양이 바뀝니다(`➜  ~`).
 
 ## 3. Homebrew
@@ -242,5 +242,5 @@ j --help           # autojump 도움말이 나오면 OK
 | 예전 설정이 필요함 | Oh My Zsh 설치 전 파일이 `~/.zshrc.pre-oh-my-zsh`로 남아 있습니다. 필요한 줄을 옮겨 오세요 |
 | `p10k` 명령을 못 찾음 | `~/.zshrc`의 `ZSH_THEME` 줄 확인 → 터미널 다시 열기 |
 | 아이콘이 네모(□)나 물음표로 보임 | 4-1의 폰트 4개 설치, 터미널 글꼴을 MesloLGS NF로 변경 |
-| (Windows) Ubuntu 창을 열면 여전히 bash | `chsh -s $(which zsh)` 실행 후 Ubuntu 창 다시 열기 |
+| (Windows) WSL2(Ubuntu) 터미널을 열면 여전히 bash | `chsh -s $(which zsh)` 실행 후 WSL2(Ubuntu) 터미널 다시 열기 |
 | (Windows) Homebrew 설치 중 오류 | 0단계의 기본 도구(`build-essential` 등)를 설치했는지 확인 |

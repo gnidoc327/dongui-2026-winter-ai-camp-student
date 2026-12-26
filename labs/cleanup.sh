@@ -114,14 +114,14 @@ report() {
   fi
   [ "$on" = 0 ] && ok "없습니다."
   if grep -qi microsoft /proc/version 2>/dev/null; then
-    info "(Windows) 메모리를 바로 돌려받으려면 Docker Desktop을 종료한 뒤 PowerShell에서 wsl --shutdown (Ubuntu 창이 모두 닫힙니다)."
+    info "(Windows) 메모리를 바로 돌려받으려면 Docker Desktop을 종료한 뒤 PowerShell에서 wsl --shutdown (WSL2 터미널이 모두 닫힙니다)."
   fi
 
   title "노트북에 남아 있는 수업용 Docker 데이터"
   case "$DOCKER" in
     none)   info "Docker 명령이 없습니다. (Windows는 Docker Desktop이 꺼져 있으면 이렇게 나옵니다. 켜고 다시 실행하면 보입니다.)"; return ;;
     off)    info "Docker Desktop이 꺼져 있어 볼 수 없습니다. 켜고 다시 실행하면 보입니다."; return ;;
-    denied) info "Docker 권한이 없습니다. Ubuntu 창을 모두 닫고 새로 열어 다시 실행하세요."; return ;;
+    denied) info "Docker 권한이 없습니다. WSL2(Ubuntu) 터미널을 모두 닫고 새로 열어 다시 실행하세요."; return ;;
   esac
   v="$(volumes)"; a="$(anon_free)"; i="$(images)"
   if [ -z "$v$a$i" ]; then ok "없습니다."; return; fi
@@ -176,7 +176,7 @@ case "$MODE" in
     title "끄기 (지우는 것 없음: DB 데이터·이미지는 그대로)"
     case "$DOCKER" in
       on)     stop_docker ""; [ -z "$(containers)" ] && ok "수업용 Docker 컨테이너가 모두 꺼졌습니다." ;;
-      denied) warn "Docker 권한이 없어 컨테이너를 끄지 못했습니다. Ubuntu 창을 모두 닫고 새로 열어 다시 실행하세요." ;;
+      denied) warn "Docker 권한이 없어 컨테이너를 끄지 못했습니다. WSL2(Ubuntu) 터미널을 모두 닫고 새로 열어 다시 실행하세요." ;;
       *)      ok "Docker가 꺼져 있습니다 (컨테이너도 꺼져 있습니다)." ;;
     esac
     stop_ollama
@@ -184,7 +184,7 @@ case "$MODE" in
   delete)
     if [ "$DOCKER" != "on" ]; then
       echo "Docker Desktop이 꺼져 있으면 지울 수 없습니다. Docker Desktop을 켜고 다시 실행하세요."
-      [ "$DOCKER" = "denied" ] && echo "(권한 오류라면 Ubuntu 창을 모두 닫고 새로 엽니다.)"
+      [ "$DOCKER" = "denied" ] && echo "(권한 오류라면 WSL2 터미널을 모두 닫고 새로 엽니다.)"
       exit 1
     fi
     delete_all

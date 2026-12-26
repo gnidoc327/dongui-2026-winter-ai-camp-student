@@ -480,7 +480,7 @@ Kiro로 `~/my-energy-service` 폴더를 열고, `.env.local`의 `PREDICT_URL=` �
 
 - Kiro에서 **File → Open Folder**를 누릅니다.
 - macOS는 홈 폴더의 `my-energy-service`를 고릅니다.
-- Windows는 폴더 고르는 창 아래쪽의 **폴더** 칸에 `\\wsl.localhost\Ubuntu-24.04\home\내이름\my-energy-service`를 넣습니다. 주소를 모르면 Ubuntu 창에서 `cd ~/my-energy-service && explorer.exe .`를 칩니다. 탐색기가 열리면 그 주소를 복사합니다.
+- Windows는 폴더 고르는 창 아래쪽의 **폴더** 칸에 `\\wsl.localhost\Ubuntu-24.04\home\내이름\my-energy-service`를 넣습니다. 주소를 모르면 WSL2(Ubuntu) 터미널에서 `cd ~/my-energy-service && explorer.exe .`를 칩니다. 탐색기가 열리면 그 주소를 복사합니다.
 
 두 줄이 아래처럼 되면 됩니다.
 
@@ -941,7 +941,7 @@ Specs를 처음 써 본다면 [`specs-example/`](specs-example/)의 예시(드�
    ▲ **네모 1**: 이 줄이 나오면 수업용 Docker 컨테이너가 모두 꺼진 것입니다. **네모 2**: **아직 켜져 있는 것**에 나온 것을 아래 2번처럼 직접 끕니다.
 
 2. 알려 준 것을 끕니다. `npm run dev`는 그 창에서 `Ctrl + C`, JupyterLab은 `Ctrl + C` 두 번, Docker Desktop은 고래 아이콘 → Quit Docker Desktop.
-3. (Windows만) Docker Desktop을 끈 뒤 PowerShell에서 `wsl --shutdown`을 실행하면 WSL이 잡고 있던 메모리가 바로 돌아옵니다. 열려 있는 Ubuntu 창이 모두 닫히니 하던 일을 저장한 뒤에 합니다.
+3. (Windows만) Docker Desktop을 끈 뒤 PowerShell에서 `wsl --shutdown`을 실행하면 WSL이 잡고 있던 메모리가 바로 돌아옵니다. 열려 있는 WSL2(Ubuntu) 터미널이 모두 닫히니 하던 일을 저장한 뒤에 합니다.
 
 - **DB에 넣은 데이터는 남습니다.** 컨테이너를 꺼도 볼륨(데이터를 따로 두는 저장 공간)에 남아 있습니다.
 - **가짜 AWS(Floci)에 올린 것은 사라집니다.** 다시 켠 뒤 예측을 쓰려면 `bash day4/lambda/deploy_floci.sh`를 한 번 더 실행합니다. 끝에 나오는 `PREDICT_URL=` 주소는 전과 같아서 `.env.local`은 그대로 둡니다(다르게 나오면 그 줄로 바꿉니다).

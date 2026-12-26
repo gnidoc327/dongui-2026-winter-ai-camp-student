@@ -13,7 +13,7 @@
 
 1일차에 `aws-knowledge`라는 남이 만든 MCP 서버를 연결했습니다. 이번에는 **우리가 만든 것을** 연결합니다. 도구는 노트북 3-4에서 에이전트에게 준 함수 그대로입니다.
 
-> **Windows는 Ubuntu 창의 Kiro CLI로 합니다.** 서버가 Ubuntu(WSL2) 안의 파이썬으로 돌기 때문입니다.
+> **Windows는 WSL2(Ubuntu) 터미널의 Kiro CLI로 합니다.** 서버가 Ubuntu(WSL2) 안의 파이썬으로 돌기 때문입니다.
 
 ## 먼저 확인: 서버가 켜지나
 

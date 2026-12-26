@@ -20,7 +20,7 @@
 
 ## 1. 수업이 끝날 때마다: 끄기
 
-Windows는 **Ubuntu 창**, macOS는 **터미널**에서 실행합니다.
+Windows는 **WSL2(Ubuntu) 터미널**, macOS는 **터미널**에서 실행합니다.
 
 ```bash
 cd ~/dongui-2026-winter-ai-camp-student/labs
@@ -46,7 +46,7 @@ bash cleanup.sh
 | Kiro IDE | 창을 닫습니다 |
 | (macOS) Ollama | 그대로 둬도 됩니다. 끄려면 메뉴 막대의 Ollama 아이콘 → Quit Ollama |
 
-**Windows만**: Ubuntu 창을 닫아도 WSL은 한동안 메모리를 잡고 있습니다. 바로 돌려받으려면 Docker Desktop을 종료한 뒤 **PowerShell**에서 아래를 실행합니다. 열려 있는 Ubuntu 창이 모두 닫히니, 하던 일을 저장한 뒤에 합니다.
+**Windows만**: WSL2(Ubuntu) 터미널을 닫아도 WSL은 한동안 메모리를 잡고 있습니다. 바로 돌려받으려면 Docker Desktop을 종료한 뒤 **PowerShell**에서 아래를 실행합니다. 열려 있는 WSL2(Ubuntu) 터미널이 모두 닫히니, 하던 일을 저장한 뒤에 합니다.
 
 ```powershell
 wsl --shutdown
@@ -285,7 +285,7 @@ wsl --unregister Ubuntu-24.04      # 그 Ubuntu 안의 모든 것을 지움. 되
 | (Windows) WSL 기본 배포판을 Ubuntu-24.04로 | 1일차, 전부터 WSL을 쓰던 사람만 | PowerShell에서 `wsl --set-default 원래_쓰던_이름` |
 | Kiro에 MCP 서버 등록 | 1일차 | Kiro를 계속 쓰면 그대로. 빼려면 `kiro-cli mcp remove --name playwright --scope global` (`aws-knowledge`도 같은 식으로) |
 | 예제 08의 MCP 서버나 Power를 Kiro에 등록 | 5일차, 해 본 사람만 | `kiro-cli mcp remove --name factory-energy --scope global`. Power로 설치했으면 `kiro-cli powers uninstall factory-energy`. 실습 폴더를 지우기 전에 합니다 |
-| Ollama가 내 사이트를 받아 주게 함(`OLLAMA_ORIGINS`) | 4일차, 배포한 사이트에서 Ollama를 써 본 사람만 | Windows(Ubuntu 창): `sudo rm /etc/systemd/system/ollama.service.d/origins.conf` → `sudo systemctl daemon-reload` → `sudo systemctl restart ollama`. macOS: `launchctl unsetenv OLLAMA_ORIGINS` 뒤 Ollama를 껐다 켜기 |
+| Ollama가 내 사이트를 받아 주게 함(`OLLAMA_ORIGINS`) | 4일차, 배포한 사이트에서 Ollama를 써 본 사람만 | Windows(WSL2 터미널): `sudo rm /etc/systemd/system/ollama.service.d/origins.conf` → `sudo systemctl daemon-reload` → `sudo systemctl restart ollama`. macOS: `launchctl unsetenv OLLAMA_ORIGINS` 뒤 Ollama를 껐다 켜기 |
 
 - 스마트 앱 컨트롤 화면에서 **켬**을 고를 수 없으면(회색) Windows 업데이트를 한 뒤 다시 봅니다. 그래도 회색이면 꺼 둔 채로 써도 됩니다. Windows 보안(백신)은 따로 켜져 있습니다.
 

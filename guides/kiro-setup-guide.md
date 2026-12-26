@@ -66,12 +66,12 @@ Windows 11에는 서명이 없는 프로그램을 막는 **스마트 앱 컨트�
 | 선택 | 하는 일 | 알아 둘 것 |
 |---|---|---|
 | 스마트 앱 컨트롤을 끄고 Kiro IDE를 씁니다 | 같은 화면에서 **끄기**. 끄고 나면 재부팅 없이 바로 Kiro IDE가 열립니다 | 서명 없는 앱을 막아 주는 보호가 꺼집니다. 백신(Microsoft Defender)은 따로 동작하는 기능이라 그대로입니다. Microsoft는 최근 Windows 업데이트에서는 다시 켤 수 있다고 안내하지만, PC 상태에 따라 초기화가 필요할 수 있습니다. 발표(1/15)가 끝난 뒤 다시 켜는 법은 [정리 가이드](cleanup-guide.md) 4절 |
-| 켠 채로 둡니다 | Kiro IDE는 설치하지 않고 **Kiro CLI**(4단계, Ubuntu 창)와 브라우저 JupyterLab으로 실습합니다 | Kiro IDE 화면이 필요한 실습은 강사 화면으로 함께 봅니다 |
+| 켠 채로 둡니다 | Kiro IDE는 설치하지 않고 **Kiro CLI**(4단계, WSL2 터미널)와 브라우저 JupyterLab으로 실습합니다 | Kiro IDE 화면이 필요한 실습은 강사 화면으로 함께 봅니다 |
 
 - 켜짐도 꺼짐도 아니면(평가) 그대로 설치해 봅니다. 나중에 아래 알림이 뜨면 그때 위 표에서 고릅니다.
 - 이미 Kiro를 실행했다가 **"스마트 앱 컨트롤이 이 앱의 일부를 차단했습니다"** 알림이 떴다면 이 경우입니다. 알림이 사라졌으면 Windows 보안 → 바이러스 및 위협 방지 → 보호 기록에서 다시 볼 수 있습니다.
 - **다른 수업 도구는 막히지 않습니다.** Docker Desktop과 Windows Terminal은 서명이 있고, Python·uv·Ollama·Node.js·Kiro CLI는 Ubuntu(WSL) 안에서 도는 프로그램이라 대상이 아닙니다.
-- Ubuntu 창에서 `uv run check.py`를 돌리면 3단계에 지금 상태(켜짐·꺼짐)가 나옵니다.
+- WSL2(Ubuntu) 터미널에서 `uv run check.py`를 돌리면 3단계에 지금 상태(켜짐·꺼짐)가 나옵니다.
 - Microsoft 설명: https://support.microsoft.com/ko-kr/topic/what-is-smart-app-control-285ea03d-fa88-4d56-882e-6698afdb7003
 
 ### 설치
@@ -118,7 +118,7 @@ Windows 11에는 서명이 없는 프로그램을 막는 **스마트 앱 컨트�
 
 Kiro IDE는 Windows 프로그램이고, 실습 도구(`uv`, Python, `aws`)는 Ubuntu(WSL2) 안에 있습니다. 그대로 두면 Kiro가 명령을 PowerShell에서 실행해서 `uv`를 찾지 못합니다. **1일차에 아래를 맞춰 둡니다.** macOS는 건너뜁니다.
 
-1. **실습 폴더 열기**: File → Open Folder → 아래쪽 **폴더** 칸에 `\\wsl.localhost\Ubuntu-24.04\home\내이름\dongui-2026-winter-ai-camp-student\labs` 를 넣습니다. `내이름`은 Ubuntu 사용자 이름입니다. Ubuntu 창에서 실습 폴더로 가서 `explorer.exe .`를 치면 탐색기가 열려 주소를 복사할 수 있습니다.
+1. **실습 폴더 열기**: File → Open Folder → 아래쪽 **폴더** 칸에 `\\wsl.localhost\Ubuntu-24.04\home\내이름\dongui-2026-winter-ai-camp-student\labs` 를 넣습니다. `내이름`은 Ubuntu 사용자 이름입니다. WSL2(Ubuntu) 터미널에서 실습 폴더로 가서 `explorer.exe .`를 치면 탐색기가 열려 주소를 복사할 수 있습니다.
 
    ![Kiro의 폴더 열기 창 (Windows)](img/kiro-14-open-folder.jpg)
 
@@ -142,7 +142,7 @@ Kiro IDE는 Windows 프로그램이고, 실습 도구(`uv`, Python, `aws`)는 Ub
 - 이 설정은 한 번만 하면 Kiro로 여는 모든 폴더에 적용됩니다(4일차 서비스 폴더 포함).
 - **노트북 실행**은 Ubuntu에서 켠 JupyterLab에 연결합니다. [세팅 가이드 '방법 2. Kiro IDE'](setup-guide.md#방법-2-kiro-ide)의 Windows 안내를 봅니다.
 - **Hook**(2일차)은 이 설정과 상관없이 Windows 쪽에서 실행됩니다. 그래서 Windows용 Hook 파일(`labs/.kiro/hooks/forecast-check-windows.json`)을 따로 넣어 두었고, 2일차에 그 파일을 켭니다.
-- Ubuntu 창에서 `uv run check.py`를 돌리면 3단계의 **Kiro 터미널 기본값** 줄에 이 설정이 됐는지 나옵니다.
+- WSL2(Ubuntu) 터미널에서 `uv run check.py`를 돌리면 3단계의 **Kiro 터미널 기본값** 줄에 이 설정이 됐는지 나옵니다.
 
 ## 4. Kiro CLI 설치·로그인
 
@@ -260,7 +260,7 @@ Kiro가 바깥 도구를 쓰게 하는 방법이 두 가지 있습니다.
 |---|---|
 | macOS | https://nodejs.org 에서 **LTS** 설치 파일(.pkg)을 받아 설치 |
 | Windows — IDE용 | https://nodejs.org 에서 **LTS** Windows 설치 파일(.msi)을 받아 설치 |
-| Windows — CLI용 (Ubuntu 창) | 아래 명령 |
+| Windows — CLI용 (WSL2 터미널) | 아래 명령 |
 
 ```bash
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
@@ -282,7 +282,7 @@ node --version     # v20 이상이면 OK
 
 **먼저 4-3절의 로그인을 마쳐야 합니다.** 로그인 전에는 `You are not logged in`이라고 나오고 등록되지 않습니다.
 
-Windows는 Ubuntu 창, macOS는 터미널에서:
+Windows는 WSL2(Ubuntu) 터미널, macOS는 터미널에서:
 
 ```bash
 kiro-cli mcp add --name aws-knowledge --url https://knowledge-mcp.global.api.aws --scope global

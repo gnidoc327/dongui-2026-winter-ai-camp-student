@@ -642,10 +642,10 @@ def check_cp5(rep: Report) -> None:
         elif "permission denied" in out.lower():
             # Docker Desktop 이 WSL 연결을 켜며 docker 그룹에 넣었지만, 이미 열린 창에는 반영 안 됨
             rep.item(FAIL, "Docker 실행 상태", "권한 없음 (docker.sock permission denied)",
-                     "Ubuntu 창을 모두 닫고 새로 열기. 그래도 같으면 PowerShell에서 `wsl --shutdown` 후 Ubuntu 다시 열기")
+                     "WSL2(Ubuntu) 터미널을 모두 닫고 새로 열기. 그래도 같으면 PowerShell에서 `wsl --shutdown` 후 Ubuntu 다시 열기")
         else:
             rep.item(FAIL, "Docker 실행 상태", "Docker 엔진에 연결할 수 없습니다",
-                     "Docker Desktop 앱을 켜세요 (Windows는 설정 → WSL integration → additional distros에서 Ubuntu-24.04 고르기 → Ubuntu 창 새로 열기)")
+                     "Docker Desktop 앱을 켜세요 (Windows는 설정 → WSL integration → additional distros에서 Ubuntu-24.04 고르기 → WSL2 터미널 새로 열기)")
 
     for name, path in DATA_ITEMS:
         if path.is_file():

@@ -97,7 +97,7 @@ case "$(uname -s)" in
       else
         die "WSL 1에서 실행 중입니다. 이 과정은 WSL 2가 필요합니다." \
             "Windows PowerShell(관리자)에서:  wsl --set-version Ubuntu-24.04 2   (이름이 다르면 wsl -l -v 로 확인)" \
-            "끝나면 Ubuntu 창을 다시 열고 bash setup.sh"
+            "끝나면 WSL2(Ubuntu) 터미널을 다시 열고 bash setup.sh"
       fi
     else
       OS=linux
@@ -381,7 +381,7 @@ fi
 if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
   ok "Docker 켜짐 (3·4일차에 씁니다)"
 elif command -v docker >/dev/null 2>&1 && docker info 2>&1 | grep -qi "permission denied"; then
-  warn "Docker 권한이 아직 없습니다 (docker.sock permission denied). Ubuntu 창을 모두 닫고 새로 열면 됩니다 (안 되면 PowerShell: wsl --shutdown)"
+  warn "Docker 권한이 아직 없습니다 (docker.sock permission denied). WSL2(Ubuntu) 터미널을 모두 닫고 새로 열면 됩니다 (안 되면 PowerShell: wsl --shutdown)"
 else
   warn "Docker가 없거나 꺼져 있습니다. 3일차 전까지 Docker Desktop을 설치·실행하세요 (가이드 5단계)"
 fi

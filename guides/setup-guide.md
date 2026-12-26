@@ -34,7 +34,7 @@
 | 3일차 끝(12/30) | AWS CLI, Node.js, `bash download.sh` 두 번째, GitHub·Vercel 가입 |
 | 4일차 4교시 | MCP 연결 |
 
-> **Windows 사용자**: 2단계부터는 **모든 명령을 Ubuntu(WSL) 창에서** 실행합니다. PowerShell·명령 프롬프트가 아닙니다.
+> **Windows 사용자**: 2단계부터는 **모든 명령을 WSL2(Ubuntu) 터미널에서** 실행합니다. PowerShell·명령 프롬프트가 아닙니다.
 > 명령 앞의 `$`는 입력하지 않습니다. 회색 상자 안의 명령을 그대로 복사해 붙여 넣으세요.
 
 ## 시작 전 확인
@@ -101,7 +101,7 @@ wsl --install -d Ubuntu-24.04
 > **C:가 좁거나 재부팅하면 초기화되는 PC라면** 이 명령 대신 [다른 드라이브에 설치하기](#다른-드라이브에-설치하기-c가-좁거나-재부팅하면-초기화되는-pc)의 명령을 칩니다.
 
 4. 끝나면 **재부팅**합니다(처음 WSL을 설치한 경우).
-5. 재부팅 후 Ubuntu 창이 열리면 **사용자 이름**(영문 소문자)과 **비밀번호**를 정합니다. 비밀번호는 입력해도 화면에 안 보이는 게 정상입니다(`*`도 안 나옴). 그대로 치고 Enter.
+5. 재부팅 후 WSL2(Ubuntu) 터미널이 열리면 **사용자 이름**(영문 소문자)과 **비밀번호**를 정합니다. 비밀번호는 입력해도 화면에 안 보이는 게 정상입니다(`*`도 안 나옴). 그대로 치고 Enter.
 
 > ⚠️ **이 비밀번호는 꼭 기억하세요! 수업 내내 계속 씁니다.**
 > - 이 비밀번호가 Ubuntu의 **관리자(`sudo`) 비밀번호**입니다. `sudo ...`로 시작하는 명령(프로그램 설치)을 칠 때마다 `[sudo] password for 내이름:`이라고 묻습니다. Windows 로그인 비밀번호·PIN과는 **별개**입니다.
@@ -116,7 +116,7 @@ wsl -l -v
 
 `Ubuntu-24.04`의 `VERSION`이 **2**면 성공입니다.
 
-이후 Ubuntu 창은 **Windows Terminal**에서 탭 옆 `∨` → **Ubuntu-24.04**(또는 시작 메뉴의 Ubuntu 24.04)로 엽니다. 이 가이드에서 "Ubuntu 창"은 모두 이 창입니다.
+이후 WSL2(Ubuntu) 터미널은 **Windows Terminal**에서 탭 옆 `∨` → **Ubuntu-24.04**(또는 시작 메뉴의 Ubuntu 24.04)로 엽니다. 이 가이드에서 "WSL2(Ubuntu) 터미널"은 모두 이 창입니다.
 
 7. 이어서 [터미널 설정 가이드](terminal-guide.md)를 처음부터 따라 합니다(기본 도구, **큰 파일 내려받기 걸어 두기**, zsh, Oh My Zsh, Homebrew, 테마, 플러그인). **2단계(uv)보다 먼저** 해야 경로 설정이 꼬이지 않습니다.
 
@@ -138,14 +138,14 @@ wsl -l -v
 | `Ubuntu-24.04`가 이미 있음 | 이름을 붙여 따로 만듭니다: `wsl --update` 후 `wsl --install -d Ubuntu-24.04 --name dongui`. 이 경우 가이드의 `Ubuntu-24.04`를 모두 `dongui`로 바꿔 읽습니다(창은 Windows Terminal 목록의 **dongui**) |
 | `docker-desktop` | Docker가 쓰는 것이라 신경 쓰지 않습니다 |
 
-3. 새 Ubuntu 창이 열리면 사용자 이름·비밀번호를 **새로** 정합니다(위 5번과 같음. 기존 Ubuntu 비밀번호와 따로입니다. 이것도 꼭 적어 두기).
+3. 새 WSL2(Ubuntu) 터미널이 열리면 사용자 이름·비밀번호를 **새로** 정합니다(위 5번과 같음. 기존 Ubuntu 비밀번호와 따로입니다. 이것도 꼭 적어 두기).
 4. 수업용을 기본으로 정합니다. 그러면 `wsl` 명령과 Docker가 이 Ubuntu를 먼저 씁니다.
 
 ```powershell
 wsl --set-default Ubuntu-24.04
 ```
 
-5. 이후 모든 실습은 **새 Ubuntu 창**에서 합니다. 터미널 설정 가이드부터 처음 순서대로 진행하세요.
+5. 이후 모든 실습은 **새 WSL2(Ubuntu) 터미널**에서 합니다. 터미널 설정 가이드부터 처음 순서대로 진행하세요.
 
 > - 기존 Ubuntu에 Ollama를 설치해 켜 두었다면, 새 Ubuntu에서도 그 Ollama 서버가 보입니다(WSL끼리는 네트워크를 같이 씀). `setup.sh`가 알아서 그것을 쓰니 그대로 두어도 됩니다.
 > - Docker Desktop은 설정 → WSL integration에서 **새 Ubuntu도 골라 줘야** 합니다(5단계).
@@ -186,7 +186,7 @@ wsl --shutdown                                     # 모든 Ubuntu 가 꺼집니
 wsl --manage Ubuntu-24.04 --move "$D\WSL\Ubuntu-24.04"
 ```
 
-`다른 프로세스가 파일을 사용 중`(`ERROR_SHARING_VIOLATION`)이 나오면 Ubuntu가 아직 켜져 있는 것입니다. Ubuntu 창과 Kiro를 닫고 `wsl --shutdown`부터 다시 합니다. `--move`를 모른다고 하면 `wsl --update`를 먼저 합니다.
+`다른 프로세스가 파일을 사용 중`(`ERROR_SHARING_VIOLATION`)이 나오면 Ubuntu가 아직 켜져 있는 것입니다. WSL2(Ubuntu) 터미널과 Kiro를 닫고 `wsl --shutdown`부터 다시 합니다. `--move`를 모른다고 하면 `wsl --update`를 먼저 합니다.
 
 **③ Docker Desktop의 큰 파일도 옮기기.** Docker Desktop을 설치한 뒤(5단계) **Settings → Resources → Advanced → Disk image location**에서 고른 드라이브의 폴더(예: `D:\Docker`, `E:\Docker`)를 고르고 **Apply**를 누릅니다. 프로그램은 C:에 남고, 용량이 큰 이미지와 데이터가 옮겨집니다.
 
@@ -199,7 +199,7 @@ wsl --manage Ubuntu-24.04 --move "$D\WSL\Ubuntu-24.04"
 
    - 버전이 나오면 3번으로 갑니다.
    - 안 나오면 WSL을 새로 켜야 하는데, 켜려면 재부팅이 필요하고 재부팅하면 다시 꺼집니다. 이때는 실습실 관리자에게 초기화를 잠깐 풀고 WSL을 설치해 달라고 하거나, 브라우저에서 실습합니다.
-3. **남는 드라이브에 Ubuntu를 설치합니다.** 위 ①의 상자입니다. 사용자 이름과 비밀번호를 정한 뒤, **Ubuntu 창에서** 이 한 줄을 쳐 둡니다. 다시 연결했을 때 내 계정으로 열리게 합니다.
+3. **남는 드라이브에 Ubuntu를 설치합니다.** 위 ①의 상자입니다. 사용자 이름과 비밀번호를 정한 뒤, **WSL2(Ubuntu) 터미널에서** 이 한 줄을 쳐 둡니다. 다시 연결했을 때 내 계정으로 열리게 합니다.
 
 ```bash
 grep -q '^\[user\]' /etc/wsl.conf || printf '\n[user]\ndefault=%s\n' "$(whoami)" | sudo tee -a /etc/wsl.conf
@@ -214,7 +214,7 @@ Set-Content -Encoding ascii "$D\WSL\reconnect.bat" '@echo off', 'wsl --import-in
 
 5. **Docker Desktop 대신 Ubuntu 안에 Docker를 설치합니다.** Docker Desktop은 C:에 깔려 매번 사라지지만, 이렇게 하면 Ubuntu와 함께 남습니다([Docker 공식 설치 스크립트](https://docs.docker.com/engine/install/ubuntu/#install-using-the-convenience-script)).
 
-   - Ubuntu 창에서 치고, 창을 닫았다 새로 엽니다.
+   - WSL2(Ubuntu) 터미널에서 치고, 창을 닫았다 새로 엽니다.
    - 설치 중에 `WSL DETECTED: We recommend using Docker Desktop`이 나와도 그대로 두면 20초 뒤 이어집니다.
    - 가이드의 'Docker Desktop을 켭니다'는 건너뜁니다. Ubuntu를 열면 같이 켜집니다.
 
@@ -223,7 +223,7 @@ curl -fsSL https://get.docker.com -o /tmp/get-docker.sh && sudo sh /tmp/get-dock
 sudo usermod -aG docker $USER      # sudo 없이 docker 를 쓰게. 창을 새로 열어야 적용됩니다
 ```
 
-6. **재부팅한 날에는 `reconnect.bat`을 두 번 누릅니다.** 탐색기에서 고른 드라이브의 `WSL` 폴더에 있습니다. `wsl -l -v`에 `Ubuntu-24.04`가 없어도 파일은 그대로라, 어제 상태로 Ubuntu 창이 열립니다. 이 파일은 자기가 있는 자리에서 찾으므로 드라이브 글자가 바뀌어도 됩니다(D:였던 것이 E:로 보여도 그대로). `wsl --install`을 다시 하지 않습니다.
+6. **재부팅한 날에는 `reconnect.bat`을 두 번 누릅니다.** 탐색기에서 고른 드라이브의 `WSL` 폴더에 있습니다. `wsl -l -v`에 `Ubuntu-24.04`가 없어도 파일은 그대로라, 어제 상태로 WSL2(Ubuntu) 터미널이 열립니다. 이 파일은 자기가 있는 자리에서 찾으므로 드라이브 글자가 바뀌어도 됩니다(D:였던 것이 E:로 보여도 그대로). `wsl --install`을 다시 하지 않습니다.
 
 | 다시 연결한 뒤 | 이렇게 합니다 |
 |---|---|
@@ -247,7 +247,7 @@ sudo usermod -aG docker $USER      # sudo 없이 docker 를 쓰게. 창을 새�
 | 메모리 8GB 노트북에서 느림 | 아래 "메모리 8GB 노트북에서 느릴 때" 참고 |
 | **sudo 비밀번호를 잊음** (`Sorry, try again`이 3번 나오고 멈춤) | 아래 [sudo 비밀번호를 잊었을 때](#sudo-비밀번호를-잊었을-때) |
 | `sudo` 비밀번호를 쳐도 화면에 아무것도 안 나옴 | 정상입니다. 안 보여도 입력되고 있으니 끝까지 치고 Enter |
-| `Sudo가 이 컴퓨터에서 사용하지 않도록 설정되어 있습니다` (또는 `sudo`·`apt`를 찾을 수 없음) | **PowerShell**에 친 것입니다. `sudo ...`, `bash ...`, `uv ...` 명령은 모두 **Ubuntu 창**에서 칩니다(프롬프트가 `PS C:\...>`면 PowerShell, `내이름@...:~$` 또는 `➜ ~`면 Ubuntu) |
+| `Sudo가 이 컴퓨터에서 사용하지 않도록 설정되어 있습니다` (또는 `sudo`·`apt`를 찾을 수 없음) | **PowerShell**에 친 것입니다. `sudo ...`, `bash ...`, `uv ...` 명령은 모두 **WSL2(Ubuntu) 터미널**에서 칩니다(프롬프트가 `PS C:\...>`면 PowerShell, `내이름@...:~$` 또는 `➜ ~`면 Ubuntu) |
 
 ### sudo 비밀번호를 잊었을 때
 
@@ -265,7 +265,7 @@ sudo: 3 incorrect password attempts
 
 #### Windows (WSL) — 1분
 
-1. 열려 있는 Ubuntu 창은 그대로 두거나 닫아도 됩니다.
+1. 열려 있는 WSL2(Ubuntu) 터미널은 그대로 두거나 닫아도 됩니다.
 2. 시작 메뉴에서 **PowerShell**을 엽니다(관리자 권한 아니어도 됨). 아래를 입력하면 비밀번호 없이 **관리자(root)** 로 Ubuntu에 들어갑니다.
 
 ```powershell
@@ -289,7 +289,7 @@ passwd hong
 
    `passwd: password updated successfully`가 나오면 성공입니다.
 
-5. `exit`로 나와 Ubuntu 창을 다시 열고, 바뀌었는지 확인합니다. 새 비밀번호를 치고 아무 오류가 없으면 끝입니다.
+5. `exit`로 나와 WSL2(Ubuntu) 터미널을 다시 열고, 바뀌었는지 확인합니다. 새 비밀번호를 치고 아무 오류가 없으면 끝입니다.
 
 ```bash
 sudo -v
@@ -385,7 +385,7 @@ Docker Desktop을 설치할 때 **Use WSL 2 instead of Hyper-V**(또는 **WSL 2*
 
 **git**은 파일이 바뀐 기록을 남기는 도구이고, **저장소**는 그 기록과 파일이 함께 들어 있는 폴더입니다. 아래의 `git clone`은 인터넷(GitHub)에 있는 실습 저장소를 내 노트북으로 통째로 받아 오는 명령입니다. 더 보기: [버전 관리란? (Git 책)](https://git-scm.com/book/ko/v2/시작하기-버전-관리란%3F)
 
-`setup.sh`를 실행하면 2단계와 4단계(Ollama 모델), 실습 데이터까지 한 번에 준비됩니다. 끝난 뒤 git 이름·이메일을 등록합니다(아래 '직접 하기' 3번). Windows는 Ubuntu 창, macOS는 터미널에서:
+`setup.sh`를 실행하면 2단계와 4단계(Ollama 모델), 실습 데이터까지 한 번에 준비됩니다. 끝난 뒤 git 이름·이메일을 등록합니다(아래 '직접 하기' 3번). Windows는 WSL2(Ubuntu) 터미널, macOS는 터미널에서:
 
 2교시에 저장소를 이미 받았으니 폴더로 들어가 실행만 하면 됩니다.
 
@@ -440,7 +440,7 @@ bash setup.sh
 | `저장 공간이 ...GB 남았습니다` | 공간을 비우고 다시 실행 (권장 20GB) |
 | `일부 패키지를 불러오지 못했습니다` | `rm -rf .venv` 후 `bash setup.sh` |
 | `uv가 설치되어 있지만 실행되지 않습니다` | 화면의 `rm -f ...` 명령 실행 후 다시 |
-| 끝났는데 새 창에서 `uv: command not found` | 터미널(Ubuntu 창)을 닫았다 다시 열기 |
+| 끝났는데 새 창에서 `uv: command not found` | 터미널(Windows는 WSL2)을 닫았다 다시 열기 |
 
 **Python을 따로 설치하지 않아도 됩니다**
 
@@ -459,13 +459,13 @@ bash setup.sh
 
 ### 직접 하기
 
-1. uv 설치 (Windows는 Ubuntu 창, macOS는 터미널):
+1. uv 설치 (Windows는 WSL2 터미널, macOS는 터미널):
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-2. **터미널(Ubuntu 창)을 닫았다가 다시 열고** 확인:
+2. **터미널(Windows는 WSL2)을 닫았다가 다시 열고** 확인:
 
 ```bash
 uv --version
@@ -515,7 +515,7 @@ uv run check.py --quick
 [Kiro 설치·로그인 가이드](kiro-setup-guide.md)를 따라 합니다.
 
 - **IDE**: Windows·macOS용 설치 파일로 설치 (Windows도 IDE는 Windows에 설치)
-- **CLI**: Windows는 **Ubuntu 창에서**, macOS는 터미널에서 설치
+- **CLI**: Windows는 **WSL2(Ubuntu) 터미널에서**, macOS는 터미널에서 설치
 - 둘 다 **Your organization**을 골라 Start URL(강사가 슬랙으로 알려 주는 로그인 주소)로 로그인. CLI 화면에는 **Use with Your Organization**으로 나옵니다
 - **Windows**: IDE 로그인 뒤 가이드 3단계 끝의 **"Kiro가 Ubuntu(WSL2)를 쓰게 맞추기"**(실습 폴더 열기, 터미널 기본값을 Ubuntu로)까지 합니다. 안 하면 Kiro가 명령을 PowerShell에서 실행해 `uv`를 찾지 못합니다
 - **Node.js 설치와 MCP 연결**(Kiro 가이드 6단계: `aws-knowledge`, `playwright`)은 3교시에 하지 않습니다. `aws-knowledge`는 **4교시에**, Node.js와 `playwright`는 **5교시에** 합니다. 3교시에는 로그인까지 합니다
@@ -575,7 +575,7 @@ bash download.sh
 
 스크립트로 설치가 안 될 때만 아래처럼 직접 설치합니다.
 
-| Windows (Ubuntu 창) | macOS |
+| Windows (WSL2 터미널) | macOS |
 |---|---|
 | `sudo apt install -y zstd && curl -fsSL https://ollama.com/install.sh \| sh && rm -f ~/.ollama-installing` | https://ollama.com/download 에서 **Download manually**를 눌러 앱(.dmg)을 받아 설치하고 실행 |
 
@@ -706,7 +706,7 @@ ollama run gemma3:4b "공장 전력 데이터를 분석할 때 먼저 볼 것을
 
 | 증상 | 해결 |
 |---|---|
-| `could not connect to ollama` (Windows) | Ubuntu 창에서 `sudo systemctl start ollama`를 친 뒤 다시 시도. `System has not been booted with systemd`가 나오면 창을 하나 더 열어 `ollama serve`를 켜 둔다 |
+| `could not connect to ollama` (Windows) | WSL2(Ubuntu) 터미널에서 `sudo systemctl start ollama`를 친 뒤 다시 시도. `System has not been booted with systemd`가 나오면 창을 하나 더 열어 `ollama serve`를 켜 둔다 |
 | `could not connect to ollama` (macOS) | Ollama 앱을 실행(메뉴 막대에 라마 아이콘) |
 | 답이 너무 느림 | `uv run python -m common.hardware --test`로 속도 확인 → `uv run python -m common.hardware --use gemma3:1b`. 브라우저 탭과 다른 프로그램도 닫기 |
 
@@ -945,7 +945,7 @@ uv run python -m common.keycheck
 
 AWS CLI는 AWS(아마존의 클라우드 서비스)에 터미널에서 명령을 보내는 도구입니다. 4일차에 내 노트북의 가짜 AWS에 명령을 보낼 때 씁니다. 가짜 AWS는 내 노트북 안에서 AWS를 흉내 내는 프로그램(Floci)입니다. AWS 계정과 로그인은 필요 없고, 설치만 합니다.
 
-**Windows (Ubuntu 창)**
+**Windows (WSL2 터미널)**
 
 ```bash
 cd ~
@@ -975,14 +975,14 @@ Docker는 프로그램을 돌리는 데 필요한 것까지 한 상자에 담아
 
 ▲ **네모 1**: **Download Docker Desktop**에 마우스를 올리면 아래 목록이 나옵니다. **네모 2**: Windows는 **Download for Windows – AMD64**를 누릅니다(ARM 칩 노트북은 그 아래 **ARM64**). 맥은 위의 두 줄 가운데 내 칩에 맞는 것을 누릅니다.
 
-**WSL 연결 켜기 (Windows만, 처음 한 번)** — 이걸 안 하면 Ubuntu 창에서 `docker` 명령이 안 보입니다. macOS는 할 일이 없습니다.
+**WSL 연결 켜기 (Windows만, 처음 한 번)** — 이걸 안 하면 WSL2(Ubuntu) 터미널에서 `docker` 명령이 안 보입니다. macOS는 할 일이 없습니다.
 
 1. Docker Desktop 오른쪽 위 **톱니바퀴(Settings)** → 오른쪽 목록에서 **WSL integration**
 2. **Enable integration with additional distros** 칸을 눌러 수업용 **Ubuntu-24.04**를 고릅니다(칸 안에 `UBUNTU-24.04`가 보이면 됨. `--name dongui`로 만들었다면 `dongui`)
    - 기존에 쓰던 `Ubuntu`도 Docker를 쓰고 싶으면 같이 골라도 됩니다. `docker-desktop`은 고르지 않습니다
    - 위의 *Enable integration with my default WSL distro* 스위치는 켜져 있든 꺼져 있든 괜찮습니다
 3. 아래 **Apply & Restart Engine** 클릭 (엔진이 다시 켜질 때까지 잠깐 기다림)
-4. 열려 있던 Ubuntu 창을 **모두 닫고 새로 열어** 아래 확인 명령을 칩니다. 창을 새로 열지 않으면 `permission denied` 오류가 납니다. 창을 닫으면 JupyterLab과 받는 중이던 `download.sh`도 꺼집니다. 새 창에서 `cd ~/dongui-2026-winter-ai-camp-student/labs`로 간 뒤 `uv run jupyter lab --no-browser`를 치고 새로 나온 주소를 엽니다. 모델을 덜 받았으면 탭을 하나 더 열어 `bash download.sh`도 다시 칩니다
+4. 열려 있던 WSL2(Ubuntu) 터미널을 **모두 닫고 새로 열어** 아래 확인 명령을 칩니다. 창을 새로 열지 않으면 `permission denied` 오류가 납니다. 창을 닫으면 JupyterLab과 받는 중이던 `download.sh`도 꺼집니다. 새 창에서 `cd ~/dongui-2026-winter-ai-camp-student/labs`로 간 뒤 `uv run jupyter lab --no-browser`를 치고 새로 나온 주소를 엽니다. 모델을 덜 받았으면 탭을 하나 더 열어 `bash download.sh`도 다시 칩니다
 
 ![Docker Desktop 설정 → WSL integration. Enable integration with additional distros에서 Ubuntu(수업용은 Ubuntu-24.04)를 고르고 Apply & Restart Engine을 누릅니다](img/setup-10-docker-wsl.jpg)
 
@@ -990,7 +990,7 @@ Docker는 프로그램을 돌리는 데 필요한 것까지 한 상자에 담아
 
 > **이미 Rancher Desktop을 쓰고 있으면** Docker Desktop을 새로 설치하지 않아도 됩니다. 아래 [회사에서는 Rancher Desktop](#회사에서는-rancher-desktop-무엇이-다른가요)의 "설정 세 가지"만 확인합니다.
 
-설치 후 Docker Desktop을 실행해 두고, Ubuntu 창(Windows) 또는 터미널(macOS)에서 확인합니다.
+설치 후 Docker Desktop을 실행해 두고, WSL2(Ubuntu) 터미널(Windows) 또는 터미널(macOS)에서 확인합니다.
 
 ```bash
 docker --version
@@ -1005,10 +1005,10 @@ docker run --rm hello-world      # "Hello from Docker!" 가 나오면 성공
 |---|---|
 | `Cannot connect to the Docker daemon` | Docker Desktop 앱이 켜져 있는지 확인. Rancher Desktop이면 Container Engine이 `dockerd (moby)`인지도 확인 |
 | (Windows) Docker Desktop이 안 켜지고 `Virtualization support not detected`, `Unexpected WSL error`, `HCS_E_HYPERV_NOT_INSTALLED` | [Windows 기능 켜기](#windows-기능-켜기-windows-1011-wsl2와-docker가-안-켜질-때) |
-| (Windows) `permission denied while trying to connect to the docker API at unix:///var/run/docker.sock` | WSL 연결을 켜기 **전에** 열어 둔 Ubuntu 창이라 권한이 아직 반영 안 됨. Ubuntu 창을 **모두 닫고 새로 열기**. 그래도 같으면 PowerShell에서 `wsl --shutdown` 후 Ubuntu 다시 열기 |
-| (Windows) 잘 되던 `docker`가 갑자기 `command not found`, 또는 Ubuntu 창을 열 때 `compinit: no such file or directory: .../vendor-completions/_docker` 경고 | Docker Desktop과 Ubuntu의 연결이 끊긴 것. Docker Desktop을 **완전히 종료**(작업 표시줄 오른쪽 고래 아이콘 → Quit)하고 다시 실행 → Ubuntu 창을 새로 열기. 그래도 같으면 PowerShell에서 `wsl --shutdown` 후 Docker Desktop 실행 → Ubuntu 열기 |
+| (Windows) `permission denied while trying to connect to the docker API at unix:///var/run/docker.sock` | WSL 연결을 켜기 **전에** 열어 둔 WSL2(Ubuntu) 터미널이라 권한이 아직 반영 안 됨. WSL2(Ubuntu) 터미널을 **모두 닫고 새로 열기**. 그래도 같으면 PowerShell에서 `wsl --shutdown` 후 Ubuntu 다시 열기 |
+| (Windows) 잘 되던 `docker`가 갑자기 `command not found`, 또는 WSL2(Ubuntu) 터미널을 열 때 `compinit: no such file or directory: .../vendor-completions/_docker` 경고 | Docker Desktop과 Ubuntu의 연결이 끊긴 것. Docker Desktop을 **완전히 종료**(작업 표시줄 오른쪽 고래 아이콘 → Quit)하고 다시 실행 → WSL2(Ubuntu) 터미널을 새로 열기. 그래도 같으면 PowerShell에서 `wsl --shutdown` 후 Docker Desktop 실행 → Ubuntu 열기 |
 | (Windows) `explorer.exe .`·`powershell.exe` 등이 `MZ: not found` 또는 `Exec format error`로 안 됨 | WSL이 Windows 프로그램을 실행하는 설정이 풀린 것. PowerShell에서 `wsl --shutdown` 후 Ubuntu 다시 열기 |
-| (Windows) Ubuntu에서 `docker` 명령을 못 찾음 | 위 **WSL 연결 켜기**에서 Ubuntu가 골라져 있는지 확인 → Apply → Ubuntu 창 새로 열기 |
+| (Windows) Ubuntu에서 `docker` 명령을 못 찾음 | 위 **WSL 연결 켜기**에서 Ubuntu가 골라져 있는지 확인 → Apply → WSL2(Ubuntu) 터미널 새로 열기 |
 | 노트북이 많이 느려짐 | 실습하지 않을 때는 `bash cleanup.sh`(labs 폴더)로 컨테이너를 끄고 Docker Desktop을 종료. 자세한 것은 [정리 가이드](cleanup-guide.md) 1절 |
 
 ### 회사에서는 Rancher Desktop: 무엇이 다른가요
@@ -1134,11 +1134,11 @@ kiro --install-extension ms-toolsai.jupyter
 | 목록에 `.venv`가 없음 | 터미널에서 `uv sync --inexact` 후 Reload Window. 그래도 없으면 `Python: Select Interpreter` → Enter interpreter path → `labs/.venv/bin/python` |
 
 > **Windows**: Kiro IDE는 Windows에, 실습 폴더는 WSL(Ubuntu) 안에 있습니다.
-> - Kiro IDE에서 File → Open Folder → 주소창에 `\\wsl.localhost\Ubuntu-24.04\home\내이름\dongui-2026-winter-ai-camp-student\labs` 를 넣어 엽니다(`내이름`은 Ubuntu 사용자 이름. Ubuntu 창에서 `explorer.exe .`를 치면 지금 폴더가 탐색기로 열려 주소를 복사할 수 있습니다).
+> - Kiro IDE에서 File → Open Folder → 주소창에 `\\wsl.localhost\Ubuntu-24.04\home\내이름\dongui-2026-winter-ai-camp-student\labs` 를 넣어 엽니다(`내이름`은 Ubuntu 사용자 이름. WSL2 터미널에서 `explorer.exe .`를 치면 지금 폴더가 탐색기로 열려 주소를 복사할 수 있습니다).
 > - 폴더를 열자마자 **"An Invalid Python interpreter is selected"** 알림이 뜨면 닫습니다. 실습용 Python은 Ubuntu 안에 있어 Windows 쪽에서는 못 쓴다는 뜻이고, 아래 방법으로 실행하면 됩니다.
 > - 이렇게 열면 **파일 보기·고치기, Kiro 채팅, Steering, Specs**는 그대로 됩니다.
 > - **노트북 실행**: Windows에서는 위 5번의 **Python Environments...** 에 `.venv`가 나오지 않습니다("Install Python"만 보임). 대신 Ubuntu에서 켠 JupyterLab에 연결합니다.
->   1. Ubuntu 창에서 `cd ~/dongui-2026-winter-ai-camp-student/labs && uv run jupyter lab --no-browser` 를 실행하고, 화면에 나온 `http://localhost:8888/lab?token=...` 주소를 복사합니다. 이 창은 켜 둡니다.
+>   1. WSL2(Ubuntu) 터미널에서 `cd ~/dongui-2026-winter-ai-camp-student/labs && uv run jupyter lab --no-browser` 를 실행하고, 화면에 나온 `http://localhost:8888/lab?token=...` 주소를 복사합니다. 이 창은 켜 둡니다.
 >   2. Kiro에서 노트북 오른쪽 위 **Select Kernel** → **Existing Jupyter Server...** → 복사한 주소를 붙여 넣고 Enter → 이름을 묻는 칸은 비운 채 Enter → **Python 3 (ipykernel)** 을 고릅니다.
 >   3. 셀을 실행해 `실습 환경(.venv) 사용: True`가 나오면 됩니다. 위 그림이 이렇게 실행한 화면입니다. 번거로우면 **방법 1(브라우저)** 을 써도 같습니다.
 >

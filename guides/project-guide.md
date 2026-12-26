@@ -72,12 +72,12 @@
 **링크는 정해진 시간이 지나면 열리지 않으니 올라온 날 바로 받습니다.**
 
 1. 슬랙 공지의 링크를 열어 `power_daton.zip`을 내려받습니다. 브라우저의 다운로드 폴더에 저장됩니다.
-2. 터미널(Windows는 Ubuntu 창)에서 실습 폴더로 가서 `data/` 아래에 풉니다. 둘째·셋째 줄은 **내 컴퓨터에 맞는 한 줄만** 실행합니다.
+2. 터미널(Windows는 WSL2 터미널)에서 실습 폴더로 가서 `data/` 아래에 풉니다. 둘째·셋째 줄은 **내 컴퓨터에 맞는 한 줄만** 실행합니다.
 
    ```bash
    cd ~/dongui-2026-winter-ai-camp-student/labs
    uv run python -m zipfile -e ~/Downloads/power_daton.zip data/                 # macOS
-   uv run python -m zipfile -e /mnt/c/Users/*/Downloads/power_daton.zip data/    # Windows (Ubuntu 창)
+   uv run python -m zipfile -e /mnt/c/Users/*/Downloads/power_daton.zip data/    # Windows (WSL2 터미널)
    ```
 
 3. 잘 들어갔는지 확인합니다.

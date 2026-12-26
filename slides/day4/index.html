@@ -546,14 +546,14 @@ i.osw { font-style: normal; white-space: nowrap; }
 <section class="slide">
   <h2>오늘 나오는 말 여섯 개 <span style="font-size:26px; color:var(--muted); font-weight:500">나머지는 4일차 README 맨 위 표</span></h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
-    <colgroup><col style="width:14.1%"><col style="width:34.0%"><col style="width:51.9%"></colgroup><thead><tr><th>말</th><th>한 줄 뜻</th><th>오늘은</th></tr></thead>
+    <colgroup><col style="width:21.3%"><col style="width:30.2%"><col style="width:48.5%"></colgroup><thead><tr><th>말</th><th>한 줄 뜻</th><th>오늘은</th></tr></thead>
     <tbody>
+      <tr><td>Frontend / Backend</td><td>눈에 보이는 화면 / 뒤에서 일하는 쪽</td><td>Backend = API와 DB. 화면은 브라우저에서 돎</td></tr>
       <tr><td>API</td><td>프로그램끼리 주고받는 창구</td><td><span class="bl"><span>정해진 주소로 요청하면 정해진 모양의 데이터가 옴</span><span>'API 키' = 남의 API(Gemini)를 쓸 때 내는 출입증</span></span></td></tr>
-      <tr><td>DB</td><td>표 데이터를 넣고 꺼내는 프로그램</td><td>PostgreSQL. <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_02_embedding.ipynb" target="_blank" rel="noopener">노트북 3-2</a>에서 쓴 것과 같음</td></tr>
+      <tr><td>DB (Database)</td><td>표 데이터를 넣고 꺼내는 프로그램</td><td>PostgreSQL. <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_02_embedding.ipynb" target="_blank" rel="noopener">노트북 3-2</a>에서 쓴 것과 같음</td></tr>
       <tr><td><code>localhost</code></td><td>'이 컴퓨터 자신'을 가리키는 주소</td><td>인터넷의 서버에서는 내 노트북이 안 보임</td></tr>
-      <tr><td>환경변수</td><td>코드 밖에 두는 설정 값</td><td><span class="bl"><span>키와 주소를 여기에 둠</span><span>코드를 GitHub에 올려도 비밀번호는 안 올라감</span></span></td></tr>
-      <tr><td>Docker 이미지</td><td>프로그램을 통째로 담은 상자</td><td>그림이 아님. 상자를 켠 것이 <b>컨테이너</b></td></tr>
-      <tr><td>서버</td><td>요청에 답하는 프로그램</td><td><span class="bl"><span><b>서버리스</b>: 요청이 올 때만 켜고, 쓴 만큼만 냄</span><span>오래 안 부르면 첫 요청이 몇 초 걸림(고장 아님)</span></span></td></tr>
+      <tr><td>Environment Variable<br><small>환경변수</small></td><td>코드 밖에 두는 설정 값</td><td><span class="bl"><span>키와 주소를 여기에 둠</span><span>코드를 GitHub에 올려도 비밀번호는 안 올라감</span></span></td></tr>
+      <tr><td>Server (서버)</td><td>요청에 답하는 프로그램</td><td><span class="bl"><span><b>Serverless(서버리스)</b>: 요청이 올 때만 켜고, 쓴 만큼만 냄</span><span>오래 안 부르면 첫 요청이 몇 초 걸림(고장 아님)</span></span></td></tr>
     </tbody>
   </table>
   <footer class="foot"><span>동의대 동계 AI 교육 · 4일차</span><span class="pg"></span></footer>
@@ -571,7 +571,7 @@ i.osw { font-style: normal; white-space: nowrap; }
   <table class="tbl compact fix" style="margin-top:24px; font-size:17px">
     <colgroup><col style="width:9.7%"><col style="width:41.5%"><col style="width:48.9%"></colgroup><thead><tr><th>계층</th><th>내 노트북에서</th><th>인터넷에 올리면</th></tr></thead>
     <tbody>
-      <tr><td>화면·API</td><td><code>npm run dev</code></td><td>Vercel (무료)</td></tr>
+      <tr><td>화면·API</td><td><code>npm run dev</code>로 켬</td><td>Vercel (무료)</td></tr>
       <tr><td>DB</td><td>Docker로 켠 PostgreSQL</td><td>Vercel에서 만드는 Neon (무료)</td></tr>
       <tr><td>예측 모델</td><td>가짜 AWS(Floci)의 Lambda</td><td><b>올리지 않음</b></td></tr>
       <tr><td>LLM</td><td>Ollama 또는 Gemini</td><td>Gemini</td></tr>
@@ -614,10 +614,27 @@ i.osw { font-style: normal; white-space: nowrap; }
   <h2>첫 배포</h2>
   <p class="lede">템플릿을 고치지 않은 그대로 인터넷에 먼저 올립니다.<br>그러면 다음 교시부터 하나 붙일 때마다 내 주소에서 바로 확인할 수 있습니다.</p>
   <dl class="todo">
-    <dt>이번에 할 일</dt><dd><ul><li><i>1</i><span>설명 두 장을 봅니다</span></li><li><i>2</i><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#1-첫-배포-2교시" target="_blank" rel="noopener">4일차 README 1절</a>(1-1 ~ 1-3)을 합니다</span></li></ul></dd>
+    <dt>이번에 할 일</dt><dd><ul><li><i>1</i><span>설명 세 장을 봅니다</span></li><li><i>2</i><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#1-첫-배포-2교시" target="_blank" rel="noopener">4일차 README 1절</a>(1-1 ~ 1-3)을 합니다</span></li></ul></dd>
     <dt>정상입니다</dt><dd><ul><li><span>아직 DB가 없어서 화면에 "DB에 연결하지 못했습니다"가 나옵니다</span></li></ul></dd>
     <dt>끝났다는 표시</dt><dd><ul><li><span>내 주소가 열리고 검사에 ❌ 2개가 보입니다</span></li></ul></dd>
   </dl>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 4일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2>코드를 인터넷에 올릴 때 나오는 말</h2>
+  <table class="tbl wide fix calm" style="margin-top:22px; font-size:19px">
+    <colgroup><col style="width:20.8%"><col style="width:34.7%"><col style="width:44.5%"></colgroup><thead><tr><th>말</th><th>한 줄 뜻</th><th>오늘 실습에서</th></tr></thead>
+    <tbody>
+      <tr><td>Template (템플릿)</td><td>복사해서 고쳐 쓰는 완성품 틀</td><td><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/tree/main/labs/day4/service" target="_blank" rel="noopener"><code>labs/day4/service</code></a> 폴더</td></tr>
+      <tr><td>Repository (저장소)</td><td>파일과 바뀐 기록을 함께 담은 폴더</td><td>GitHub에 만드는 <code>my-energy-service</code></td></tr>
+      <tr><td>Commit (커밋)</td><td>바뀐 기록 하나를 남기는 것</td><td>"첫 배포"라는 이름으로 하나 남김</td></tr>
+      <tr><td>Push (푸시)</td><td>그 기록을 GitHub로 보내는 것</td><td>보내면 Vercel이 저절로 다시 배포</td></tr>
+      <tr><td>Deploy (배포)</td><td>인터넷 주소로 열리게 올리는 것</td><td><span class="bl"><span>Vercel의 <b>Deploy</b> 단추</span><span><b>Redeploy</b>: 설정을 바꾼 뒤 다시 배포(3교시)</span></span></td></tr>
+      <tr><td>Domain (도메인)</td><td>사이트의 인터넷 주소</td><td><code>.vercel.app</code>으로 끝나는 내 주소</td></tr>
+    </tbody>
+  </table>
+  <div class="punch" style="margin-top:18px; font-size:18px">흐름은 한 줄입니다: <strong>Commit → Push → Deploy</strong></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 4일차</span><span class="pg"></span></footer>
 </section>
 
@@ -627,8 +644,8 @@ i.osw { font-style: normal; white-space: nowrap; }
     <div class="steps" style="gap:16px">
       <div><div class="n">1</div><div><b>로그인 확인</b><span><code>gh auth status</code></span></div></div>
       <div><div class="n">2</div><div><b>템플릿 복사</b><span>오늘은 계속 <code>~/my-energy-service</code> 폴더에서</span></div></div>
-      <div><div class="n">3</div><div><b>GitHub에 올리기</b><span><span class="bl"><span><b>commit</b>: 바뀐 기록 하나 남기기</span><span><b>push</b>: 그 기록을 GitHub로 보내기</span></span></span></div></div>
-      <div><div class="n">4</div><div><b>Vercel에서 가져오기</b><span><b>Create New → Project → Import → Deploy</b></span></div></div>
+      <div><div class="n">3</div><div><b>GitHub에 올리기</b><span><b>commit</b> → <b>push</b>. 내 비공개 저장소가 생김</span></div></div>
+      <div><div class="n">4</div><div><b>Vercel(사이트를 올려 주는 서비스)에서 가져오기</b><span><b>Create New → Project → Import → Deploy</b></span></div></div>
       <div><div class="n">5</div><div><b>내 주소 열기</b><span><b>Domains</b>에서 복사 → <b>배포 검사</b></span></div></div>
     </div>
     <div>
@@ -672,7 +689,7 @@ i.osw { font-style: normal; white-space: nowrap; }
   <h2>데이터 연결: DB 만들기 → 넣기 → 다시 배포</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
-      <div><div class="n">1</div><div><b>Neon DB 만들고 연결</b><span><span class="bl"><span>Vercel의 <strong>Storage</strong> → <strong>Neon</strong> → <strong>Connect</strong></span><span>DB 주소가 프로젝트에 저절로 들어감</span></span></span></div></div>
+      <div><div class="n">1</div><div><b>Neon(인터넷에 있는 PostgreSQL) 만들고 연결</b><span><span class="bl"><span>Vercel의 <strong>Storage</strong> → <strong>Neon</strong> → <strong>Connect</strong></span><span>DB 주소가 프로젝트에 저절로 들어감</span></span></span></div></div>
       <div><div class="n">2</div><div><b>집계 데이터 넣기</b><span>DB 화면에서 복사한 주소를 붙여 넣습니다</span></div></div>
       <div><div class="n">3</div><div><b>Redeploy</b><span><strong>다시 배포해야</strong> 사이트가 DB 주소를 읽습니다</span></div></div>
       <div><div class="n">4</div><div><b>그래프 보고 검사</b><span>그래프와 표가 나오고, ❌가 없어집니다</span></div></div>
@@ -715,10 +732,27 @@ npm run check -- \
   <h2>모델 연결</h2>
   <p class="lede"><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_04_forecast.ipynb" target="_blank" rel="noopener">노트북 2-4</a>의 예측 모델을 예측 서버로 올리고, 화면의 '예측하기'가 부르게 합니다.</p>
   <dl class="todo">
-    <dt>이번에 할 일</dt><dd><ul><li><i>1</i><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#3-1-예측-서버-올리기-docker-이미지--lambda" target="_blank" rel="noopener">4일차 README 3-1절</a>의 <code>deploy_floci.sh</code>를 먼저 걸어 둡니다</span></li><li><i>2</i><span>도는 동안 설명을 봅니다</span></li></ul></dd>
+    <dt>이번에 할 일</dt><dd><ul><li><i>1</i><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#3-1-예측-서버-올리기-docker-이미지--lambda" target="_blank" rel="noopener">4일차 README 3-1절</a>의 <code>deploy_floci.sh</code>를 먼저 걸어 둡니다</span></li><li><i>2</i><span>도는 동안 다음 장부터 설명을 봅니다</span></li></ul></dd>
     <dt>어디에 올리나</dt><dd><ul><li><span>내 노트북 안의 가짜 AWS(Floci). <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_02_embedding.ipynb" target="_blank" rel="noopener">노트북 3-2</a>에서 쓴 그 프로그램입니다</span></li><li><span>돈도, AWS 계정도 필요 없습니다</span></li></ul></dd>
-    <dt>Lambda란</dt><dd><ul><li><span>요청이 올 때만 프로그램을 켜 주는 AWS 서비스</span></li></ul></dd>
   </dl>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 4일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <h2>모델을 서버로 올릴 때 나오는 말</h2>
+  <table class="tbl wide fix calm" style="margin-top:22px; font-size:18.5px">
+    <colgroup><col style="width:22.2%"><col style="width:41.0%"><col style="width:36.8%"></colgroup><thead><tr><th>말</th><th>한 줄 뜻</th><th>오늘 실습에서</th></tr></thead>
+    <tbody>
+      <tr><td>Docker Image (이미지)</td><td>프로그램을 필요한 것까지 담은 상자</td><td>그림이 아님. 예측 모델과 코드를 담음</td></tr>
+      <tr><td>Container (컨테이너)</td><td>그 상자를 켜서 돌고 있는 것</td><td>예측 서버, DB, 가짜 AWS가 모두 컨테이너</td></tr>
+      <tr><td>Dockerfile</td><td>이미지를 조립하는 순서를 적은 파일</td><td><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/lambda/Dockerfile" target="_blank" rel="noopener"><code>labs/day4/lambda/Dockerfile</code></a></td></tr>
+      <tr><td>Registry (레지스트리)</td><td>이미지를 올려 두는 보관소</td><td><b>ECR</b>: AWS의 Registry</td></tr>
+      <tr><td>Lambda (람다)</td><td>요청이 올 때만 프로그램을 켜 주는 AWS 서비스</td><td>예측 서버가 여기서 돎</td></tr>
+      <tr><td>S3</td><td>AWS의 파일 보관 창고</td><td>학습한 모델 파일을 둠</td></tr>
+      <tr><td>Endpoint (엔드포인트)</td><td>프로그램을 부르는 주소</td><td><code>PREDICT_URL</code>에 넣는 함수 URL</td></tr>
+    </tbody>
+  </table>
+  <div class="punch" style="margin-top:18px; font-size:18px">Dockerfile → <strong>Image</strong> → Registry에 올림 → Lambda가 켜면 <strong>Container</strong> → Endpoint로 부름</div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 4일차</span><span class="pg"></span></footer>
 </section>
 
@@ -756,7 +790,7 @@ npm run check  <span class="c"># 새 터미널. ✅ 8</span></pre>
     <div class="steps" style="gap:18px">
       <div><div class="n">1</div><div><b>모델 학습</b><span><code>train.py</code> → 모델 파일(4월 오차 5.60kW)</span></div></div>
       <div><div class="n">2</div><div><b>이미지로 묶기</b><span>오른쪽 ① ~ ④ 순서로 조립</span></div></div>
-      <div><div class="n">3</div><div><b>올리기</b><span><span class="bl"><span><b>ECR</b>: AWS의 이미지 보관소</span><span><b>Lambda</b>: 요청이 오면 이미지를 켜 주는 서비스</span></span></span></div></div>
+      <div><div class="n">3</div><div><b>올리기</b><span>ECR에 이미지를 올리고, Lambda가 켭니다</span></div></div>
       <div><div class="n">4</div><div><b>주소로 부르기</b><span>API가 이 주소(함수 URL)로 예측을 요청</span></div></div>
     </div>
     <pre class="code" style="font-size:18px"><span class="c"># Dockerfile: 이미지를 조립하는 순서</span>
@@ -781,7 +815,7 @@ CMD [<span class="k">"app.handler"</span>]</pre>
   <h2>S3 연동: 이미지는 그대로, 모델만 바꾸기</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
-      <div><div class="n">1</div><div><b>모델 파일은 S3에도 있음</b><span><b>S3</b>: AWS의 파일 저장소</span></div></div>
+      <div><div class="n">1</div><div><b>모델 파일은 S3에도 있음</b><span>학습할 때마다 새 파일로 바뀝니다</span></div></div>
       <div><div class="n">2</div><div><b>Lambda는 켜질 때 S3에서 받음</b><span>못 받으면 이미지 안의 모델로 동작</span></div></div>
       <div><div class="n">3</div><div><b>다시 학습해 S3에 올리기만</b><span>약 1분. 이미지는 다시 안 만듦</span></div></div>
       <div><div class="n">4</div><div><b>화면에서 확인</b><span>예측 아래 "모델: s3://..."와 학습 시각</span></div></div>
@@ -832,7 +866,7 @@ bash day4/lambda/update_model.sh</pre>
   <h2>LLM 기능과 키 관리</h2>
   <p class="lede">배포한 사이트에 LLM 기능을 켭니다. 사용량을 묻고 리포트를 받는 챗봇입니다.</p>
   <dl class="todo">
-    <dt>챗봇이 하는 일</dt><dd><ul><li><span>API 계층에서 LLM을 부릅니다</span></li><li><span>답에 필요한 숫자는 DB에서 가져옵니다</span></li></ul></dd>
+    <dt>챗봇이 하는 일</dt><dd><ul><li><span>API 계층에서 LLM을 부릅니다</span></li><li><span>숫자는 DB에서 가져옵니다. <b>Tool Calling</b>(LLM이 필요한 함수를 골라 부르는 것, 2일차)</span></li></ul></dd>
     <dt>API 키는</dt><dd><ul><li><span>코드에 넣지 않고, 쓰는 사람이 화면에서 자기 것을 넣습니다</span></li></ul></dd>
     <dt>이번에 할 일</dt><dd><ul><li><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#4-llm-기능과-키-관리-5교시" target="_blank" rel="noopener">4일차 README 4절</a>(4-1 ~ 4-5)</span></li></ul></dd>
     <dt>끝났다는 표시</dt><dd><ul><li><span>"지난주 어땠어?"에 세 줄 리포트로 답합니다</span></li></ul></dd>
@@ -848,7 +882,7 @@ bash day4/lambda/update_model.sh</pre>
       <div><div class="n">2</div><div><b>LLM까지 검사</b><span><code>/check</code> → <strong>LLM까지 검사</strong> → "모두 통과"</span></div></div>
       <div><div class="n">3</div><div><b>리포트 쓰게 하기</b><span>"지난주 전력 사용을 세 줄 리포트로 써 줘"</span></div></div>
       <div><div class="n">4</div><div><b>표와 견주기</b><span>1위는 6호기, 역률이 낮은 것은 주황색 네 대</span></div></div>
-      <div><div class="n">5</div><div><b>답의 모양 정하기</b><span><span class="bl"><span><code>src/lib/agent.ts</code>에서 "세 줄로만"으로 바꾸기</span><span>push → "지난주 어땠어?"</span></span></span></div></div>
+      <div><div class="n">5</div><div><b>답의 모양 정하기</b><span><span class="bl"><span><b>System Prompt</b>(챗봇에게 미리 주는 지시)를 "세 줄로만"으로</span><span>고칠 파일: <code>src/lib/agent.ts</code></span><span>push → "지난주 어땠어?"</span></span></span></div></div>
     </div>
     <div>
       <img class="shot" src="../img/d4-key-panel.jpg" alt="챗봇 위의 키 넣는 칸" style="max-height:340px">
@@ -864,7 +898,7 @@ bash day4/lambda/update_model.sh</pre>
   <ul class="events" style="margin-top:28px">
     <li><b>LLM 키는 화면에서, 내 브라우저에만</b><span><span class="bl"><span>키는 비밀번호와 같음. 코드, 슬랙, 캡처에 넣지 않습니다</span><span>서버에 넣어 두면 주소를 아는 사람이 모두 내 한도를 씀</span></span></span></li>
     <li><b>DB 주소는 서버 환경변수에만</b><span><span class="bl"><span>비밀번호가 들어 있습니다</span><span>이름에 <code>NEXT_PUBLIC_</code>을 붙이지 않기. 사이트를 연 모두의 브라우저로 내려감</span></span></span></li>
-    <li><b>챗봇에는 정해진 조회 함수만</b><span><span class="bl"><span>LLM이 DB 명령(SQL)을 직접 쓰면 채팅 한 줄로 DB가 지워질 수 있음</span><span><strong>프롬프트 인젝션</strong>: 입력 글로 LLM을 엉뚱하게 움직이는 것</span></span></span></li>
+    <li><b>챗봇에는 정해진 조회 함수만</b><span><span class="bl"><span>LLM이 SQL(DB에 시키는 명령)을 직접 쓰면 채팅 한 줄로 DB가 지워질 수 있음</span><span><strong>Prompt Injection(프롬프트 인젝션)</strong>: 입력 글로 LLM을 엉뚱하게 움직이는 것</span></span></span></li>
     <li><b>GitHub에 올라가면 즉시 폐기</b><span><span class="bl"><span>기록(커밋)을 지워도 남습니다</span><span>발급한 곳에서 그 키를 삭제(폐기)하고 새로 발급</span></span></span></li>
     <li class="key"><b>템플릿에 이미 넣어 둔 장치</b><span><span class="bl"><span><code>.env.local</code>은 git에서 빠짐. 화면에서 넣은 키는 서버가 저장하지 않음</span><span><b>키 지우기</b>를 누르면 브라우저에서도 없어짐</span></span></span></li>
   </ul>
@@ -878,7 +912,7 @@ bash day4/lambda/update_model.sh</pre>
     <colgroup><col style="width:14.1%"><col style="width:32.3%"><col style="width:53.6%"></colgroup><thead><tr><th></th><th>Playwright MCP</th><th>Aside MCP (선택)</th></tr></thead>
     <tbody>
       <tr><td>어떤 브라우저</td><td>매번 새로 뜨는 빈 브라우저</td><td><strong>내가 로그인해 둔</strong> 브라우저</td></tr>
-      <tr><td>비용</td><td>무료 오픈소스</td><td>앱 설치, 무료 등급 주 125크레딧</td></tr>
+      <tr><td>비용</td><td>무료 Open Source(공개 프로그램)</td><td>앱 설치, 무료 등급 주 125크레딧</td></tr>
       <tr><td>잘하는 일</td><td>내 사이트 열어 확인, 반복 테스트</td><td>Vercel처럼 로그인이 필요한 작업</td></tr>
       <tr><td>못 하는 일</td><td>로그인이 필요한 곳</td><td>인증 코드, 권한 허용(사람이 직접)</td></tr>
       <tr><td>조심할 것</td><td>거의 없음</td><td><strong>내 계정으로 움직임</strong>. 삭제, 결제, 키 보기는 시키지 않기</td></tr>
@@ -938,7 +972,7 @@ bash day4/lambda/update_model.sh</pre>
     <div class="steps" style="gap:16px">
       <div><div class="n">1</div><div><b><code>bash cleanup.sh</code></b><span><span class="bl"><span>labs 폴더에서. 3·4일차 Docker를 끕니다</span><span>지우는 것은 없습니다</span></span></span></div></div>
       <div><div class="n">2</div><div><b>알려 준 것 끄기</b><span><span class="bl"><span><code>npm run dev</code>: 그 창에서 Ctrl+C</span><span>JupyterLab: Ctrl+C 두 번</span><span>Docker Desktop: 고래 아이콘 → Quit</span></span></span></div></div>
-      <div><div class="n">3</div><div><b><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows만</i></b><span><span class="bl"><span>PowerShell에서 <code>wsl --shutdown</code></span><span>Ubuntu 창이 모두 닫히니 <b>저장 먼저</b></span></span></span></div></div>
+      <div><div class="n">3</div><div><b><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows만</i></b><span><span class="bl"><span>PowerShell에서 <code>wsl --shutdown</code></span><span>WSL2(Ubuntu) 터미널이 모두 닫히니 <b>저장 먼저</b></span></span></span></div></div>
     </div>
     <div>
       <h3 style="font-size:21px; color:var(--ink)">끄면 남는 것과 사라지는 것</h3>
