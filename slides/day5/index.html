@@ -677,6 +677,7 @@ i.osw { font-style: normal; white-space: nowrap; }
   <dl class="todo">
     <dt>3교시</dt><dd><ul><li><span>01 ~ 03</span></li></ul></dd>
     <dt>4교시</dt><dd><ul><li><span>04 ~ 08. <b>LLM이나 에이전트</b>가 들어갑니다(05만 계산)</span></li></ul></dd>
+    <dt>09는</dt><dd><ul><li><span>웹 검색. 팀 프로젝트에 붙이는 부품이라 수업에서는 돌리지 않습니다</span></li></ul></dd>
     <dt>따라 할 문서</dt><dd><ul><li><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/examples/README.md" target="_blank" rel="noopener"><code>labs/examples/README.md</code></a></span></li></ul></dd>
   </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
@@ -713,7 +714,7 @@ i.osw { font-style: normal; white-space: nowrap; }
     <div>
       <h3 style="font-size:21px; color:var(--ink)">바꿔 볼 것 (예)</h3>
       <ul class="plain" style="gap:12px; margin-top:16px">
-        <li style="font-size:19px"><strong>01 대시보드</strong><span>비싼 시간대 비중이 가장 높은 설비 3대 찾기</span></li>
+        <li style="font-size:19px"><strong>01 대시보드</strong><span>설비를 하나씩 골라, 최대부하 비중이 절반을 넘는 곳 찾기</span></li>
         <li style="font-size:19px"><strong>03 이상탐지 알리미</strong><span>3호기에서 기준을 2, 4.5로 바꾸면 경보 수는?</span></li>
         <li style="font-size:19px"><strong>06 어시스턴트</strong><span>날짜 없이 "3호기 역률이 낮았던 날은?"</span></li>
         <li style="font-size:19px"><strong>07 에이전트 팀</strong><span>'절감 토론'. 반박을 듣고 제안이 바뀌나요?</span></li>
@@ -753,8 +754,8 @@ i.osw { font-style: normal; white-space: nowrap; }
     <colgroup><col style="width:24.9%"><col style="width:27.8%"><col style="width:47.3%"></colgroup><thead><tr><th>예제</th><th>누가 일하나</th><th>시연 결과</th></tr></thead>
     <tbody>
       <tr><td>07 에이전트 팀: 토론<br><small>주제 5</small></td><td>제안 → 반박 → 고친 제안 → 결정</td><td><span class="bl"><span>PM-3을 밤으로 옮겨 49,566원 절약</span><span>반박: "이미 하루 16시간 돌아 여유가 없다"</span><span>6호기로 바꿔 다시 계산: 36,103원 절약</span></span></td></tr>
-      <tr><td>07 에이전트 팀: 협상·분석<br><small>주제 7 · 10</small></td><td>Orchestrator가 전문가를 골라 부름</td><td>"분쇄기(1)이 이상한데?" → 베어링 마모 의심과 조치 방법</td></tr>
-      <tr><td>08 MCP 서버<br><small>주제 4</small></td><td>Kiro가 우리 도구 11개를 골라 씀</td><td>"분쇄기(1) 전기를 절반만 밤으로 옮기면?" → 약 54,778원 절약</td></tr>
+      <tr><td>07 에이전트 팀: 협상·분석<br><small>주제 7 · 10</small></td><td><span class="bl"><span>협상: 에너지 담당과 생산 담당</span><span>분석: Orchestrator와 전문가</span></span></td><td>분석: "분쇄기(1)이 이상한데?" → 베어링 마모 의심, 조치 방법</td></tr>
+      <tr><td>08 MCP 서버<br><small>주제 4</small></td><td>Kiro가 우리 도구 11개를 골라 씀</td><td>"1월 분쇄기(1) 전기를 절반만 밤으로 옮기면?" → 약 54,778원 절약</td></tr>
       <tr><td>08 Kiro Power<br><small>주제 9</small></td><td>MCP + 일하는 요령(스킬)</td><td>"3월 14일 점검 보고서 써 줘" → 정해진 양식으로</td></tr>
     </tbody>
   </table>
@@ -915,7 +916,7 @@ i.osw { font-style: normal; white-space: nowrap; }
       <tr><td>스마트 앱 컨트롤 (원하면)</td><td><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows</i> 11. Kiro IDE를 안 쓰면 다시 켬</td><td>보호가 꺼진 채로 남습니다</td></tr>
     </tbody>
   </table>
-  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><strong>발표 전에는 지우지 않습니다.</strong> ②·③은 꼭 합니다</span><span>순서와 명령: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/cleanup-guide.md#2-발표115가-끝난-뒤-인터넷에-올린-것" target="_blank" rel="noopener">정리 가이드 2절</a></span></span></div>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span><strong>발표 전에는 지우지 않습니다.</strong> ②·③은 꼭 합니다</span><span>순서와 명령: ①~③은 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/cleanup-guide.md#2-발표115가-끝난-뒤-인터넷에-올린-것" target="_blank" rel="noopener">정리 가이드 2절</a>, Docker는 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/cleanup-guide.md#3-발표-뒤-원하는-만큼-노트북에서-지우기" target="_blank" rel="noopener">정리 가이드 3절</a>, 스마트 앱 컨트롤은 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/cleanup-guide.md#4-바꾼-설정-되돌리기" target="_blank" rel="noopener">정리 가이드 4절</a></span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 5일차</span><span class="pg"></span></footer>
 </section>
 
@@ -1020,7 +1021,10 @@ i.osw { font-style: normal; white-space: nowrap; }
 
   // 마지막으로 본 장을 이 브라우저에 적어 둔다. 일차 목록에 "지난번 14번 장"으로 나온다
   const DAY = (/day(\d+)/.exec(location.pathname) || [])[1];
-  const lastSeen = () => { try { return parseInt(localStorage.getItem('dongui-last-' + DAY), 10) || 0; } catch (e) { return 0; } };
+  const lastSeen = () => { try {   // 장이 끼어들면 번호가 밀리므로 적어 둔 제목으로 지금 번호를 다시 찾는다
+    const n = parseInt(localStorage.getItem('dongui-last-' + DAY), 10) || 0, t = localStorage.getItem('dongui-last-title-' + DAY);
+    return slides.map((s, k) => titleOf(s) === t ? k + 1 : 0).filter(Boolean).sort((x, y) => Math.abs(x - n) - Math.abs(y - n))[0] || n;
+  } catch (e) { return 0; } };
   function remember() {
     try { localStorage.setItem('dongui-last-' + DAY, i + 1); localStorage.setItem('dongui-last-title-' + DAY, titleOf(slides[i])); } catch (e) {}
   }

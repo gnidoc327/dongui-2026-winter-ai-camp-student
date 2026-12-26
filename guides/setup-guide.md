@@ -657,7 +657,7 @@ uv run python -m common.hardware --test
 | 12GB | RTX 3080 Ti, 4070 | `gemma3:12b` (8.1GB) | `qwen3:8b` (5.2GB) |
 | 16GB | 노트북용 RTX 3080 Ti, 5080 | `gemma3:12b` (8.1GB) | `qwen3:14b` (9.3GB) |
 | 24GB 이상 | 노트북용 RTX 5090(24GB), RTX 4090, 5090(32GB) | `gemma3:27b` (17GB) | `qwen3:30b` (19GB) |
-| 맥 Apple 칩 | 메모리 16GB / 32GB 이상 | `gemma3:12b` / `gemma3:27b` | `qwen3:8b` / `qwen3:14b` (24GB부터 `14b`, 36GB부터 `30b`) |
+| 맥 Apple 칩 | 메모리 16GB / 36GB 이상 | `gemma3:12b` / `gemma3:27b`(32GB 맥에서는 멈췄습니다) | `qwen3:8b` / `qwen3:14b` (24GB부터 `14b`, 36GB부터 `30b`) |
 
 속도가 얼마나 다른지는 이 정도입니다. 강사 PC(RTX 3080 Ti 12GB)에서 2026-12-22에 잰 값이고, 모델이 그래픽카드 메모리에 다 들어갔을 때입니다. 1초에 토큰이 많을수록 빠릅니다.
 

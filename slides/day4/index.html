@@ -580,7 +580,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 </section>
 
 <section class="slide">
-  <h2>오늘 나오는 말 여섯 개 <span style="font-size:26px; color:var(--muted); font-weight:500">나머지는 4일차 README 맨 위 표</span></h2>
+  <h2>오늘 나오는 말 여섯 개 <span style="font-size:26px; color:var(--muted); font-weight:500">나머지는 <a href='https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#오늘-나오는-말-한-줄-설명' target='_blank' rel='noopener'>4일차 README의 '오늘 나오는 말'</a></span></h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
     <colgroup><col style="width:21.3%"><col style="width:30.2%"><col style="width:48.5%"></colgroup><thead><tr><th>말</th><th>한 줄 뜻</th><th>오늘은</th></tr></thead>
     <tbody>
@@ -588,7 +588,7 @@ i.osw { font-style: normal; white-space: nowrap; }
       <tr><td>API</td><td>프로그램끼리 주고받는 창구</td><td><span class="bl"><span>정해진 주소로 요청하면 정해진 모양의 데이터가 옴</span><span>'API 키' = 남의 API(Gemini)를 쓸 때 내는 출입증</span></span></td></tr>
       <tr><td>DB (Database)</td><td>표 데이터를 넣고 꺼내는 프로그램</td><td>PostgreSQL. <a href="http://localhost:8888/lab/tree/day3/3_02_embedding.ipynb" target="_blank" rel="noopener" title="labs/day3/3_02_embedding.ipynb">노트북 3-2</a>에서 쓴 것과 같음</td></tr>
       <tr><td><code>localhost</code></td><td>'이 컴퓨터 자신'을 가리키는 주소</td><td>인터넷의 서버에서는 내 노트북이 안 보임</td></tr>
-      <tr><td>Environment Variable<br><small>환경변수</small></td><td>코드 밖에 두는 설정 값</td><td><span class="bl"><span>키와 주소를 여기에 둠</span><span>코드를 GitHub에 올려도 비밀번호는 안 올라감</span></span></td></tr>
+      <tr><td>Environment Variable<br><small>환경변수</small></td><td>코드 밖에 두는 설정 값</td><td><span class="bl"><span>DB 주소와 예측 서버 주소를 여기에 둠</span><span>코드를 GitHub에 올려도 비밀번호는 안 올라감</span></span></td></tr>
       <tr><td>Server (서버)</td><td>요청에 답하는 프로그램</td><td><span class="bl"><span><b>Serverless(서버리스)</b>: 요청이 올 때만 켜고, 쓴 만큼만 냄</span><span>오래 안 부르면 첫 요청이 몇 초 걸림(고장 아님)</span></span></td></tr>
     </tbody>
   </table>
@@ -642,7 +642,7 @@ i.osw { font-style: normal; white-space: nowrap; }
       <p class="mini"><span class="bl"><span>▲ 채팅을 <b>Spec</b>으로 바꾸고, 한 줄 넣고(<b>2</b>), 보내기(<b>3</b>)</span><span>뜻: 설비를 고르면 시간별 그래프를 보여 준다</span></span></p>
     </div>
   </div>
-  <div class="punch" style="margin-top:20px; font-size:19px"><span class="bl"><span><b>말로 바로 시키면</b>: 빠르지만 AI가 내 뜻을 짐작해서 만듦(바이브 코딩)</span><span><b>글로 먼저 정하면</b>: 엉뚱한 곳을 고치지 않음(스펙 기반 개발)</span><span><strong>지금 할 일</strong>: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#5-개인-미니-프로젝트-6교시" target="_blank" rel="noopener">4일차 README 5절</a> 표에서 하나 골라 요구사항 한 줄 적기</span></span></div>
+  <div class="punch" style="margin-top:20px; font-size:19px"><span class="bl"><span><b>말로 바로 시키면</b>: 빠르지만 AI가 내 뜻을 짐작해서 만듦(바이브 코딩)</span><span><b>글로 먼저 정하면</b>: 엉뚱한 곳을 고치지 않음(스펙 기반 개발)</span><span><strong>지금 할 일</strong>: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#5-개인-미니-프로젝트-6교시" target="_blank" rel="noopener">4일차 README 5절</a> 표에서 하나 골라 요구사항 한 줄 적기(메모장이나 종이에. Kiro에는 6교시에 넣습니다)</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 4일차</span><span class="pg"></span></footer>
 </section>
 
@@ -741,7 +741,7 @@ i.osw { font-style: normal; white-space: nowrap; }
   <h2>데이터 연결: DB 만들기 → 넣기 → 다시 배포</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
-      <div><div class="n">1</div><div><b><a href="https://neon.com" target="_blank" rel="noopener">Neon</a>(인터넷에 있는 PostgreSQL) 만들고 연결</b><span><span class="bl"><span>Vercel의 <strong>Storage</strong> → <strong>Neon</strong> → <strong>Connect</strong></span><span>DB 주소가 프로젝트에 저절로 들어감</span></span></span></div></div>
+      <div><div class="n">1</div><div><b><a href="https://neon.com" target="_blank" rel="noopener">Neon</a>(인터넷에 있는 PostgreSQL) 만들고 연결</b><span><span class="bl"><span><strong>Storage</strong> → <strong>Create Database</strong> → <strong>Neon</strong> → <strong>Connect</strong></span><span>DB 주소가 Vercel 프로젝트에 저절로 들어감</span></span></span></div></div>
       <div><div class="n">2</div><div><b>집계 데이터 넣기</b><span>DB 화면에서 복사한 주소를 붙여 넣습니다</span></div></div>
       <div><div class="n">3</div><div><b>Redeploy</b><span><strong>다시 배포해야</strong> 사이트가 DB 주소를 읽습니다</span></div></div>
       <div><div class="n">4</div><div><b>그래프 보고 검사</b><span>그래프와 표가 나오고, ❌가 없어집니다</span></div></div>
@@ -940,7 +940,7 @@ bash day4/lambda/update_model.sh</pre>
       <div><div class="n">2</div><div><b>LLM까지 검사</b><span><code>/check</code> → <strong>LLM까지 검사</strong> → "모두 통과"</span></div></div>
       <div><div class="n">3</div><div><b>리포트 쓰게 하기</b><span>"지난주 전력 사용을 세 줄 리포트로 써 줘"</span></div></div>
       <div><div class="n">4</div><div><b>표와 견주기</b><span>1위는 6호기, 역률이 낮은 것은 주황색 네 대</span></div></div>
-      <div><div class="n">5</div><div><b>답의 모양 정하기</b><span><span class="bl"><span><b>System Prompt</b>(챗봇에게 미리 주는 지시)를 "세 줄로만"으로</span><span>고칠 파일: <code>src/lib/agent.ts</code></span><span>push → "지난주 어땠어?"</span></span></span></div></div>
+      <div><div class="n">5</div><div><b>답의 모양 정하기</b><span><span class="bl"><span><b>System Prompt</b>(챗봇에게 미리 주는 지시)를 "세 줄로만"으로</span><span>고칠 파일: <code>src/lib/agent.ts</code>(바꿀 문장: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#4-4-리포트-형식을-서비스에-붙이기" target="_blank" rel="noopener">4일차 README 4-4절</a>)</span><span>push → "지난주 어땠어?"</span></span></span></div></div>
     </div>
     <div>
       <img class="shot" src="../img/d4-key-panel.jpg" alt="챗봇 위의 키 넣는 칸" style="max-height:340px">
@@ -954,11 +954,11 @@ bash day4/lambda/update_model.sh</pre>
 <section class="slide">
   <h2>키 관리 규칙</h2>
   <ul class="events" style="margin-top:28px">
-    <li><b>LLM 키는 화면에서, 내 브라우저에만</b><span><span class="bl"><span>키는 비밀번호와 같음. 코드, 슬랙, 캡처에 넣지 않습니다</span><span>서버에 넣어 두면 주소를 아는 사람이 모두 내 한도를 씀</span></span></span></li>
+    <li><b>LLM 키는 화면에서,<br>내 브라우저에만</b><span><span class="bl"><span>키는 비밀번호와 같음. 코드, 슬랙, 캡처에 넣지 않습니다</span><span>서버에 넣어 두면 주소를 아는 사람이 모두 내 한도를 씀</span></span></span></li>
     <li><b>DB 주소는 서버 환경변수에만</b><span><span class="bl"><span>비밀번호가 들어 있습니다</span><span>이름에 <code>NEXT_PUBLIC_</code>을 붙이지 않기. 사이트를 연 모두의 브라우저로 내려감</span></span></span></li>
     <li><b>챗봇에는 정해진 조회 함수만</b><span><span class="bl"><span>LLM이 SQL(DB에 시키는 명령)을 직접 쓰면 채팅 한 줄로 DB가 지워질 수 있음</span><span><strong>Prompt Injection(프롬프트 인젝션)</strong>: 입력 글로 LLM을 엉뚱하게 움직이는 것</span></span></span></li>
     <li><b>GitHub에 올라가면 즉시 폐기</b><span><span class="bl"><span>기록(커밋)을 지워도 남습니다</span><span>발급한 곳에서 그 키를 삭제(폐기)하고 새로 발급</span></span></span></li>
-    <li class="key"><b>템플릿에 이미 넣어 둔 장치</b><span><span class="bl"><span><code>.env.local</code>은 git에서 빠짐. 화면에서 넣은 키는 서버가 저장하지 않음</span><span><b>키 지우기</b>를 누르면 브라우저에서도 없어짐</span></span></span></li>
+    <li class="key"><b>템플릿에 이미<br>넣어 둔 장치</b><span><span class="bl"><span><code>.env.local</code>은 git에서 빠짐. 화면에서 넣은 키는 서버가 저장하지 않음</span><span><b>키 지우기</b>를 누르면 브라우저에서도 없어짐</span></span></span></li>
   </ul>
   <footer class="foot"><span>동의대 동계 AI 교육 · 4일차</span><span class="pg"></span></footer>
 </section>
@@ -1065,7 +1065,7 @@ kiro-cli mcp add --name playwright \
   <table class="tbl wide fix" style="margin-top:22px; font-size:19px">
     <colgroup><col style="width:17.4%"><col style="width:29.4%"><col style="width:27.4%"><col style="width:25.8%"></colgroup><thead><tr><th>역할</th><th>수업에서</th><th>오픈소스로 직접</th><th>AWS에서</th></tr></thead>
     <tbody>
-      <tr><td>화면·API 호스팅</td><td>Vercel</td><td>Docker로 직접 실행</td><td><a href="https://aws.amazon.com/ko/amplify/hosting/" target="_blank" rel="noopener">Amplify Hosting</a></td></tr>
+      <tr><td>화면·API 호스팅</td><td>Vercel</td><td>Docker로 직접 실행</td><td><a href="https://docs.aws.amazon.com/ko_kr/amplify/latest/userguide/welcome.html" target="_blank" rel="noopener">Amplify Hosting</a></td></tr>
       <tr><td>DB (PostgreSQL)</td><td>Vercel DB (Neon 제공)</td><td>PostgreSQL 직접 설치</td><td><a href="https://aws.amazon.com/ko/rds/postgresql/" target="_blank" rel="noopener">RDS for PostgreSQL</a></td></tr>
       <tr><td>예측 서버</td><td>가짜 AWS의 Lambda</td><td>Docker로 직접 실행</td><td>Lambda, <a href="https://aws.amazon.com/ko/ecs/" target="_blank" rel="noopener">ECS</a></td></tr>
       <tr><td>파일 저장</td><td>가짜 AWS의 S3</td><td><a href="https://github.com/seaweedfs/seaweedfs" target="_blank" rel="noopener">SeaweedFS</a></td><td>S3</td></tr>
@@ -1198,7 +1198,10 @@ kiro-cli mcp add --name playwright \
 
   // 마지막으로 본 장을 이 브라우저에 적어 둔다. 일차 목록에 "지난번 14번 장"으로 나온다
   const DAY = (/day(\d+)/.exec(location.pathname) || [])[1];
-  const lastSeen = () => { try { return parseInt(localStorage.getItem('dongui-last-' + DAY), 10) || 0; } catch (e) { return 0; } };
+  const lastSeen = () => { try {   // 장이 끼어들면 번호가 밀리므로 적어 둔 제목으로 지금 번호를 다시 찾는다
+    const n = parseInt(localStorage.getItem('dongui-last-' + DAY), 10) || 0, t = localStorage.getItem('dongui-last-title-' + DAY);
+    return slides.map((s, k) => titleOf(s) === t ? k + 1 : 0).filter(Boolean).sort((x, y) => Math.abs(x - n) - Math.abs(y - n))[0] || n;
+  } catch (e) { return 0; } };
   function remember() {
     try { localStorage.setItem('dongui-last-' + DAY, i + 1); localStorage.setItem('dongui-last-title-' + DAY, titleOf(slides[i])); } catch (e) {}
   }

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 용량이 큰 것을 먼저 내려받습니다 (macOS 터미널 / Windows는 Ubuntu(WSL2) 창).
+# 용량이 큰 것을 먼저 내려받습니다 (macOS 터미널 / Windows는 WSL2(Ubuntu) 터미널).
 #
 #   cd ~/dongui-2026-winter-ai-camp-student/labs
 #   bash download.sh

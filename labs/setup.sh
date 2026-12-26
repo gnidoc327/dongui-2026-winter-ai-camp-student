@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 실습 준비를 한 번에 합니다 (macOS 터미널 / Windows는 Ubuntu(WSL2) 창).
+# 실습 준비를 한 번에 합니다 (macOS 터미널 / Windows는 WSL2(Ubuntu) 터미널).
 #
 #   cd ~/dongui-2026-winter-ai-camp-student/labs
 #   bash setup.sh

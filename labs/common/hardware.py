@@ -63,7 +63,8 @@ TOOL_MODELS = {"qwen3:1.7b": 1.4, "qwen3:4b": 2.5, "qwen3:8b": 5.2, "qwen3:14b":
 def bigger_model(gb: float, apple: bool = False) -> str | None:
     """기준 모델보다 큰 것 가운데 메모리에 들어가는 가장 큰 모델. 맥은 화면·프로그램과 메모리를 나눠 쓰므로 더 넉넉해야 한다."""
     for name in ("gemma3:27b", "gemma3:12b"):
-        if gb >= (MODELS[name].ram_gb if apple and name == "gemma3:27b" else 16 if apple else MODELS[name].vram_gb):
+        # 맥의 27b는 36GB부터: 32GB 맥(M1 Max)에서 메모리가 모자라 멈췄다 (2026-12-26 실측)
+        if gb >= (36 if apple and name == "gemma3:27b" else 16 if apple else MODELS[name].vram_gb):
             return name
     return None
 

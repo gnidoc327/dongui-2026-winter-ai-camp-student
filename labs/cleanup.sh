@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 실습으로 켜진 것을 끕니다. 발표(1/15)가 끝난 뒤에는 수업에서 만든 Docker 데이터까지 지울 수 있습니다.
-# (macOS 터미널 / Windows는 Ubuntu(WSL2) 창)
+# (macOS 터미널 / Windows는 WSL2(Ubuntu) 터미널)
 #
 #   cd ~/dongui-2026-winter-ai-camp-student/labs
 #   bash cleanup.sh            # 끄기: 수업이 끝날 때마다. DB 데이터·이미지는 그대로 둡니다

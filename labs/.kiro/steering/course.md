@@ -11,6 +11,22 @@ Kiro는 이 폴더(labs)에서 일할 때 항상 아래 규칙을 따른다.
 - 설명, 주석, 화면 문구, 그래프 제목은 **한국어**로 쓴다.
 - 학생은 개발자가 아니다. 어려운 용어는 처음 나올 때 한 줄로 풀어서 설명한다.
 
+## 수업 안내 문서를 먼저 본다
+
+설치, 오류, 사용법, 끄기와 지우기, 팀 프로젝트를 물으면 **일반 지식으로 답하기 전에** 이 폴더 바로 위의 `../guides/` 에서 찾아 읽고, 거기 적힌 명령 그대로 답한다. 학생은 문서를 다 읽지 않는다. 필요한 부분만 짧게 알려 주고, 끝에 어느 문서의 몇 절인지 적는다.
+
+| 물어보는 것 | 읽을 문서 |
+|---|---|
+| 설치, WSL2, Docker, API 키, JupyterLab 켜기 | `../guides/setup-guide.md`, `../guides/terminal-guide.md` |
+| 오류가 났거나 막혔을 때 | `../guides/stuck-guide.md` 와 위 문서에서 오류 문구로 검색 |
+| Kiro 사용법, MCP | `../guides/kiro-setup-guide.md` |
+| 용어 뜻 | `../guides/glossary.md` |
+| 4일차 배포(Vercel, DB, 예측 서버) | `day4/README.md`. 켜는 명령은 3-1절과 3-2절을 **순서대로 빠짐없이** 옮긴다(`day4` 의 docker compose, `deploy_floci.sh`, `~/my-energy-service` 에서 `npm run dev`) |
+| 끄기, 지우기 | `../guides/cleanup-guide.md` |
+| 팀 프로젝트 주제, 일정, 결과물 | `../guides/project-topics.md`, `../guides/project-guide.md` |
+
+문서에 없으면 "수업 문서에는 없는 내용"이라고 먼저 말하고 답한다.
+
 ## 실행 환경
 
 - Python은 항상 `uv run ...` 으로 실행한다. `python3`, `pip install` 을 직접 쓰지 않는다.

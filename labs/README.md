@@ -5,7 +5,7 @@
 
 ## 빠른 시작: 그대로 복사해 붙여 넣기
 
-Windows는 **Ubuntu(WSL2) 창**, macOS는 **터미널**에서 실행합니다. 회색 상자를 통째로 복사해 붙여 넣고 Enter.
+Windows는 **WSL2(Ubuntu) 터미널**, macOS는 **터미널**에서 실행합니다. 회색 상자를 통째로 복사해 붙여 넣고 Enter.
 처음이라면 [세팅 가이드](../guides/setup-guide.md) 1단계(Windows는 WSL2 설치, 공통 [터미널 설정](../guides/terminal-guide.md))를 먼저 끝내고 실행합니다. 순서를 바꾸면 나중에 터미널 설정이 `uv` 경로를 지웁니다.
 
 ```bash

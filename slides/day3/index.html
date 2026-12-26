@@ -909,8 +909,8 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
       </ul>
     </div>
   </div>
-  <div class="punch" style="margin-top:20px"><span class="bl"><span><b>에이전트의 도구</b>: 예측, 이상탐지(<a href="http://localhost:8888/lab/tree/day2/2_05_anomaly.ipynb" target="_blank" rel="noopener" title="labs/day2/2_05_anomaly.ipynb">노트북 2-5</a>), 검색(<a href="http://localhost:8888/lab/tree/day3/3_03_rag.ipynb" target="_blank" rel="noopener" title="labs/day3/3_03_rag.ipynb">노트북 3-3</a>)</span><span>예측 오차만으로 부족한 설비는 진단가가 이어받습니다</span></span></div>
-  <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 3-3: <a href="http://localhost:8888/lab/tree/day3/3_03_rag.ipynb" target="_blank" rel="noopener" title="labs/day3/3_03_rag.ipynb">labs/day3/3_03_rag.ipynb</a></span><span class="pg"></span></footer>
+  <div class="punch" style="margin-top:20px"><span class="bl"><span><b>에이전트의 도구</b>: 예측, 이상탐지, 문서 검색. 코드는 <a href="http://localhost:8888/lab/tree/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener" title="labs/day3/3_04_multi_agent.ipynb">노트북 3-4</a></span><span>예측 오차만으로 부족한 설비는 진단가가 이어받습니다</span></span></div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="nbpath"><i class="osw"><svg class="os" role="img" aria-label="JupyterLab"><use href="#app-jup"/></svg>노트북</i> 3-4: <a href="http://localhost:8888/lab/tree/day3/3_04_multi_agent.ipynb" target="_blank" rel="noopener" title="labs/day3/3_04_multi_agent.ipynb">labs/day3/3_04_multi_agent.ipynb</a></span><span class="pg"></span></footer>
 </section>
 
 <section class="slide">
@@ -1114,11 +1114,11 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
     <tbody>
       <tr><td>생각하는 과정이 빠짐</td><td>답만 보고 배움</td><td><span class="bl"><span>고르기처럼 <b>짧은 판단만</b> 맡김</span><span>복잡한 일은 풀이 과정까지 가르침(예: DeepSeek-R1)</span></span></td></tr>
       <tr><td>도구(MCP)를 못 씀</td><td>Student는 고르기만 하는 분류기</td><td>도구는 전문가 LLM이 <b>그대로</b> 씀</td></tr>
-      <tr><td>새로운 질문에 약함</td><td>본 유형 78%, 처음 보는 유형 66%</td><td>자신 없는 질문은 Teacher에게 넘김</td></tr>
+      <tr><td>새로운 질문에 약함</td><td>못 본 말투는 배운 적이 없음(78% → 66%)</td><td>자신 없는 질문은 Teacher에게 넘김</td></tr>
       <tr><td>모른다고 하지 못함</td><td>"점심 메뉴 추천해 줘"에도 전문가를 고름</td><td>보기에 '해당 없음'을 넣고, 사람이 가끔 확인</td></tr>
     </tbody>
   </table>
-  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>처음 보는 유형 <b>66%</b> → 자신 없는 30%를 넘기면 <b>83%</b>, 절반을 넘기면 <b>87%</b></span><span>질문 몇 개를 더해 다시 학습하는 것만으로는 조금만 오릅니다(60% → 65%)</span></span></div>
+  <div class="punch" style="margin-top:18px; font-size:18px"><span class="bl"><span>처음 보는 유형 <b>66%</b> → 자신 없는 30%를 넘기면 <b>83%</b>, 절반을 넘기면 <b>87%</b></span><span>질문 23개를 더해 다시 학습하는 것만으로는 조금만 오릅니다(평균 68% → 72%)</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
@@ -1248,7 +1248,10 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 
   // 마지막으로 본 장을 이 브라우저에 적어 둔다. 일차 목록에 "지난번 14번 장"으로 나온다
   const DAY = (/day(\d+)/.exec(location.pathname) || [])[1];
-  const lastSeen = () => { try { return parseInt(localStorage.getItem('dongui-last-' + DAY), 10) || 0; } catch (e) { return 0; } };
+  const lastSeen = () => { try {   // 장이 끼어들면 번호가 밀리므로 적어 둔 제목으로 지금 번호를 다시 찾는다
+    const n = parseInt(localStorage.getItem('dongui-last-' + DAY), 10) || 0, t = localStorage.getItem('dongui-last-title-' + DAY);
+    return slides.map((s, k) => titleOf(s) === t ? k + 1 : 0).filter(Boolean).sort((x, y) => Math.abs(x - n) - Math.abs(y - n))[0] || n;
+  } catch (e) { return 0; } };
   function remember() {
     try { localStorage.setItem('dongui-last-' + DAY, i + 1); localStorage.setItem('dongui-last-title-' + DAY, titleOf(slides[i])); } catch (e) {}
   }
