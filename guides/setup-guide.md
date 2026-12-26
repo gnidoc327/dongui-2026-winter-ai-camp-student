@@ -355,6 +355,7 @@ sudo usermod -aG docker $USER      # sudo 없이 docker 를 쓰게. 창을 새�
 | `0x80370102` 오류, "가상 머신 플랫폼을 사용하도록 설정" 안내 | BIOS(컴퓨터를 켤 때 여는 기본 설정 화면)에서 **가상화(Intel VT-x / AMD SVM)** 를 켜고, [Windows 기능](#windows-기능-켜기-windows-1011-wsl2와-docker가-안-켜질-때)도 켜야 합니다. 가상화는 컴퓨터 안에서 다른 컴퓨터를 하나 더 돌리게 해 주는 CPU 기능이고, WSL2가 이것을 씁니다. 순서는 [BIOS에서 가상화 켜기](stuck-guide.md#bios에서-가상화-켜기-windows-0x80370102) |
 | `wsl -l -v`의 VERSION이 1 | PowerShell(관리자)에서 `wsl --set-version Ubuntu-24.04 2` |
 | `setup.sh`가 `Ubuntu 26.04 입니다`처럼 24.04가 아니라고 함 | 버전 없이 `wsl --install`로 설치한 것. 위 [이미 WSL을 쓰고 있다면](#이미-wsl을-쓰고-있다면-수업용-ubuntu-따로-만들기)대로 `Ubuntu-24.04`를 새로 만들어 씁니다 |
+| Ubuntu를 내려받다가 몇 분째 그대로임 | `Ctrl + C`로 멈추고 파일을 직접 받아 설치합니다.<br>① 브라우저에서 [Ubuntu 24.04 WSL 파일](https://releases.ubuntu.com/24.04.5/ubuntu-24.04.5-wsl-amd64.wsl)(약 390MB)을 **다운로드** 폴더에 받습니다.<br>② PowerShell에서 `wsl --install --from-file "$HOME\Downloads\ubuntu-24.04.5-wsl-amd64.wsl" --name Ubuntu-24.04`<br>③ 위 4번부터 이어서 합니다. ②에서 `--from-file`을 모른다고 나오면 `wsl --update` 후 다시 |
 | `wsl --install`이 도움말만 출력 | WSL이 오래된 버전. `wsl --update` 후 다시 `wsl --install -d Ubuntu-24.04` |
 | `--name`을 모른다는 오류 (`Invalid command line argument: --name`) | WSL이 오래된 버전. `wsl --update` 후 다시 |
 | 메모리 8GB 노트북에서 느림 | 아래 "메모리 8GB 노트북에서 느릴 때" 참고 |
