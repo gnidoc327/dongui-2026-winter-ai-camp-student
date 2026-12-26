@@ -272,7 +272,7 @@ Kiro 활용의 Specs는 4일차에, Steering과 Hooks는 2일차에 `labs` 폴�
 ```bash
 cp -R ~/dongui-2026-winter-ai-camp-student/labs/day4/service ~/team-service &&
 cd ~/team-service &&
-git init && git add . && git commit -m "시작" &&
+git init -b main && git add . && git commit -m "시작" &&
 gh repo create 팀이름 --private --source=. --push
 ```
 
@@ -372,7 +372,7 @@ Gradio는 파이썬 함수를 웹 화면으로 바꿔 주는 도구입니다(노
 cd ~ &&
 git clone https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student.git team-project &&   # team-project 폴더로 새로 받기
 cd team-project && rm -rf .git &&             # 수업 저장소의 기록을 떼어 내기 (꼭 team-project 안에서만)
-git init && git add . && git commit -m "시작" &&   # 우리 팀의 기록을 새로 시작
+git init -b main && git add . && git commit -m "시작" &&   # 우리 팀의 기록을 새로 시작
 gh repo create 팀이름 --private --source=. --push &&   # 팀이름은 영문·숫자·- 로 (예: team-a-energy)
 cd labs &&
 cp ~/dongui-2026-winter-ai-camp-student/labs/.env .env &&   # 내 API 키 옮기기 (새 폴더에는 키가 없습니다)

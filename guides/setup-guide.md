@@ -1543,7 +1543,7 @@ uv run jupyter lab
 브라우저가 열리면 왼쪽 목록에서 노트북을 엽니다.  
 셀을 고르고 **Shift + Enter**로 실행합니다.
 
-끝낼 때는 터미널에서 `Ctrl + C`.
+끝낼 때는 터미널에서 `Ctrl + C`를 두 번 누릅니다.
 
 ![JupyterLab에서 00_check_notebook을 실행한 화면. "실습 환경(.venv) 사용: True"가 보이면 준비 완료](img/crop-jupyterlab.jpg)
 

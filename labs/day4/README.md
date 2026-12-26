@@ -286,7 +286,7 @@ git config --global user.email    # GitHub에 가입한 메일이 나오면 된 
 cd ~/dongui-2026-winter-ai-camp-student && git pull    # 바뀐 자료 받기
 cp -R ~/dongui-2026-winter-ai-camp-student/labs/day4/service ~/my-energy-service &&
 cd ~/my-energy-service &&
-git init && git add . && git commit -m "첫 배포" &&
+git init -b main && git add . && git commit -m "첫 배포" &&
 gh repo create my-energy-service --private --source=. --push
 ```
 
@@ -294,7 +294,7 @@ gh repo create my-energy-service --private --source=. --push
 
 | 명령 | 하는 일 |
 |---|---|
-| `git init` | 이 폴더를 저장소로 만듭니다 |
+| `git init -b main` | 이 폴더를 저장소로 만듭니다.<br>브랜치 이름은 `main`으로 정합니다 |
 | `git add .` | 올릴 파일을 고릅니다 |
 | `git commit` | 기록 하나를 남깁니다 |
 | `gh repo create` | GitHub에 비공개(`--private`) 저장소를 만들고 그 기록을 보냅니다(`--push`) |
@@ -380,7 +380,8 @@ gh repo create my-energy-service --private --source=. --push
 
 1. 프로젝트 화면 왼쪽 **Deployments**를 누릅니다.
 2. 오른쪽 위의 점 세 개 메뉴에서 **Create Deployment**를 고릅니다.
-3. 칸에 `main`을 넣고 **Deploy to Production**을 누릅니다.
+3. 칸에 `main`을 넣고 **Deploy to Production**을 누릅니다.  
+   `main`이 없다고 나오면 `cd ~/my-energy-service && git branch --show-current`에 나온 이름을 넣습니다.
 
 빈 커밋을 하나 올려도 됩니다.  
 push하면 Vercel이 알아서 배포합니다.
