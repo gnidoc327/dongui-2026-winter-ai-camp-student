@@ -28,3 +28,8 @@ Kiro 같은 AI 도구가 이 폴더의 코드를 고칠 때 지킬 것입니다.
 - 예측 서버는 내 노트북의 가짜 AWS(Floci) 안에 있습니다. `PREDICT_URL`은 `.env.local`에만 두고 Vercel 환경변수에는 넣지 않습니다. 배포한 사이트(Vercel)에서는 `/api/predict`가 오류가 아니라 안내(`notice`)를 돌려주고, `/api/check`는 예측에 걸린 검사를 건너뜁니다(`src/lib/predictUrl.ts`의 `predictOnlyOnLaptop`). 이 동작을 오류로 보고 고치지 않습니다.
 - 원본 데이터는 화면과 API로 내보내지 않고 집계 결과만 보여 줍니다.
 - 고친 뒤 `npm run lint`와 `npm run build`가 통과하는지 확인합니다.
+
+## 파일 경로 (꼭 지킨다)
+
+- 파일을 만들거나 고치는 도구에는 **열린 폴더를 기준으로 한 상대 경로**만 쓴다. 예: `.kiro/specs/기능이름/requirements.md`
+- `/home/...` 처럼 `/` 로 시작하는 경로를 파일 도구에 넣지 않는다. Windows의 Kiro에서는 폴더 안에 `home/...` 폴더가 새로 생겨 엉뚱한 곳에 저장된다. 터미널 명령의 `pwd` 결과도 파일 도구에 옮겨 쓰지 않는다.

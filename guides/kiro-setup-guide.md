@@ -494,7 +494,25 @@ curl -fsSL https://releases.aside.com/install.sh | bash     # aside 명령 설�
 kiro-cli mcp add --name aside --command aside --args mcp --scope global
 ```
 
-Windows는 Aside 앱이 Windows에 있고 Kiro CLI는 WSL에 있어 연결 방법이 다릅니다. 수업에서는 강사 시연으로 봅니다.
+**Windows**는 Aside 앱이 Windows에, Kiro CLI가 WSL2에 있어 둘을 이어 줍니다.  
+Aside 앱을 설치하고 로그인한 뒤 차례로 합니다.
+
+```bash
+# 1. PowerShell에서: aside 명령 설치
+irm https://releases.aside.com/install.ps1 -OutFile "$HOME\Downloads\aside-install.ps1"
+powershell -ExecutionPolicy Bypass -File "$HOME\Downloads\aside-install.ps1"
+```
+
+```bash
+# 2. WSL2(Ubuntu) 터미널에서: Ubuntu에서도 aside를 부를 수 있게 잇기
+mkdir -p ~/.local/bin
+W=$(ls -d /mnt/c/Users/*/AppData/Local/Aside/CLI/current/aside.exe | head -1)
+printf '#!/bin/bash\nexec /init "%s" aside.exe "$@"\n' "$W" > ~/.local/bin/aside
+chmod +x ~/.local/bin/aside
+aside --version      # 숫자가 나오면 된 것
+```
+
+이어서 위의 `kiro-cli mcp add --name aside ...` 줄을 WSL2 터미널에서 칩니다.
 
 ## 7. 크레딧 아껴 쓰기
 

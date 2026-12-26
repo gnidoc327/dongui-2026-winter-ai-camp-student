@@ -64,9 +64,11 @@ def _aside(url: str, script: str, start: str = _OPEN):
 
 def web_search(query: str, n: int = 5) -> list:
     """인터넷에서 찾는다. query는 검색어, n은 결과 수(최대 10). 제목, 주소, 짧은 글을 돌려준다. 요즘 소식이나 우리 데이터에 없는 사실을 확인할 때 쓴다."""
+    import time
     from urllib.parse import quote
 
-    r = _aside("https://www.google.com/search?hl=ko&q=" + quote(query), _SEARCH)
+    # 끝의 숫자: 주소를 매번 다르게 한다. 같으면 브라우저가 로그인 전에 저장해 둔 화면을 다시 보여 줄 때가 있다
+    r = _aside(f"https://www.google.com/search?hl=ko&q={quote(query)}&_={time.time_ns()}", _SEARCH)
     if r == "BLOCKED":
         raise RuntimeError("구글이 사람인지 확인하려고 합니다. 너무 자주 검색했으니 몇 분 쉬었다가 다시 하세요")
     if r == "LOGIN":

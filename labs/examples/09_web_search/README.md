@@ -19,7 +19,9 @@
 검색 서비스에 가입하거나 API 키를 만들지 않습니다.  
 **내 컴퓨터의 Aside 브라우저가 뒤에서 구글을 검색**하고, 우리 코드는 그 결과를 받아 씁니다.
 
-## 준비 (macOS)
+## 준비
+
+### macOS
 
 1. https://aside.com/download 에서 Aside를 설치하고 로그인합니다.  
    카드는 등록하지 않습니다.
@@ -34,8 +36,14 @@
 
 여기서 쓰는 방식은 Aside의 AI에게 시키는 것이 아니라 페이지만 열어 읽는 것이라, Aside의 AI 크레딧을 쓰지 않습니다.
 
-> **Windows**는 Aside가 Windows에 있고 실습 코드는 WSL2에 있어서, 이대로 되는지 확인하지 못했습니다.  
-> Kiro의 웹 검색으로 찾은 내용을 파일로 저장해 에이전트에게 주는 방법을 권합니다.
+### Windows는 이렇게 준비합니다
+
+1. https://aside.com/download 에서 Windows용 Aside를 설치하고 로그인합니다.
+2. [Kiro 가이드 6-6](../../../guides/kiro-setup-guide.md#6-6-브라우저-mcp-하나-더-aside-선택)의 Windows 명령 두 묶음을 칩니다.  
+   WSL2(Ubuntu)의 실습 코드가 Windows의 Aside를 부를 수 있게 됩니다.
+3. Aside에서 https://google.com 에 로그인하고, 창을 하나 열어 둡니다.
+
+그다음은 macOS와 같습니다.
 
 ## 실행
 
