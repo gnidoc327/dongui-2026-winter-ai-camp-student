@@ -11,6 +11,16 @@
 
 ## 시작하기
 
+**수업은 GitHub Codespaces(브라우저로 쓰는 실습 컴퓨터)로 합니다.** 내 컴퓨터에 설치할 것이 없습니다.
+
+1. GitHub에 로그인하고, 이 화면 위쪽의 **Code → Codespaces → Create codespace on main**을 누릅니다.
+2. 저절로 설치되고 **✅ Codespaces 준비 끝**이 나옵니다(5분쯤). 다음 날부터는 https://github.com/codespaces 에서 쓰던 것을 엽니다.
+3. 안 나왔으면 터미널에 `cd /workspaces/dongui-2026-winter-ai-camp-student && bash labs/codespaces.sh`를 칩니다.
+
+자세한 것은 [브라우저에서 실습하기](guides/stuck-guide.md#브라우저에서-실습하기-github-codespaces)에 있습니다.
+
+### 내 노트북에 설치하기 (원하는 사람만)
+
 1. [개발환경 세팅 가이드](guides/setup-guide.md)를 처음부터 따라 합니다 (Windows는 WSL2, macOS는 터미널).
 2. 이 저장소를 받습니다.
 

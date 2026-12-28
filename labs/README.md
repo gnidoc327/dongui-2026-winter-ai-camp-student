@@ -6,7 +6,15 @@
 - 빈칸 채우기는 없습니다.  
   바꿔 볼 곳은 "🔧 바꿔 보기"로 안내합니다.
 
-## 빠른 시작: 그대로 복사해 붙여 넣기
+## 빠른 시작: Codespaces (수업)
+
+1. [실습 저장소](https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student)에서 **Code → Codespaces → Create codespace on main**을 누릅니다.
+2. 저절로 설치되고 **✅ Codespaces 준비 끝**이 나옵니다(5분쯤).
+3. 안 나왔으면 터미널에 칩니다: `cd /workspaces/dongui-2026-winter-ai-camp-student && bash labs/codespaces.sh`
+
+자세한 것은 [브라우저에서 실습하기](../guides/stuck-guide.md#브라우저에서-실습하기-github-codespaces)에 있습니다.
+
+## 내 노트북에 설치하기 (원하는 사람만)
 
 1. 처음이라면 [세팅 가이드](../guides/setup-guide.md) 1단계를 먼저 끝냅니다.
    - Windows는 WSL2 설치, 공통은 [터미널 설정](../guides/terminal-guide.md)입니다.

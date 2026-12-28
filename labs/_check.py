@@ -246,6 +246,8 @@ def check_cp1(rep: Report) -> tuple[str, float | None]:
             rep.item(OK, "운영체제", f"WSL2 · {name}")
     elif kind == "mac":
         rep.item(OK, "운영체제", f"macOS {platform.mac_ver()[0]} ({platform.machine()})")
+    elif CODESPACES:
+        rep.item(OK, "운영체제", "GitHub Codespaces")
     else:
         rep.item(WARN, "운영체제", f"Linux {platform.release()}", "수업은 Windows(WSL2)·macOS 기준입니다")
 

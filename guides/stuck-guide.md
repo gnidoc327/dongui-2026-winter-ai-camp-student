@@ -135,21 +135,22 @@ WSL2와 Docker가 씁니다.
    - 편집기 글자는 브라우저 언어를 따라 한국어나 영어로 나옵니다.
    - 이 폴더를 믿느냐고 물으면 **폴더 신뢰 및 계속**(Trust)을 누릅니다.
    - Docker, Node.js, `gh`, AWS CLI는 이미 들어 있습니다.
-3. 아래쪽 터미널에 칩니다.  
-   3~5분 걸립니다.
-   - 첫 줄은 수업 자료의 폴더 이름(`~/dongui-…`)을 그대로 쓸 수 있게 이어 줍니다.
-   - 둘째 줄은 4일차에 내 저장소로 올릴 수 있게 해 줍니다.
-   - 마지막 줄은 방금 설치한 `uv` 명령을 이 창에서 바로 쓰게 합니다.
+3. 터미널에 설치 과정이 저절로 나옵니다.  
+   **✅ Codespaces 준비 끝**이 나올 때까지 5분쯤 기다립니다.
+
+   - 실습 폴더 잇기, `uv`와 Python, 실습 패키지, 데이터, Kiro CLI까지 한 번에 합니다.
+   - 끝나면 새 터미널을 엽니다(왼쪽 위 `≡` → **터미널 → 새 터미널**).
+
+   **안 나왔거나, 12월 29일 아침 전에 만든 Codespace면** 터미널에 이 두 줄을 칩니다.  
+   여러 번 해도 됩니다.
 
    ```bash
-   ln -sfn /workspaces/dongui-2026-winter-ai-camp-student ~/dongui-2026-winter-ai-camp-student
-   echo 'unset GITHUB_TOKEN' >> ~/.bashrc
-   cd ~/dongui-2026-winter-ai-camp-student/labs
-   NO_LAUNCH=1 SKIP_MODELS=1 bash setup.sh
-   exec bash -l
+   cd /workspaces/dongui-2026-winter-ai-camp-student
+   git pull; bash labs/codespaces.sh
    ```
 
-   점검에서 3단계(Kiro)와 4단계(Ollama, 키)가 `[실패]`로 나오는 것은 정상입니다.
+   `uv: command not found`나 `No such file or directory`가 나올 때도 이 두 줄입니다.  
+   `git pull`이 `Aborting`으로 멈추면 `git stash`를 친 뒤 다시 합니다.
 
 4. 왼쪽 파일 목록에서 `labs/.env`를 열어 Gemini 키를 넣습니다.  
    빌린 컴퓨터에는 그래픽카드가 없어 로컬 모델 대신 Gemini를 씁니다.
@@ -175,25 +176,16 @@ WSL2와 Docker가 씁니다.
 Kiro IDE는 내 컴퓨터에 설치하는 프로그램이라 Codespaces 안에서는 쓸 수 없습니다.  
 대신 터미널에서 Kiro CLI를 씁니다.
 
-1. 편집기 아래쪽 터미널에서 설치합니다.
+1. 편집기 아래쪽 터미널에 칩니다.
 
    ```bash
-   sudo apt-get update -q && sudo apt-get install -y -q curl unzip
-   curl -fsSL https://cli.kiro.dev/install | bash
-   grep -q '.local/bin' ~/.bashrc || echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
-   exec bash -l
+   bash ~/dongui-2026-winter-ai-camp-student/labs/kiro-login.sh
    ```
 
-2. 로그인합니다.  
-   그대로 복사해 붙여 넣습니다.
+   Kiro CLI가 없으면 설치부터 해 줍니다.
 
-   ```bash
-   kiro-cli login --use-device-flow --license pro --identity-provider "https://ssoins-7223119e98b6d24a.us-east-1.portal.amazonaws.com" --region us-east-1
-   ```
-
-   - `--use-device-flow`를 꼭 붙입니다.  
-     빌린 컴퓨터에는 브라우저가 없어서, 주소와 코드를 받아 내 브라우저에서 승인하는 방식입니다.
-   - 로그인 방법을 물으면 **Use with Your Organization**을 고릅니다.
+2. 로그인 방법을 물으면 **Use with Your Organization**을 고릅니다.  
+   보통은 묻지 않고 주소와 코드가 바로 나옵니다.
 3. 터미널에 나온 주소를 내 브라우저에서 엽니다.
    - 화면의 코드가 터미널의 코드와 같은지 봅니다.
    - Kiro 계정으로 로그인하고 **액세스 허용**을 누릅니다.
@@ -262,9 +254,9 @@ kiro-cli --v3
 | 나온 것 | 할 일 |
 |---|---|
 | `@파일`만 남고 시킬 말이 사라짐 | `@파일`을 앞에 쓴 것입니다.<br>시킬 말을 먼저 쓰고 맨 뒤에 붙입니다 |
-| `kiro-cli: command not found` | 터미널을 새로 엽니다.<br>그래도 안 되면 위 [Kiro CLI 로그인](#codespaces에서-kiro-cli-로그인)의 1번을 다시 합니다 |
+| `kiro-cli: command not found` | 터미널을 새로 엽니다.<br>그래도 안 되면 위 [Kiro CLI 로그인](#codespaces에서-kiro-cli-로그인)을 다시 합니다 |
 | `unexpected argument '--v3'` | 예전 버전입니다.<br>`kiro-cli update`를 치고 다시 켭니다 |
-| `You are not logged in` | 위 [Kiro CLI 로그인](#codespaces에서-kiro-cli-로그인)의 2번을 다시 합니다 |
+| `You are not logged in` | 위 [Kiro CLI 로그인](#codespaces에서-kiro-cli-로그인)을 다시 합니다 |
 | 규칙이나 Hook이 안 먹음 | `labs` 폴더에서 켰는지, `--v3`를 붙였는지 봅니다.<br>파일을 고친 뒤에는 Kiro를 껐다 켭니다 |
 
 ### 새 자료 받기
@@ -336,12 +328,10 @@ sleep 5; ollama pull bge-m3
   화면에 나온 여덟 글자 코드를 직접 넣으면 됩니다.
 - Enter를 누르면 코드를 넣는 화면이 새 탭으로 열립니다.
 
-아래 가운데 하나가 나오면 위 3번의 `unset GITHUB_TOKEN` 줄이 빠진 것입니다.
+아래 가운데 하나가 나오면 터미널에 `unset GITHUB_TOKEN`을 치고 다시 합니다.
 
 - `The value of the GITHUB_TOKEN environment variable is being used`
 - push가 `403`으로 막힘
-
-그 줄을 치고 터미널을 새로 엽니다.
 
 ### 쉴 때와 다시 켤 때
 
