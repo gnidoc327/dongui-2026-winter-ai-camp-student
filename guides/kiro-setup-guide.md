@@ -35,7 +35,7 @@ Cursor, Claude Code도 같은 종류입니다.
 
 | 항목 | 값 | 비고 |
 |---|---|---|
-| Start URL | `<과정 Start URL — 강사가 슬랙으로 안내>` | 수업 전에 강사가 슬랙으로 안내 |
+| Start URL | `https://ssoins-7223119e98b6d24a.us-east-1.portal.amazonaws.com` | 복사해서 그대로 붙여 넣습니다 |
 | Region | `us-east-1` | Kiro IDE 로그인에서는 비워 두어도 됩니다 |
 | 사용자 이름 | 각자 신청한 **이메일 주소** | |
 
@@ -65,7 +65,7 @@ Cursor, Claude Code도 같은 종류입니다.
 
 ## 2. Access Portal 로그인 확인
 
-1. 브라우저에서 Start URL(`<과정 Start URL — 강사가 슬랙으로 안내>`)을 엽니다.
+1. 브라우저에서 Start URL(`https://ssoins-7223119e98b6d24a.us-east-1.portal.amazonaws.com`)을 엽니다.
 2. 사용자 이름(이메일)과 방금 정한 비밀번호로 로그인합니다.
 3. "AWS 액세스 포털로 이동했습니다" 화면이 나오면 성공입니다.
 
@@ -139,7 +139,7 @@ ARM 칩 노트북은 `ARM64` 줄의 **User**를 누릅니다.
    ▲ **빨간 네모**: 맨 아래 **Your organization**을 누릅니다.
 
 3. "Sign in with your organization" 화면을 채웁니다.
-   - **Work email or start URL** 칸에 Start URL(`<과정 Start URL — 강사가 슬랙으로 안내>`)을 넣습니다.
+   - **Work email or start URL** 칸에 Start URL(`https://ssoins-7223119e98b6d24a.us-east-1.portal.amazonaws.com`)을 넣습니다.
    - 리전은 그 아래 **Select AWS region - optional**을 펼쳐 `us-east-1`을 넣거나 비워 둡니다.
    - **Continue**를 누릅니다.
 
@@ -264,7 +264,7 @@ kiro-cli login
 ```
 
 1. 로그인 방법 목록에서 **Use with Your Organization**을 고릅니다.
-2. Start URL `<과정 Start URL — 강사가 슬랙으로 안내>`, Region `us-east-1`을 입력합니다.
+2. Start URL `https://ssoins-7223119e98b6d24a.us-east-1.portal.amazonaws.com`, Region `us-east-1`을 입력합니다.
 3. 브라우저가 열리면 2단계 계정으로 로그인하고 **액세스 허용**을 누릅니다.
    - **브라우저가 안 열리면**(WSL에서 흔함) 화면에 나온 **URL과 1회용 코드**를 Windows 브라우저에 직접 열어 코드를 입력합니다.
    - 처음부터 코드 방식으로 하려면:
@@ -276,15 +276,14 @@ kiro-cli login --use-device-flow
 한 줄로 값을 넘기는 방법도 있습니다.
 
 ```bash
-# "..." 안의 주소를 강사가 알려 준 Start URL로 바꿔 넣으세요
-kiro-cli login --license pro --identity-provider "슬랙으로_받은_Start_URL" --region us-east-1
+kiro-cli login --license pro --identity-provider https://ssoins-7223119e98b6d24a.us-east-1.portal.amazonaws.com --region us-east-1
 ```
 
 ## 5. 동작 확인
 
 ```bash
 kiro-cli whoami
-# "Logged in with IAM Identity Center (<과정 Start URL — 강사가 슬랙으로 안내>)" 비슷한 문구가 나오면 성공
+# "Logged in with IAM Identity Center (https://ssoins-7223119e98b6d24a.us-east-1.portal.amazonaws.com)" 비슷한 문구가 나오면 성공
 
 kiro-cli chat --no-interactive "안녕하세요. 한 문장으로 자기소개 해줘"
 ```
@@ -592,7 +591,7 @@ IDE와 CLI는 같은 계정의 크레딧을 같이 씁니다.
 | IDE 로그인 화면에 `Authentication session timed out` | 브라우저에서 로그인을 마치기 전에 시간이 지난 것입니다.<br>예전 로그인 탭은 닫고 **Sign in**부터 다시 누릅니다.<br>이메일과 비밀번호를 준비해 두고 몇 분 안에 끝냅니다 |
 | IDE에 로그인했는데 곧바로 다시 **Sign in** 화면이 나옴 | **Sign in**부터 한 번 더 합니다.<br>왼쪽 맨 아래 계정 아이콘에 마우스를 올려 `Signed in with AWS IAM Identity Center`가 나오면 된 것입니다 |
 | IDE 로그인 중 **Local Host 오류** | 될 때까지 다시 시도.<br>Kiro를 껐다 켜고 다시 로그인, 브라우저를 **시크릿 창**이나 다른 브라우저로 바꿔 보기 |
-| 로그인 화면에 "Sign in via IAM Identity Center" 같은 예전 안내와 다른 화면이 나옴 | Kiro 버전에 따라 화면이 다릅니다.<br>**Your organization**을 고르고 Start URL(`<과정 Start URL — 강사가 슬랙으로 안내>`)을 넣는 것은 같습니다 |
+| 로그인 화면에 "Sign in via IAM Identity Center" 같은 예전 안내와 다른 화면이 나옴 | Kiro 버전에 따라 화면이 다릅니다.<br>**Your organization**을 고르고 Start URL(`https://ssoins-7223119e98b6d24a.us-east-1.portal.amazonaws.com`)을 넣는 것은 같습니다 |
 | `kiro-cli: command not found` | 터미널 다시 열기 → 그래도 안 되면 4-2의 경로 추가 |
 | WSL에서 설치 중 glibc 관련 오류 | 옛 Ubuntu입니다.<br>`lsb_release -d`가 24.04가 아니면 세팅 가이드의 [수업용 Ubuntu 따로 만들기](setup-guide.md#이미-wsl을-쓰고-있다면-수업용-ubuntu-따로-만들기) |
 | CLI 로그인 때 브라우저가 안 열림 | 화면의 URL·코드를 직접 브라우저에 입력, 또는 `kiro-cli login --use-device-flow` |

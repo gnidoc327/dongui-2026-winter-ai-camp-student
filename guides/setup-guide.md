@@ -758,7 +758,7 @@ uv run check.py --quick
 
 - **IDE**: Windows·macOS용 설치 파일로 설치 (Windows도 IDE는 Windows에 설치)
 - **CLI**: Windows는 **WSL2(Ubuntu) 터미널에서**, macOS는 터미널에서 설치
-- 둘 다 **Your organization**을 골라 Start URL(강사가 슬랙으로 알려 주는 로그인 주소)로 로그인.  
+- 둘 다 **Your organization**을 골라 Start URL([Kiro 가이드](kiro-setup-guide.md)에 적힌 로그인 주소)로 로그인.  
   CLI 화면에는 **Use with Your Organization**으로 나옵니다
 - **Windows**: IDE 로그인 뒤 가이드 3단계 끝의 **"Kiro가 Ubuntu(WSL2)를 쓰게 맞추기"** 까지 합니다.  
   실습 폴더를 열고, 터미널 기본값을 Ubuntu로 바꾸는 일입니다.  

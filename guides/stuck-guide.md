@@ -164,11 +164,53 @@ WSL2와 Docker가 씁니다.
 | 수업 자료에 나오는 것 | Codespaces에서는 |
 |---|---|
 | WSL, zsh, Homebrew, Docker, Node.js, AWS CLI, `gh` 설치 | 하지 않습니다 |
-| Kiro IDE로 폴더 열기 | 지금 보는 브라우저 편집기를 씁니다.<br>Kiro에게 시키는 실습은 위 표의 'Kiro 로그인이 안 됨' 줄대로 합니다 |
+| Kiro IDE로 폴더 열기 | 지금 보는 브라우저 편집기를 씁니다.<br>Kiro에게 시키는 실습은 터미널의 Kiro CLI로 합니다(아래 [Kiro CLI 로그인](#codespaces에서-kiro-cli-로그인)) |
 | `bash download.sh` | 치지 않습니다.<br>빌린 컴퓨터의 저장 공간(32GB)이 거의 다 찹니다 |
 | `http://localhost:3000`, `http://127.0.0.1:7860` 열기 | 편집기 아래쪽 **포트(PORTS)** 탭에서 그 번호 줄의 주소를 누릅니다.<br>처음에는 확인 화면이 나옵니다.<br>**Continue**를 누릅니다.<br>이 주소는 나만 열 수 있습니다 |
 | 슬라이드의 노트북 링크(`노트북 2-1`) | 내 컴퓨터의 JupyterLab을 여는 링크라 열리지 않습니다.<br>편집기 왼쪽 목록에서 장 맨 아래에 적힌 경로(`labs/day2/...`)의 파일을 엽니다 |
 | 4일차 `.env.local`의 `LLM_PROVIDER=ollama` | 그대로 두고, 챗봇 칸에서 **Gemini**를 골라 내 키를 넣습니다 |
+
+### Codespaces에서 Kiro CLI 로그인
+
+Kiro IDE는 내 컴퓨터에 설치하는 프로그램이라 Codespaces 안에서는 쓸 수 없습니다.  
+대신 터미널에서 Kiro CLI를 씁니다.
+
+1. 편집기 아래쪽 터미널에서 설치합니다.
+
+   ```bash
+   sudo apt-get update -q && sudo apt-get install -y -q curl unzip
+   curl -fsSL https://cli.kiro.dev/install | bash
+   grep -q '.local/bin' ~/.bashrc || echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+   exec bash -l
+   ```
+
+2. 로그인합니다.  
+   그대로 복사해 붙여 넣습니다.
+
+   ```bash
+   kiro-cli login --use-device-flow --license pro --identity-provider "https://ssoins-7223119e98b6d24a.us-east-1.portal.amazonaws.com" --region us-east-1
+   ```
+
+   - `--use-device-flow`를 꼭 붙입니다.  
+     빌린 컴퓨터에는 브라우저가 없어서, 주소와 코드를 받아 내 브라우저에서 승인하는 방식입니다.
+   - 로그인 방법을 물으면 **Use with Your Organization**을 고릅니다.
+3. 터미널에 나온 주소를 내 브라우저에서 엽니다.
+   - 화면의 코드가 터미널의 코드와 같은지 봅니다.
+   - Kiro 계정으로 로그인하고 **액세스 허용**을 누릅니다.
+4. 터미널로 돌아와 확인합니다.
+
+   ```bash
+   kiro-cli whoami
+   cd ~/dongui-2026-winter-ai-camp-student/labs
+   kiro-cli
+   ```
+
+   이 폴더를 믿느냐고 물으면 믿는다고 답합니다.  
+   대화를 끝낼 때는 `/quit`을 칩니다.
+
+로그인이 안 되면 기다리지 말고 위의 **Kiro 없이 실습하기**대로 합니다.
+
+### 3일차와 4일차에 더 할 것
 
 **3일차 2·3·6교시**(노트북 3-2, 3-3, 3-6)에는 임베딩 모델이 필요합니다.  
 그 전에 한 번 칩니다(3분쯤).
