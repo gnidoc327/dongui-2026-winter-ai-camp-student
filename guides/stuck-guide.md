@@ -164,10 +164,10 @@ WSL2와 Docker가 씁니다.
 | 수업 자료에 나오는 것 | Codespaces에서는 |
 |---|---|
 | WSL, zsh, Homebrew, Docker, Node.js, AWS CLI, `gh` 설치 | 하지 않습니다 |
-| Kiro IDE로 폴더 열기 | 지금 보는 브라우저 편집기를 씁니다.<br>Kiro에게 시키는 실습은 터미널의 Kiro CLI로 합니다(아래 [Kiro CLI 로그인](#codespaces에서-kiro-cli-로그인)) |
+| Kiro IDE로 폴더 열기 | 지금 보는 브라우저 편집기를 씁니다.<br>Kiro에게 시키는 실습은 터미널의 Kiro CLI로 합니다([로그인](#codespaces에서-kiro-cli-로그인), [쓰는 법](#kiro-cli-쓰는-법)) |
 | `bash download.sh` | 치지 않습니다.<br>빌린 컴퓨터의 저장 공간(32GB)이 거의 다 찹니다.<br>필요한 모델만 따로 받습니다([2일차](#2일차에-로컬-모델-받기), [3일차](#3일차와-4일차에-더-할-것)) |
 | `http://localhost:3000`, `http://127.0.0.1:7860` 열기 | 편집기 아래쪽 **포트(PORTS)** 탭에서 그 번호 줄의 주소를 누릅니다.<br>처음에는 확인 화면이 나옵니다.<br>**Continue**를 누릅니다.<br>이 주소는 나만 열 수 있습니다 |
-| 슬라이드의 노트북 링크(`노트북 2-1`) | 내 컴퓨터의 JupyterLab을 여는 링크라 열리지 않습니다.<br>편집기 왼쪽 목록에서 장 맨 아래에 적힌 경로(`labs/day2/...`)의 파일을 엽니다 |
+| 슬라이드의 노트북 링크(`노트북 2-1`) | GitHub에서 내용만 보여 줍니다.<br>실행은 편집기 왼쪽 목록에서 장 맨 아래에 적힌 경로(`labs/day2/...`)의 파일을 엽니다 |
 | 4일차 `.env.local`의 `LLM_PROVIDER=ollama` | 그대로 두고, 챗봇 칸에서 **Gemini**를 골라 내 키를 넣습니다 |
 
 ### Codespaces에서 Kiro CLI 로그인
@@ -202,13 +202,86 @@ Kiro IDE는 내 컴퓨터에 설치하는 프로그램이라 Codespaces 안에�
    ```bash
    kiro-cli whoami
    cd ~/dongui-2026-winter-ai-camp-student/labs
-   kiro-cli
+   kiro-cli --v3
    ```
 
-   이 폴더를 믿느냐고 물으면 믿는다고 답합니다.  
+   **Trust this workspace?** 가 나오면 **Trust, continue**에서 Enter를 칩니다.  
    대화를 끝낼 때는 `/quit`을 칩니다.
 
 로그인이 안 되면 기다리지 말고 위의 **Kiro 없이 실습하기**대로 합니다.
+
+### Kiro CLI 쓰는 법
+
+켤 때는 늘 **실습 폴더에서** 이렇게 칩니다.
+
+```bash
+cd ~/dongui-2026-winter-ai-camp-student/labs
+kiro-cli --v3
+```
+
+- `--v3`를 붙여야 2일차의 Hook이 돕니다.
+- 터미널 칸 오른쪽 위의 **+** 로 터미널을 하나 더 열어, 하나는 Kiro, 하나는 명령용으로 쓰면 편합니다.
+
+| 하고 싶은 일 | 치는 것 |
+|---|---|
+| 시키기 | 말로 적고 Enter |
+| 파일을 짚어서 시키기 | 시킬 말을 먼저 쓰고 **맨 뒤에** `@파일`을 붙입니다.<br>예: `이 파일이 하는 일을 세 줄로 알려 줘 @common/data.py`<br>보내질 때까지 Enter를 칩니다(짚은 파일마다 한 번 더) |
+| 폴더를 짚기 | `@data/docs/`처럼 `/`로 끝냅니다 |
+| 줄 바꾸기 | `Ctrl + J` |
+| Kiro 안에서 터미널 명령 치기 | 앞에 `!`를 붙입니다. 예: `!ls` |
+| 대화 비우고 새로 시작 | `/clear` |
+| 지난 대화 이어 하기 | 터미널에서 `kiro-cli --v3 --resume` |
+| 규칙(Steering)이 붙었는지 보기 | `/context show` |
+| Hook이 켜졌는지 보기 | `/hooks` |
+| 연결한 MCP 보기 | `/mcp` |
+| 만들기 전에 계획부터(Specs, 4일차) | `/spec new 이름` |
+| 남은 크레딧 보기 | `/usage` |
+| 하던 일 멈추기, 열린 창 닫기 | **Esc** |
+| 끝내기 | `/quit` |
+
+**`requires approval`이 나오면** Kiro가 파일을 고치거나 명령을 쳐도 되는지 묻는 것입니다.
+
+- 내용을 읽어 보고 괜찮으면 **Allow once**에서 Enter를 칩니다.
+- 안 되면 화살표로 **Deny once**를 고릅니다.
+- 한 번 시키면 두세 번 물을 수 있습니다.  
+  멈춘 것처럼 보이면 이 물음이 떠 있는지 봅니다.
+
+**수업 자료에 Kiro IDE로 적힌 것은 이렇게 바꿔 읽습니다.**
+
+| Kiro IDE | Kiro CLI |
+|---|---|
+| 채팅창에 적기 | `kiro-cli --v3`를 켜고 적기 |
+| `#File`, `#Folder` | `@파일`, `@폴더/` |
+| Kiro 패널에서 Steering, Hook 만들기 | 왼쪽 파일 목록의 `labs/.kiro/steering`, `labs/.kiro/hooks`에서 파일을 직접 만들거나 고치기 |
+| **Reload Window** | `/quit`으로 끄고 다시 켜기 |
+| **Allow** | **Allow once**에서 Enter |
+| 채팅을 **Spec** 모드로 바꾸기 | `/spec new 이름` |
+
+**안 될 때**
+
+| 나온 것 | 할 일 |
+|---|---|
+| `@파일`만 남고 시킬 말이 사라짐 | `@파일`을 앞에 쓴 것입니다.<br>시킬 말을 먼저 쓰고 맨 뒤에 붙입니다 |
+| `kiro-cli: command not found` | 터미널을 새로 엽니다.<br>그래도 안 되면 위 [Kiro CLI 로그인](#codespaces에서-kiro-cli-로그인)의 1번을 다시 합니다 |
+| `unexpected argument '--v3'` | 예전 버전입니다.<br>`kiro-cli update`를 치고 다시 켭니다 |
+| `You are not logged in` | 위 [Kiro CLI 로그인](#codespaces에서-kiro-cli-로그인)의 2번을 다시 합니다 |
+| 규칙이나 Hook이 안 먹음 | `labs` 폴더에서 켰는지, `--v3`를 붙였는지 봅니다.<br>파일을 고친 뒤에는 Kiro를 껐다 켭니다 |
+
+### 새 자료 받기
+
+수업 자료가 바뀌었다고 하면 터미널에서 이렇게 받습니다.
+
+```bash
+cd ~/dongui-2026-winter-ai-camp-student
+git stash
+git pull
+```
+
+- `git stash`는 내가 고치거나 실행한 것을 따로 보관하고 원래대로 돌립니다.  
+  `.env`의 키와 내가 새로 만든 파일은 그대로 남습니다.
+- 보관한 것을 다시 꺼내려면 `git stash pop`을 칩니다.  
+  `CONFLICT`가 나오면 같은 파일이 새 자료에서도 바뀐 것입니다.
+- 열려 있던 노트북은 탭을 닫았다가 다시 엽니다.
 
 ### 2일차에 로컬 모델 받기
 
