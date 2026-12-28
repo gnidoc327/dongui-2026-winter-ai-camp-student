@@ -200,8 +200,25 @@ sleep 5; ollama pull bge-m3
   https://github.com/codespaces 에서 내 것의 `…` → **Stop codespace**를 누릅니다.
   - 켜 두면 무료 시간이 줄어듭니다.
   - 30분 동안 쓰지 않으면 저절로 멈추고, 파일은 남습니다.
-- **다시 켤 때**는 같은 화면에서 이름을 누릅니다.  
-  새로 만들지 않습니다.
+  - 멈춘 채 30일 동안 열지 않으면 저절로 지워집니다.
+- **다시 켤 때**(다음 날, 또는 멈춘 뒤)는 쓰던 것을 엽니다.
+  1. https://github.com/codespaces 를 열고 GitHub에 로그인합니다.
+  2. 목록에서 `dongui-2026-winter-ai-camp-student` 아래에 있는 **내 것의 이름**(예: `super-duper yodel`)을 누릅니다.
+     - **Create codespace**나 **New codespace**는 누르지 않습니다.  
+       새로 만들면 어제 만든 파일과 키가 없는 빈 것이 열립니다.
+  3. 편집기가 나올 때까지 기다립니다.
+     - `Codespace is stopped` 같은 화면이 나오면 **Restart codespace**를 누릅니다.
+  4. 터미널이 안 보이면 왼쪽 위 메뉴(`≡`) → **터미널 → 새 터미널**을 누릅니다.
+  5. 터미널에서 실습 폴더로 갑니다.
+
+     ```bash
+     cd ~/dongui-2026-winter-ai-camp-student/labs
+     ```
+
+  6. 노트북을 열고 커널이 **dongui-winter-ai-labs (3.12.x)** 인지 봅니다.  
+     변수는 비어 있으니 **모두 실행**(Run All)을 다시 누릅니다.
+  - 파일, `.env`의 키, 설치한 것은 그대로 있습니다.  
+    `setup.sh`는 다시 치지 않습니다.
   - 켜 둔 프로그램은 꺼져 있으니 그날 쓰는 것만 다시 켭니다.
 
   | 다시 켤 것 | 어디서 | 명령 |
