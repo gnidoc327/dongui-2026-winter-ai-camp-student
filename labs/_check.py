@@ -220,8 +220,13 @@ def check_cp1(rep: Report) -> tuple[str, float | None]:
     kind = detect_os()
 
     if kind == "windows":
-        rep.item(FAIL, "운영체제", "Windows에서 직접 실행했습니다",
-                 "시작 메뉴에서 Ubuntu 24.04(수업용 Ubuntu)를 열고 그 안에서 실행하세요 (가이드 1단계)")
+        build = sys.getwindowsversion().build
+        if build < 19041:   # wsl --install 은 빌드 19041(2004)부터 된다
+            rep.item(FAIL, "운영체제", f"Windows에서 직접 실행했습니다 (빌드 {build})",
+                     "이 Windows에서는 `wsl --install`이 안 됩니다. setup-guide.md 'Windows 버전이 낮을 때'를 보세요")
+        else:
+            rep.item(FAIL, "운영체제", "Windows에서 직접 실행했습니다",
+                     "시작 메뉴에서 Ubuntu 24.04(수업용 Ubuntu)를 열고 그 안에서 실행하세요 (가이드 1단계)")
     elif kind == "wsl1":
         rep.item(FAIL, "운영체제", "WSL 1입니다",
                  "PowerShell(관리자)에서 `wsl --set-version Ubuntu-24.04 2` 실행 (이름이 다르면 `wsl -l -v`로 확인, 가이드 1단계)")

@@ -47,7 +47,8 @@
 
 | 안 되는 것 | 이렇게 계속합니다 |
 |---|---|
-| WSL이 안 깔림, Intel 칩 맥, macOS를 올릴 수 없음, ARM 칩 Windows, 설치 권한이 없는 노트북 | 아래 [브라우저에서 실습하기](#브라우저에서-실습하기-github-codespaces) |
+| WSL이 안 깔림, Intel 칩 맥, macOS를 올릴 수 없음, ARM 칩 Windows, 설치 권한이 없는 노트북, 메모리 4GB PC | 아래 [브라우저에서 실습하기](#브라우저에서-실습하기-github-codespaces) |
+| PowerShell에서 `wsl`을 못 찾음 (`'wsl' 용어가 ... 인식되지 않습니다`) | [Windows 버전이 낮을 때](setup-guide.md#windows-버전이-낮을-때-wsl을-찾을-수-없음).<br>오늘 노트북만 급하면 아래 [PowerShell로 1일차 노트북만 열기](#powershell로-1일차-노트북만-열기-windows-임시) |
 | C:가 좁은데 다른 드라이브(D:, E: 등)가 있음, 재부팅하면 설치한 것이 사라지는 PC | [다른 드라이브에 설치하기와 다시 연결하기](setup-guide.md#다른-드라이브에-설치하기-c가-좁거나-재부팅하면-초기화되는-pc) |
 | 저장 공간이나 메모리가 모자람 | `gemma3:1b`로 바꾸거나(`uv run python -m common.hardware --use gemma3:1b`) Gemini 키만 씁니다 |
 | 로컬 모델(Ollama)이 안 됨 | Gemini 키만 있으면 1·2일차 실습은 됩니다.<br>3일차 2·3교시(3-2, 3-3)와 6교시의 노트북 3-6 3절부터는 옆 사람 화면으로 봅니다.<br>임베딩에 Ollama가 있어야 합니다.<br>4·5교시(3-4, 3-5)는 되고, 문서 담당의 답만 안 나옵니다 |
@@ -230,6 +231,46 @@ sleep 5; ollama pull bge-m3
 - **과정이 끝나면** 같은 메뉴의 **Delete**로 지웁니다.
   - 안의 파일과 키가 모두 지워집니다.
   - 남길 것은 먼저 내 GitHub 저장소에 올립니다.
+
+## PowerShell로 1일차 노트북만 열기 (Windows, 임시)
+
+WSL이 아직 안 되는데 오늘 노트북은 해야 할 때만 씁니다.  
+관리자 권한, WSL, git 없이 됩니다.
+
+- **1일차 노트북(0번, 1-4, 1-5, 1-6)까지만 확인한 방법입니다.**  
+  2일차 전에 WSL2를 끝내거나 [브라우저에서 실습하기](#브라우저에서-실습하기-github-codespaces)로 옮깁니다.
+- `setup.sh`, `download.sh`, Docker, Kiro CLI는 이 방법으로 쓸 수 없습니다.
+- C:에 3GB쯤 필요합니다.
+
+1. PowerShell(관리자 아니어도 됨)에서 uv를 설치하고, **PowerShell 창을 닫았다 새로 엽니다.**
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -c "irm https://astral.sh/uv/install.ps1 | iex"
+   ```
+
+2. 실습 자료를 받아 설치합니다(몇 분 걸립니다).
+
+   ```powershell
+   cd $HOME
+   [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
+   Invoke-WebRequest -UseBasicParsing https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/archive/refs/heads/main.zip -OutFile dongui.zip
+   Expand-Archive dongui.zip -DestinationPath .
+   cd dongui-2026-winter-ai-camp-student-main\labs
+   uv sync --inexact
+   uv run python tools/generate_power.py
+   if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+   ```
+
+3. `notepad .env`로 파일을 열어 Gemini 키를 넣고 저장합니다([세팅 가이드 4-2](setup-guide.md#4-2-클라우드-llm-api-키-gemini-upstage)).  
+   키가 없으면 AI에게 묻는 셀만 `APIConnectionError`로 멈춥니다.
+4. JupyterLab을 엽니다.  
+   다음부터는 `labs` 폴더에서 이 줄만 칩니다.
+
+   ```powershell
+   uv run jupyter lab
+   ```
+
+`uv run check.py`가 `Windows에서 직접 실행했습니다`라며 `1단계 실패`로 멈추는 것은 이 방법에서는 정상입니다.
 
 ## Kiro 계정 문제
 

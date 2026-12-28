@@ -71,6 +71,8 @@ Upstage 키는 없어도 수업을 모두 할 수 있습니다.
   - Docker 같은 다른 도구는 막히지 않습니다.
 - 내 노트북 메모리 확인
   - Windows: `설정 → 시스템 → 정보 → 설치된 RAM`
+    - Docker Desktop의 최소 사양이 8GB입니다.  
+      4GB PC는 처음부터 [브라우저에서 실습하기](stuck-guide.md#브라우저에서-실습하기-github-codespaces)로 합니다.
   - macOS: 화면 왼쪽 위 사과 메뉴 → `이 Mac에 관하여 → 메모리`
 - Kiro 등록 메일(`no-reply@login.awsapps.com`)이 왔으면 [Kiro 가이드](kiro-setup-guide.md) 1단계(비밀번호 설정)를 먼저 해 두세요.  
   링크는 1시간 뒤 만료됩니다.
@@ -122,8 +124,9 @@ Windows
 1. **Windows 버전 확인**: `Win + R` → `winver` 입력
    - Windows 11: **23H2(빌드 22631) 이상**
    - Windows 10: **22H2(빌드 19045)**
-   - 낮으면 Windows 업데이트부터 합니다.  
-     WSL은 더 낮아도 되지만 Docker Desktop이 이 버전부터 지원합니다([Docker 공식 문서](https://docs.docker.com/desktop/setup/install/windows-install/)).
+   - 낮으면 **3번 명령을 치기 전에** [Windows 버전이 낮을 때](#windows-버전이-낮을-때-wsl을-찾을-수-없음)를 먼저 합니다.  
+     Windows 10 빌드가 19041보다 낮으면 `wsl --install`이 아예 되지 않습니다.
+   - 19041 ~ 19044는 WSL은 되지만 Docker Desktop이 안 됩니다([Docker 공식 문서](https://docs.docker.com/desktop/setup/install/windows-install/)).
 2. **Windows 업데이트**를 최신으로 해 둡니다(설정 → Windows 업데이트).
 3. 시작 메뉴에서 **PowerShell**을 찾아 **마우스 오른쪽 → 관리자 권한으로 실행**:
 
@@ -172,6 +175,50 @@ wsl -l -v
 7. 이어서 [터미널 설정 가이드](terminal-guide.md)를 처음부터 따라 합니다.  
    기본 도구, **큰 파일 내려받기 걸어 두기**, zsh, Oh My Zsh, Homebrew, 테마, 플러그인 순서입니다.  
    **2단계(uv)보다 먼저** 해야 경로 설정이 꼬이지 않습니다.
+
+#### Windows 버전이 낮을 때 (`wsl`을 찾을 수 없음)
+
+PowerShell에서 `wsl`로 시작하는 명령이 모두 이렇게 멈추면 여기를 봅니다.
+
+```
+'wsl' 용어가 cmdlet, 함수, 스크립트 파일 또는 실행할 수 있는 프로그램 이름으로 인식되지 않습니다.
+The term 'wsl' is not recognized as the name of a cmdlet, function, script file, or operable program.
+```
+
+**`wsl --update`를 쳐도 같은 오류가 납니다.**  
+이 PC에 `wsl` 명령 자체가 없기 때문입니다.
+
+먼저 PowerShell에서 빌드 번호와 메모리를 봅니다.
+
+```powershell
+$v = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'; "빌드 $($v.CurrentBuild).$($v.UBR)"
+"메모리 {0:N0}GB" -f ((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
+```
+
+| 나온 것 | 할 일 |
+|---|---|
+| 메모리 4GB | Windows를 올려도 Docker Desktop의 최소 사양(8GB)에 못 미칩니다. [브라우저에서 실습하기](stuck-guide.md#브라우저에서-실습하기-github-codespaces)로 합니다 |
+| 빌드 19041 미만 (1909 = 18363 등) | 아래 순서로 Windows를 **22H2(19045)** 로 올립니다 |
+| 빌드 19041 ~ 19044 | WSL은 설치할 수 있습니다. Docker를 쓰려면 아래 순서로 22H2까지 올립니다 |
+| 빌드 19045 이상인데 `wsl`이 없음 | [Windows 기능 켜기](#windows-기능-켜기-windows-1011-wsl2와-docker가-안-켜질-때)를 하고 재부팅한 뒤 다시 칩니다 |
+
+**Windows 10을 22H2로 올리기**
+
+1. 중요한 파일을 백업하고 충전기를 꽂습니다.
+2. https://www.microsoft.com/ko-kr/software-download/windows10 에서 **지금 업데이트**를 눌러 업데이트 도우미를 받아 실행합니다.
+   - 관리자 권한이 필요합니다.  
+     권한이 없으면 브라우저에서 실습합니다.
+   - 오래 걸리고 여러 번 재부팅합니다.  
+     수업 중에 하지 말고 **쉬는 시간이나 수업 뒤에** 겁니다.
+3. `winver`에 **22H2(빌드 19045)** 가 나오면 위 3번 명령(`wsl --install -d Ubuntu-24.04`)부터 이어서 합니다.
+
+그동안 수업은 이렇게 따라옵니다.
+
+- 5일 내내 쓸 환경: [브라우저에서 실습하기](stuck-guide.md#브라우저에서-실습하기-github-codespaces)
+- 오늘 노트북만 급하면: [PowerShell로 1일차 노트북만 열기](stuck-guide.md#powershell로-1일차-노트북만-열기-windows-임시)
+
+> Windows 10은 2025년 10월 14일에 무료 보안 업데이트가 끝났습니다.  
+> 내 노트북이 Windows 11을 지원하면 과정이 끝난 뒤 올리는 것을 권합니다.
 
 #### 이미 WSL을 쓰고 있다면 (수업용 Ubuntu 따로 만들기)
 
@@ -353,6 +400,7 @@ sudo usermod -aG docker $USER      # sudo 없이 docker 를 쓰게. 창을 새�
 
 | 증상 | 해결 |
 |---|---|
+| PowerShell에서 `'wsl' 용어가 ... 인식되지 않습니다` (`The term 'wsl' is not recognized`) | Windows 버전이 낮거나 WSL 기능이 없는 것. `wsl --update`로는 안 풀립니다. 위 [Windows 버전이 낮을 때](#windows-버전이-낮을-때-wsl을-찾을-수-없음) |
 | `0x80370102` 오류, "가상 머신 플랫폼을 사용하도록 설정" 안내 | BIOS(컴퓨터를 켤 때 여는 기본 설정 화면)에서 **가상화(Intel VT-x / AMD SVM)** 를 켜고, [Windows 기능](#windows-기능-켜기-windows-1011-wsl2와-docker가-안-켜질-때)도 켜야 합니다. 가상화는 컴퓨터 안에서 다른 컴퓨터를 하나 더 돌리게 해 주는 CPU 기능이고, WSL2가 이것을 씁니다. 순서는 [BIOS에서 가상화 켜기](stuck-guide.md#bios에서-가상화-켜기-windows-0x80370102) |
 | `wsl -l -v`의 VERSION이 1 | PowerShell(관리자)에서 `wsl --set-version Ubuntu-24.04 2` |
 | `setup.sh`가 `Ubuntu 26.04 입니다`처럼 24.04가 아니라고 함 | 버전 없이 `wsl --install`로 설치한 것. 위 [이미 WSL을 쓰고 있다면](#이미-wsl을-쓰고-있다면-수업용-ubuntu-따로-만들기)대로 `Ubuntu-24.04`를 새로 만들어 씁니다 |
