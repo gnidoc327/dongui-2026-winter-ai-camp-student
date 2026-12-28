@@ -31,7 +31,9 @@ MIN_DISK_GB = 20
 OLLAMA_URL = "http://localhost:11434"
 MIN_NODE = 20
 MIN_UV = (0, 5, 0)  # uv.lock 형식 호환
-MCP_SERVERS = ["aws-knowledge", "playwright"]  # kiro-setup-guide.md 6단계에서 등록
+CODESPACES = bool(os.environ.get("CODESPACES"))   # 브라우저로 하는 실습. 로컬 모델과 Kiro IDE 없이 한다
+MCP_SERVERS = ["aws-knowledge"] if CODESPACES else ["aws-knowledge", "playwright"]  # kiro-setup-guide.md 6단계에서 등록
+KIRO_LOGIN = "`bash ~/dongui-2026-winter-ai-camp-student/labs/kiro-login.sh`"
 
 # 로컬 모델 추천은 common/hardware.py (GPU·메모리 기준, setup.sh 와 같음)
 
@@ -370,7 +372,7 @@ def check_cp3(rep: Report, kind: str) -> None:
     rep.section("3단계", "Kiro (IDE·CLI)·Node.js·MCP")
     code, out = run(["kiro-cli", "--version"])
     if code != 0:
-        rep.item(FAIL, "Kiro CLI", "없음",
+        rep.item(FAIL, "Kiro CLI", "없음", f"터미널에서 {KIRO_LOGIN} (설치하고 로그인까지 합니다)" if CODESPACES else
                  "가이드 kiro-setup-guide.md 4단계로 설치 (`kiro-cli: command not found`면 터미널 다시 열기)")
     else:
         rep.item(OK, "Kiro CLI", first_line(out))
@@ -382,7 +384,7 @@ def check_cp3(rep: Report, kind: str) -> None:
             rep.item(FAIL, "Kiro CLI 로그인", f"{first_line(out)} (과정 계정 아님)",
                      "과정 계정이 아닙니다. `kiro-cli logout` 후 Your Organization으로 다시 로그인")
         else:
-            rep.item(FAIL, "Kiro CLI 로그인", "로그인 안 됨", "`kiro-cli login` (가이드 kiro-setup-guide.md 4-3)")
+            rep.item(FAIL, "Kiro CLI 로그인", "로그인 안 됨", f"터미널에서 {KIRO_LOGIN}" if CODESPACES else "`kiro-cli login` (가이드 kiro-setup-guide.md 4-3)")
 
     ide_paths: list[Path] = []
     if kind == "mac":
@@ -411,7 +413,7 @@ def check_cp3(rep: Report, kind: str) -> None:
             else:
                 rep.item(FAIL, "Kiro 터미널 기본값", f"{prof or 'PowerShell(기본값)'} — Kiro가 명령을 Windows 쪽에서 실행해 uv를 못 찾습니다",
                          "Kiro에서 Ctrl+Shift+P → Terminal: Select Default Profile → Ubuntu-24.04 (WSL) (kiro-setup-guide.md 3단계)")
-    else:
+    elif not CODESPACES:
         rep.item(WARN, "Kiro IDE", "설치 위치를 찾지 못했습니다",
                  "설치했다면 무시하세요. 안 했다면 kiro-setup-guide.md 3단계")
 
@@ -449,6 +451,9 @@ def load_mcp_servers(path: Path) -> dict | None:
         return {"__error__": str(e)}
 
 
+MCP_FIX = f"터미널에서 {KIRO_LOGIN} (4일차에 씁니다)" if CODESPACES else "kiro-setup-guide.md 6단계로 MCP 등록"
+
+
 def check_mcp_file(rep: Report, label: str, paths: list[Path], want_headless: bool) -> None:
     """여러 설정 파일(전역·작업 폴더)을 합쳐 필요한 MCP 서버가 있는지 본다."""
     merged: dict = {}
@@ -464,13 +469,12 @@ def check_mcp_file(rep: Report, label: str, paths: list[Path], want_headless: bo
             return
         merged.update(servers)
     if not found_any:
-        rep.item(FAIL, f"MCP 설정 ({label})", "설정 파일 없음", "kiro-setup-guide.md 6단계로 MCP 등록")
+        rep.item(FAIL, f"MCP 설정 ({label})", "설정 파일 없음", MCP_FIX)
         return
 
     missing = [name for name in MCP_SERVERS if name not in merged]
     if missing:
-        rep.item(FAIL, f"MCP 설정 ({label})", f"없음: {', '.join(missing)}",
-                 "kiro-setup-guide.md 6단계로 MCP 등록")
+        rep.item(FAIL, f"MCP 설정 ({label})", f"없음: {', '.join(missing)}", MCP_FIX)
         return
     disabled = [name for name in MCP_SERVERS if merged[name].get("disabled")]
     if disabled:
@@ -498,7 +502,7 @@ def check_mcp(rep: Report, kind: str) -> None:
             rep.item(WARN, "MCP 설정 (IDE·Windows)", "찾지 못했습니다",
                      "IDE에서도 등록하세요 (kiro-setup-guide.md 6-3)")
     else:
-        check_mcp_file(rep, "IDE·CLI 공통", [home_cfg, work_cfg], want_headless=False)
+        check_mcp_file(rep, "CLI" if CODESPACES else "IDE·CLI 공통", [home_cfg, work_cfg], want_headless=False)
 
 
 def check_cp4(rep: Report, ram_gb: float | None, quick: bool, kind: str = "") -> None:
@@ -515,6 +519,9 @@ def check_cp4(rep: Report, ram_gb: float | None, quick: bool, kind: str = "") ->
         rep.item(WARN, "노트북이 쓰는 모델", f"{uses} (추천은 {adv.model})", "`bash setup.sh` 를 다시 실행하면 추천 모델로 바뀝니다")
 
     code, out = run(["ollama", "--version"])
+    if CODESPACES and code != 0:
+        rep.item(OK, "Ollama(로컬 모델)", "없어도 됩니다. Gemini로 합니다 (받아 보려면 막혔을 때 가이드 '2일차에 로컬 모델 받기')")
+        return
     try:
         tags = http_json(f"{OLLAMA_URL}/api/tags")
     except (urllib.error.URLError, OSError, ValueError):
@@ -529,7 +536,8 @@ def check_cp4(rep: Report, ram_gb: float | None, quick: bool, kind: str = "") ->
         rep.item(FAIL, "Ollama 설치", "명령을 찾지 못했습니다", "가이드 4단계 설치 명령 실행")
 
     if tags is None:
-        rep.item(FAIL, "Ollama 서버", "응답 없음",
+        rep.item(WARN if CODESPACES else FAIL, "Ollama 서버", "응답 없음",
+                 "`nohup ollama serve > ~/.ollama-serve.log 2>&1 &` 를 치고 다시 점검" if CODESPACES else
                  "터미널에서 `sudo systemctl start ollama` 실행 후 다시 점검 (macOS는 Ollama 앱 실행)")
         return
     rep.item(OK, "Ollama 서버", OLLAMA_URL)
@@ -543,7 +551,7 @@ def check_cp4(rep: Report, ram_gb: float | None, quick: bool, kind: str = "") ->
         model = have[0]
         rep.item(WARN, "권장 모델", f"{model} 있음, 쓸 모델은 {want}", f"`ollama pull {want}`")
     else:
-        rep.item(FAIL, "권장 모델", "없음", f"`ollama pull {want}`")
+        rep.item(WARN if CODESPACES else FAIL, "권장 모델", "없음", f"`ollama pull {want}`")
         return
 
     if not any(n.startswith("bge-m3") for n in names):
@@ -588,7 +596,7 @@ def check_llm_api(rep: Report, quick: bool) -> None:
         return
     llm.load_env()
     if not llm.ENV_FILE.is_file():
-        rep.item(WARN, ".env 파일", "없음", "`cp .env.example .env` 후 API 키를 넣으세요 (가이드 4-2)")
+        rep.item(WARN, ".env 파일", "없음", "`cp .env.example .env` 후 Gemini 키를 넣으세요 (세팅 가이드 4-2)")
 
     working = 0
     from common import keycheck  # noqa: PLC0415
@@ -656,7 +664,7 @@ def check_cp5(rep: Report) -> None:
         if path.is_file():
             rep.item(OK, name, f"{path.stat().st_size / 1024**2:.1f}MB")
         else:
-            rep.item(FAIL, name, "없음", "실습 폴더에서 `uv run python tools/generate_power.py` 실행 (약 20초)")
+            rep.item(FAIL, name, "없음", "실습 폴더(labs)에서 `uv run python tools/generate_power.py` 실행 (약 20초)")
     for name, path in DATA_OPTIONAL:
         if path.is_file():
             rep.item(OK, name, f"{path.stat().st_size / 1024**2:.1f}MB")
