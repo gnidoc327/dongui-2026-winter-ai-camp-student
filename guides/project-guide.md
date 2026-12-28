@@ -218,26 +218,24 @@ README에 화면 캡처를 넣는 줄은 이렇게 씁니다.
 Kiro 활용의 Specs는 4일차에, Steering과 Hooks는 2일차에 `labs` 폴더에서 한 번씩 해 봤습니다.  
 팀 저장소에는 새로 만듭니다.
 
-- **Specs(만들기 전에 적는 요구사항·설계·작업 목록)**: 팀 폴더를 Kiro로 열고, 채팅을 **Spec** 모드로 바꾼 뒤 주제 한 문장이나 요구사항 한 줄을 넣습니다.
-  - 누르는 곳은 [4일차 README 5절](../labs/day4/README.md#5-개인-미니-프로젝트-6교시)의 그림에 있습니다.
+- **Specs(만들기 전에 적는 요구사항·설계·작업 목록)**: 팀 폴더에서 `kiro-cli --v3`를 켜고, `/spec new 이름`을 친 뒤 주제 한 문장이나 요구사항 한 줄을 넣습니다.
+  - 순서는 [4일차 README 5절](../labs/day4/README.md#5-개인-미니-프로젝트-6교시)에 있습니다.
   - 파일 세 개가 그 폴더의 `.kiro/specs/`에 생기고, `git push`하면 팀원도 같은 것을 봅니다.
   - 채팅으로만 이어서 시키면 앞에서 정한 것을 Kiro도 팀원도 놓치기 쉬워서, 먼저 글로 정해 둡니다.
   - 이렇게 일하는 방식을 요즘 '스펙 기반 개발'이라고 부릅니다.
   - 더 보기: [Kiro Specs 문서 (영어)](https://kiro.dev/docs/specs/)
 
-- **Steering(Kiro가 늘 따르는 규칙 파일)**: Kiro로 여는 팀 폴더의 `.kiro/steering/`에 팀 규칙 파일을 하나 만듭니다.
-  - 만드는 곳: Kiro 패널 **Agent Steering & Skills** → **+** → `Global`이 아닌 쪽(노트북 2-1의 0절).
+- **Steering(Kiro가 늘 따르는 규칙 파일)**: Kiro를 켜는 팀 폴더의 `.kiro/steering/`에 팀 규칙 파일을 하나 만듭니다.
+  - 만드는 법: 왼쪽 파일 목록에서 새 파일로 만듭니다(노트북 2-1의 0절).
   - 데이터 위치, 화면 문구, 하지 말 것을 적습니다.
-  - Gradio 길은 수업 때처럼 팀 폴더의 `labs`를 Kiro로 엽니다.
+  - Gradio 길은 수업 때처럼 팀 폴더의 `labs`에서 Kiro를 켭니다.
   - `labs/.kiro/steering/course.md`가 이미 있으니 그 옆에 팀 파일을 더합니다.
 - **Hooks(파일이 저장되면 자동으로 돌리는 점검)**: Gradio 길은 `labs/.kiro/hooks/forecast-check.json`을 본떠 만듭니다(노트북 2-4의 7절).
   - 어떤 파일에 반응할지(`matcher`)와 돌릴 명령(`command`)을 팀 것으로 바꾸고 `"enabled": true`로 켭니다.
   - 무엇을 점검할지 떠오르지 않으면 "Kiro가 `app.py`를 고치면 오류 없이 불러와지는지 확인"처럼 작은 것이면 됩니다.
   - 배포하는 길은 본뜰 파일이 없습니다.
-  - Kiro 패널 Agent Hooks의 **+ → Ask Kiro to create a hook**에서 무엇을 점검할지 말로 시켜 만듭니다.
-- **Windows와 결과 보기**: Windows의 Kiro는 Hook 명령을 Ubuntu가 아니라 Windows 쪽에서 실행합니다.
-  - `forecast-check-windows.json`처럼 `wsl.exe`로 넘기고, 그 안의 폴더 경로를 팀 폴더로 고칩니다.
-  - Hook이 돌린 결과는 채팅에 `1 hook triggered`로만 보입니다.
+  - Kiro에게 "`.kiro/hooks/`에 무엇을 하면 무엇을 점검하는 Hook을 만들어 줘"라고 말로 시켜 만듭니다.
+- **Hook 결과 보기**: Hook이 돈 결과는 Kiro 화면에 따로 나오지 않습니다.
   - 2일차의 `forecast_check.log`처럼 점검 결과를 파일로 남기게 하고 그 파일을 봅니다.
 
 내는 방법과 주의할 점:
@@ -497,8 +495,8 @@ uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
 
 - 매일 짧게라도 팀 슬랙에 진행 상황을 남깁니다(무엇을 했고, 막힌 것은 무엇인지).
 - 막히면 위의 [막히면 돌아갈 곳](#막히면-돌아갈-곳)을 먼저 보고, 그래도 안 되면 혼자 오래 붙잡지 말고 **화면 캡처와 함께** 슬랙 `#2026_동계_동의대_교육` 채널이나 `강사_김한성` DM으로 질문합니다.
-- Kiro 크레딧을 아낍니다: 파일을 짚어서(#File) 한 번에 구체적으로 시키고, 주제가 바뀌면 새 대화로.  
-  남은 양은 IDE 오른쪽 아래 숫자나 CLI의 `/usage`로 봅니다([Kiro 가이드 7절](kiro-setup-guide.md#7-크레딧-아껴-쓰기)).
+- Kiro 크레딧을 아낍니다: 파일을 짚어서(맨 뒤에 `@파일`) 한 번에 구체적으로 시키고, 주제가 바뀌면 새 대화로.  
+  남은 양은 `/usage`로 봅니다([Kiro 가이드 7절](kiro-setup-guide.md#7-크레딧-아껴-쓰기)).
 - API 키는 노트북·예제에서는 `.env`에만, 배포한 서비스에서는 화면의 칸에만 넣습니다(내 브라우저에만 저장됩니다).  
   **GitHub에 키가 올라가면 바로 키를 폐기(발급한 곳에서 삭제)하고 새로 발급**합니다.
 
@@ -510,7 +508,7 @@ uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
 - 어느 길로 갈지(배포 / Gradio)와 팀 비공개 저장소
 - Kiro Specs 요구사항 초안: 4일차에 쓴 EARS 형식(`WHEN 조건 THE SYSTEM SHALL 동작` 한 줄 틀)으로 3~5줄.
   - 예: `WHEN 사용자가 월을 고르면 THE SYSTEM SHALL 제품별 개당 전기 원가를 표로 보여 준다`.
-  - 팀 폴더를 Kiro로 열고, 채팅을 **Spec**으로 바꾼 뒤 주제 한 문장을 넣어 시작합니다(4일차 README 5절과 같은 방법).
+  - 팀 폴더에서 `kiro-cli --v3`를 켜고, `/spec new 이름`을 친 뒤 주제 한 문장을 넣어 시작합니다(4일차 README 5절과 같은 방법).
   - 6교시에는 `requirements.md`가 생기는 데까지면 됩니다
 
 ## 발표가 끝난 뒤

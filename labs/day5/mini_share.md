@@ -24,7 +24,7 @@
 > 팀에서 배포하는 길을 고르면 배포 담당은 4일차에 배포해 본 사람이 맡습니다.
 
 어제 수업 끝에 모두 껐습니다.  
-Docker Desktop을 켠 뒤 아래를 실행합니다.
+쓰던 Codespace를 열고 아래를 실행합니다(WSL2는 Docker Desktop을 먼저 켭니다).
 
 ```bash
 cd ~/dongui-2026-winter-ai-camp-student/labs
@@ -33,7 +33,7 @@ bash day4/lambda/deploy_floci.sh            # 예측을 쓸 때만
 cd ~/my-energy-service && npm run dev       # http://localhost:3000
 ```
 
-- 성공: 브라우저의 http://localhost:3000 에 사용량 그래프가 나옵니다.
+- 성공: 편집기 아래쪽 **포트(PORTS)** 탭의 3000 주소를 열면 사용량 그래프가 나옵니다(WSL2는 http://localhost:3000).
 - "DB에 연결하지 못했습니다"나 예측 오류가 나오면 [4일차 README의 '문제 해결'](../day4/README.md#문제-해결) 표를 봅니다.
 - 예측 서버를 다시 올리는 동안(`deploy_floci.sh`) 기다리지 말고 아래 공유 글을 다듬습니다.
 

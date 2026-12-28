@@ -24,6 +24,9 @@ for d in /mnt/c/Users/*/Downloads/dongui-usb "${HOME}/Downloads/dongui-usb" /mnt
   [ -d "$d/models/blobs" ] && { USB="$d"; echo "USB 자료를 씁니다: $d"; echo; break; }
 done
 
+if [ -n "${CODESPACES:-}" ]; then   # 저장 공간(32GB)이 모자라 모델은 필요한 것만 따로 받는다 (stuck-guide.md)
+  echo "[1/3] [2/3] Codespaces라서 Ollama와 로컬 모델은 건너뜁니다 (필요한 날 가이드대로 하나씩 받습니다)"
+else
 echo "[1/3] Ollama (모델을 돌려 주는 프로그램)"
 # 설치하다 끊기면(Ctrl+C, 인터넷) 명령만 생기고 속은 비어 있다. 표시 파일이 남아 있으면 처음부터 다시 설치한다
 MARK="${HOME}/.ollama-installing"
@@ -101,6 +104,8 @@ for m in "${CHAT:-gemma3:4b}" bge-m3; do
       && ok "$m 받음" || todo "$m 을 다 받지 못했습니다. 다시 실행하면 이어서 받습니다"
   fi
 done
+
+fi   # CODESPACES
 
 echo "[3/3] 3·4일차에 쓸 것"
 if docker info >/dev/null 2>&1; then

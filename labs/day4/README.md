@@ -12,7 +12,7 @@ React나 FastAPI를 배우는 시간이 아닙니다.
 
 - 교시마다 슬라이드로 먼저 설명을 듣습니다.
 - 아래 표의 절을 한 뒤 슬라이드로 돌아옵니다.
-- 4교시부터 Kiro로 다른 폴더를 엽니다.  
+- 4교시부터 Kiro CLI를 다른 폴더에서 켭니다.  
   이 문서는 [브라우저(GitHub)](https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md)에 따로 열어 두면 편합니다.
 
 | 교시 | 하는 일 | 이 문서 |
@@ -241,8 +241,8 @@ git config --global user.email "GitHub에 가입한 메일"
 
 **할 일**: 1일차 2교시에 모델을 받은 명령을 한 번 더 실행합니다.
 
-- **Docker Desktop을 켜고** 합니다.
-- Node.js까지 설치한 뒤에 합니다([Kiro 가이드 6-1](../../guides/kiro-setup-guide.md#6-1-nodejs-설치-playwright용-5교시)).
+- Codespaces에는 Docker와 Node.js가 이미 있습니다.
+- NOTE: WSL2를 설정하신 분들은 Docker Desktop을 켜고, Node.js까지 설치한 뒤에 합니다([Kiro 가이드 6-1](../../guides/kiro-setup-guide.md#6-1-nodejs-설치-playwright용-5교시)).
 
 ```bash
 cd ~/dongui-2026-winter-ai-camp-student/labs
@@ -643,7 +643,7 @@ npm run check -- https://내-주소.vercel.app    # 내-주소 자리에 Domains
 
 ### 3-1. 예측 서버 올리기 (Docker 이미지 → Lambda)
 
-**할 일 1.** **Docker Desktop을 먼저 켜고**, 실습 폴더에서 위에서부터 실행합니다.
+**할 일 1.** 실습 폴더에서 위에서부터 실행합니다(WSL2는 Docker Desktop을 먼저 켭니다).
 
 ```bash
 cd ~/dongui-2026-winter-ai-camp-student/labs
@@ -716,7 +716,7 @@ uv run python day4/lambda/check_aws.py      # 예측 서버 검사
 
 | 처음 ❌ (`check_aws.py`의 번호) | 뜻 | 고치는 법 |
 |---|---|---|
-| 1 로그인 `Floci 에 연결할 수 없음` | 가짜 AWS가 꺼져 있음 | Docker Desktop을 켜고 labs 폴더에서 `(cd day4 && docker compose up -d --wait)` |
+| 1 로그인 `Floci 에 연결할 수 없음` | 가짜 AWS가 꺼져 있음 | labs 폴더에서 `(cd day4 && docker compose up -d --wait)` |
 | 2 Lambda 함수 `ResourceNotFoundException` | 올려 둔 함수가 없음.<br>가짜 AWS를 껐다 켜면 사라집니다 | `bash day4/lambda/deploy_floci.sh` |
 | 4 S3 모델 파일 | 모델 파일이 S3에 없음 | `bash day4/lambda/deploy_floci.sh` |
 | 6-1 모델 출처 ⚠️ `image` | 예측은 되지만 S3의 모델을 못 읽음.<br>이대로면 `update_model.sh`로 바꾼 모델이 반영되지 않음 | 4번을 확인하고 `bash day4/lambda/deploy_floci.sh` |
@@ -731,16 +731,14 @@ cd ~/my-energy-service
 npm install                                        # 미리 받아 뒀으면 몇 초, 아니면 1분 안팎
 ```
 
-**할 일 2.** Kiro로 `~/my-energy-service` 폴더를 열고, `.env.local`의 `PREDICT_URL=` 줄을 채워 저장합니다.
+**할 일 2.** `.env.local`을 열어 `PREDICT_URL=` 줄을 채워 저장합니다.
+
+```bash
+code ~/my-energy-service/.env.local    # 편집기에 파일이 열립니다
+```
 
 둘째 줄(`LLM_PROVIDER=ollama`)은 이미 적혀 있으니 있는지만 봅니다.  
-폴더 여는 법은 이렇습니다.
-
-- Kiro에서 **File → Open Folder**를 누릅니다.
-- macOS는 홈 폴더의 `my-energy-service`를 고릅니다.
-- Windows는 폴더 고르는 창 아래쪽의 **폴더** 칸에 `\\wsl.localhost\Ubuntu-24.04\home\내이름\my-energy-service`를 넣습니다.
-  - 주소를 모르면 WSL2(Ubuntu) 터미널에서 `cd ~/my-energy-service && explorer.exe .`를 칩니다.
-  - 탐색기가 열리면 그 주소를 복사합니다.
+`code`가 안 되면 `nano ~/my-energy-service/.env.local`로 고칩니다(저장 `Ctrl + O`와 Enter, 닫기 `Ctrl + X`).
 
 두 줄이 아래처럼 되면 됩니다.
 
@@ -750,7 +748,8 @@ LLM_PROVIDER=ollama
 ```
 
 - 첫 줄은 방금 복사한 줄 그대로입니다(위에서는 가운데를 `…`로 줄였습니다).
-- 둘째 줄은 내 노트북에서는 키 없이 Ollama를 쓰겠다는 뜻입니다.
+- 둘째 줄은 키 없이 로컬 Ollama를 쓰겠다는 뜻입니다.  
+  Codespaces에서는 그대로 두고, 화면의 챗봇 칸에서 **Gemini**를 골라 내 키를 넣습니다.
 - `gemma3:1b`를 쓰는 사람은 `OLLAMA_MODEL=gemma3:1b`로도 바꿉니다.
 - `.env.local`은 GitHub에 올라가지 않습니다.
 
@@ -763,6 +762,16 @@ npm run dev                                        # http://localhost:3000
 ![npm run dev를 실행한 터미널 화면](img/local-04-dev.jpg)
 
 ▲ **네모 1**: 브라우저에서 이 주소(`http://localhost:3000`)를 엽니다.<br>**네모 2**: `Ready`가 나오면 서비스가 켜진 것입니다.<br>명령이 끝나지 않고 멈춰 있는 것이 정상입니다.
+
+**Codespaces에서는 `localhost`가 바로 안 열립니다.**
+
+1. 편집기 아래쪽 **포트(PORTS)** 탭을 누릅니다.
+2. **3000** 줄의 주소를 누릅니다(`Ctrl/Cmd`를 누른 채 클릭).
+3. 처음에는 확인 화면이 나옵니다.  
+   **Continue**를 누릅니다.
+
+이 문서에 나오는 `http://localhost:3000`은 모두 이 주소로 바꿔 읽습니다.  
+`/check`는 그 주소 끝에 붙입니다.
 
 이 창은 6교시까지 켜 둡니다.
 
@@ -902,7 +911,19 @@ bash day4/lambda/update_model.sh                # 원래 설정으로 되돌리�
 오늘은 1일차에 연결한 MCP 서버를 씁니다.  
 직접 만든 MCP 서버와 Power는 5일차 예제 08에서 봅니다.
 
-**할 일**: Kiro 채팅에 아래 두 가지를 차례로 시킵니다.
+**할 일**: 터미널을 하나 더 열어 Kiro CLI를 켜고, 아래 두 가지를 차례로 시킵니다.
+
+```bash
+cd ~/dongui-2026-winter-ai-camp-student/labs
+kiro-cli --v3
+```
+
+`/mcp`를 쳐서 `aws-knowledge`가 안 보이면 `/quit`으로 끄고 아래를 친 뒤 다시 켭니다.
+
+```bash
+kiro-cli mcp add --name aws-knowledge --url https://knowledge-mcp.global.api.aws --scope global
+```
+
 
 1. **문서 찾기 (aws-knowledge MCP)**: "Lambda 함수 URL이 무엇인지 aws-knowledge로 찾아 설명해 줘"
 2. **일 시키기 (터미널 명령)**: "가짜 AWS(Floci, `http://localhost:4566`)에 있는 power-predict Lambda 함수의 상태와 S3 버킷 power-models 의 파일 목록을 aws 명령으로 확인해 줘. 키는 둘 다 test, 리전은 us-east-1 이야. 먼저 export AWS_PAGER="" 를 실행해 줘."
@@ -914,12 +935,6 @@ bash day4/lambda/update_model.sh                # 원래 설정으로 되돌리�
    > 끄지 않으면 Kiro가 뒷부분을 못 읽고 "버킷이 비어 있다"고 잘못 답할 때가 있습니다.
 
    결과가 `(END)`에서 멈춰 있으면 터미널을 누르고 `q`를 칩니다.
-
-**Windows에서 Kiro가 "`aws` 용어가 ... 인식되지 않습니다"라고 하면** Kiro 터미널 설정이 빠진 것입니다.
-
-- `Ctrl + Shift + P` → Terminal: Select Default Profile에서 **Ubuntu-24.04 (WSL)** 로 맞춥니다([Kiro 가이드 3단계](../../guides/kiro-setup-guide.md#windows-kiro가-ubuntuwsl2를-쓰게-맞추기)).
-- 1일차에 맞춰 둔 설정입니다.  
-  그래야 Kiro가 `aws`·`npm`·`uv`를 Ubuntu에서 실행합니다.
 
 **시간이 남으면** 같은 것을 손으로도 해 봅니다.  
 가짜 AWS에는 `aws` 명령이 그대로 통합니다.
@@ -1388,7 +1403,7 @@ SQL은 DB에 일을 시키는 말입니다(노트북 3-2).
 
 **준비**
 
-- 지금까지 쓴 **`~/my-energy-service`** 폴더를 Kiro로 엽니다.
+- 지금까지 쓴 **`~/my-energy-service`** 폴더에서 Kiro CLI를 켭니다: `cd ~/my-energy-service && kiro-cli --v3`
 - 4교시에 켠 `npm run dev`가 켜져 있으면 고친 것이 http://localhost:3000 에 바로 보입니다.
 - 꺼져 있으면 `cd ~/my-energy-service && npm run dev`로 다시 켭니다.
 
@@ -1401,70 +1416,65 @@ SQL은 DB에 일을 시키는 말입니다(노트북 3-2).
 >
 > Kiro에서는 이 기능을 Specs라고 부릅니다([Kiro Specs 문서, 영어](https://kiro.dev/docs/specs/)).
 
-Specs를 처음 써 본다면 [`specs-example/`](specs-example/)의 예시(드롭다운 추가)를 Kiro 프로젝트의 `.kiro/specs/` 에 복사해 보고 시작하세요.
+Specs를 처음 써 본다면 [`specs-example/`](specs-example/)의 예시(드롭다운 추가)를 `~/my-energy-service/.kiro/specs/` 에 복사해 보고 시작하세요.
 
 **할 일 1. 요구사항 넣기**
 
-1. Kiro 채팅을 **Spec** 모드로 바꿉니다.
-2. 1교시에 적어 둔 요구사항 한 줄(`WHEN … THE SYSTEM SHALL …`)을 넣습니다.
+1. 터미널에서 Kiro CLI를 켭니다.
+
+   ```bash
+   cd ~/my-energy-service
+   kiro-cli --v3
+   ```
+
+   **Trust this workspace?** 가 나오면 **Trust, continue**에서 Enter를 칩니다.
+2. `/spec new equipment-dropdown`을 치고 Enter를 칩니다.  
+   뒤의 이름은 만들 것에 맞게 영어로 짓습니다(띄어쓰기 대신 `-`).
+3. `What should this spec cover?`가 나오면 1교시에 적어 둔 요구사항 한 줄(`WHEN … THE SYSTEM SHALL …`)을 넣고 Enter를 칩니다.
 
 그러면 세 문서(요구사항 → 설계 → 작업 목록)가 차례로 `.kiro/specs/` 안에 만들어집니다.  
 그 작업 목록대로 Kiro에게 시킵니다.
 
-![Kiro 채팅에서 Spec을 고르고 요구사항을 넣은 화면](img/kiro-01-spec.jpg)
-
-▲ **네모 1**: **Spec**을 누릅니다.<br>**네모 2**: 요구사항 한 줄을 넣습니다.<br>**네모 3**: 보내기를 누릅니다.
-
 **할 일 2. 되묻는 말에 답하기.**  
 Kiro가 두 번 되묻습니다.  
-둘 다 **Recommended**(추천)라고 표시된 것을 고르고 **Submit answer**를 누릅니다.
+둘 다 **recommended**(추천)라고 표시된 1번에서 Enter를 칩니다.
 
-![기능 추가인지 버그 수정인지 묻는 화면](img/kiro-02-feature.jpg)
-
-▲ **네모 1**: 새 기능을 만드는 것이니 **Build a Feature**를 고릅니다.<br>**네모 2**: **Submit answer**를 누릅니다.
-
-![무엇부터 쓸지 묻는 화면](img/kiro-03-requirements.jpg)
-
-▲ **네모 1**: **Requirements**(요구사항부터)를 고릅니다.<br>**네모 2**: **Submit answer**를 누릅니다.
+| 물음 | 고를 것 |
+|---|---|
+| `Is this a new feature or a bugfix?` | **1. Build a Feature** (새 기능 만들기) |
+| `What do you want to start with?` | **1. Requirements** (요구사항부터) |
 
 **할 일 3. 문서 읽기.**  
-30초에서 1분쯤 지나면 `requirements.md`가 만들어지고, 다음 단계로 갈지 묻습니다.
+조금 기다리면 `requirements.md`가 만들어지고, 다음 단계로 갈지 묻습니다.  
+파일을 만들어도 되는지 물으면 **Allow once**에서 Enter를 칩니다.
 
 **먼저 문서를 읽습니다.**  
 내가 적지 않은 요구사항이 더 들어가 있기도 합니다.
 
-![요구사항 문서를 다 쓴 뒤 묻는 화면](img/kiro-04-review.jpg)
-
-▲ **네모 1**: **View changes**로 만들어진 문서를 읽습니다.<br>**네모 2**: 괜찮으면 설계 단계로 가는 답을 고릅니다.<br>**네모 3**: 고칠 것이 있으면 이것을 고르고 말로 적습니다.<br>**네모 4**: 고른 뒤 **Submit answer**를 누릅니다(고르기 전에는 흐리게 보입니다).<br>문장은 그때마다 조금씩 다르게 나옵니다.
+- 터미널을 하나 더 열어 `code ~/my-energy-service/.kiro/specs/*/requirements.md`를 치면 편집기에 열립니다.
+- 괜찮으면 설계 단계로 가는 답을 고릅니다.
+- 고칠 것이 있으면 말로 적습니다.
+- 문장은 그때마다 조금씩 다르게 나옵니다.
 
 설계 문서도 같은 방법으로 읽고 넘어가면 작업 목록(`tasks.md`)이 만들어집니다.  
 **여기까지는 글만 생겼고 화면은 아직 그대로입니다.**
 
-> **Windows에서 "문서가 없다"고 하면** 엉뚱한 곳에 저장된 것입니다.
->
-> - 왼쪽 파일 목록에 `home`이라는 폴더가 생겼는지 봅니다.  
->   Kiro가 Ubuntu 경로(`/home/...`)를 그대로 써서 생긴 폴더입니다.
-> - `home` 폴더를 지웁니다.
-> - 새 대화에서 "파일은 `.kiro/specs/`처럼 상대 경로로 저장해 줘"를 덧붙여 다시 시킵니다.
-
 **할 일 4. 만들기.**  
-`tasks.md`를 열어 첫 작업 옆의 **Start task**를 누릅니다.
+`/spec run equipment-dropdown`을 칩니다(이름은 할 일 1에서 지은 것).
 
-- 단추가 안 보이면 채팅에 "tasks.md 1번부터 차례로 해 줘"라고 적습니다.
+- 안 되면 "tasks.md 1번부터 차례로 해 줘"라고 적습니다.
 - 작업 목록에 `*`가 붙은 것은 하지 않아도 되는 선택 작업입니다.
-- 만드는 동안 명령을 실행해도 되는지 **열 번 넘게** 묻습니다.  
-  멈춘 것처럼 보이면 채팅 아래쪽에 **Allow**가 있는지 봅니다.
+- 만드는 동안 해도 되는지 **열 번 넘게** 물을 수 있습니다.  
+  멈춘 것처럼 보이면 `requires approval`이 떠 있는지 봅니다.
 
-작업이 끝나면 http://localhost:3000 에서 바뀐 것을 봅니다.
+작업이 끝나면 포트(PORTS) 탭의 3000 주소에서 바뀐 것을 봅니다.
 
-> 점검할 때는 문서 세 개에 3분, 만드는 데 7분쯤 걸렸고 크레딧은 15쯤 들었습니다.
+> Kiro IDE로 점검할 때는 문서 세 개에 3분, 만드는 데 7분쯤 걸렸고 크레딧은 15쯤 들었습니다.
 
 **엉뚱하게 고쳤으면** 되돌립니다.
 
-- 마지막에 시킨 일만: 채팅 입력창 바로 위의 **Revert**를 누릅니다.  
-  그 일로 바뀐 파일이 되돌아갑니다.
-- 더 앞으로: 대화 중간의 **Restore**를 누릅니다.
-- 단추가 안 보이면: 터미널에서 `cd ~/my-energy-service && git restore .`를 칩니다.  
+- Kiro에게 "방금 고친 것을 되돌려 줘"라고 시킵니다.
+- 또는 터미널에서 `cd ~/my-energy-service && git restore .`를 칩니다.  
   마지막으로 커밋한 상태로 돌아가고, **그 뒤에 고친 것은 사라집니다**(새로 생긴 파일은 남습니다).
 
 바꿀 것의 예:
@@ -1537,9 +1547,9 @@ Kiro가 두 번 되묻습니다.
 
 2. 알려 준 것을 끕니다.
    - `npm run dev`: 그 창에서 `Ctrl + C`
-   - JupyterLab: `Ctrl + C` 두 번
-   - Docker Desktop: 고래 아이콘 → Quit Docker Desktop
-3. (Windows만) Docker Desktop을 끈 뒤 PowerShell에서 `wsl --shutdown`을 실행합니다.
+   - Kiro CLI: `/quit`
+3. https://github.com/codespaces 에서 내 것의 `…` → **Stop codespace**를 누릅니다.
+4. (NOTE: WSL2를 설정하신 분들만) JupyterLab과 Docker Desktop을 끈 뒤 PowerShell에서 `wsl --shutdown`을 실행합니다.
    - WSL이 잡고 있던 메모리가 바로 돌아옵니다.
    - 열려 있는 WSL2(Ubuntu) 터미널이 모두 닫히니 하던 일을 저장한 뒤에 합니다.
 
@@ -1552,7 +1562,7 @@ Kiro가 두 번 되묻습니다.
   - 끝에 나오는 `PREDICT_URL=` 주소는 전과 같아서 `.env.local`은 그대로 둡니다(다르게 나오면 그 줄로 바꿉니다).
 - **다시 켤 때**는 이 순서입니다.  
   3일차 것을 켜는 법까지는 [정리 가이드](../../guides/cleanup-guide.md) 1절 '다시 켤 때'에 있습니다.
-  - Docker Desktop을 켭니다.
+  - 쓰던 Codespace를 엽니다(WSL2는 Docker Desktop을 켭니다).
   - labs 폴더에서 `(cd day4 && docker compose up -d --wait)`
   - 서비스 폴더(`~/my-energy-service`)에서 `npm run dev`
 - `docker compose down`만 하면 Floci가 따로 띄운 컨테이너(`floci-aws-ecr-registry`)가 남습니다.  
@@ -1571,7 +1581,7 @@ Kiro가 두 번 되묻습니다.
 | 예측 서버 오류 / 연결 실패 / `응답이 JSON 이 아닙니다` | labs 폴더에서 `uv run python day4/lambda/check_aws.py` (대개 가짜 AWS를 껐다 켜서 함수가 사라진 것 → `bash day4/lambda/deploy_floci.sh` 다시).<br>이 검사가 통과하는데도 그러면 주소가 잘린 것입니다.<br>맨 끝의 `PREDICT_URL=` 줄을 `.env.local`에 다시 복사합니다 |
 | `앞쪽 데이터가 부족해 예측할 수 없습니다`, 그래프 자리에 `이 기간에는 데이터가 없습니다` | 날짜를 바꾸지 않았는데 나오면 DB가 비어 있습니다.<br>labs 폴더에서 `uv run python day4/db/load_to_postgres.py` |
 | `update_model.sh`가 `예측 서버가 없습니다`로 멈춤 | 가짜 AWS를 껐다 켜서 올려 둔 것이 사라졌습니다.<br>labs 폴더에서 `bash day4/lambda/deploy_floci.sh`를 한 뒤 다시 |
-| `Cannot connect to the Docker daemon` | Docker Desktop을 켜고 다시 |
+| `Cannot connect to the Docker daemon` | 1분쯤 기다렸다 다시.<br>그래도 나오면 Codespace를 멈췄다 켭니다(WSL2는 Docker Desktop을 켭니다) |
 | 배포한 사이트의 예측 칸에 "예측 서버는 내 노트북에서만 동작합니다" | 고장이 아닙니다(3-4절).<br>예측은 내 노트북의 http://localhost:3000 에서 봅니다 |
 | 어디가 안 되는지 모르겠음 | 서비스는 `npm run check` 또는 `/check`, 예측 서버는 `check_aws.py`.<br>**처음 나온 ❌부터** 고치기 |
 | 챗봇 "Ollama에 연결하지 못했습니다" | Ollama가 켜져 있는지 보고, 챗봇 칸의 **Ollama 연결이 안 되나요?** 를 차례로 따라 함 |
