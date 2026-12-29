@@ -581,8 +581,8 @@ bash kiro-login.sh
 git stash   <span class="c"># 내가 고친 것을 따로 보관</span>
 git pull    <span class="c"># 새 자료 받기</span>
 
-<span class="c"># Kiro를 쓸 때</span>
-kiro-cli --v3
+<span class="c"># Kiro를 쓸 때 (묻지 않고 실행합니다)</span>
+kiro-cli
 
 <span class="c"># NOTE: WSL2는 하던 대로 uv run jupyter lab</span></pre>
   </div>
@@ -972,23 +972,21 @@ kiro-cli --v3
   <h2>Kiro에게 전부 허락하기: 묻지 않고 실행</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
-      <div><div class="n">1</div><div><b>켜기</b><span><span class="bl"><span>Kiro CLI 안에서 <code>/tools trust-all</code>을 치고 Enter</span></span></span></div></div>
-      <div><div class="n">2</div><div><b>경고 화면에서 수락하기</b><span><span class="bl"><span>아래 화살표를 한 번 눌러 <b>Yes, I accept</b>에서 Enter</span><span>처음 골라져 있는 것은 No입니다</span><span><b>don't ask again</b>은 고르지 않습니다</span></span></span></div></div>
-      <div><div class="n">3</div><div><b>켜졌는지 보기</b><span><span class="bl"><span>입력칸 위에 <b>Trust All Tools active</b>가 보임</span></span></span></div></div>
-      <div><div class="n">4</div><div><b>끄기</b><span><span class="bl"><span><code>/quit</code>으로 끄고 <code>kiro-cli --v3</code>로 다시 켜기</span><span>그러면 다시 물어봅니다</span></span></span></div></div>
+      <div><div class="n">1</div><div><b>실습 서버에서는 이미 켜져 있습니다</b><span><span class="bl"><span><code>kiro-cli</code>만 치면 <b>묻지 않고</b> 고치고 실행합니다</span><span><b>Allow once</b>를 누를 일이 거의 없습니다</span></span></span></div></div>
+      <div><div class="n">2</div><div><b>하나씩 물어보게 하기</b><span><span class="bl"><span><code>kiro-ask</code>로 켭니다</span><span>무엇을 하는지 보면서 배울 때 좋습니다</span></span></span></div></div>
+      <div><div class="n">3</div><div><b>하던 일 멈추기</b><span><span class="bl"><span><b>Esc</b>를 누릅니다. 끝낼 때는 <code>/quit</code></span></span></span></div></div>
+      <div><div class="n">4</div><div><b>다른 컴퓨터에서 켜려면</b><span><span class="bl"><span>Kiro CLI 안에서 <code>/tools trust-all</code></span><span>경고 화면에서 <b>Yes, I accept</b></span></span></span></div></div>
     </div>
-    <pre class="code" style="font-size:14px"><span class="c"># Kiro CLI 안에서</span>
-/tools trust-all
+    <pre class="code" style="font-size:14px"><span class="c"># 실습 서버: 묻지 않고 실행</span>
+<b>kiro-cli</b>
 
-<span class="c"># 경고: 모든 일을 허락 없이 합니다</span>
-<span class="c"># 지워도 되는 환경에서만 쓰세요</span>
-Warning: Kiro is running in trust all tools mode
+<span class="c"># 하나씩 물어보게</span>
+kiro-ask
 
-  No, cancel
-<b>❯ Yes, I accept</b>
-  Yes, and don't ask again
+<span class="c"># Kiro가 잘못 고쳤으면 되돌리기</span>
+git checkout -- 파일이름
 
-<span class="c"># 켜진 뒤 입력칸 위에 보이는 줄</span>
+<span class="c"># 켜져 있으면 입력칸 위에 보이는 줄</span>
 Trust All Tools active, confirmations are off</pre>
   </div>
   <div class="punch" style="margin-top:20px; font-size:18px"><span class="bl"><span><b>써도 되는 곳</b>: 망가지면 새로 만들면 되는 내 실습 서버</span><span><b>쓰지 않는 곳</b>: 내 노트북(WSL2도), 회사 컴퓨터, 진짜 데이터가 든 DB</span><span><strong>실습 서버에도 내 키와 GitHub 로그인이 있습니다.</strong> 켜 두고 자리를 비우지 않습니다</span></span></div>
