@@ -146,7 +146,7 @@ WSL2와 Docker가 씁니다.
 
    ```bash
    cd /workspaces/dongui-2026-winter-ai-camp-student
-   git stash; git pull; bash labs/codespaces.sh
+   git stash; git pull; bash labs/codespaces.sh; exec bash
    ```
 
    `uv: command not found`나 `No such file or directory`가 나올 때도 이 두 줄입니다.  
