@@ -565,8 +565,8 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
   <h2>오늘부터는 내 실습 서버로 합니다</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:14px">
-      <div><div class="n">1</div><div><b>내 주소 열기</b><span><span class="bl"><span>강사가 준 <b>내 번호의 주소</b>를 브라우저에 넣습니다</span><span><b>내 비밀번호</b>를 넣고 <b>들어가기</b></span></span></span></div></div>
-      <div><div class="n">2</div><div><b>Gemini 키 넣기 (처음 한 번)</b><span><span class="bl"><span>왼쪽 목록에서 <code>.env</code>를 엽니다</span><span><code>GEMINI_API_KEY=</code> 뒤에 키를 붙여 넣습니다</span></span></span></div></div>
+      <div><div class="n">1</div><div><b>내 주소 열기</b><span><span class="bl"><span>과정 슬랙의 <b>실습 서버 주소</b> 탭에서 <b>내 번호</b>의 주소</span><span>같은 줄의 <b>비밀번호</b>를 넣고 <b>들어가기</b></span></span></span></div></div>
+      <div><div class="n">2</div><div><b>Kiro 로그인과 Gemini 키 (처음 한 번)</b><span><span class="bl"><span>새 터미널에 <code>bash kiro-login.sh</code></span><span>왼쪽 목록의 <code>.env</code>를 열어 <code>GEMINI_API_KEY=</code> 뒤에 키</span></span></span></div></div>
       <div><div class="n">3</div><div><b>노트북 열기</b><span><span class="bl"><span>왼쪽 목록에서 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_01_deep_learning.ipynb" target="_blank" rel="noopener" title="labs/day3/3_01_deep_learning.ipynb"><code>day3/3_01_deep_learning.ipynb</code></a></span><span>처음부터 <b>labs 폴더</b>가 열려 있어 <code>labs/</code>는 빼고 찾습니다</span></span></span></div></div>
       <div><div class="n">4</div><div><b>커널 고르고 실행하기</b><span><span class="bl"><span>오른쪽 위 <b>커널 선택</b>, 이어서 <b>Python Environments...</b></span><span>별표가 붙은 <b>.venv (Python 3.12.3)</b>을 고릅니다</span><span>셀을 누르고 <b>Shift + Enter</b></span></span></span></div></div>
     </div>
@@ -574,7 +574,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 <span class="c"># cd를 하지 않아도 됩니다</span>
 
 <span class="c"># 처음 한 번: Kiro 로그인</span>
-<span class="c"># (쉬는 시간에 해도 됩니다)</span>
+<span class="c"># Gemini 키가 없으면 Kiro가 대신 답합니다</span>
 bash kiro-login.sh
 
 <span class="c"># 새 자료가 나왔다고 하면</span>
@@ -982,6 +982,10 @@ kiro-cli
 
 <span class="c"># 하나씩 물어보게</span>
 kiro-ask
+
+<span class="c"># Kiro 안에서 모델과 생각할 깊이 바꾸기</span>
+/model
+/effort
 
 <span class="c"># Kiro가 잘못 고쳤으면 되돌리기</span>
 git checkout -- 파일이름

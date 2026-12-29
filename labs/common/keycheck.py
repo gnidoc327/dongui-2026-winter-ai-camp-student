@@ -26,7 +26,7 @@ FIXES = {
     "verify": ("구글이 본인 휴대폰 확인을 요구합니다", "https://aistudio.google.com/projects 에서 Verify project 를 누르고 휴대폰으로 QR 코드를 찍습니다"),
     "no_credit": ("키는 맞지만 크레딧이 없습니다", "카드를 등록하지 않아도 됩니다. 수업은 Gemini 로 하고, Upstage 는 Playground 에서 견줘 봅니다"),
     "minute_limit": ("1분 한도에 걸렸습니다", "키는 맞습니다. 1분 뒤에 다시 실행합니다"),
-    "day_limit": ("하루 한도를 다 썼습니다", "키는 맞습니다. 한도는 한국 시각 오후 5시(여름에는 4시)에 다시 찹니다. 그때까지 로컬 모델을 씁니다"),
+    "day_limit": ("하루 한도를 다 썼습니다", "키는 맞습니다. 한도는 한국 시각 오후 5시(여름에는 4시)에 다시 찹니다. 그때까지 labs/.env 에 LLM_PROVIDER=kiro 나 ollama 를 적어 씁니다"),
     "month_limit": ("한 달 결제 한도에 닿았습니다", "Gemini 나 로컬 모델을 씁니다"),
     "model": ("모델 이름이 틀렸거나 없어진 모델입니다", "labs/.env 의 LLM_MODEL= 뒤를 비웁니다 (기본 모델을 씁니다)"),
     "busy": ("회사 쪽 서버가 잠깐 바쁩니다", "1~2분 뒤에 다시 실행합니다"),
@@ -117,6 +117,12 @@ def ask(provider: str, question: str, image: str | Path | None = None, max_token
         return row | {"답": "(이 과정에서는 그림을 보내지 않습니다)"}
     if provider in CLOUD and (state := key_state(provider)[0]) != "ok":
         return row | {"답": f"(건너뜀: {FIXES[state][0]})"}
+    if provider in llm.CLI:
+        from . import cli_llm
+        if no := cli_llm.why_not(provider):
+            return row | {"답": f"(건너뜀: {no}. {cli_llm.LOGIN[provider]})"}
+    if image and provider == "ollama" and llm.LAB_SERVER:
+        return row | {"답": "(건너뜀: 실습 서버의 로컬 모델은 그림 한 장을 읽는 데 4분 넘게 걸립니다)"}
     content = [{"type": "text", "text": question}, llm._image_part(image)] if image else question
     try:
         client, model = llm.get_client(provider)
@@ -126,6 +132,8 @@ def ask(provider: str, question: str, image: str | Path | None = None, max_token
             messages=[{"role": "system", "content": llm.DEFAULT_SYSTEM}, {"role": "user", "content": content}])
     except Exception as e:  # noqa: BLE001
         kind = why(e)
+        if provider in llm.CLI:
+            return row | {"답": f"(건너뜀: {e})"}
         if provider == "ollama" and kind != "network":
             return row | {"답": "(건너뜀: 로컬 모델을 아직 받지 않았거나 그림을 못 읽는 모델입니다)"}
         return row | {"답": f"(건너뜀: {FIXES[kind][0]})"}

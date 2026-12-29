@@ -1,9 +1,10 @@
-"""LLM 호출 공통 함수 — Ollama(로컬) / Upstage / Gemini 를 같은 코드로 씁니다.
+"""LLM 호출 공통 함수 — Ollama(로컬) / Upstage / Gemini / Kiro / Claude 를 같은 코드로 씁니다.
 
-세 곳 모두 OpenAI 방식 API를 지원하므로, 어디를 쓸지는 설정(.env)만 바꾸면 됩니다.
+앞의 세 곳은 OpenAI 방식 API를 지원하고, Kiro와 Claude는 로그인해 둔 CLI를 불러 같은 모양으로 맞춥니다(common/cli_llm.py).
+그래서 어디를 쓸지는 설정(.env)만 바꾸면 됩니다.
 
 설정 (labs/.env, 예시는 labs/.env.example):
-    LLM_PROVIDER=gemini        # gemini | upstage | ollama
+    LLM_PROVIDER=gemini        # gemini | upstage | ollama | kiro | claude
     LLM_MODEL=                 # 비우면 기본 모델 (LLM_PROVIDER 쪽 모델 이름)
     OLLAMA_MODEL=gemma3:4b     # 로컬 모델 (setup.sh 가 사양에 맞춰 추천: python -m common.hardware)
     UPSTAGE_API_KEY=...
@@ -12,11 +13,12 @@
 사용:
     from common.llm import chat
     print(chat("이번 주 전력 사용량을 한 문단으로 요약해 줘: 설비A 1200kWh, 설비B 800kWh"))
-    print(chat("이 부품의 결함을 설명해 줘", images=["불량사진.png"]))   # 이미지: ollama(gemma3:4b), gemini
+    print(chat("이 부품의 결함을 설명해 줘", images=["불량사진.png"]))   # 이미지: upstage 만 안 됨
 
 터미널에서 바로 시험:
     uv run python -m common.llm "안녕하세요"
     uv run python -m common.llm --provider gemini "안녕하세요"
+    uv run python -m common.llm --provider kiro "안녕하세요"       # 먼저 로그인: bash kiro-login.sh
 
 주의: 원본 데이터는 보내지 말고 집계한 숫자만 넣으세요.
       무료 등급(Gemini 등)은 보낸 내용이 서비스 개선에 쓰일 수 있습니다.
@@ -51,7 +53,11 @@ PROVIDERS = {
                         "https://console.upstage.ai/api-keys"),
     "gemini": Provider("gemini", "https://generativelanguage.googleapis.com/v1beta/openai/",
                        "gemini-3.5-flash-lite", "GEMINI_API_KEY", "https://aistudio.google.com/apikey"),
+    # 키 대신 로그인으로 쓴다. 주소는 common.cli_llm 을 켜 두었을 때 다른 프로그램이 부르는 곳이다
+    "kiro": Provider("kiro", "http://localhost:11435/v1", "claude-haiku-5.5", None, "터미널에서 bash kiro-login.sh"),
+    "claude": Provider("claude", "http://localhost:11435/v1", "haiku", None, "터미널에서 claude"),
 }
+CLI = ("kiro", "claude")   # 로그인해 둔 CLI를 불러 쓰는 것 (common/cli_llm.py)
 
 
 class LLMConfigError(RuntimeError):
@@ -76,23 +82,33 @@ def load_env(path: Path = ENV_FILE) -> None:
 
 
 _warned_fallback = False
+_kiro = {"ok": False, "seen": -999.0}   # 실습 서버에서 Kiro 에 로그인해 두었는지 (안 했으면 1분마다 다시 본다)
+
+
+def _instead() -> Provider:
+    """키가 없을 때 대신 답할 곳. 실습 서버에서 Kiro 에 로그인해 두었으면 Kiro, 아니면 로컬 ollama."""
+    if LAB_SERVER and not _kiro["ok"] and time.monotonic() - _kiro["seen"] > 60:
+        from .cli_llm import why_not
+        _kiro.update(ok=why_not("kiro") is None, seen=time.monotonic())
+    return PROVIDERS["kiro" if _kiro["ok"] else "ollama"]
 
 
 def get_provider(name: str | None = None) -> Provider:
-    """공급자를 고른다. .env 의 공급자 키가 아직 없으면(1일차 키 발급 전) 로컬 ollama 로 대신 답한다.
+    """공급자를 고른다. .env 의 공급자 키가 아직 없으면(1일차 키 발급 전) 로컬 ollama(실습 서버에서는 로그인해 둔 Kiro)로 대신 답한다.
     provider="gemini" 처럼 직접 고른 경우에는 대신하지 않고 키 안내 오류를 낸다."""
     global _warned_fallback
     load_env()
     explicit = name is not None
     name = (name or os.environ.get("LLM_PROVIDER") or "ollama").strip().lower()
     if name not in PROVIDERS:
-        raise LLMConfigError(f"LLM_PROVIDER='{name}'는 지원하지 않습니다. ollama, upstage, gemini 중 하나를 쓰세요.")
+        raise LLMConfigError(f"LLM_PROVIDER='{name}'는 지원하지 않습니다. {', '.join(PROVIDERS)} 중 하나를 쓰세요.")
     p = PROVIDERS[name]
     if not explicit and p.key_env and not os.environ.get(p.key_env, "").strip():
-        # 늘 로컬 ollama 로 대신한다 (Upstage 새 계정은 크레딧이 없어 403 이 나므로 저절로 넘어가지 않는다)
-        sub = PROVIDERS["ollama"]
+        # Upstage 새 계정은 크레딧이 없어 403 이 나므로 Upstage 로는 저절로 넘어가지 않는다
+        sub = _instead()
         if not _warned_fallback:
-            print(f"[안내] labs/.env 에 {p.key_env} 가 아직 없어 로컬 ollama({ollama_model()})로 대신 답합니다. "
+            who = "로그인해 둔 Kiro" if sub.name == "kiro" else f"로컬 ollama({ollama_model()})"
+            print(f"[안내] labs/.env 에 {p.key_env} 가 아직 없어 {who}로 대신 답합니다. "
                   f"키 발급: {p.signup} (세팅 가이드 4-2)", file=sys.stderr)
             _warned_fallback = True
         return sub
@@ -106,8 +122,6 @@ def ollama_model() -> str:
 
 def get_client(provider: str | None = None):
     """(OpenAI 클라이언트, 모델 이름)을 돌려준다."""
-    from openai import OpenAI  # 실습 환경(uv sync)에 들어 있음
-
     p = get_provider(provider)
     if p.key_env:
         key = os.environ.get(p.key_env, "").strip()
@@ -124,6 +138,10 @@ def get_client(provider: str | None = None):
         model = os.environ.get("LLM_MODEL", "").strip()   # 대신 ollama 로 왔으면 LLM_MODEL(다른 공급자 모델)은 쓰지 않음
     if p.name == "ollama" and not model:
         model = ollama_model()
+    if p.name in CLI:
+        from .cli_llm import Client
+        return Client(p.name), (model or p.default_model)
+    from openai import OpenAI  # 실습 환경(uv sync)에 들어 있음
     client = OpenAI(base_url=p.base_url, api_key=key, timeout=120 if p.key_env else 900)   # 로컬 모델은 느린 노트북에서 긴 답에 2~3분 걸린다
     if p.key_env:   # 클라우드: 무료 등급은 1분에 보낼 수 있는 횟수가 정해져 있다 (Gemini 무료 등급 15번, 2026-12 확인)
         _wait_on_rate_limit(client, p.name)
@@ -147,7 +165,7 @@ def _retry_seconds(err) -> float | None:
 
 
 DAILY_LIMIT_HELP = ("{name} 무료 한도(하루에 보낼 수 있는 횟수)를 다 썼습니다. 기다려도 바로 풀리지 않습니다. "
-                    "labs/.env 를 LLM_PROVIDER=ollama 로 바꾸고 다시 켜면 로컬 모델로 이어서 할 수 있습니다. "
+                    "labs/.env 를 LLM_PROVIDER=kiro (Kiro 구독)나 LLM_PROVIDER=ollama (로컬 모델)로 바꾸고 다시 켜면 이어서 할 수 있습니다. "
                     "Gemini는 한국 시각 오후 5시에 다시 찹니다.")
 
 
@@ -183,7 +201,19 @@ def _wait_on_rate_limit(client, name: str, tries: int = 4) -> None:
 
 
 DEFAULT_SYSTEM = "당신은 제조 현장 데이터를 돕는 조수입니다. 항상 한국어로 답하세요."
-IMAGE_PROVIDERS = {"ollama", "gemini"}  # 이 과정에서 이미지 입력을 확인한 공급자
+IMAGE_PROVIDERS = {"ollama", "gemini", "kiro", "claude"}  # 이 과정에서 이미지 입력을 확인한 공급자
+LAB_SERVER = Path("/opt/dongui").is_dir()   # 강사가 준비한 실습 서버. 그래픽카드가 없어 로컬 모델이 그림 한 장을 읽는 데 4분 넘게 걸린다
+
+
+def vision_provider() -> str:
+    """그림을 읽을 공급자. 지금 쓰는 LLM이 못 읽으면 로컬 ollama. 실습 서버에서는 로컬 대신 로그인해 둔 Kiro나 Claude."""
+    name = get_provider().name
+    if name not in IMAGE_PROVIDERS:
+        name = "ollama"
+    if name == "ollama" and LAB_SERVER:
+        from .cli_llm import why_not
+        name = next((n for n in CLI if why_not(n) is None), name)
+    return name
 
 
 def _image_part(path: str | Path) -> dict:
@@ -265,7 +295,8 @@ def main() -> int:
         print(f"[설정 오류] {e}", file=sys.stderr)
         return 1
     except Exception as e:  # noqa: BLE001 — 네트워크·인증 오류를 그대로 보여준다
-        print(f"[호출 실패] {type(e).__name__}: {e}", file=sys.stderr)
+        kind = type(e).__name__
+        print(f"[설정 오류] {e}" if kind == "LLMConfigError" else f"[호출 실패] {kind}: {e}", file=sys.stderr)
         return 1
     print(f"[{p.name} · {args.model or get_client(args.provider)[1]} · {time.perf_counter() - t0:.1f}초]")
     print(answer)

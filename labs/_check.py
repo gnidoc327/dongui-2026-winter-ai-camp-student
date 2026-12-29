@@ -629,7 +629,17 @@ def check_llm_api(rep: Report, quick: bool) -> None:
                 rep.item(OK, label, f"{meaning} (Gemini 가 되니 괜찮습니다)")
             else:
                 rep.item(WARN if extra or kind == "no_credit" else FAIL, label, f"{meaning} ({type(e).__name__})", fix)
-    if working == 0 and (os.environ.get("LLM_PROVIDER") or "").strip().lower() == "ollama":
+    chosen = (os.environ.get("LLM_PROVIDER") or "").strip().lower()
+    from common import cli_llm  # noqa: PLC0415
+    ready = [n for n in llm.CLI if cli_llm.why_not(n) is None]   # 키 대신 로그인으로 쓰는 것. 부르지는 않고 로그인만 본다
+    if ready:
+        rep.item(OK, "Kiro, Claude 로 답하기", f"로그인됨: {', '.join(ready)} (labs/.env 에 LLM_PROVIDER={ready[0]} 로 쓸 수 있음)")
+    if chosen in llm.CLI and chosen not in ready:
+        rep.item(FAIL, f"LLM_PROVIDER={chosen}", cli_llm.why_not(chosen) or "", cli_llm.LOGIN[chosen])
+    elif working == 0 and ready:
+        rep.item(WARN, "클라우드 LLM", "Gemini 키 없음 (Kiro 나 Claude 로 할 수 있음)",
+                 "Gemini 키를 넣거나(가이드 4-2), labs/.env 에 LLM_PROVIDER=" + ready[0])
+    elif working == 0 and chosen == "ollama":
         rep.item(WARN, "클라우드 LLM", "키 없음 (LLM_PROVIDER=ollama 라 로컬만 씀)",
                  "이미지·한국어 품질이 필요하면 Gemini 키를 넣으세요 (가이드 4-2)")
     elif working == 0:

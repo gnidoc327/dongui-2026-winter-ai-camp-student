@@ -194,7 +194,8 @@ esac
 report
 if [ "$MODE" = "stop" ]; then
   title "다시 켤 때"
-  info "Docker Desktop을 켜고 labs 폴더에서:  (cd day4 && docker compose up -d --wait)    3일차 것은 (cd day3 && docker compose up -d)"
+  [ -d /opt/dongui ] && info "실습 서버는 다시 켜지면 DB와 가짜 AWS, 예측 서버까지 저절로 켜집니다. 서비스 화면만 npm run dev 로 켭니다. 지금 바로 켜려면 아래처럼 합니다."
+  info "Docker Desktop을 켜고(실습 서버는 이미 켜져 있음) labs 폴더에서:  (cd day4 && docker compose up -d --wait)    3일차 것은 (cd day3 && docker compose up -d)"
   info "DB에 넣은 데이터는 그대로 있습니다. 가짜 AWS(Floci)에 올린 것만 사라져서, 예측을 다시 쓰려면 bash day4/lambda/deploy_floci.sh 를 다시 실행합니다."
 fi
 echo ""

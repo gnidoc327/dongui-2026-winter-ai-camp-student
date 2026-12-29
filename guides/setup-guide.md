@@ -1293,7 +1293,7 @@ uv run python -m common.keycheck
 | 연결이 안 됩니다 (노트북 셀에서는 `Connection error`) | 키 문제가 아닙니다.<br>인터넷(학교 Wi-Fi 로그인)을 확인하고 다시 해 봅니다 |
 | 휴대폰 확인을 요구합니다 (`403`) | https://aistudio.google.com/projects 에서 **Verify project**를 누르고 휴대폰 카메라로 QR 코드를 찍습니다 |
 | `upstage`가 크레딧이 없습니다 (`403`) | 그대로 둡니다. Playground로 견줘 봅니다 |
-| Gemini 키를 끝내 못 만들었습니다 | `.env`를 `LLM_PROVIDER=ollama`로 바꿔 로컬 모델로 합니다 |
+| Gemini 키를 끝내 못 만들었습니다 | `.env`를 `LLM_PROVIDER=ollama`로 바꿔 로컬 모델로 합니다.<br>Kiro에 로그인해 두었으면 `LLM_PROVIDER=kiro`가 더 빠르고 정확합니다([Kiro와 Claude를 LLM처럼 쓰기](cli-llm-guide.md)) |
 
 #### ⑤ 얼마나 쓸 수 있나요
 
@@ -1373,7 +1373,7 @@ Gemini로 하면 그림을 더 잘게 세어 5만 토큰 안팎이 됩니다.
 | 걸린 한도 | 어떻게 되나 | 할 일 |
 |---|---|---|
 | 1분 한도 | 실습 코드가 `[안내] … 기다렸다가 이어서 합니다`를 찍고 알아서 기다립니다 | 그대로 둡니다. 길면 2분쯤 멈춥니다 |
-| 하루 한도 | 기다려도 풀리지 않아 `하루에 보낼 수 있는 횟수를 다 썼습니다`라는 안내와 함께 멈춥니다 | `.env`를 `LLM_PROVIDER=ollama`로 바꾸고(`LLM_MODEL=` 뒤에 적은 것이 있으면 함께 지웁니다) 노트북 커널을 다시 시작해 로컬 모델로 합니다. 오후 5시가 지나면 되돌립니다 |
+| 하루 한도 | 기다려도 풀리지 않아 `하루에 보낼 수 있는 횟수를 다 썼습니다`라는 안내와 함께 멈춥니다 | `.env`를 `LLM_PROVIDER=ollama`로 바꾸고(`LLM_MODEL=` 뒤에 적은 것이 있으면 함께 지웁니다) 노트북 커널을 다시 시작해 로컬 모델로 합니다. `LLM_PROVIDER=kiro`로 하면 로그인해 둔 Kiro가 답합니다([가이드](cli-llm-guide.md)). 오후 5시가 지나면 되돌립니다 |
 
 > **API 키는 비밀번호와 같습니다.**  
 > 다른 사람에게 보내거나 GitHub에 올리지 마세요(`.env`는 git에 올라가지 않게 설정돼 있습니다).
@@ -1578,7 +1578,8 @@ uv run python tools/generate_power.py
 | `equipment.csv` | 설비 목록과 설명 |
 
 **실제 수집 데이터**(데이톤 데이터, 수업용과 같은 형식)는 팀 프로젝트 때 씁니다.  
-5일차에 과정 슬랙 채널에 올라오는 링크에서 `power_daton.zip`을 받아 `labs/data/power_daton/`에 풉니다.
+내 실습 서버에는 `data/power_daton/`에 이미 들어 있습니다.  
+내 노트북으로 하는 사람은 5일차에 과정 슬랙 채널에 올라오는 링크에서 `power_daton.zip`을 받아 `labs/data/power_daton/`에 풉니다.
 
 방법은 [프로젝트 안내](project-guide.md)의 "실제 데이터 받기"에 있습니다.  
 교육용으로 받은 데이터라 외부에 올리지 않습니다.

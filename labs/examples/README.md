@@ -68,6 +68,7 @@ uv run python examples/01_dashboard/app.py   # 다른 예제는 폴더 이름만
 | `power_1h.parquet 가 없습니다` | 수업용 데이터가 없습니다.<br>labs 폴더에서 `uv run python tools/generate_power.py`를 칩니다 |
 | 화면에 `Error code: 400` | API 키가 틀린 것입니다.<br>`uv run python -m common.keycheck`로 확인하고 `.env`의 키를 고칩니다 |
 | 화면에 `Connection error` | 화면 맨 위의 LLM 이름을 봅니다.<br>`gemini`면 인터넷을, `ollama`면 Ollama가 켜져 있는지 확인합니다 |
+| `kiro 에 로그인하지 않았습니다` | labs 폴더의 터미널에서 `bash kiro-login.sh`를 칩니다 |
 | 화면에 `model '...' not found` | 로컬 모델이 없습니다.<br>`ollama pull gemma3:4b`를 칩니다 |
 | **데이터** 칸에 "데이톤 실제 데이터"가 없음 | 아직 안 받았거나 다른 곳에 푼 것입니다.<br>[프로젝트 안내 '실제 데이터 받기'](../../guides/project-guide.md#실제-데이터-받기)의 표를 봅니다 |
 
@@ -85,6 +86,7 @@ uv run python examples/01_dashboard/app.py   # 다른 예제는 폴더 이름만
 - LLM을 쓰는 예제(04·06·07)는 예제가 들어 있는 `labs` 폴더의 `.env`에서 키를 읽습니다.
   - 팀 프로젝트로 새 폴더를 만들었다면 그 폴더의 `labs/.env`에서 읽습니다.
   - 지금 어느 LLM으로 도는지는 화면 맨 위에 나옵니다(예제 06은 `LLM: gemini`).
+  - Gemini 하루 한도를 다 썼으면 `.env`를 `LLM_PROVIDER=kiro`나 `LLM_PROVIDER=claude`로 바꿔 로그인해 둔 구독으로 합니다([Kiro와 Claude를 LLM처럼 쓰기](../../guides/cli-llm-guide.md)).
   - 키가 없으면 오류 없이 로컬 모델로 답하고, 터미널에 `[안내] labs/.env 에 … 가 아직 없어 …`가 한 번 찍힙니다.
 - Gemini 무료 등급은 1분에 15번까지 보낼 수 있습니다.
   - 질문을 이어서 하면 화면이 1분쯤 멈춘 듯 보일 수 있습니다.

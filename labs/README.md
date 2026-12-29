@@ -8,8 +8,8 @@
 
 ## 빠른 시작: 내 실습 서버 (3일차부터)
 
-1. 강사가 준 **내 번호의 주소**(`https://`로 시작)를 브라우저에서 엽니다.
-2. **내 비밀번호**를 넣고 **들어가기**를 누릅니다.
+1. 과정 슬랙 채널의 **실습 서버 주소** 탭에서 **내 번호의 주소**를 누릅니다.
+2. 같은 줄의 **비밀번호**를 넣고 **들어가기**를 누릅니다.
 3. 왼쪽 목록에서 `.env`를 열어 Gemini 키를 넣습니다(처음 한 번).
 
 처음부터 `labs` 폴더가 열려 있습니다. 새 터미널도 `labs`에서 시작하니 `cd`를 하지 않아도 됩니다.
@@ -142,7 +142,7 @@ LLM 답 문장은 실행할 때마다, 그리고 모델(Gemini·Upstage·Ollama)
 | `check.py` | 개발환경 점검 `uv run check.py` — 맨 아래 요약 줄을 과정 슬랙 채널에 |
 | `common/` | 노트북이 같이 쓰는 함수: 데이터 읽기, 요금 계산, LLM, 임베딩, 벡터 DB, 에이전트, 증류, 내 사양에 맞는 로컬 모델 고르기(`hardware`) |
 | `tools/` | 수업용 데이터 생성기, 예측 점검(Hook용) |
-| `data/` | 수업용 데이터(생성), RAG 문서, 증류 학습 자료.<br>프로젝트 데이터는 `data/power_daton/`에 |
+| `data/` | 수업용 데이터(생성), RAG 문서, 증류 학습 자료.<br>프로젝트 데이터는 `data/power_daton/`에(내 실습 서버에는 이미 들어 있음) |
 | `.env` | LLM 설정과 API 키 (git에 올라가지 않음. 절대 공유하지 않기) |
 | `.kiro/` | Kiro Steering 규칙, Hook 예시 |
 
@@ -157,7 +157,7 @@ AI에게 물어보는 글과, 안 되는 것 없이 수업을 계속하는 길�
 | `NameError: name '...' is not defined` | 위쪽 셀을 아직 실행하지 않았습니다(커널을 다시 시작한 뒤에도 그렇습니다).<br>지금 셀을 고르고 메뉴 **Run → Run All Above Selected Cell**을 누른 뒤 다시 실행 |
 | `setup.sh`가 `❌`로 멈춤 | 메시지대로 고친 뒤 `bash setup.sh` 다시.<br>안 되면 [막혔을 때](../guides/stuck-guide.md)의 순서대로 |
 | `SyntaxError`, `No module named ...`, `externally-managed-environment` | `python3`·`pip`로 실행한 것입니다.<br>`uv run ...`으로 실행하거나 노트북은 `.venv` 커널로 |
-| `[안내] ... 로컬 ollama(...)로 대신 답합니다` | 오류가 아닙니다.<br>`.env`에 키가 아직 없어 로컬 모델이 대신 답하는 중.<br>키를 넣으면(가이드 4-2) 사라집니다.<br>Upstage로 하려면 `.env`를 `LLM_PROVIDER=upstage`로 바꿉니다(크레딧이 있을 때만) |
+| `[안내] ... 로컬 ollama(...)로 대신 답합니다` | 오류가 아닙니다.<br>`.env`에 키가 아직 없어 로컬 모델이 대신 답하는 중.<br>키를 넣으면(가이드 4-2) 사라집니다.<br>Upstage로 하려면 `.env`를 `LLM_PROVIDER=upstage`로 바꿉니다(크레딧이 있을 때만).<br>Kiro나 Claude로 하려면 [Kiro와 Claude를 LLM으로 쓰기](../guides/cli-llm-guide.md)를 봅니다 |
 | 그 안내 뒤 `model 'gemma3:4b' not found` | 로컬 모델을 아직 안 받았습니다.<br>`bash download.sh` 다시(또는 `ollama pull gemma3:4b`) |
 | API 키가 되는지 모르겠음, `400`·`401`·`403`·`429` 오류 | `uv run python -m common.keycheck` 또는 노트북 `day1/1_04_api_keys`.<br>까닭과 할 일이 나옵니다 |
 | `.env`에 키를 넣었는데 반영이 안 됨 | 노트북 메뉴 Kernel → Restart Kernel 후 다시 실행 |
