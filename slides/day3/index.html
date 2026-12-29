@@ -566,22 +566,22 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:14px">
       <div><div class="n">1</div><div><b>내 주소 열기</b><span><span class="bl"><span>강사가 준 <b>내 번호의 주소</b>를 브라우저에 넣습니다</span><span><b>내 비밀번호</b>를 넣고 <b>들어가기</b></span></span></span></div></div>
-      <div><div class="n">2</div><div><b>Gemini 키 넣기 (처음 한 번)</b><span><span class="bl"><span>왼쪽 목록에서 <code>labs/.env</code>를 엽니다</span><span><code>GEMINI_API_KEY=</code> 뒤에 키를 붙여 넣습니다</span></span></span></div></div>
-      <div><div class="n">3</div><div><b>노트북 열기</b><span><span class="bl"><span>왼쪽 파일 목록에서 누릅니다</span><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_01_deep_learning.ipynb" target="_blank" rel="noopener" title="labs/day3/3_01_deep_learning.ipynb"><code>labs/day3/3_01_deep_learning.ipynb</code></a></span></span></span></div></div>
+      <div><div class="n">2</div><div><b>Gemini 키 넣기 (처음 한 번)</b><span><span class="bl"><span>왼쪽 목록에서 <code>.env</code>를 엽니다</span><span><code>GEMINI_API_KEY=</code> 뒤에 키를 붙여 넣습니다</span></span></span></div></div>
+      <div><div class="n">3</div><div><b>노트북 열기</b><span><span class="bl"><span>왼쪽 목록에서 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day3/3_01_deep_learning.ipynb" target="_blank" rel="noopener" title="labs/day3/3_01_deep_learning.ipynb"><code>day3/3_01_deep_learning.ipynb</code></a></span><span>처음부터 <b>labs 폴더</b>가 열려 있어 <code>labs/</code>는 빼고 찾습니다</span></span></span></div></div>
       <div><div class="n">4</div><div><b>커널 고르고 실행하기</b><span><span class="bl"><span>오른쪽 위 <b>커널 선택</b>, 이어서 <b>Python Environments...</b></span><span>별표가 붙은 <b>.venv (Python 3.12.3)</b>을 고릅니다</span><span>셀을 누르고 <b>Shift + Enter</b></span></span></span></div></div>
     </div>
-    <pre class="code" style="font-size:16px"><span class="c"># 새 터미널에서 처음 한 번: Kiro 로그인</span>
+    <pre class="code" style="font-size:16px"><span class="c"># 새 터미널은 처음부터 labs 폴더입니다</span>
+<span class="c"># cd를 하지 않아도 됩니다</span>
+
+<span class="c"># 처음 한 번: Kiro 로그인</span>
 <span class="c"># (쉬는 시간에 해도 됩니다)</span>
-cd ~/dongui-2026-winter-ai-camp-student/labs
 bash kiro-login.sh
 
 <span class="c"># 새 자료가 나왔다고 하면</span>
-cd ~/dongui-2026-winter-ai-camp-student
 git stash   <span class="c"># 내가 고친 것을 따로 보관</span>
 git pull    <span class="c"># 새 자료 받기</span>
 
 <span class="c"># Kiro를 쓸 때</span>
-cd ~/dongui-2026-winter-ai-camp-student/labs
 kiro-cli --v3
 
 <span class="c"># NOTE: WSL2는 하던 대로 uv run jupyter lab</span></pre>
@@ -1225,7 +1225,7 @@ Trust All Tools active, confirmations are off</pre>
     <div><h3>할 일이 많으면<br>에이전트 팀으로</h3><p><span class="bl"><span>Orchestrator가 고르고 전문가가 답함</span><span>답의 숫자는 도구 결과와 견줌</span></span></p></div>
     <div><h3>단순한 판단은 증류로</h3><p><span class="bl"><span>보기 고르기는 작은 모델로</span><span>고르기 한 번은 열 배 넘게 빨라짐</span><span>팀 전체 시간은 거의 그대로</span></span></p></div>
   </div>
-  <div class="aws" style="margin-top:36px"><b>4일차 준비 확인</b><span><span class="bl"><span><b>1/4(4일차)</b>: 2일차에 만든 것을 서비스로 묶어 인터넷에 올립니다</span><span>3일차 것은 팀 프로젝트에서 붙입니다</span><span class="no"><i>1</i><b>GitHub</b>: <code>gh auth status</code>에 내 아이디, <code>git config --global user.email</code>에 GitHub 가입 메일</span><span class="no"><i>2</i><b>Vercel</b>: GitHub 계정으로 가입</span><span class="no"><i>3</i>터미널에서 <code>cd ~/dongui-2026-winter-ai-camp-student/labs</code></span><span class="no"><i>4</i><code>git pull</code> 뒤 <code>bash download.sh</code> → <code>✅ 내려받기 끝</code>이 나오면 끝</span><span><b>막히면</b>: <code>git pull</code>이 <code>Aborting</code>이면 <code>git stash</code> 뒤 다시</span><span>못 끝낸 사람은 슬랙으로</span></span></span></div>
+  <div class="aws" style="margin-top:36px"><b>4일차 준비 확인</b><span><span class="bl"><span><b>1/4(4일차)</b>: 2일차에 만든 것을 서비스로 묶어 인터넷에 올립니다</span><span>3일차 것은 팀 프로젝트에서 붙입니다</span><span class="no"><i>1</i><b>GitHub</b>: <code>gh auth status</code>에 내 아이디, <code>git config --global user.email</code>에 GitHub 가입 메일</span><span class="no"><i>2</i><b>Vercel</b>: GitHub 계정으로 가입</span><span class="no"><i>3</i>새 터미널에서 <code>git pull</code> 뒤 <code>bash download.sh</code> → <code>✅ 내려받기 끝</code>이 나오면 끝</span><span><b>막히면</b>: <code>git pull</code>이 <code>Aborting</code>이면 <code>git stash</code> 뒤 다시</span><span>못 끝낸 사람은 슬랙으로</span></span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 

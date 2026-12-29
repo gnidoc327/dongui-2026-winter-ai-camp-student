@@ -137,20 +137,20 @@ WSL2와 Docker가 씁니다.
    `https://`부터 넣습니다. 노트북, 학교 PC, 태블릿 어디서나 열립니다.
 2. **내 비밀번호**를 넣고 **들어가기**를 누릅니다.  
    화면 위에 `동의대 AI 캠프`와 내 번호가 보이면 맞게 들어온 것입니다.
-3. 왼쪽 파일 목록에서 `labs/.env`를 열어 Gemini 키를 넣습니다.
+3. 왼쪽 파일 목록에서 `.env`를 열어 Gemini 키를 넣습니다.
    - `GEMINI_API_KEY=` 바로 뒤에 붙여 넣습니다. 저장은 저절로 됩니다.
    - 어제 쓰던 키는 내 Codespace의 `labs/.env`에 있습니다. 없으면 [세팅 가이드 4-2](setup-guide.md)대로 새로 만듭니다.
    - 키가 없어도 노트북은 돕니다. 서버 안의 로컬 모델이 대신 답합니다(조금 느립니다).  
      그림을 읽는 실습(3-2의 5절)만은 Gemini 키가 있어야 합니다.
-4. `labs/00_check_notebook.ipynb`를 열어 커널을 고릅니다.
+4. `00_check_notebook.ipynb`를 열어 커널을 고릅니다.
    - 오른쪽 위 **커널 선택**을 누르고 **Python Environments...** 를 누릅니다.
-   - 별표가 붙은 **.venv (Python 3.12.3)** 을 고릅니다. 옆에 `labs/.venv/bin/python`이 적혀 있습니다.
+   - 별표가 붙은 **.venv (Python 3.12.3)** 을 고릅니다. 옆에 `.venv/bin/python`이 적혀 있습니다.
    - **모두 실행**을 눌러 `실습 환경(.venv) 사용: True`가 나오면 준비가 끝났습니다.
 5. Kiro에 로그인합니다(쉬는 시간에 해도 됩니다).  
    왼쪽 위 메뉴(줄 세 개)에서 **터미널**, **새 터미널**을 누르고 칩니다.
 
    ```bash
-   bash ~/dongui-2026-winter-ai-camp-student/labs/kiro-login.sh
+   bash kiro-login.sh
    ```
 
    그다음은 [Kiro CLI 로그인](#codespaces에서-kiro-cli-로그인)의 2번부터와 같습니다.
@@ -167,6 +167,11 @@ WSL2와 Docker가 씁니다.
 ### 수업 자료와 다른 점
 
 자료에 Codespaces라고 적힌 것은 **내 실습 서버**로 바꿔 읽습니다.
+
+주소를 열면 늘 **`labs` 폴더**가 열려 있고, 새 터미널도 `labs`에서 시작합니다.
+
+- 새 터미널에서는 자료의 `cd ~/dongui-2026-winter-ai-camp-student/labs`를 치지 않아도 됩니다. 쳐도 됩니다.
+- 자료의 `labs/day3/...`은 왼쪽 목록에서 `day3/...`을 누릅니다.
 
 | 수업 자료에 나오는 것 | 내 실습 서버에서는 |
 |---|---|

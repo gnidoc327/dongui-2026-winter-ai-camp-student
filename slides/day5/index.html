@@ -561,16 +561,17 @@ i.osw { font-style: normal; white-space: nowrap; }
     <div class="steps" style="gap:14px">
       <div><div class="n">1</div><div><b>내 주소 열기</b><span><span class="bl"><span>3일차에 받은 <b>내 번호의 주소</b>와 <b>비밀번호</b></span><span>파일과 키는 그대로 있습니다</span></span></span></div></div>
       <div><div class="n">2</div><div><b>새 자료 받기</b><span>새 터미널에 오른쪽 세 줄</span></div></div>
-      <div><div class="n">3</div><div><b>노트북 열기</b><span><span class="bl"><span>왼쪽 파일 목록에서 누릅니다</span><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day5/5_02_mes_erp.ipynb" target="_blank" rel="noopener" title="labs/day5/5_02_mes_erp.ipynb"><code>labs/day5/5_02_mes_erp.ipynb</code></a></span></span></span></div></div>
+      <div><div class="n">3</div><div><b>노트북 열기</b><span><span class="bl"><span>왼쪽 목록에서 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day5/5_02_mes_erp.ipynb" target="_blank" rel="noopener" title="labs/day5/5_02_mes_erp.ipynb"><code>day5/5_02_mes_erp.ipynb</code></a></span><span>처음부터 <b>labs 폴더</b>가 열려 있어 <code>labs/</code>는 빼고 찾습니다</span></span></span></div></div>
       <div><div class="n">4</div><div><b>커널 고르고 실행하기</b><span><span class="bl"><span>오른쪽 위 <b>커널 선택</b>, 이어서 <b>Python Environments...</b></span><span>별표가 붙은 <b>.venv (Python 3.12.3)</b>을 고릅니다</span><span>셀을 누르고 <b>Shift + Enter</b></span></span></span></div></div>
     </div>
-    <pre class="code" style="font-size:16px"><span class="c"># 새 자료가 나왔다고 하면</span>
-cd ~/dongui-2026-winter-ai-camp-student
+    <pre class="code" style="font-size:16px"><span class="c"># 새 터미널은 처음부터 labs 폴더입니다</span>
+<span class="c"># cd를 하지 않아도 됩니다</span>
+
+<span class="c"># 새 자료가 나왔다고 하면</span>
 git stash   <span class="c"># 내가 고친 것을 따로 보관</span>
 git pull    <span class="c"># 새 자료 받기</span>
 
 <span class="c"># Kiro를 쓸 때</span>
-cd ~/dongui-2026-winter-ai-camp-student/labs
 kiro-cli --v3
 
 <span class="c"># NOTE: WSL2는 하던 대로 uv run jupyter lab</span></pre>
