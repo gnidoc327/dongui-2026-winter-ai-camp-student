@@ -964,6 +964,35 @@ uv run jupyter lab</pre>
   <footer class="foot"><div class="src">출처: <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/" target="_blank" rel="noopener">Fortune</a> · <a href="https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/" target="_blank" rel="noopener">The Register(왼쪽 캡처: Jason Lemkin의 X 글)</a> · <a href="https://www.anthropic.com/research/project-vend-1" target="_blank" rel="noopener">Anthropic, Project Vend(오른쪽 사진과 메시지)</a></div><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
+<section class="slide">
+  <div class="crumb"><b>Day 3</b> - 4교시 : 멀티에이전트 1</div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
+  <h2>Kiro에게 전부 허락하기: 묻지 않고 실행</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
+    <div class="steps" style="gap:18px">
+      <div><div class="n">1</div><div><b>켜기</b><span><span class="bl"><span>Kiro CLI 안에서 <code>/tools trust-all</code>을 치고 Enter</span></span></span></div></div>
+      <div><div class="n">2</div><div><b>경고 화면에서 수락하기</b><span><span class="bl"><span>아래 화살표를 한 번 눌러 <b>Yes, I accept</b>에서 Enter</span><span>처음 골라져 있는 것은 No입니다</span><span><b>don't ask again</b>은 고르지 않습니다</span></span></span></div></div>
+      <div><div class="n">3</div><div><b>켜졌는지 보기</b><span><span class="bl"><span>입력칸 위에 <b>Trust All Tools active</b>가 보임</span></span></span></div></div>
+      <div><div class="n">4</div><div><b>끄기</b><span><span class="bl"><span><code>/quit</code>으로 끄고 <code>kiro-cli --v3</code>로 다시 켜기</span><span>그러면 다시 물어봅니다</span></span></span></div></div>
+    </div>
+    <pre class="code" style="font-size:14px"><span class="c"># Kiro CLI 안에서</span>
+/tools trust-all
+
+<span class="c"># 경고: 모든 일을 허락 없이 합니다</span>
+<span class="c"># 지워도 되는 환경에서만 쓰세요</span>
+Warning: Kiro is running in trust all tools mode
+
+  No, cancel
+<b>❯ Yes, I accept</b>
+  Yes, and don't ask again
+
+<span class="c"># 켜진 뒤 입력칸 위에 보이는 줄</span>
+Trust All Tools active, confirmations are off</pre>
+  </div>
+  <div class="punch" style="margin-top:20px; font-size:18px"><span class="bl"><span><b>써도 되는 곳</b>: 망가지면 새로 만들면 되는 Codespace</span><span><b>쓰지 않는 곳</b>: 내 노트북(WSL2도), 회사 컴퓨터, 진짜 데이터가 든 DB</span><span><strong>Codespace에도 내 키와 GitHub 로그인이 있습니다.</strong> 켜 두고 자리를 비우지 않습니다</span></span></div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
+</section>
+
 <section class="slide divider">
   <div class="part"><b class="pd">Day 3</b> - 5교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-5</em></div></span></div>
   <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>

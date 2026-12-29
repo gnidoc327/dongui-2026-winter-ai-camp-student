@@ -238,6 +238,21 @@ kiro-cli --v3
 - 한 번 시키면 두세 번 물을 수 있습니다.  
   멈춘 것처럼 보이면 이 물음이 떠 있는지 봅니다.
 
+**묻지 않고 하게 하려면(전부 허락하기)** Kiro CLI 안에서 이렇게 칩니다.
+
+```
+/tools trust-all
+```
+
+1. 경고 화면이 나오면 아래 화살표를 한 번 눌러 **Yes, I accept**에서 Enter를 칩니다.  
+   처음 골라져 있는 것은 No입니다. **Yes, and don't ask again**은 고르지 않습니다.
+2. 입력칸 위에 **Trust All Tools active**가 보이면 켜진 것입니다.
+3. 끌 때는 `/quit`으로 끄고 `kiro-cli --v3`로 다시 켭니다. 그러면 다시 물어봅니다.
+
+- 켜 두면 Kiro가 파일을 지우거나 명령을 칠 때도 묻지 않습니다.
+- **Codespaces에서만 씁니다.** 내 노트북(WSL2도), 회사 컴퓨터, 진짜 데이터가 든 DB에는 쓰지 않습니다.
+- Codespace에도 내 Gemini 키와 GitHub 로그인이 있습니다. 켜 두고 자리를 비우지 않습니다.
+
 **수업 자료에 Kiro IDE로 적힌 것은 이렇게 바꿔 읽습니다.**
 
 | Kiro IDE | Kiro CLI |
