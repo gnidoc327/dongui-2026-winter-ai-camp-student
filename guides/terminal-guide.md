@@ -289,7 +289,7 @@ plugins=(
 ```
 
 > 파일 편집이 익숙하지 않으면 Kiro로 `~/.zshrc`를 열어 고쳐도 됩니다.  
-> 터미널에서는 `nano ~/.zshrc` (저장 `Ctrl+O` → Enter, 나가기 `Ctrl+X`).
+> 터미널에서는 `vim ~/.zshrc` (`i`를 누르고 고친 뒤, `Esc` → `:wq` → Enter로 저장하고 나가기).
 
 저장한 뒤 적용합니다.
 

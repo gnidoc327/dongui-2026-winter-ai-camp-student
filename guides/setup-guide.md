@@ -1235,13 +1235,17 @@ Upstage 키는 시간이 남을 때만 만듭니다.
 
 2. 파일을 엽니다.
    - 이름이 점(`.`)으로 시작하는 파일은 JupyterLab의 파일 목록에 보이지 않습니다.
-   - 터미널에서 여는 것이 가장 쉽습니다.
+   - **Codespaces**는 왼쪽 파일 목록에서 `labs/.env`를 누르면 됩니다.
+   - **WSL2와 macOS**는 터미널에서 vim으로 엽니다.  
+     아래처럼 치면 Gemini 키를 넣을 줄에서 열립니다.
 
    ```bash
-   nano .env
+   vim "+/^GEMINI_API_KEY=" .env
    ```
 
-3. 화살표 키로 아래 두 줄을 찾아 `=` 바로 뒤에 키를 붙여 넣습니다.  
+3. **`A`**(대문자, `Shift + A`)를 누르고 `=` 바로 뒤에 키를 붙여 넣습니다.  
+   한글 입력 상태면 먼저 영어로 바꿉니다.  
+   Upstage 키는 있을 때만, 화살표 키로 그 줄에 가서 넣습니다.  
    따옴표와 빈칸은 넣지 않습니다.
 
    ```
@@ -1249,7 +1253,10 @@ Upstage 키는 시간이 남을 때만 만듭니다.
    GEMINI_API_KEY=여기에 Gemini 키
    ```
 
-4. **Ctrl + O**, **Enter**를 눌러 저장하고 **Ctrl + X**로 나옵니다.
+4. **`Esc`** 를 누르고 **`:wq`** 를 친 뒤 **Enter**를 누르면 저장하고 나옵니다.
+   - 잘못 고쳤으면 `Esc` → `:q!` → Enter를 칩니다. 저장하지 않고 나옵니다.
+   - `vim: command not found`가 나오면 `sudo apt install -y vim`을 먼저 칩니다.
+   - Codespaces에서는 `Ctrl/Cmd + S`로 저장합니다.
 
 `LLM_PROVIDER=gemini`는 그대로 둡니다.  
 "따로 고르지 않으면 Gemini가 답한다"는 뜻입니다.

@@ -1242,6 +1242,8 @@ uv run jupyter lab</pre>
   fit();
   if (all) openOv();
   window.addEventListener('resize', fit);
+  // 장 안의 "47번 장" 같은 링크(#s47)를 누르면 그 장으로 간다
+  window.addEventListener('hashchange', () => { const h = /^#s(\d+)$/.exec(location.hash); if (h) show(parseInt(h[1], 10) - 1, true); });
 })();
 </script>
 </body>

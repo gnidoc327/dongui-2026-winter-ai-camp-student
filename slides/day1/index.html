@@ -721,7 +721,7 @@ cd /workspaces/dongui-2026-winter-ai-camp-student
 git stash; git pull
 bash labs/codespaces.sh; exec bash</pre>
   </div>
-  <div class="punch" style="margin-top:20px; font-size:18px"><span class="bl"><span><code>No such file or directory</code>, <code>uv: command not found</code>가 나오면 <strong>오른쪽 세 줄</strong>을 칩니다</span><span>내 노트북에는 아무것도 설치되지 않습니다</span></span></div>
+  <div class="punch" style="margin-top:20px; font-size:18px"><span class="bl"><span><code>No such file or directory</code>, <code>uv: command not found</code>가 나오면 <strong>오른쪽 세 줄</strong>을 칩니다</span><span><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg></i><b>WSL2를 설정한 사람</b>은 이 장 대신 <a href="#s47"><b>부록(47번 장)</b></a>을 봅니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 
@@ -1368,12 +1368,11 @@ kiro-cli: command not found</pre></div><div><small>이렇게 고칩니다</small
 <section class="slide divider">
   <div class="part"><b class="pd">Day 1</b> - 부록</div>
   <h2>부록: 내 노트북에 직접 설치하기</h2>
-  <p class="lede">수업은 Codespaces로 합니다.<br><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows(WSL2)나</i> <i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg>macOS에</i> 설치해서 하고 싶은 사람만 봅니다.</p>
+  <p class="lede"><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows(WSL2)나</i> <i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg>macOS에</i> 설치해서 하고 싶은 사람만 봅니다.</p>
   <dl class="todo">
-    <dt>순서</dt><dd><ul><li><i>1</i><span><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows:</i> PowerShell(<b>관리자 권한</b>)에서 <code>wsl --install -d Ubuntu-24.04</code> 치고 재부팅<br><i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg>macOS:</i> 터미널에서 <code>xcode-select --install</code></span></li><li><i>2</i><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/terminal-guide.md#0-준비" target="_blank" rel="noopener">터미널 가이드 0번</a>대로 실습 저장소를 받고 <code>bash download.sh</code></span></li><li><i>3</i><span><code>cd ~/dongui-2026-winter-ai-camp-student/labs</code> → <code>bash setup.sh</code></span></li><li><i>4</i><span><code>bash kiro-login.sh</code>로 Kiro CLI 로그인</span></li><li><i>5</i><span>Docker 설치 (53번 장)</span></li></ul></dd>
-    <dt>따라 할 문서</dt><dd><ul><li><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md" target="_blank" rel="noopener">세팅 가이드</a> · <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/terminal-guide.md" target="_blank" rel="noopener">터미널 가이드</a> · <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/kiro-setup-guide.md" target="_blank" rel="noopener">Kiro 가이드</a></span></li></ul></dd>
-    <dt>노트북 여는 법</dt><dd><ul><li><span>labs 폴더에서 <code>uv run jupyter lab</code></span></li></ul></dd>
-    <dt>내 그래픽카드로 답하게</dt><dd><ul><li><span>노트북 첫 셀의 <code># NOTE: WSL2를 설정하신 분들은</code> 줄을 봅니다</span></li></ul></dd>
+    <dt>이미 WSL2를<br>설정했으면</dt><dd><ul><li><i>1</i><span><code>cd ~/dongui-2026-winter-ai-camp-student</code> → <code>git stash; git pull</code></span></li><li><i>2</i><span><code>cd labs</code> → <code>bash download.sh</code> (모델까지 받음) → <code>bash setup.sh</code></span></li><li><i>3</i><span>새 탭의 labs 폴더에서 <code>bash kiro-login.sh</code></span></li><li><i>4</i><span>Gemini 키: <code>vim "+/^GEMINI_API_KEY=" .env</code><br><code>A</code> → 붙여 넣기 → <code>Esc</code> → <code>:wq</code> → Enter</span></li><li><i>5</i><span><code>uv run check.py</code>로 확인하고 <a href="#s36">36번 장</a>부터 같이</span></li></ul></dd>
+    <dt>처음 설치하면</dt><dd><ul><li><span><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows:</i> PowerShell(<b>관리자 권한</b>)에서 <code>wsl --install -d Ubuntu-24.04</code> → 재부팅</span></li><li><span><i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg>macOS:</i> 터미널에서 <code>xcode-select --install</code></span></li><li><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/terminal-guide.md#0-준비" target="_blank" rel="noopener">터미널 가이드 0번</a>대로 실습 저장소를 받고, 위의 2번부터</span></li></ul></dd>
+    <dt>그 밖에</dt><dd><ul><li><span>노트북 열기 <code>uv run jupyter lab</code> · Docker 설치 53번 장<br>내 그래픽카드로 답하기: 노트북 첫 셀의 <code># NOTE</code></span></li></ul></dd>
   </dl>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
@@ -1786,6 +1785,8 @@ kiro-cli: command not found</pre></div><div><small>이렇게 고칩니다</small
   fit();
   if (all) openOv();
   window.addEventListener('resize', fit);
+  // 장 안의 "47번 장" 같은 링크(#s47)를 누르면 그 장으로 간다
+  window.addEventListener('hashchange', () => { const h = /^#s(\d+)$/.exec(location.hash); if (h) show(parseInt(h[1], 10) - 1, true); });
 })();
 </script>
 </body>

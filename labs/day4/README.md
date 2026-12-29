@@ -738,7 +738,7 @@ code ~/my-energy-service/.env.local    # 편집기에 파일이 열립니다
 ```
 
 둘째 줄(`LLM_PROVIDER=ollama`)은 이미 적혀 있으니 있는지만 봅니다.  
-`code`가 안 되면 `nano ~/my-energy-service/.env.local`로 고칩니다(저장 `Ctrl + O`와 Enter, 닫기 `Ctrl + X`).
+`code`가 안 되면 `vi "+/^PREDICT_URL=" ~/my-energy-service/.env.local`로 고칩니다(`A` → 붙여 넣기 → `Esc` → `:wq` → Enter).
 
 두 줄이 아래처럼 되면 됩니다.
 
