@@ -6,7 +6,16 @@
 - 빈칸 채우기는 없습니다.  
   바꿔 볼 곳은 "🔧 바꿔 보기"로 안내합니다.
 
-## 빠른 시작: Codespaces (수업)
+## 빠른 시작: 내 실습 서버 (3일차부터)
+
+1. 강사가 준 **내 번호의 주소**(`https://`로 시작)를 브라우저에서 엽니다.
+2. **내 비밀번호**를 넣고 **들어가기**를 누릅니다.
+3. 왼쪽 목록에서 `labs/.env`를 열어 Gemini 키를 넣습니다(처음 한 번).
+
+설치할 것은 없습니다.  
+자세한 것은 [내 실습 서버로 실습하기](../guides/stuck-guide.md#내-실습-서버로-실습하기)에 있습니다.
+
+## Codespaces로 하기 (1일차, 2일차)
 
 1. [실습 저장소](https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student)에서 **Code → Codespaces → Create codespace on main**을 누릅니다.
 2. 저절로 설치되고 **✅ Codespaces 준비 끝**이 나옵니다(5분쯤).

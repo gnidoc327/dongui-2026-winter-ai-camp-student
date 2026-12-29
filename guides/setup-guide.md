@@ -1,7 +1,7 @@
 # 개발환경 세팅 가이드 (Windows 10·11 / macOS)
 
-> **수업은 Codespaces(브라우저)로 합니다.**  
-> 그 방법은 [브라우저에서 실습하기](stuck-guide.md#브라우저에서-실습하기-github-codespaces)에 있고, 설치할 것이 없습니다.
+> **수업은 브라우저로 합니다. 3일차부터는 [내 실습 서버](stuck-guide.md#내-실습-서버로-실습하기), 1일차와 2일차는 Codespaces입니다.**  
+> Codespaces로 하는 방법은 [브라우저에서 실습하기](stuck-guide.md#브라우저에서-실습하기-github-codespaces)에 있고, 설치할 것이 없습니다.
 >
 > 이 문서는 **내 노트북에 직접 설치해서 하고 싶은 사람**만 봅니다.  
 > 4-2(Gemini 키 만들기)는 Codespaces에서도 같습니다.

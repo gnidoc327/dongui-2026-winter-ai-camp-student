@@ -241,7 +241,8 @@ git config --global user.email "GitHub에 가입한 메일"
 
 **할 일**: 1일차 2교시에 모델을 받은 명령을 한 번 더 실행합니다.
 
-- Codespaces에는 Docker와 Node.js가 이미 있습니다.
+- 실습 서버에는 Docker와 Node.js가 있고, 이미지와 패키지도 미리 받아 두었습니다.  
+  그래도 한 번 쳐서 `✅ 내려받기 끝`이 나오는지 봅니다.
 - NOTE: WSL2를 설정하신 분들은 Docker Desktop을 켜고, Node.js까지 설치한 뒤에 합니다([Kiro 가이드 6-1](../../guides/kiro-setup-guide.md#6-1-nodejs-설치-playwright용-5교시)).
 
 ```bash
@@ -749,7 +750,8 @@ LLM_PROVIDER=ollama
 
 - 첫 줄은 방금 복사한 줄 그대로입니다(위에서는 가운데를 `…`로 줄였습니다).
 - 둘째 줄은 키 없이 로컬 Ollama를 쓰겠다는 뜻입니다.  
-  Codespaces에서는 그대로 두고, 화면의 챗봇 칸에서 **Gemini**를 골라 내 키를 넣습니다.
+  실습 서버에서도 그대로 둡니다.  
+  더 빠르고 정확한 답이 필요하면 화면의 챗봇 칸에서 **Gemini**를 골라 내 키를 넣습니다.
 - `gemma3:1b`를 쓰는 사람은 `OLLAMA_MODEL=gemma3:1b`로도 바꿉니다.
 - `.env.local`은 GitHub에 올라가지 않습니다.
 
@@ -763,12 +765,13 @@ npm run dev                                        # http://localhost:3000
 
 ▲ **네모 1**: 브라우저에서 이 주소(`http://localhost:3000`)를 엽니다.<br>**네모 2**: `Ready`가 나오면 서비스가 켜진 것입니다.<br>명령이 끝나지 않고 멈춰 있는 것이 정상입니다.
 
-**Codespaces에서는 `localhost`가 바로 안 열립니다.**
+**실습 서버에서는 `localhost`가 바로 안 열립니다.**  
+내 노트북이 아니라 서버 안에서 돌기 때문입니다.
 
 1. 편집기 아래쪽 **포트(PORTS)** 탭을 누릅니다.
 2. **3000** 줄의 주소를 누릅니다(`Ctrl/Cmd`를 누른 채 클릭).
-3. 처음에는 확인 화면이 나옵니다.  
-   **Continue**를 누릅니다.
+3. 새 탭에 서비스 화면이 열립니다.  
+   주소는 `https://내 서버 주소:13000`이고, 로그인한 나만 볼 수 있습니다.
 
 이 문서에 나오는 `http://localhost:3000`은 모두 이 주소로 바꿔 읽습니다.  
 `/check`는 그 주소 끝에 붙입니다.
@@ -1548,7 +1551,8 @@ Kiro가 두 번 되묻습니다.
 2. 알려 준 것을 끕니다.
    - `npm run dev`: 그 창에서 `Ctrl + C`
    - Kiro CLI: `/quit`
-3. https://github.com/codespaces 에서 내 것의 `…` → **Stop codespace**를 누릅니다.
+3. 브라우저 탭을 닫습니다.  
+   실습 서버는 강사가 끄고 켭니다. 파일은 그대로 남습니다.
 4. (NOTE: WSL2를 설정하신 분들만) JupyterLab과 Docker Desktop을 끈 뒤 PowerShell에서 `wsl --shutdown`을 실행합니다.
    - WSL이 잡고 있던 메모리가 바로 돌아옵니다.
    - 열려 있는 WSL2(Ubuntu) 터미널이 모두 닫히니 하던 일을 저장한 뒤에 합니다.
@@ -1562,7 +1566,7 @@ Kiro가 두 번 되묻습니다.
   - 끝에 나오는 `PREDICT_URL=` 주소는 전과 같아서 `.env.local`은 그대로 둡니다(다르게 나오면 그 줄로 바꿉니다).
 - **다시 켤 때**는 이 순서입니다.  
   3일차 것을 켜는 법까지는 [정리 가이드](../../guides/cleanup-guide.md) 1절 '다시 켤 때'에 있습니다.
-  - 쓰던 Codespace를 엽니다(WSL2는 Docker Desktop을 켭니다).
+  - 내 실습 서버를 엽니다(WSL2는 Docker Desktop을 켭니다).
   - labs 폴더에서 `(cd day4 && docker compose up -d --wait)`
   - 서비스 폴더(`~/my-energy-service`)에서 `npm run dev`
 - `docker compose down`만 하면 Floci가 따로 띄운 컨테이너(`floci-aws-ecr-registry`)가 남습니다.  
@@ -1581,7 +1585,7 @@ Kiro가 두 번 되묻습니다.
 | 예측 서버 오류 / 연결 실패 / `응답이 JSON 이 아닙니다` | labs 폴더에서 `uv run python day4/lambda/check_aws.py` (대개 가짜 AWS를 껐다 켜서 함수가 사라진 것 → `bash day4/lambda/deploy_floci.sh` 다시).<br>이 검사가 통과하는데도 그러면 주소가 잘린 것입니다.<br>맨 끝의 `PREDICT_URL=` 줄을 `.env.local`에 다시 복사합니다 |
 | `앞쪽 데이터가 부족해 예측할 수 없습니다`, 그래프 자리에 `이 기간에는 데이터가 없습니다` | 날짜를 바꾸지 않았는데 나오면 DB가 비어 있습니다.<br>labs 폴더에서 `uv run python day4/db/load_to_postgres.py` |
 | `update_model.sh`가 `예측 서버가 없습니다`로 멈춤 | 가짜 AWS를 껐다 켜서 올려 둔 것이 사라졌습니다.<br>labs 폴더에서 `bash day4/lambda/deploy_floci.sh`를 한 뒤 다시 |
-| `Cannot connect to the Docker daemon` | 1분쯤 기다렸다 다시.<br>그래도 나오면 Codespace를 멈췄다 켭니다(WSL2는 Docker Desktop을 켭니다) |
+| `Cannot connect to the Docker daemon` | 1분쯤 기다렸다 다시.<br>그래도 나오면 `sudo systemctl restart docker`를 칩니다(WSL2는 Docker Desktop을 켭니다) |
 | 배포한 사이트의 예측 칸에 "예측 서버는 내 노트북에서만 동작합니다" | 고장이 아닙니다(3-4절).<br>예측은 내 노트북의 http://localhost:3000 에서 봅니다 |
 | 어디가 안 되는지 모르겠음 | 서비스는 `npm run check` 또는 `/check`, 예측 서버는 `check_aws.py`.<br>**처음 나온 ❌부터** 고치기 |
 | 챗봇 "Ollama에 연결하지 못했습니다" | Ollama가 켜져 있는지 보고, 챗봇 칸의 **Ollama 연결이 안 되나요?** 를 차례로 따라 함 |

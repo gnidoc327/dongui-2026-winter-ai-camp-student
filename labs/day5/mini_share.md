@@ -24,7 +24,7 @@
 > 팀에서 배포하는 길을 고르면 배포 담당은 4일차에 배포해 본 사람이 맡습니다.
 
 어제 수업 끝에 모두 껐습니다.  
-쓰던 Codespace를 열고 아래를 실행합니다(WSL2는 Docker Desktop을 먼저 켭니다).
+내 실습 서버를 열고 아래를 실행합니다(WSL2는 Docker Desktop을 먼저 켭니다).
 
 ```bash
 cd ~/dongui-2026-winter-ai-camp-student/labs
