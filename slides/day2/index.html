@@ -500,6 +500,7 @@ svg.os { width: .95em; height: .95em; vertical-align: -.12em; margin-right: .28e
 /* 여기서 하는 곳: 장 오른쪽 위 (tools/slides/where.py) */
 .where { position: absolute; top: 8px; right: 88px; display: flex; gap: 8px; font-size: 16px; font-weight: 700; color: var(--ink); }
 .where span { display: inline-flex; align-items: center; padding: 4px 12px 4px 10px; border-radius: 999px; background: #F1F3F6; }
+.where a.wsl { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--hema); color: var(--hema); text-decoration: none; }
 .where svg.os { width: 1.2em; height: 1.2em; margin-right: .4em; }
 i.osw { font-style: normal; white-space: nowrap; }
 </style>
@@ -562,7 +563,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 
 <section class="slide">
   <div class="crumb"><b>Day 2</b> - 1교시 : 센서 데이터 다루기</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>먼저 Codespace부터 켭니다</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:14px">
@@ -643,6 +644,7 @@ uv run jupyter lab</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 2</b> - 1교시 : 센서 데이터 다루기</div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>오늘 실습: 어디까지 하고, 무엇이 보이면 되나</h2>
   <table class="tbl wide fix" style="margin-top:4px; font-size:18px">
     <colgroup><col style="width:5.7%"><col style="width:25.5%"><col style="width:25.5%"><col style="width:43.3%"></colgroup><thead><tr><th>교시</th><th>여는 노트북 (labs/day2/ 폴더)</th><th>수업에서 할 곳</th><th>이것이 보이면 된 것</th></tr></thead>
@@ -686,7 +688,7 @@ uv run jupyter lab</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 2</b> - 1교시 : 센서 데이터 다루기</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>Kiro Steering: 규칙을 한 번만 알려 주기</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:13px">
@@ -744,7 +746,7 @@ kiro-cli --v3
 
 <section class="slide">
   <div class="crumb"><b>Day 2</b> - 2교시 : 전력 데이터 탐색</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>실습에서 보는 것</h2>
   <div class="cols3" style="margin-top:26px">
     <div><h3>설비별 순위</h3><p><span class="bl"><span>6호기·PM-3가 가장 많이 씀</span><span>3교대와 2교대 설비의 차이</span></span></p></div>
@@ -823,7 +825,7 @@ kiro-cli --v3
 
 <section class="slide">
   <div class="crumb"><b>Day 2</b> - 3교시 : LLM 활용</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>쉬어 가기: 세종대왕이 맥북을 던졌다고요?</h2>
   <div class="cols tight18" style="grid-template-columns: 1fr 1fr; gap:48px; margin-top:20px; flex:none">
     <div><h3 style="font-size:22px; margin-bottom:12px">ChatGPT에게 물었더니 (2023년)</h3><div class="chat"><div class="q">조선왕조실록에 기록된 세종대왕의<br>맥북프로 던짐 사건에 대해 알려줘</div><div class="a">훈민정음 초고를 쓰던 중 담당자에게 분노해<br><b>맥북프로와 함께 그를 방으로 던진 사건</b>입니다.</div><div class="a good">한 달 뒤 GPT-4: "역사적으로 <b>불가능한 일</b>입니다"</div><small>기사에 실린 문답을 줄여 옮긴 글 (실제 화면 아님)</small></div></div>
@@ -930,7 +932,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 2</b> - 4교시 : 사용량 예측</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>Baseline(견줄 기준)보다 나은가? <span style="font-size:26px; color:var(--muted); font-weight:500"><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_04_forecast.ipynb" target="_blank" rel="noopener" title="labs/day2/2_04_forecast.ipynb">노트북 2-4</a></span></h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px">
     <div class="steps" style="gap:16px">
@@ -955,7 +957,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 2</b> - 4교시 : 사용량 예측</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
   <h2>Kiro Hooks: 저장할 때마다 품질 자동 점검</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:13px">
@@ -1016,7 +1018,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 2</b> - 5교시 : 이상탐지</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>이상을 찾는 두 방법</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:24px; flex:none">
     <div><h3>z-점수: 평소 범위를 벗어났나</h3>
@@ -1088,7 +1090,7 @@ mae(test.y, model.predict(test[FEATURES]))</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 2</b> - 6교시 : LLM 리포트 자동화</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>Tool Calling(도구 호출): 실행은 우리 코드가</h2>
   <div class="pipe" style="margin-top:20px">
     <div class="lab">흐름</div>

@@ -500,6 +500,7 @@ svg.os { width: .95em; height: .95em; vertical-align: -.12em; margin-right: .28e
 /* 여기서 하는 곳: 장 오른쪽 위 (tools/slides/where.py) */
 .where { position: absolute; top: 8px; right: 88px; display: flex; gap: 8px; font-size: 16px; font-weight: 700; color: var(--ink); }
 .where span { display: inline-flex; align-items: center; padding: 4px 12px 4px 10px; border-radius: 999px; background: #F1F3F6; }
+.where a.wsl { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--hema); color: var(--hema); text-decoration: none; }
 .where svg.os { width: 1.2em; height: 1.2em; margin-right: .4em; }
 i.osw { font-style: normal; white-space: nowrap; }
 </style>
@@ -642,7 +643,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 
 <section class="slide">
   <div class="crumb"><b>Day 4</b> - 1교시 : 서비스 구조와 Kiro&nbsp;Specs</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
   <h2>Kiro Specs: 만들기 전에 적는다</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
@@ -697,9 +698,9 @@ kiro-cli --v3
   <footer class="foot"><span>동의대 동계 AI 교육 · 4일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide" style="--z:1.04">
+<section class="slide">
   <div class="crumb"><b>Day 4</b> - 2교시 : 첫 배포</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span></div>
   <h2>첫 배포: 복사 → GitHub → Vercel</h2>
   <div class="cols" style="grid-template-columns:1fr 1fr; gap:44px; margin-top:16px; flex:none">
     <div class="steps" style="gap:16px">
@@ -720,7 +721,7 @@ kiro-cli --v3
 
 <section class="slide">
   <div class="crumb"><b>Day 4</b> - 2교시 : 첫 배포</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
   <h2>어디가 안 됐는지 바로 보이게: 검사 도구</h2>
   <div class="cols" style="grid-template-columns:1fr 1.25fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:16px">
@@ -761,9 +762,9 @@ kiro-cli --v3
   <footer class="foot"><span>동의대 동계 AI 교육 · 4일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide" style="--z:1.04">
+<section class="slide">
   <div class="crumb"><b>Day 4</b> - 3교시 : 데이터 연결</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
   <h2>데이터 연결: DB 만들기 → 넣기 → 다시 배포</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
@@ -866,7 +867,7 @@ CMD [<span class="k">"app.handler"</span>]</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 4</b> - 4교시 : 모델 연결</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
   <h2>내 노트북에서 예측 서버 올리고 화면 띄우기</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:16px; flex:none">
     <div class="steps" style="gap:18px">
@@ -896,9 +897,9 @@ cd ~/my-energy-service &amp;&amp; npm run check</pre>
   <footer class="foot"><div class="src">따라 할 문서: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#3-1-예측-서버-올리기-docker-이미지--lambda" target="_blank" rel="noopener">4일차 README 3-1절</a>, <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#3-2-내-노트북의-화면에서-예측-확인하기" target="_blank" rel="noopener">4일차 README 3-2절</a></div><span>동의대 동계 AI 교육 · 4일차</span><span class="pg"></span></footer>
 </section>
 
-<section class="slide" style="--z:1.18">
+<section class="slide">
   <div class="crumb"><b>Day 4</b> - 4교시 : 모델 연결</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
   <h2>S3 연동: 이미지는 그대로, 모델만 바꾸기</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
@@ -941,7 +942,7 @@ bash day4/lambda/update_model.sh</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 4</b> - 4교시 : 모델 연결</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
   <h2>Kiro Powers(MCP)로 AWS 다루기 (가짜 AWS)</h2>
   <div class="cols3" style="margin-top:34px">
     <div><h3>문서 찾기</h3><p><span class="bl"><span><code>aws-knowledge</code> MCP</span><span>AWS 공식 문서를 찾아 답함</span><span><b>물어보기</b><br>"Lambda 함수 URL이 무엇인지"</span></span></p></div>
@@ -967,7 +968,7 @@ bash day4/lambda/update_model.sh</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 4</b> - 5교시 : LLM 기능과 키 관리</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
   <h2>서비스에 LLM 리포트 붙이기</h2>
   <div class="cols" style="grid-template-columns:1.25fr 1fr; gap:44px; margin-top:16px; flex:none">
     <div class="steps" style="gap:16px">
@@ -1040,7 +1041,7 @@ bash day4/lambda/update_model.sh</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 4</b> - 5교시 : LLM 기능과 키 관리</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
   <h2>Aside MCP 설치 (선택)</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:16px; flex:none">
     <div class="steps" style="gap:18px">
@@ -1072,7 +1073,7 @@ kiro-cli mcp add --name playwright \
 
 <section class="slide divider">
   <div class="part"><b class="pd">Day 4</b> - 6교시<span class="pk"><div class="kinds"><em class="kind p">실습: 내 주제</em></div></span></div>
-  <div class="where"><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
   <h2>개인 미니 프로젝트</h2>
   <p class="lede">Kiro에게 시켜 내 주제로 <strong>한 가지만</strong> 바꾸고 다시 배포합니다.</p>
   <dl class="todo">
@@ -1084,7 +1085,7 @@ kiro-cli mcp add --name playwright \
 
 <section class="slide">
   <div class="crumb"><b>Day 4</b> - 6교시 : 개인 미니 프로젝트</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
   <h2>Kiro로 바꿔 보기: 이렇게 시킵니다</h2>
   <table class="tbl wide fix calm" style="margin-top:14px; font-size:18px">
     <colgroup><col style="width:14.4%"><col style="width:85.6%"></colgroup><thead><tr><th>바꾸고 싶은 것</th><th>Kiro에게 이렇게 (전체 문장은 <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day4/README.md#5-개인-미니-프로젝트-6교시" target="_blank" rel="noopener">4일차 README 5절</a>)</th></tr></thead>
@@ -1120,7 +1121,7 @@ kiro-cli mcp add --name playwright \
 
 <section class="slide">
   <div class="crumb"><b>Day 4</b> - 6교시 : 개인 미니 프로젝트</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
   <h2>수업이 끝나면: 끄기 (지우기는 발표 뒤)</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">

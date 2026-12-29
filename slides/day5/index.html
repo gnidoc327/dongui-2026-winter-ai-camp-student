@@ -500,6 +500,7 @@ svg.os { width: .95em; height: .95em; vertical-align: -.12em; margin-right: .28e
 /* 여기서 하는 곳: 장 오른쪽 위 (tools/slides/where.py) */
 .where { position: absolute; top: 8px; right: 88px; display: flex; gap: 8px; font-size: 16px; font-weight: 700; color: var(--ink); }
 .where span { display: inline-flex; align-items: center; padding: 4px 12px 4px 10px; border-radius: 999px; background: #F1F3F6; }
+.where a.wsl { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--hema); color: var(--hema); text-decoration: none; }
 .where svg.os { width: 1.2em; height: 1.2em; margin-right: .4em; }
 i.osw { font-style: normal; white-space: nowrap; }
 </style>
@@ -554,7 +555,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 
 <section class="slide">
   <div class="crumb"><b>Day 5</b> - 1교시 : 미니 프로젝트 공유</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>먼저 Codespace부터 켭니다</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:14px">
@@ -595,7 +596,7 @@ uv run jupyter lab</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 5</b> - 1교시 : 미니 프로젝트 공유</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span></div>
   <h2>마저 끝내고, 서로 열어 보기</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
@@ -667,7 +668,7 @@ uv run jupyter lab</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 5</b> - 2교시 : 제조 데이터 연계</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>실습: 노트북 5-2를 5절까지</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
@@ -723,7 +724,7 @@ uv run jupyter lab</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 5</b> - 3교시 : 예제 프로젝트 1</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
   <h2>예제 프로젝트 1: 보고, 예측하고, 경보하기</h2>
   <div class="pics" style="grid-template-columns:1fr 1fr 1fr">
     <div><h3>01 설비 대시보드</h3><img src="../img/crop-ex1.jpg" alt="01 설비 대시보드"><span class="bl"><span>설비별 사용량과 요금을 한눈에</span><span>설비 3대 한 주 <b>4,234kWh, 55만 원</b></span><span>배운 곳: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_01_sensor_data.ipynb" target="_blank" rel="noopener" title="labs/day2/2_01_sensor_data.ipynb">노트북 2-1</a>, <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_02_eda_cost.ipynb" target="_blank" rel="noopener" title="labs/day2/2_02_eda_cost.ipynb">노트북 2-2</a></span></span></div>
@@ -736,7 +737,7 @@ uv run jupyter lab</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 5</b> - 3교시 : 예제 프로젝트 1</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
   <h2>보고 끝내지 말고 돌려 보기 (20분씩)</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
@@ -761,7 +762,7 @@ uv run jupyter lab</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 5</b> - 4교시 : 예제 프로젝트 2</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
   <h2>예제 프로젝트 2: LLM과 돈으로 잇기</h2>
   <div class="pics" style="grid-template-columns:1fr 1fr 1fr">
     <div><h3>04 탄소 리포트</h3><img src="../img/crop-ex4.jpg" alt="04 탄소 리포트"><span class="bl"><span><b>숫자는 코드가</b>, 글은 LLM이</span><span>3월 48,879kWh, 탄소 22.45톤</span><span>배운 곳: <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_02_eda_cost.ipynb" target="_blank" rel="noopener" title="labs/day2/2_02_eda_cost.ipynb">노트북 2-2</a>, <a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day2/2_06_llm_report.ipynb" target="_blank" rel="noopener" title="labs/day2/2_06_llm_report.ipynb">노트북 2-6</a></span></span></div>
@@ -774,7 +775,7 @@ uv run jupyter lab</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 5</b> - 4교시 : 예제 프로젝트 2</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
   <h2>예제 프로젝트 2: 에이전트가 팀으로</h2>
   <table class="tbl wide fix" style="margin-top:22px; font-size:18px">
     <colgroup><col style="width:24.3%"><col style="width:28.1%"><col style="width:47.7%"></colgroup><thead><tr><th>예제</th><th>누가 일하나</th><th>시연 결과 (답은 매번 조금 다름)</th></tr></thead>
@@ -923,7 +924,7 @@ uv run jupyter lab</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 5</b> - 6교시 : 프로젝트 OT</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
   <h2>프로젝트에서 계속 쓰는 말</h2>
   <table class="tbl wide fix calm" style="margin-top:22px; font-size:19px">
     <colgroup><col style="width:23.5%"><col style="width:34.6%"><col style="width:41.9%"></colgroup><thead><tr><th>말</th><th>한 줄 뜻</th><th>우리 팀이 할 일</th></tr></thead>

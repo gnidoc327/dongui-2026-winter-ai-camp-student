@@ -500,6 +500,7 @@ svg.os { width: .95em; height: .95em; vertical-align: -.12em; margin-right: .28e
 /* 여기서 하는 곳: 장 오른쪽 위 (tools/slides/where.py) */
 .where { position: absolute; top: 8px; right: 88px; display: flex; gap: 8px; font-size: 16px; font-weight: 700; color: var(--ink); }
 .where span { display: inline-flex; align-items: center; padding: 4px 12px 4px 10px; border-radius: 999px; background: #F1F3F6; }
+.where a.wsl { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--hema); color: var(--hema); text-decoration: none; }
 .where svg.os { width: 1.2em; height: 1.2em; margin-right: .4em; }
 i.osw { font-style: normal; white-space: nowrap; }
 </style>
@@ -700,7 +701,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 
 <section class="slide">
   <div class="crumb"><b>Day 1</b> - 2교시 : 개발환경 구축 1</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
+  <div class="where"><a class="wsl" href="#s48">WSL2는 부록</a><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
   <h2>내 Codespace 만들기</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:14px">
@@ -727,7 +728,7 @@ bash labs/codespaces.sh; exec bash</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 1</b> - 2교시 : 개발환경 구축 1</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
+  <div class="where"><a class="wsl" href="#s48">WSL2는 부록</a><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
   <h2>설치 확인: Python과 uv</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
@@ -777,7 +778,7 @@ python3 check.py
 
 <section class="slide">
   <div class="crumb"><b>Day 1</b> - 2교시 : 개발환경 구축 1</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="#s48">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>노트북: 설명과 코드가 한 화면에</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
@@ -801,7 +802,7 @@ python3 check.py
 
 <section class="slide">
   <div class="crumb"><b>Day 1</b> - 2교시 : 개발환경 구축 1</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
+  <div class="where"><a class="wsl" href="#s48">WSL2는 부록</a><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
   <h2>Codespace 켜고 끄기</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
@@ -900,7 +901,7 @@ python3 check.py
 
 <section class="slide">
   <div class="crumb"><b>Day 1</b> - 3교시 : 개발환경 구축 2</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
+  <div class="where"><a class="wsl" href="#s48">WSL2는 부록</a><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
   <h2>Kiro 로그인: 명령 한 줄</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
@@ -927,7 +928,7 @@ kiro-cli --v3</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 1</b> - 3교시 : 개발환경 구축 2</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
+  <div class="where"><a class="wsl" href="#s48">WSL2는 부록</a><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
   <h2>Kiro를 얼마나 썼는지 보기</h2>
   <div class="pics" style="grid-template-columns:1fr 1fr">
     <div><h3>IDE: 오른쪽 아래 숫자 누르기</h3>
@@ -1052,7 +1053,7 @@ kiro-cli --v3</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 1</b> - 4교시 : 개발환경 구축 3</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="#s48">WSL2는 부록</a><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>Gemini 키: 만들고, 복사하고, 붙여 넣기</h2>
   <div class="pics" style="grid-template-columns:1fr 1fr">
     <div><h3>1. API 키 만들기</h3><img src="../img/crop-gemini-make.jpg" alt="1. API 키 만들기"><span class="bl"><span><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><code>aistudio.google.com/apikey</code></a> 에 개인 구글 계정으로 로그인</span><span>오른쪽 위 <b>API 키 만들기</b></span></span></div>
@@ -1076,7 +1077,7 @@ kiro-cli --v3</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 1</b> - 5교시 : 환경 점검</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
+  <div class="where"><a class="wsl" href="#s48">WSL2는 부록</a><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
   <h2>점검은 명령 하나로: <code>uv run check.py</code></h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
@@ -1101,7 +1102,7 @@ kiro-cli --v3</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 1</b> - 5교시 : 환경 점검</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
+  <div class="where"><a class="wsl" href="#s48">WSL2는 부록</a><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span></div>
   <h2>막히는 곳: 이렇게 고칩니다</h2>
   <div class="fixes">
     <div class="stuck nopic"><div><h3>폴더나 uv가 없음</h3><small>화면에 이렇게 보입니다</small><pre>No such file or directory
@@ -1314,7 +1315,7 @@ kiro-cli: command not found</pre></div><div><small>이렇게 고칩니다</small
 
 <section class="slide">
   <div class="crumb"><b>Day 1</b> - 6교시 : AI·머신러닝 기초</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="#s48">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>Overfitting(과적합): 외우면 새 데이터에서 틀립니다 <span style="font-size:26px; color:var(--muted); font-weight:500"><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/labs/day1/1_06_ml_basics.ipynb" target="_blank" rel="noopener" title="labs/day1/1_06_ml_basics.ipynb">노트북 1-6</a></span></h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px">
     <div class="steps" style="gap:16px">
@@ -1372,8 +1373,27 @@ kiro-cli: command not found</pre></div><div><small>이렇게 고칩니다</small
   <dl class="todo">
     <dt>이미 WSL2를<br>설정했으면</dt><dd><ul><li><i>1</i><span><code>cd ~/dongui-2026-winter-ai-camp-student</code> → <code>git stash; git pull</code></span></li><li><i>2</i><span><code>cd labs</code> → <code>bash download.sh</code> (모델까지 받음) → <code>bash setup.sh</code></span></li><li><i>3</i><span>새 탭의 labs 폴더에서 <code>bash kiro-login.sh</code></span></li><li><i>4</i><span>Gemini 키: <code>vim "+/^GEMINI_API_KEY=" .env</code><br><code>A</code> → 붙여 넣기 → <code>Esc</code> → <code>:wq</code> → Enter</span></li><li><i>5</i><span><code>uv run check.py</code>로 확인하고 <a href="#s36">36번 장</a>부터 같이</span></li></ul></dd>
     <dt>처음 설치하면</dt><dd><ul><li><span><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>Windows:</i> PowerShell(<b>관리자 권한</b>)에서 <code>wsl --install -d Ubuntu-24.04</code> → 재부팅</span></li><li><span><i class="osw"><svg class="os" role="img" aria-label="macOS"><use href="#os-mac"/></svg>macOS:</i> 터미널에서 <code>xcode-select --install</code></span></li><li><span><a href="https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/terminal-guide.md#0-준비" target="_blank" rel="noopener">터미널 가이드 0번</a>대로 실습 저장소를 받고, 위의 2번부터</span></li></ul></dd>
-    <dt>그 밖에</dt><dd><ul><li><span>노트북 열기 <code>uv run jupyter lab</code> · Docker 설치 53번 장<br>내 그래픽카드로 답하기: 노트북 첫 셀의 <code># NOTE</code></span></li></ul></dd>
+    <dt>그 밖에</dt><dd><ul><li><span>노트북 열기 <code>uv run jupyter lab</code> · Docker 설치 54번 장<br>내 그래픽카드로 답하기: 노트북 첫 셀의 <code># NOTE</code></span></li></ul></dd>
   </dl>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
+</section>
+
+<section class="slide">
+  <div class="crumb"><b>Day 1</b> - 부록</div>
+  <h2>WSL2에서는 이렇게 바꿔서 합니다</h2>
+  <table class="tbl wide fix" style="margin-top:22px; font-size:17px">
+    <colgroup><col style="width:38%"><col style="width:62%"></colgroup><thead><tr><th>장표에 이렇게 나오면 (Codespaces)</th><th><i class="osw"><svg class="os" role="img" aria-label="Windows"><use href="#os-win"/></svg>WSL2에서는</i></th></tr></thead>
+    <tbody>
+      <tr><td>Codespace 켜기, 새 터미널</td><td>시작 메뉴의 <b>Ubuntu 24.04</b> (WSL2 터미널)</td></tr>
+      <tr><td>왼쪽 목록에서 노트북 열기, 커널 고르기</td><td><span class="bl"><span>labs 폴더에서 <code>uv run jupyter lab</code> → 나온 주소를 브라우저에서 열기</span><span>커널은 고르지 않아도 됩니다</span></span></td></tr>
+      <tr><td>왼쪽 목록에서 파일 고치기<br>(<code>.env</code>, Steering, Hook)</td><td>labs 폴더에서 <code>vim 파일이름</code> → <code>i</code> → 고치기 → <code>Esc</code> → <code>:wq</code></td></tr>
+      <tr><td><b>포트(PORTS)</b> 탭의 3000, 7860</td><td>브라우저에서 <code>http://localhost:3000</code>, <code>http://localhost:7860</code></td></tr>
+      <tr><td>Ollama 설치, 모델 받기</td><td><span class="bl"><span><code>bash download.sh</code>가 이미 받아 둡니다</span><span>그래픽카드로 답하기: <code>.env</code>에 <code>LLM_PROVIDER=ollama</code></span></span></td></tr>
+      <tr><td><code>docker compose</code> (3일차부터)</td><td><b>Docker Desktop</b>을 먼저 켭니다 (54번 장)</td></tr>
+      <tr><td>Stop codespace</td><td>JupyterLab은 <code>Ctrl + C</code> 두 번, Docker Desktop도 끕니다</td></tr>
+    </tbody>
+  </table>
+  <div class="punch" style="margin-top:18px; font-size:18px">Kiro CLI, <code>git pull</code>, <code>uv run</code>, <code>bash</code> 명령은 <strong>모두 똑같습니다</strong></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
 </section>
 

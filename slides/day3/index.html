@@ -500,6 +500,7 @@ svg.os { width: .95em; height: .95em; vertical-align: -.12em; margin-right: .28e
 /* 여기서 하는 곳: 장 오른쪽 위 (tools/slides/where.py) */
 .where { position: absolute; top: 8px; right: 88px; display: flex; gap: 8px; font-size: 16px; font-weight: 700; color: var(--ink); }
 .where span { display: inline-flex; align-items: center; padding: 4px 12px 4px 10px; border-radius: 999px; background: #F1F3F6; }
+.where a.wsl { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--hema); color: var(--hema); text-decoration: none; }
 .where svg.os { width: 1.2em; height: 1.2em; margin-right: .4em; }
 i.osw { font-style: normal; white-space: nowrap; }
 </style>
@@ -560,7 +561,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 
 <section class="slide">
   <div class="crumb"><b>Day 3</b> - 1교시 : 딥러닝 시계열 예측</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>먼저 Codespace부터 켭니다</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:14px">
@@ -589,7 +590,7 @@ uv run jupyter lab</pre>
 
 <section class="slide divider">
   <div class="part"><b class="pd">Day 3</b> - 1교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-1</em></div></span></div>
-  <div class="where"><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>Deep Learning(딥러닝) 시계열 예측</h2>
   <p class="lede">어제의 예측을 신경망으로 다시 풀어 트리 모델과 견줍니다.</p>
   <dl class="todo">
@@ -666,7 +667,7 @@ uv run jupyter lab</pre>
 
 <section class="slide divider">
   <div class="part"><b class="pd">Day 3</b> - 2교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-2</em></div></span></div>
-  <div class="where"><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>Embedding(임베딩)과 벡터 검색</h2>
   <p class="lede">글의 뜻을 숫자 여러 개(벡터)로 바꿔, 뜻이 비슷한 글을 찾습니다.</p>
   <dl class="todo">
@@ -808,7 +809,7 @@ uv run jupyter lab</pre>
 
 <section class="slide divider">
   <div class="part"><b class="pd">Day 3</b> - 3교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-3</em></div></span></div>
-  <div class="where"><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>RAG: 찾아서 보여 주고 답하게</h2>
   <p class="lede">질문과 비슷한 문서 조각을 찾아, LLM에게 같이 보여 주고 답하게 합니다.</p>
   <dl class="todo">
@@ -869,7 +870,7 @@ uv run jupyter lab</pre>
 
 <section class="slide divider">
   <div class="part"><b class="pd">Day 3</b> - 4교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-4</em></div></span></div>
-  <div class="where"><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>Multi-agent(멀티에이전트) 1: 전문가</h2>
   <p class="lede">문서에 없는 답은 데이터에 있습니다.<br>도구를 골라 쓰는 LLM에게 맡깁니다.</p>
   <dl class="todo">
@@ -965,7 +966,7 @@ uv run jupyter lab</pre>
 
 <section class="slide divider">
   <div class="part"><b class="pd">Day 3</b> - 5교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-5</em></div></span></div>
-  <div class="where"><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>Multi-agent(멀티에이전트) 2: 전문가 팀</h2>
   <p class="lede">전문가 세 명을 Orchestrator(지휘자)가 이끄는 하나의 팀으로 묶습니다.</p>
   <dl class="todo">
@@ -1014,7 +1015,7 @@ uv run jupyter lab</pre>
 
 <section class="slide divider">
   <div class="part"><b class="pd">Day 3</b> - 6교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-6</em></div></span></div>
-  <div class="where"><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>Distillation(증류):<br>큰 모델의 판단을 작은 모델에</h2>
   <p class="lede">LLM(Teacher)의 답을 모아 훨씬 작은 모델(Student)을 가르칩니다.</p>
   <dl class="todo">
@@ -1073,7 +1074,7 @@ uv run jupyter lab</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 3</b> - 6교시 : 증류</div>
-  <div class="where"><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>Distillation(증류)의 네 단계</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
