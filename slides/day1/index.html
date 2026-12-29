@@ -718,7 +718,7 @@ i.osw { font-style: normal; white-space: nowrap; }
 <span class="c"># 안 나왔거나, 어제 만든 Codespace면</span>
 <span class="c"># 터미널에 이 두 줄을 칩니다</span>
 cd /workspaces/dongui-2026-winter-ai-camp-student
-git pull; bash labs/codespaces.sh</pre>
+git stash; git pull; bash labs/codespaces.sh</pre>
   </div>
   <div class="punch" style="margin-top:20px; font-size:18px"><span class="bl"><span><code>No such file or directory</code>, <code>uv: command not found</code>가 나오면 <strong>오른쪽 두 줄</strong>을 칩니다</span><span>내 노트북에는 아무것도 설치되지 않습니다</span></span></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 1일차</span><span class="pg"></span></footer>
@@ -1104,7 +1104,7 @@ kiro-cli --v3</pre>
   <h2>막히는 곳: 이렇게 고칩니다</h2>
   <div class="fixes">
     <div class="stuck nopic"><div><h3>폴더나 uv가 없음</h3><small>화면에 이렇게 보입니다</small><pre>No such file or directory
-uv: command not found</pre></div><div><small>이렇게 고칩니다</small><span class="bl"><span>까닭: 준비 스크립트가 안 돌았음</span><span><code>cd /workspaces/dongui-2026-winter-ai-camp-student</code></span><span><code>git pull; bash labs/codespaces.sh</code></span><span>끝나면 새 터미널을 엽니다</span></span></div></div>
+uv: command not found</pre></div><div><small>이렇게 고칩니다</small><span class="bl"><span>까닭: 준비 스크립트가 안 돌았음</span><span><code>cd /workspaces/dongui-2026-winter-ai-camp-student</code></span><span><code>git stash; git pull; bash labs/codespaces.sh</code></span><span>끝나면 새 터미널을 엽니다</span></span></div></div>
     <div class="stuck nopic"><div><h3>커널이 안 보임</h3><small>화면에 이렇게 보입니다</small><pre>커널 선택
 Select Kernel</pre></div><div><small>이렇게 고칩니다</small><span class="bl"><span class="no"><i>1</i>브라우저를 새로고침</span><span class="no"><i>2</i><b>Python 환경...</b> → <b>dongui-winter-ai-labs</b></span></span></div></div>
     <div class="stuck nopic"><div><h3>Kiro가 안 됨</h3><small>화면에 이렇게 보입니다</small><pre>You are not logged in

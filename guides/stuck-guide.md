@@ -146,11 +146,11 @@ WSL2와 Docker가 씁니다.
 
    ```bash
    cd /workspaces/dongui-2026-winter-ai-camp-student
-   git pull; bash labs/codespaces.sh
+   git stash; git pull; bash labs/codespaces.sh
    ```
 
    `uv: command not found`나 `No such file or directory`가 나올 때도 이 두 줄입니다.  
-   `git pull`이 `Aborting`으로 멈추면 `git stash`를 친 뒤 다시 합니다.
+   `git stash`는 내가 고친 것을 따로 보관하는 명령입니다(꺼내기: `git stash pop`).
 
 4. 왼쪽 파일 목록에서 `labs/.env`를 열어 Gemini 키를 넣습니다.  
    빌린 컴퓨터에는 그래픽카드가 없어 로컬 모델 대신 Gemini를 씁니다.

@@ -7,6 +7,7 @@
 # 하는 일: 실습 폴더 잇기 → uv, Python, 패키지, 데이터(setup.sh) → Kiro CLI 설치
 if [ -z "${BASH_VERSION:-}" ]; then exec bash "$0" "$@"; fi
 set -u
+trap '' INT   # 편집기가 터미널에 Ctrl+C를 넣어도 끊기지 않게 (2026-12-29에 4/7에서 끊긴 적이 있다)
 cd "$(dirname "$0")" || exit 1
 ROOT="$(cd .. && pwd -P)"
 NAME=dongui-2026-winter-ai-camp-student
@@ -19,6 +20,11 @@ echo "[1/3] 실습 폴더 잇기 (~/${NAME})"
 [ "$(readlink -f "${HOME}/${NAME}" 2>/dev/null)" = "${ROOT}" ] || ln -sfn "${ROOT}" "${HOME}/${NAME}"
 # 4일차에 내 저장소로 올릴 수 있게, 수업 저장소 전용 토큰을 터미널에서 뺀다
 grep -qx 'unset GITHUB_TOKEN' "${HOME}/.bashrc" 2>/dev/null || echo 'unset GITHUB_TOKEN' >> "${HOME}/.bashrc"
+
+# 입력칸을 아랫줄로: 폴더 이름이 길어 명령을 칠 자리가 좁다
+grep -q 'dongui-prompt' "${HOME}/.bashrc" 2>/dev/null || cat >> "${HOME}/.bashrc" <<'RC'
+[ -n "${PS1:-}" ] && PS1="${PS1%\$ }"$'\n''$ '   # dongui-prompt: 입력칸을 아랫줄로
+RC
 
 echo "[2/3] uv, Python, 실습 패키지, 데이터 (3~5분)"
 cd "${HOME}/${NAME}/labs" || exit 1
