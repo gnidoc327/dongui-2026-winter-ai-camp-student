@@ -1,14 +1,14 @@
 """Kiro CLI와 Claude Code를 LLM처럼 부르기.
 
 Gemini 무료 한도를 다 썼을 때, 로그인해 둔 Kiro나 Claude 구독으로 실습과 프로젝트를 이어서 합니다.
-질문을 보낼 때마다 kiro-cli(또는 claude)를 한 번 켜서 답만 받고 끕니다. 그래서 답 하나에 Kiro는 8초쯤 걸립니다.
+질문을 보낼 때마다 kiro-cli(또는 claude)를 한 번 켜서 답만 받고 끕니다. 그래서 답 하나에 Kiro는 10초쯤 걸립니다.
 
 노트북과 예제에서: labs/.env 에 LLM_PROVIDER=kiro 또는 LLM_PROVIDER=claude (common/llm.py 가 이 파일을 부릅니다)
 다른 프로그램에서: 아래처럼 켜 두면 Ollama처럼 주소로 부릅니다 (끄기: Ctrl+C)
 
     uv run python -m common.cli_llm        # http://localhost:11435/v1
 
-모델 이름은 kiro, claude 입니다. 다른 모델을 쓰려면 kiro:claude-sonnet-5.6, claude:sonnet 처럼 적습니다.
+모델 이름은 kiro, claude 입니다. 다른 모델을 쓰려면 kiro:claude-opus-5.5, claude:opus 처럼 적습니다.
 
 주의
 - 내 구독을 내가 쓰는 길입니다. 남에게 여는 서비스의 뒤에 붙이지 않습니다. 그래서 이 컴퓨터 안에서만 열립니다.
@@ -34,7 +34,7 @@ from types import SimpleNamespace
 from .llm import LLMConfigError
 
 PORT = 11435   # Ollama(11434) 바로 옆
-DEFAULTS = {"kiro": "claude-haiku-5.5", "claude": "haiku"}   # 가장 가벼운 모델. 크레딧과 한도를 거의 쓰지 않는다
+DEFAULTS = {"kiro": "claude-sonnet-5.6", "claude": "sonnet"}   # 크레딧을 아끼려면 kiro:claude-haiku-5.5 처럼 가벼운 모델을 적는다
 EXE = {"kiro": "kiro-cli", "claude": "claude"}
 LOGIN = {"kiro": "터미널의 labs 폴더에서 bash kiro-login.sh 를 치고 로그인하세요",
          "claude": "터미널에서 claude 를 켜고 로그인하세요 (묻지 않으면 /login)"}
@@ -114,7 +114,7 @@ def _fail(name: str, model: str, text: str):
         raise LLMConfigError(f"{name} 에 로그인하지 않았습니다. {LOGIN[name]}.")
     if re.search(r"model.{0,80}(not available|not exist|not found)", low):
         names = "kiro-cli chat --list-models" if name == "kiro" else "haiku, sonnet, opus"
-        raise LLMConfigError(f"'{model}' 이라는 모델이 없습니다. labs/.env 의 LLM_MODEL= 뒤를 비우세요. 쓸 수 있는 이름: {names}")
+        raise LLMConfigError(f"'{model}' 이라는 모델이 없습니다. 모델 이름을 고치거나 labs/.env 의 LLM_MODEL= 뒤를 비우세요. 쓸 수 있는 이름: {names}")
     if "unexpected argument" in low or "unknown option" in low:
         raise LLMConfigError(f"{EXE[name]} 가 오래된 버전입니다. 터미널에서 {EXE[name]} update 를 치세요.")
     if re.search(r"limit|quota|credit", low):
@@ -128,6 +128,8 @@ def ask(name: str, messages: list[dict], model: str | None = None, timeout: floa
     if not exe:
         raise LLMConfigError(f"{EXE[name]} 가 설치되어 있지 않습니다. {LOGIN[name]}.")
     system, prompt, images = _flatten(messages)
+    if images and name == "kiro" and not re.match(r"auto|claude|gpt|grok", model):
+        model = DEFAULTS["kiro"]   # deepseek, qwen, glm, minimax 는 그림을 못 읽는다. 그림이 있는 질문만 기본 모델이 답한다
     with _slots, tempfile.TemporaryDirectory(prefix="cli-llm-") as d:   # 빈 폴더에서 돌려 실습 파일을 읽거나 고치지 못하게 한다
         files = [f"image{i}.png" for i in range(1, len(images) + 1)]
         for f, data in zip(files, images):

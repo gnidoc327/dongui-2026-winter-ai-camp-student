@@ -1294,9 +1294,9 @@ LLM을 실제로 한 번 부릅니다.
 `/check`의 "LLM까지 검사"는 서버에서 부르므로 배포한 사이트에서는 Gemini 키로 합니다.  
 작은 모델은 비교와 추세 분석을 자주 틀리니, 마지막 확인도 Gemini로 합니다.
 
-#### Kiro나 Claude로 시험하기 (Gemini 한도가 찼을 때)
+#### Kiro로 시험하기 (Gemini 한도가 찼을 때)
 
-Gemini 하루 한도를 다 썼으면 **로그인해 둔 Kiro나 Claude 구독**으로 이어서 합니다.  
+Gemini 하루 한도를 다 썼으면 **로그인해 둔 Kiro 구독**으로 이어서 합니다.  
 API 키는 필요 없습니다.
 
 1. 답해 줄 프로그램을 켭니다.  
@@ -1320,7 +1320,7 @@ API 키는 필요 없습니다.
 
    - `ollama`라고 적혀 있어도 답은 Kiro가 합니다.  
      부르는 모양이 같아서 주소와 모델 이름만 바꾼 것입니다.
-   - Claude로 하려면 `OLLAMA_MODEL=claude`입니다.
+   - 다른 모델로 하려면 `OLLAMA_MODEL=kiro:gpt-5.6-luna`처럼 적습니다([고를 수 있는 모델](../../guides/cli-llm-guide.md#4-어떤-모델이-있고-크레딧은-얼마나-드나)).
 
 3. `npm run dev`를 `Ctrl + C`로 끄고 다시 켭니다.
 4. 챗봇 칸에 키를 넣어 둔 적이 있으면 **키 지우기**를 누릅니다.  
@@ -1333,7 +1333,7 @@ API 키는 필요 없습니다.
   Kiro는 내 컴퓨터에 로그인되어 있어 Vercel이 부를 수 없습니다.
 - 되돌릴 때는 `OLLAMA_BASE_URL` 줄을 지우고 `OLLAMA_MODEL=gemma3:4b`로 바꿉니다.
 
-다른 프로그램에서 부르는 법과 크레딧은 [Kiro와 Claude를 LLM처럼 쓰기](../../guides/cli-llm-guide.md)에 있습니다.
+다른 프로그램에서 부르는 법과 크레딧은 [Kiro를 LLM처럼 쓰기](../../guides/cli-llm-guide.md)에 있습니다.
 
 ### 4-4. 리포트 형식을 서비스에 붙이기
 

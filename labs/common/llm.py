@@ -4,7 +4,8 @@
 그래서 어디를 쓸지는 설정(.env)만 바꾸면 됩니다.
 
 설정 (labs/.env, 예시는 labs/.env.example):
-    LLM_PROVIDER=gemini        # gemini | upstage | ollama | kiro | claude
+    LLM_PROVIDER=gemini        # gemini | kiro | ollama | upstage | claude
+                               # 모델까지 고르려면 뒤에 붙인다: kiro:claude-sonnet-5.6, ollama:gemma3:4b
     LLM_MODEL=                 # 비우면 기본 모델 (LLM_PROVIDER 쪽 모델 이름)
     OLLAMA_MODEL=gemma3:4b     # 로컬 모델 (setup.sh 가 사양에 맞춰 추천: python -m common.hardware)
     UPSTAGE_API_KEY=...
@@ -14,6 +15,8 @@
     from common.llm import chat
     print(chat("이번 주 전력 사용량을 한 문단으로 요약해 줘: 설비A 1200kWh, 설비B 800kWh"))
     print(chat("이 부품의 결함을 설명해 줘", images=["불량사진.png"]))   # 이미지: upstage 만 안 됨
+    print(chat("안녕하세요", provider="kiro:claude-sonnet-5.6"))        # 이번 한 번만 다른 모델로
+    compare("안녕하세요", ["gemini", "kiro", "ollama:gemma3:4b"])       # 같은 질문을 여러 모델에게
 
 터미널에서 바로 시험:
     uv run python -m common.llm "안녕하세요"
@@ -28,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import functools
 import os
 import sys
 import time
@@ -54,8 +58,8 @@ PROVIDERS = {
     "gemini": Provider("gemini", "https://generativelanguage.googleapis.com/v1beta/openai/",
                        "gemini-3.5-flash-lite", "GEMINI_API_KEY", "https://aistudio.google.com/apikey"),
     # 키 대신 로그인으로 쓴다. 주소는 common.cli_llm 을 켜 두었을 때 다른 프로그램이 부르는 곳이다
-    "kiro": Provider("kiro", "http://localhost:11435/v1", "claude-haiku-5.5", None, "터미널에서 bash kiro-login.sh"),
-    "claude": Provider("claude", "http://localhost:11435/v1", "haiku", None, "터미널에서 claude"),
+    "kiro": Provider("kiro", "http://localhost:11435/v1", "claude-sonnet-5.6", None, "터미널에서 bash kiro-login.sh"),
+    "claude": Provider("claude", "http://localhost:11435/v1", "sonnet", None, "터미널에서 claude"),
 }
 CLI = ("kiro", "claude")   # 로그인해 둔 CLI를 불러 쓰는 것 (common/cli_llm.py)
 
@@ -81,6 +85,12 @@ def load_env(path: Path = ENV_FILE) -> None:
             os.environ[key] = value
 
 
+def split_name(text: str | None) -> tuple[str, str]:
+    """"kiro:claude-sonnet-5.6" 을 ("kiro", "claude-sonnet-5.6") 로 나눈다. 모델을 안 적었으면 뒤는 빈칸."""
+    name, _, model = (text or "").strip().partition(":")
+    return name.strip().lower(), model.strip()
+
+
 _warned_fallback = False
 _kiro = {"ok": False, "seen": -999.0}   # 실습 서버에서 Kiro 에 로그인해 두었는지 (안 했으면 1분마다 다시 본다)
 
@@ -99,7 +109,7 @@ def get_provider(name: str | None = None) -> Provider:
     global _warned_fallback
     load_env()
     explicit = name is not None
-    name = (name or os.environ.get("LLM_PROVIDER") or "ollama").strip().lower()
+    name = split_name(name or os.environ.get("LLM_PROVIDER") or "ollama")[0]
     if name not in PROVIDERS:
         raise LLMConfigError(f"LLM_PROVIDER='{name}'는 지원하지 않습니다. {', '.join(PROVIDERS)} 중 하나를 쓰세요.")
     p = PROVIDERS[name]
@@ -132,10 +142,10 @@ def get_client(provider: str | None = None):
             )
     else:
         key = "ollama"  # Ollama는 키가 필요 없지만 값은 있어야 함
-    model = ""
-    env_name = (os.environ.get("LLM_PROVIDER") or "ollama").strip().lower()
-    if p.name == env_name and (provider is None or provider.strip().lower() == env_name):
-        model = os.environ.get("LLM_MODEL", "").strip()   # 대신 ollama 로 왔으면 LLM_MODEL(다른 공급자 모델)은 쓰지 않음
+    name, model = split_name(provider)
+    env_name, env_model = split_name(os.environ.get("LLM_PROVIDER") or "ollama")
+    if not model and p.name == env_name and name in ("", env_name):
+        model = env_model or os.environ.get("LLM_MODEL", "").strip()   # 대신 ollama 로 왔으면 LLM_MODEL(다른 공급자 모델)은 쓰지 않음
     if p.name == "ollama" and not model:
         model = ollama_model()
     if p.name in CLI:
@@ -143,6 +153,8 @@ def get_client(provider: str | None = None):
         return Client(p.name), (model or p.default_model)
     from openai import OpenAI  # 실습 환경(uv sync)에 들어 있음
     client = OpenAI(base_url=p.base_url, api_key=key, timeout=120 if p.key_env else 900)   # 로컬 모델은 느린 노트북에서 긴 답에 2~3분 걸린다
+    if p.name == "ollama":   # qwen3.5, gemma4 처럼 생각부터 하는 모델은 생각만 하다가 답이 비거나 열 배 느리다. 생각을 끈다
+        client.chat.completions.create = functools.partial(client.chat.completions.create, reasoning_effort="none")
     if p.key_env:   # 클라우드: 무료 등급은 1분에 보낼 수 있는 횟수가 정해져 있다 (Gemini 무료 등급 15번, 2026-12 확인)
         _wait_on_rate_limit(client, p.name)
     return client, (model or p.default_model)
@@ -249,6 +261,30 @@ def chat(prompt: str, *, images: list[str | Path] | None = None, system: str | N
     return (res.choices[0].message.content or "").strip()
 
 
+def compare(question: str, models: list[str], **kwargs) -> None:
+    """같은 질문을 여러 모델에게 차례로 묻고 답과 걸린 시간을 보여 준다. 못 쓰는 모델은 까닭을 적고 넘어간다.
+    models 는 ["gemini", "kiro:claude-sonnet-5.6", "ollama:gemma3:4b"] 처럼 적는다."""
+    from .keycheck import FIXES, why
+    for m in models:
+        name, model = split_name(m)
+        print(f"===== {name} {model}".rstrip() + " =====", flush=True)
+        t0 = time.perf_counter()
+        try:
+            print(chat(question, provider=m, **kwargs) or "(답이 비어 있습니다)")
+            print(f"-> {time.perf_counter() - t0:.1f}초\n", flush=True)
+        except LLMConfigError as e:   # 키가 없거나 로그인하지 않음
+            print(f"건너뜁니다: {e}\n", flush=True)
+        except Exception as e:  # noqa: BLE001 - 한 모델이 안 되어도 나머지는 이어서 묻는다
+            kind = why(e)
+            if name == "ollama" and kind == "model":
+                text = f"아직 받지 않은 모델입니다. 터미널에서 ollama pull {model or ollama_model()}"
+            elif name == "ollama" and kind == "network":
+                text = "Ollama가 꺼져 있습니다. Windows는 WSL2 터미널에서 sudo systemctl start ollama, macOS는 Ollama 앱을 켭니다"
+            else:
+                text = str(e) if kind == "other" else ". ".join(FIXES[kind])
+            print(f"건너뜁니다: {text}\n", flush=True)
+
+
 def extract_json(text: str):
     """LLM 답에서 JSON 부분만 꺼내 파이썬 값으로 바꾼다 (```json 코드 블록, 앞뒤 설명 무시)."""
     import json
@@ -282,7 +318,7 @@ def chat_json(prompt: str, *, retries: int = 2, safe: bool = False, **kwargs):
 def main() -> int:
     ap = argparse.ArgumentParser(description="LLM 한 번 호출해 보기")
     ap.add_argument("prompt", nargs="?", default="공장 전력 데이터를 분석할 때 가장 먼저 확인할 것을 두 문장으로 알려 줘.")
-    ap.add_argument("--provider", choices=sorted(PROVIDERS), help="비우면 .env의 LLM_PROVIDER")
+    ap.add_argument("--provider", help=f"{', '.join(PROVIDERS)}. 모델까지: kiro:claude-sonnet-5.6. 비우면 .env의 LLM_PROVIDER")
     ap.add_argument("--model", help="비우면 공급자 기본 모델")
     ap.add_argument("--image", action="append", help="이미지 파일 (여러 번 지정 가능)")
     args = ap.parse_args()

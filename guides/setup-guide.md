@@ -1293,7 +1293,7 @@ uv run python -m common.keycheck
 | 연결이 안 됩니다 (노트북 셀에서는 `Connection error`) | 키 문제가 아닙니다.<br>인터넷(학교 Wi-Fi 로그인)을 확인하고 다시 해 봅니다 |
 | 휴대폰 확인을 요구합니다 (`403`) | https://aistudio.google.com/projects 에서 **Verify project**를 누르고 휴대폰 카메라로 QR 코드를 찍습니다 |
 | `upstage`가 크레딧이 없습니다 (`403`) | 그대로 둡니다. Playground로 견줘 봅니다 |
-| Gemini 키를 끝내 못 만들었습니다 | `.env`를 `LLM_PROVIDER=ollama`로 바꿔 로컬 모델로 합니다.<br>Kiro에 로그인해 두었으면 `LLM_PROVIDER=kiro`가 더 빠르고 정확합니다([Kiro와 Claude를 LLM처럼 쓰기](cli-llm-guide.md)) |
+| Gemini 키를 끝내 못 만들었습니다 | `.env`를 `LLM_PROVIDER=ollama`로 바꿔 로컬 모델로 합니다.<br>Kiro에 로그인해 두었으면 `LLM_PROVIDER=kiro`가 더 빠르고 정확합니다([Kiro를 LLM처럼 쓰기](cli-llm-guide.md)) |
 
 #### ⑤ 얼마나 쓸 수 있나요
 

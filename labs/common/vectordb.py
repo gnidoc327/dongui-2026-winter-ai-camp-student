@@ -16,6 +16,8 @@ import os
 
 import numpy as np
 
+from . import embed as _embed
+
 PG_DSN = os.environ.get("PG_DSN", "postgresql://lab:lab@localhost:5433/lab")
 TABLE = "doc_chunks"
 
@@ -47,6 +49,13 @@ def insert_chunks(conn, chunks: list[dict], vectors: np.ndarray) -> None:
             f"INSERT INTO {TABLE} (source, title, text, embedding) VALUES (%s, %s, %s, %s)",
             [(c["source"], c["title"], c["text"], v) for c, v in zip(chunks, vectors)],
         )
+    from psycopg import sql
+    conn.execute(sql.SQL("COMMENT ON TABLE {} IS {}").format(sql.Identifier(TABLE), sql.Literal(_embed.last_model)))   # 어느 임베딩 모델로 넣었는지
+
+
+def stored_model(conn) -> str | None:
+    """문서를 넣을 때 쓴 임베딩 모델. 표가 없거나 적혀 있지 않으면 None."""
+    return conn.execute("SELECT obj_description(to_regclass(%s), 'pg_class')", (TABLE,)).fetchone()[0] or None
 
 
 def search(conn, query_vector: np.ndarray, k: int = 3) -> list[dict]:
@@ -58,6 +67,10 @@ def search(conn, query_vector: np.ndarray, k: int = 3) -> list[dict]:
     """
     if conn.execute("SELECT to_regclass(%s)", (TABLE,)).fetchone()[0] is None:
         raise RuntimeError("벡터 DB에 문서가 아직 없습니다. 노트북 3-3을 1절 '문서 넣기' 셀까지 실행한 뒤 다시 하세요.")
+    stored = stored_model(conn)
+    if stored and _embed.last_model and stored != _embed.last_model:   # 모델이 다르면 숫자의 뜻이 달라 엉뚱한 조각이 나온다
+        raise RuntimeError(f"문서는 {stored} 로 넣었는데 질문은 {_embed.last_model} 로 바꿨습니다. "
+                           "같은 모델이어야 견줄 수 있으니, 문서 넣는 셀부터 다시 실행하세요.")
     rows = conn.execute(
         f"""SELECT source, title, text, 1 - (embedding <=> %s) AS score
             FROM {TABLE} ORDER BY embedding <=> %s LIMIT %s""",

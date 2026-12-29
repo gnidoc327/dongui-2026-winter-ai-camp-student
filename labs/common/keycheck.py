@@ -111,8 +111,10 @@ def check_key(provider: str) -> dict:
 
 
 def ask(provider: str, question: str, image: str | Path | None = None, max_tokens: int = 200) -> dict:
-    """질문 하나를 보내고 답·걸린 시간·토큰 수를 돌려준다. 안 되면 답 자리에 까닭을 적는다."""
-    row = {"모델": provider, "초": None, "보낸 토큰": 0, "받은 토큰": 0, "답": "", "ok": False}
+    """질문 하나를 보내고 답·걸린 시간·토큰 수를 돌려준다. 안 되면 답 자리에 까닭을 적는다.
+    provider 는 "gemini" 나 "kiro:claude-sonnet-5.6" 처럼 적는다."""
+    asked, provider = provider, llm.split_name(provider)[0]
+    row = {"모델": asked, "초": None, "보낸 토큰": 0, "받은 토큰": 0, "답": "", "ok": False}
     if image and provider not in llm.IMAGE_PROVIDERS:
         return row | {"답": "(이 과정에서는 그림을 보내지 않습니다)"}
     if provider in CLOUD and (state := key_state(provider)[0]) != "ok":
@@ -125,7 +127,7 @@ def ask(provider: str, question: str, image: str | Path | None = None, max_token
         return row | {"답": "(건너뜀: 실습 서버의 로컬 모델은 그림 한 장을 읽는 데 4분 넘게 걸립니다)"}
     content = [{"type": "text", "text": question}, llm._image_part(image)] if image else question
     try:
-        client, model = llm.get_client(provider)
+        client, model = llm.get_client(asked)
         t0 = time.perf_counter()
         res = client.chat.completions.create(
             model=model, max_tokens=max_tokens, temperature=0.3,

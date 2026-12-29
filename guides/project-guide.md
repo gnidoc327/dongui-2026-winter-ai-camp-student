@@ -436,8 +436,8 @@ uv run python examples/03_anomaly/app.py  # 고칠 예제 실행
 - 화면을 고치는 동안에는 로컬 모델로 돌리고, 마지막 확인과 시연만 Gemini로 하면 한도를 아낍니다.
   - 로컬 모델로 바꾸기: `LLM_PROVIDER=ollama`
   - 서비스 화면에서는 챗봇 위의 Ollama를 누르면 됩니다. 넣어 둔 키는 남습니다.
-- **한도가 찼으면 Kiro나 Claude가 대신 답하게 할 수 있습니다.**  
-  내가 로그인한 구독을 코드에서 부르는 방법입니다: [Kiro와 Claude를 LLM으로 쓰기](cli-llm-guide.md)
+- **한도가 찼으면 Kiro가 대신 답하게 할 수 있습니다.**  
+  내가 로그인한 구독을 코드에서 부르는 방법입니다: [Kiro를 LLM처럼 쓰기](cli-llm-guide.md)
 - 카드는 어디에도 등록하지 않습니다.  
   하루 한도를 몇 번 돌릴 양으로 바꾸는 표는 [세팅 가이드 4-2](setup-guide.md)의 "얼마나 쓸 수 있나요"에 있습니다.
 

@@ -159,10 +159,10 @@ def get_trend(equipment: str, end_day: str, days: int = 14) -> dict:
 def search_docs(query: str, k: int = 3) -> list:
     """공장 문서(요금 규정, 설비 매뉴얼, 절감 가이드, 역률 지침)에서 질문과 관련된 부분 찾기."""
     from common.embed import embed
-    from common.vectordb import connect, search
+    from common.vectordb import connect, search, stored_model
 
     with connect() as conn:
-        hits = search(conn, embed(query)[0], int(k))
+        hits = search(conn, embed(query, provider=stored_model(conn))[0], int(k))   # 문서를 넣을 때와 같은 모델로
     return [{"출처": f"{h['source']} · {h['title']}", "내용": h["text"][:500]} for h in hits]
 
 

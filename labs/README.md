@@ -157,7 +157,7 @@ AI에게 물어보는 글과, 안 되는 것 없이 수업을 계속하는 길�
 | `NameError: name '...' is not defined` | 위쪽 셀을 아직 실행하지 않았습니다(커널을 다시 시작한 뒤에도 그렇습니다).<br>지금 셀을 고르고 메뉴 **Run → Run All Above Selected Cell**을 누른 뒤 다시 실행 |
 | `setup.sh`가 `❌`로 멈춤 | 메시지대로 고친 뒤 `bash setup.sh` 다시.<br>안 되면 [막혔을 때](../guides/stuck-guide.md)의 순서대로 |
 | `SyntaxError`, `No module named ...`, `externally-managed-environment` | `python3`·`pip`로 실행한 것입니다.<br>`uv run ...`으로 실행하거나 노트북은 `.venv` 커널로 |
-| `[안내] ... 로컬 ollama(...)로 대신 답합니다` | 오류가 아닙니다.<br>`.env`에 키가 아직 없어 로컬 모델이 대신 답하는 중.<br>키를 넣으면(가이드 4-2) 사라집니다.<br>Upstage로 하려면 `.env`를 `LLM_PROVIDER=upstage`로 바꿉니다(크레딧이 있을 때만).<br>Kiro나 Claude로 하려면 [Kiro와 Claude를 LLM으로 쓰기](../guides/cli-llm-guide.md)를 봅니다 |
+| `[안내] ... 로컬 ollama(...)로 대신 답합니다` | 오류가 아닙니다.<br>`.env`에 키가 아직 없어 로컬 모델이 대신 답하는 중.<br>키를 넣으면(가이드 4-2) 사라집니다.<br>Upstage로 하려면 `.env`를 `LLM_PROVIDER=upstage`로 바꿉니다(크레딧이 있을 때만).<br>Kiro로 하려면 [Kiro를 LLM처럼 쓰기](../guides/cli-llm-guide.md)를 봅니다 |
 | 그 안내 뒤 `model 'gemma3:4b' not found` | 로컬 모델을 아직 안 받았습니다.<br>`bash download.sh` 다시(또는 `ollama pull gemma3:4b`) |
 | API 키가 되는지 모르겠음, `400`·`401`·`403`·`429` 오류 | `uv run python -m common.keycheck` 또는 노트북 `day1/1_04_api_keys`.<br>까닭과 할 일이 나옵니다 |
 | `.env`에 키를 넣었는데 반영이 안 됨 | 노트북 메뉴 Kernel → Restart Kernel 후 다시 실행 |

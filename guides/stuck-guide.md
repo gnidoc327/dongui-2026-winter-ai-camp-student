@@ -53,7 +53,7 @@
 | C:가 좁은데 다른 드라이브(D:, E: 등)가 있음, 재부팅하면 설치한 것이 사라지는 PC | [다른 드라이브에 설치하기와 다시 연결하기](setup-guide.md#다른-드라이브에-설치하기-c가-좁거나-재부팅하면-초기화되는-pc) |
 | 저장 공간이나 메모리가 모자람 | `gemma3:1b`로 바꾸거나(`uv run python -m common.hardware --use gemma3:1b`) Gemini 키만 씁니다 |
 | 로컬 모델(Ollama)이 안 됨 | Gemini 키만 있으면 1·2일차 실습은 됩니다.<br>3일차 2·3교시(3-2, 3-3)와 6교시의 노트북 3-6 3절부터는 옆 사람 화면으로 봅니다.<br>임베딩에 Ollama가 있어야 합니다.<br>4·5교시(3-4, 3-5)는 되고, 문서 담당의 답만 안 나옵니다 |
-| Gemini 키를 못 만듦, 하루 한도를 다 씀 | 로컬 모델이 대신 답합니다.<br>`.env`에 `LLM_PROVIDER=ollama`를 적습니다.<br>Kiro나 Claude가 대신 답하게 할 수도 있습니다: [Kiro와 Claude를 LLM으로 쓰기](cli-llm-guide.md) |
+| Gemini 키를 못 만듦, 하루 한도를 다 씀 | 로컬 모델이 대신 답합니다.<br>`.env`에 `LLM_PROVIDER=ollama`를 적습니다.<br>Kiro가 대신 답하게 할 수도 있습니다: [Kiro를 LLM처럼 쓰기](cli-llm-guide.md) |
 | Kiro 로그인이 안 됨, 비밀번호 메일이 없음 | [Kiro 계정 문제](#kiro-계정-문제) 대로 글을 남깁니다.<br>그동안 이 표 바로 아래의 **Kiro 없이 실습하기**대로 합니다 |
 | Kiro IDE만 안 열림 (스마트 앱 컨트롤) | Kiro CLI(WSL2 터미널의 labs 폴더에서 `kiro-cli`)와 브라우저 JupyterLab으로 합니다.<br>처음에 이 폴더를 믿느냐고 물으면 믿는다고 답합니다.<br>파일은 `#File` 대신 `@common/data.py`처럼 짚습니다.<br>Hook은 `labs/.kiro/hooks/forecast-check.json`의 `"enabled"`를 `true`로 고칩니다(`-windows`가 붙은 파일이 아닙니다).<br>`kiro-cli`를 끄고 `kiro-cli chat --v3 --trust-workspace`로 다시 켭니다.<br>`--v3`가 없으면 Hook이 돌지 않습니다 |
 | Docker가 안 됨 | 3일차 2교시는 노트북 3-2의 2절까지, 3교시(3-3)와 4일차 4교시는 옆 사람 화면으로 봅니다.<br>3일차 4~6교시와 4일차 2·3·5교시는 Docker 없이 됩니다(3일차 문서 담당의 답만 안 나옵니다).<br>4일차 6교시와 5일차 1교시에는 내 노트북 화면(`localhost:3000`)에 "DB에 연결하지 못했습니다"가 나옵니다.<br>고친 것은 `npm run build`가 통과하면 GitHub에 올려 **배포한 주소**에서 봅니다.<br>배포한 주소에서는 예측이 안 되니 예측 말고 다른 것을 고릅니다 |
@@ -127,7 +127,7 @@ WSL2와 Docker가 씁니다.
 
 - 설치할 것이 없습니다. AWS 계정도 필요 없습니다.
 - 1일차와 2일차에 하던 설치와 설정을 미리 해 두었습니다.  
-  로컬 모델 세 개, Docker, 실습 데이터, Kiro CLI, Claude Code, 4일차에 쓸 MCP까지 들어 있습니다.
+  로컬 모델 여덟 개, Docker, 실습 데이터, Kiro CLI, Claude Code, 4일차에 쓸 MCP까지 들어 있습니다.
 - 팀 프로젝트에 쓸 실제 데이터도 `data/power_daton/`에 들어 있습니다.
 - 내가 할 것은 **Gemini 키 넣기**와 **Kiro 로그인**, 두 가지뿐입니다.
 - 서버를 껐다 켜도 **주소와 파일은 그대로**입니다.  
@@ -146,9 +146,8 @@ WSL2와 Docker가 씁니다.
    - 어제 쓰던 키는 내 Codespace의 `labs/.env`에 있습니다. 없으면 [세팅 가이드 4-2](setup-guide.md)대로 새로 만듭니다.
    - 키가 없어도 노트북은 돕니다. 아래 5번으로 Kiro에 로그인해 두면 Kiro가 대신 답합니다.  
      로그인도 안 했으면 서버 안의 로컬 모델이 답합니다(많이 느립니다).
-4. `00_check_notebook.ipynb`를 열어 커널을 고릅니다.
-   - 오른쪽 위 **커널 선택**을 누르고 **Python Environments...** 를 누릅니다.
-   - 별표가 붙은 **.venv (Python 3.12.3)** 을 고릅니다. 옆에 `.venv/bin/python`이 적혀 있습니다.
+4. `00_check_notebook.ipynb`를 엽니다.
+   - 커널은 저절로 골라집니다. 몇 초 뒤 오른쪽 위에 **.venv (Python 3.12.3)** 이 보입니다.
    - **모두 실행**을 눌러 `실습 환경(.venv) 사용: True`가 나오면 준비가 끝났습니다.
 5. Kiro에 로그인합니다.  
    왼쪽 위 메뉴(줄 세 개)에서 **터미널**, **새 터미널**을 누르고 칩니다.
@@ -159,18 +158,17 @@ WSL2와 Docker가 씁니다.
 
    그다음은 [Kiro CLI 로그인](#codespaces에서-kiro-cli-로그인)의 2번부터와 같습니다.
 
-### Kiro와 Claude 쓰기
+### Kiro 쓰기
 
 | 무엇 | 켜는 법 | 알아 둘 것 |
 |---|---|---|
 | Kiro CLI | 터미널에서 `kiro-cli` | 최신 Sonnet 모델(`claude-sonnet-5.6`)로 맞춰 두었습니다.<br>얼마나 깊이 생각할지(effort)는 `xhigh`입니다.<br>바꾸려면 Kiro 안에서 `/model`이나 `/effort`를 칩니다 |
-| Claude Code | 터미널에서 `claude` | 처음 한 번 Claude 계정으로 로그인합니다.<br>계정은 데이톤이 준비합니다.<br>없어도 수업은 모두 할 수 있습니다 |
-| Claude 편집기 확장 | 편집기 옆쪽의 Claude 아이콘 | 로그인은 터미널의 `claude`에서 하는 것이 쉽습니다.<br>Kiro 확장은 브라우저 편집기에서 돌지 않아 넣지 않았습니다. Kiro는 터미널에서 씁니다 |
+| Claude Code | 아직 쓰지 않습니다 | 계정을 아직 나누어 주지 않았습니다. 없어도 수업은 모두 할 수 있습니다.<br>계정을 받으면 터미널에서 `claude`를 켜고 로그인합니다 |
 
 - Kiro 크레딧(AI를 쓰면 줄어드는 양)은 한 달에 1,000입니다.  
   지금 설정(Sonnet, `xhigh`)은 `auto`의 두 배 남짓 듭니다. 같은 작은 일을 시켰을 때 0.26과 0.11크레딧이었습니다.  
   남은 양은 Kiro 안에서 `/usage`로 봅니다.
-- Gemini 한도가 차면 Kiro나 Claude가 노트북과 챗봇의 답을 대신 쓰게 할 수 있습니다: [Kiro와 Claude를 LLM으로 쓰기](cli-llm-guide.md)
+- 노트북과 챗봇의 답도 Kiro가 쓰게 할 수 있습니다. 모델도 고릅니다: [Kiro를 LLM처럼 쓰기](cli-llm-guide.md)
 
 ### 어제 Codespace에서 한 것 옮기기 (안 해도 됩니다)
 
@@ -193,9 +191,9 @@ WSL2와 Docker가 씁니다.
 | 수업 자료에 나오는 것 | 내 실습 서버에서는 |
 |---|---|
 | `http://localhost:3000`, `http://127.0.0.1:7860` 열기 | 편집기 아래쪽 **포트(PORTS)** 탭에서 그 번호 줄의 주소를 누릅니다.<br>새 탭에 바로 열리고, 로그인한 나만 볼 수 있습니다 |
-| Ollama 설치, 모델 받기 | 하지 않습니다. `gemma3:4b`, `bge-m3`, `qwen3:4b`가 들어 있습니다 |
+| Ollama 설치, 모델 받기 | 하지 않습니다. `gemma3:4b`, `bge-m3`, `qwen3:4b`가 들어 있습니다.<br>견줘 볼 `gemma3:1b`, `gemma4:e2b`, `qwen3.5:4b`, `llama3.2:3b`, `exaone3.5:2.4b`도 있습니다 |
 | 실제 데이터 `power_daton.zip` 받기 | 받지 않습니다. `data/power_daton/`에 이미 들어 있습니다 |
-| 커널 **dongui-winter-ai-labs (3.12.x)** | **.venv (Python 3.12.3)** 으로 보입니다. 같은 것입니다 |
+| **커널 선택** → **dongui-winter-ai-labs (3.12.x)** | 고르지 않습니다. 저절로 골라집니다.<br>이름은 **.venv (Python 3.12.3)** 으로 보입니다. 같은 것입니다 |
 | `kiro-cli --v3`로 켜기 | `kiro-cli`만 쳐도 됩니다. 같은 것이 켜집니다 |
 | Kiro의 `requires approval`, **Allow once** | 거의 나오지 않습니다. **묻지 않고 하도록** 미리 켜 두었습니다.<br>하나씩 물어보게 하려면 `kiro-ask`로 켭니다.<br>잘못 고쳤으면 `git checkout -- 파일이름`으로 되돌립니다 |
 | **Stop codespace** 누르기 | 누를 것이 없습니다. 브라우저 탭만 닫습니다.<br>서버는 강사가 끄고 켭니다 |
@@ -207,7 +205,7 @@ WSL2와 Docker가 씁니다.
 | 주소가 열리지 않고 계속 기다림 | 슬랙 탭에서 내 번호의 주소를 다시 누릅니다.<br>직접 칠 때는 `https://`까지 넣습니다.<br>1분 뒤 새로고침합니다.<br>그래도 안 되면 서버가 꺼져 있는 것이니 강사에게 내 번호를 말합니다.<br>수업이 없는 시간에는 꺼 둘 수 있습니다 |
 | `비밀번호가 다릅니다` | 받은 글자를 복사해서 붙여 넣습니다. 가운데 `-`도 들어갑니다 |
 | `너무 여러 번 틀렸습니다` | 1분 뒤에 다시 넣습니다 |
-| 커널 목록에 `.venv`가 없음 | 브라우저를 새로고침하고 다시 고릅니다 |
+| 오른쪽 위에 **커널 선택**이 그대로 보임 | 10초 기다립니다. 그래도 같으면 브라우저를 새로고침합니다.<br>직접 고를 때는 **커널 선택** → **Python Environments...** → 별표가 붙은 **.venv** |
 | 편집기가 멈추거나 연결이 끊겼다고 나옴 | 브라우저를 새로고침합니다. 파일은 저절로 저장되어 있습니다 |
 | 포트 탭의 주소를 눌렀는데 오류 화면 | 그 프로그램이 꺼진 것입니다.<br>터미널에서 다시 켜고(`npm run dev`, `app.py`) 새로고침합니다 |
 | Docker가 안 됨 | `sudo systemctl restart docker`를 칩니다 |
