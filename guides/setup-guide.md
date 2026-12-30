@@ -4,6 +4,7 @@
 > Codespaces로 하는 방법은 [브라우저에서 실습하기](stuck-guide.md#브라우저에서-실습하기-github-codespaces)에 있고, 설치할 것이 없습니다.
 >
 > 이 문서는 **내 노트북에 직접 설치해서 하고 싶은 사람**만 봅니다.  
+> WSL2를 이미 설정했으면 [3일차부터 WSL2로 실습하기](#3일차부터-wsl2로-실습하기)로 바로 갑니다.  
 > 4-2(Gemini 키 만들기)는 Codespaces에서도 같습니다.
 
 막히면 [막혔을 때](stuck-guide.md)의 순서대로 풉니다.  
@@ -1293,7 +1294,7 @@ uv run python -m common.keycheck
 | 연결이 안 됩니다 (노트북 셀에서는 `Connection error`) | 키 문제가 아닙니다.<br>인터넷(학교 Wi-Fi 로그인)을 확인하고 다시 해 봅니다 |
 | 휴대폰 확인을 요구합니다 (`403`) | https://aistudio.google.com/projects 에서 **Verify project**를 누르고 휴대폰 카메라로 QR 코드를 찍습니다 |
 | `upstage`가 크레딧이 없습니다 (`403`) | 그대로 둡니다. Playground로 견줘 봅니다 |
-| Gemini 키를 끝내 못 만들었습니다 | `.env`를 `LLM_PROVIDER=ollama`로 바꿔 로컬 모델로 합니다.<br>Kiro에 로그인해 두었으면 `LLM_PROVIDER=kiro`가 더 빠르고 정확합니다([Kiro를 LLM처럼 쓰기](cli-llm-guide.md)) |
+| Gemini 키를 끝내 못 만들었습니다 | 노트북 첫 코드 셀에서 Ollama 줄의 `# `을 지워 로컬 모델로 합니다.<br>Kiro에 로그인해 두었으면 Kiro 줄이 더 빠르고 정확합니다([Kiro를 LLM처럼 쓰기](cli-llm-guide.md)).<br>예제는 `.env`의 `LLM_PROVIDER`를 `kiro`나 `ollama`로 바꿉니다 |
 
 #### ⑤ 얼마나 쓸 수 있나요
 
@@ -1373,7 +1374,7 @@ Gemini로 하면 그림을 더 잘게 세어 5만 토큰 안팎이 됩니다.
 | 걸린 한도 | 어떻게 되나 | 할 일 |
 |---|---|---|
 | 1분 한도 | 실습 코드가 `[안내] … 기다렸다가 이어서 합니다`를 찍고 알아서 기다립니다 | 그대로 둡니다. 길면 2분쯤 멈춥니다 |
-| 하루 한도 | 기다려도 풀리지 않아 `하루에 보낼 수 있는 횟수를 다 썼습니다`라는 안내와 함께 멈춥니다 | `.env`를 `LLM_PROVIDER=ollama`로 바꾸고(`LLM_MODEL=` 뒤에 적은 것이 있으면 함께 지웁니다) 노트북 커널을 다시 시작해 로컬 모델로 합니다. `LLM_PROVIDER=kiro`로 하면 로그인해 둔 Kiro가 답합니다([가이드](cli-llm-guide.md)). 오후 5시가 지나면 되돌립니다 |
+| 하루 한도 | 기다려도 풀리지 않아 `하루에 보낼 수 있는 횟수를 다 썼습니다`라는 안내와 함께 멈춥니다 | 노트북 첫 코드 셀에서 `gemini-3.1-flash-lite` 줄의 `# `을 지웁니다. 한도는 모델마다 따로 셉니다. Kiro나 Ollama 줄도 됩니다([가이드](cli-llm-guide.md)). 예제는 `.env`의 `LLM_PROVIDER`를 바꿉니다. 오후 5시가 지나면 되돌립니다 |
 
 > **API 키는 비밀번호와 같습니다.**  
 > 다른 사람에게 보내거나 GitHub에 올리지 마세요(`.env`는 git에 올라가지 않게 설정돼 있습니다).
@@ -1701,6 +1702,95 @@ kiro --install-extension ms-toolsai.jupyter
 > - **Hook**: Kiro는 Hook 명령을 터미널 기본값과 상관없이 Windows 쪽에서 실행합니다.  
 >   그래서 2일차에는 `forecast-check.json` 대신 **`forecast-check-windows.json`** 을 켭니다.  
 >   Ubuntu로 넘겨 실행하는 명령이 들어 있습니다.
+
+## 3일차부터 WSL2로 실습하기
+
+WSL2를 **이미 설정한 사람**이 보는 순서입니다.  
+아직이면 수업은 [내 실습 서버](stuck-guide.md#내-실습-서버로-실습하기)로 하고, 설치는 집에서 [1단계](#1단계-기본-환경)부터 합니다.
+
+- 실습 서버와 내 PC 중 **편한 곳 하나**로 하면 됩니다.  
+  둘 다 써도 됩니다.
+- 실습 서버에는 그래픽카드가 없습니다.  
+  내 PC에 그래픽카드(RTX 2060 등)가 있으면 로컬 모델은 내 PC가 더 빠릅니다.
+- **파일은 저절로 옮겨지지 않습니다.**  
+  서버에서 고친 노트북은 서버에, 내 PC에서 고친 노트북은 내 PC에 남습니다.  
+  노트북은 앞 날에 만든 파일을 쓰지 않으니 옮기지 않아도 됩니다.
+- Gemini 키도 내 PC의 `labs/.env`에 따로 넣습니다(4-2의 ③).
+
+### 수업 날 켜는 순서
+
+1. Windows 시작 메뉴에서 **Docker Desktop**을 켭니다.  
+   3일차에 쓰는 DB가 이 안에서 돕니다.
+2. 시작 메뉴에서 **Ubuntu 24.04**를 엽니다.  
+   이것이 WSL2 터미널입니다. 아래 명령은 모두 여기에 칩니다.
+3. 새 자료를 받습니다.  
+   `git stash`는 내가 고친 것을 따로 보관하는 명령입니다. 지워지지 않습니다.
+
+   ```bash
+   cd ~/dongui-2026-winter-ai-camp-student
+   git stash
+   git pull
+   ```
+
+4. 모델과 Docker 이미지를 받습니다.
+
+   ```bash
+   cd ~/dongui-2026-winter-ai-camp-student/labs
+   bash download.sh
+   ```
+
+   - Ollama가 꺼져 있으면 켭니다. 비밀번호를 물으면 Ubuntu 비밀번호를 칩니다.
+   - 로컬 모델(`gemma3`)과 임베딩 모델(`bge-m3`), Docker 이미지를 받습니다.
+   - 받아 둔 것은 건너뜁니다.
+   - 끝에 `⏳ 화면 패키지`가 남아도 됩니다. 4일차에 쓰는 것입니다.
+5. 3일차 DB를 켭니다. 괄호까지 함께 칩니다.
+
+   ```bash
+   (cd day3 && docker compose up -d)
+   ```
+
+   `pgvector`와 `floci` 두 줄이 `Started`나 `Running`이면 켜진 것입니다.
+6. 노트북을 켭니다.
+
+   ```bash
+   uv run jupyter lab
+   ```
+
+   터미널에 나온 `http://localhost:8888/lab?token=...` 주소를 브라우저에서 엽니다.  
+   왼쪽 목록에서 `day3` 폴더로 들어갑니다. 커널은 고르지 않아도 됩니다.
+
+끝낼 때는 JupyterLab을 켠 창에서 `Ctrl + C`를 두 번 누릅니다.  
+이어서 `bash cleanup.sh`를 치고 Docker Desktop을 끕니다.
+
+### 내 그래픽카드로 답하기
+
+노트북 첫 코드 셀에서 답할 모델을 고릅니다.  
+처음에는 맨 윗줄의 Gemini가 켜져 있습니다.
+
+`ollama:gemma3:4b` 줄을 찾아 맨 앞의 `# `을 지우고, 그 셀을 다시 실행합니다.
+
+```python
+os.environ["LLM_PROVIDER"] = "ollama:gemma3:4b"
+```
+
+- 여러 줄이 켜져 있으면 **아래에 있는 줄**이 이깁니다.
+- 되돌리려면 그 줄 앞에 `# `을 다시 붙이고 실행합니다.
+- 임베딩(노트북 3-2, 3-3)은 처음부터 `ollama:bge-m3`입니다. 고치지 않아도 내 PC가 계산합니다.
+- 그래픽카드를 쓰고 있는지는 `uv run python -m common.hardware --test`로 봅니다.
+- 그래픽카드가 없으면 로컬 모델이 느립니다. Gemini를 그대로 씁니다.
+
+### 수업 자료와 다른 점
+
+| 3일차부터 자료에 나오는 것 | WSL2에서는 |
+|---|---|
+| 내 실습 서버 주소 열기 | 위의 "수업 날 켜는 순서" |
+| 새 터미널은 처음부터 `labs` 폴더 | 새 터미널마다 `cd ~/dongui-2026-winter-ai-camp-student/labs`를 먼저 칩니다 |
+| **포트(PORTS)** 탭의 3000, 7860 | 브라우저에서 `http://localhost:3000`, `http://127.0.0.1:7860`을 엽니다 |
+| `kiro-cli` | `kiro-cli --v3`로 켭니다. 처음이면 `bash kiro-login.sh`로 로그인합니다 |
+| Kiro가 묻지 않고 실행함 | 내 PC에서는 실행하기 전에 물어봅니다. 읽어 보고 **Allow once**를 고릅니다 |
+| `data/power_daton/`의 실제 데이터 | 5일차에 슬랙에 올라오는 링크로 받습니다([프로젝트 안내](project-guide.md)) |
+
+막히면 [WSL2로 하다 막혔을 때](stuck-guide.md#wsl2로-하다-막혔을-때)의 표를 봅니다.
 
 ## 마지막 점검
 

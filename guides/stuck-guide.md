@@ -16,6 +16,7 @@
 | Windows 설치, WSL, Ollama, API 키, Docker | [세팅 가이드](setup-guide.md)의 각 단계 끝에 있는 표 |
 | JupyterLab이 안 열리거나 끊김 | [세팅 가이드 '방법 1'의 표](setup-guide.md#방법-1-브라우저-jupyterlab) |
 | 내 실습 서버(주소, 비밀번호, 커널) | 아래 [내 실습 서버로 실습하기](#내-실습-서버로-실습하기) |
+| 3일차부터 내 PC(WSL2)로 하다가 | 아래 [WSL2로 하다 막혔을 때](#wsl2로-하다-막혔을-때) |
 | 3일차 Docker(DB, Floci) | 노트북 3-2 맨 위의 **안 될 때** 표 |
 | zsh, Homebrew | [터미널 가이드](terminal-guide.md) |
 | Kiro 설치·로그인·MCP | [Kiro 가이드의 "문제 해결"](kiro-setup-guide.md#문제-해결) |
@@ -53,7 +54,8 @@
 | C:가 좁은데 다른 드라이브(D:, E: 등)가 있음, 재부팅하면 설치한 것이 사라지는 PC | [다른 드라이브에 설치하기와 다시 연결하기](setup-guide.md#다른-드라이브에-설치하기-c가-좁거나-재부팅하면-초기화되는-pc) |
 | 저장 공간이나 메모리가 모자람 | `gemma3:1b`로 바꾸거나(`uv run python -m common.hardware --use gemma3:1b`) Gemini 키만 씁니다 |
 | 로컬 모델(Ollama)이 안 됨 | Gemini 키만 있으면 1·2일차 실습은 됩니다.<br>3일차 2·3교시(3-2, 3-3)와 6교시의 노트북 3-6 3절부터는 옆 사람 화면으로 봅니다.<br>임베딩에 Ollama가 있어야 합니다.<br>4·5교시(3-4, 3-5)는 되고, 문서 담당의 답만 안 나옵니다 |
-| Gemini 키를 못 만듦, 하루 한도를 다 씀 | 로컬 모델이 대신 답합니다.<br>`.env`에 `LLM_PROVIDER=ollama`를 적습니다.<br>Kiro가 대신 답하게 할 수도 있습니다: [Kiro를 LLM처럼 쓰기](cli-llm-guide.md) |
+| Gemini 키를 못 만듦, 하루 한도를 다 씀 | 키가 없으면 Kiro나 로컬 모델이 대신 답합니다.<br>한도를 다 썼으면 노트북 첫 코드 셀에서 `gemini-3.1-flash-lite` 줄의 `# `을 지웁니다(한도를 따로 셉니다).<br>Kiro나 Ollama 줄도 됩니다: [Kiro를 LLM처럼 쓰기](cli-llm-guide.md) |
+| `서버가 붐벼 답을 받지 못했습니다`, `503` | 구글 서버에 사람이 몰린 것입니다. 1~2분 뒤에 다시 합니다.<br>큰 모델을 골랐으면 첫 코드 셀에서 `gemini-3.5-flash-lite`로 돌아갑니다 |
 | Kiro 로그인이 안 됨, 비밀번호 메일이 없음 | [Kiro 계정 문제](#kiro-계정-문제) 대로 글을 남깁니다.<br>그동안 이 표 바로 아래의 **Kiro 없이 실습하기**대로 합니다 |
 | Kiro IDE만 안 열림 (스마트 앱 컨트롤) | Kiro CLI(WSL2 터미널의 labs 폴더에서 `kiro-cli`)와 브라우저 JupyterLab으로 합니다.<br>처음에 이 폴더를 믿느냐고 물으면 믿는다고 답합니다.<br>파일은 `#File` 대신 `@common/data.py`처럼 짚습니다.<br>Hook은 `labs/.kiro/hooks/forecast-check.json`의 `"enabled"`를 `true`로 고칩니다(`-windows`가 붙은 파일이 아닙니다).<br>`kiro-cli`를 끄고 `kiro-cli chat --v3 --trust-workspace`로 다시 켭니다.<br>`--v3`가 없으면 Hook이 돌지 않습니다 |
 | Docker가 안 됨 | 3일차 2교시는 노트북 3-2의 2절까지, 3교시(3-3)와 4일차 4교시는 옆 사람 화면으로 봅니다.<br>3일차 4~6교시와 4일차 2·3·5교시는 Docker 없이 됩니다(3일차 문서 담당의 답만 안 나옵니다).<br>4일차 6교시와 5일차 1교시에는 내 노트북 화면(`localhost:3000`)에 "DB에 연결하지 못했습니다"가 나옵니다.<br>고친 것은 `npm run build`가 통과하면 GitHub에 올려 **배포한 주소**에서 봅니다.<br>배포한 주소에서는 예측이 안 되니 예측 말고 다른 것을 고릅니다 |
@@ -123,6 +125,7 @@ WSL2와 Docker가 씁니다.
 ## 내 실습 서버로 실습하기
 
 **3일차부터는 이것으로 합니다.**  
+WSL2를 이미 설정한 사람은 [내 PC로 해도 됩니다](setup-guide.md#3일차부터-wsl2로-실습하기).  
 강사가 학생마다 하나씩 준비한 리눅스 컴퓨터이고, 브라우저로 씁니다.
 
 - 설치할 것이 없습니다. AWS 계정도 필요 없습니다.
@@ -215,6 +218,24 @@ WSL2와 Docker가 씁니다.
 - **공용 PC에서 썼으면** 왼쪽 위 메뉴에서 **로그아웃**을 누르고 나갑니다.
 - 서버에는 내 Gemini 키와 GitHub 로그인이 들어 있습니다. 주소와 비밀번호를 남에게 주지 않습니다.
 - 과정이 끝나면 서버를 지웁니다. 남길 것은 GitHub에 올리거나 내려받아 둡니다.
+
+## WSL2로 하다 막혔을 때
+
+3일차부터 내 PC로 하는 사람이 보는 표입니다.  
+켜는 순서는 [3일차부터 WSL2로 실습하기](setup-guide.md#3일차부터-wsl2로-실습하기)에 있습니다.
+
+| 나온 것 | 할 일 |
+|---|---|
+| `Cannot connect to the Docker daemon`, `failed to connect to the docker API` | Docker Desktop이 꺼져 있습니다.<br>Windows 시작 메뉴에서 켜고 1분 뒤에 다시 칩니다 |
+| `docker`를 못 찾음, `permission denied` | [세팅 가이드의 Docker 설치](setup-guide.md#docker-설치) 끝에 있는 표를 봅니다 |
+| `port is already allocated` (5433이나 4566) | 다른 컨테이너가 그 포트를 쓰고 있습니다. labs 폴더에서 차례로 칩니다.<br>`(cd day4 && docker compose stop)`<br>`(cd day3 && docker compose down)`<br>`(cd day3 && docker compose up -d)` |
+| 셀에 `PostgreSQL에 연결할 수 없습니다` | DB가 꺼져 있습니다.<br>labs 폴더에서 `(cd day3 && docker compose up -d)`를 치고 그 셀을 다시 실행합니다 |
+| 셀에 `Ollama에 연결할 수 없습니다`, `Connection error` | Ollama가 꺼져 있습니다. `sudo systemctl start ollama`를 칩니다.<br>`System has not been booted with systemd`가 나오면 창을 하나 더 열어 `ollama serve`를 켜 둡니다 |
+| 셀에 `임베딩 모델 'bge-m3'을 쓸 수 없습니다` | `ollama pull bge-m3`를 칩니다(약 1.2GB) |
+| `model requires more system memory`, 컴퓨터가 멈칫거림 | 메모리가 모자랍니다. 브라우저 탭과 다른 프로그램을 닫습니다.<br>그래도 같으면 `ollama pull gemma3:1b`를 치고, 첫 코드 셀의 줄을 `ollama:gemma3:1b`로 고칩니다 |
+| 로컬 모델의 답이 아주 느림 | labs 폴더에서 `uv run python -m common.hardware --test`로 그래픽카드를 쓰는지 봅니다.<br>급하면 첫 코드 셀에서 맨 윗줄의 Gemini만 켜 둡니다 |
+| 브라우저에 노트북이 안 열림 | [세팅 가이드 '방법 1'의 표](setup-guide.md#방법-1-브라우저-jupyterlab)를 봅니다 |
+| 5분이 지나도 안 풀림 | 오늘은 위의 [내 실습 서버](#내-실습-서버로-실습하기)로 합니다. 수업 시간에는 내 번호의 서버가 켜져 있습니다 |
 
 ## 브라우저에서 실습하기 (GitHub Codespaces)
 

@@ -44,6 +44,7 @@ bash setup.sh      # Python·pip 확인 → 패키지 → 데이터 → Ollama �
 - Windows는 **WSL2(Ubuntu) 터미널**, macOS는 **터미널**에서 실행합니다.
 - 처음엔 5~30분, 다음부터는 몇 초입니다.
 - 멈췄을 때 하는 법은 [세팅 가이드](guides/setup-guide.md)에 있습니다.
+- **3일차부터 WSL2로 하는 사람**은 [이 순서](guides/setup-guide.md#3일차부터-wsl2로-실습하기)로 켭니다. 첫 코드 셀에서 고르면 내 그래픽카드가 답합니다.
 
 **막히면** [막혔을 때](guides/stuck-guide.md)를 보거나, Kiro 채팅에 오류 문구를 그대로 붙여 넣습니다.
 

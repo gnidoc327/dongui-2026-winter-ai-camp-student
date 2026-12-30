@@ -62,6 +62,21 @@ cd ~/dongui-2026-winter-ai-camp-student/labs
 uv run jupyter lab
 ```
 
+**3일차부터 WSL2로 하는 사람은** Docker Desktop을 먼저 켜고 한 줄씩 칩니다.
+
+```bash
+cd ~/dongui-2026-winter-ai-camp-student
+git stash                            # 내가 고친 것을 따로 보관
+git pull                             # 새 자료 받기
+cd labs
+bash download.sh                     # 모델과 Docker 이미지. 받아 둔 것은 건너뜁니다
+(cd day3 && docker compose up -d)    # 3일차 DB 켜기. 괄호까지 함께 칩니다
+uv run jupyter lab
+```
+
+첫 코드 셀에서 `ollama:gemma3:4b` 줄의 맨 앞 `# `을 지우면 내 그래픽카드가 답합니다.  
+자세한 것은 [3일차부터 WSL2로 실습하기](../guides/setup-guide.md#3일차부터-wsl2로-실습하기)에 있습니다.
+
 - 셀을 고르고 **Shift + Enter**로 실행합니다.  
   끝낼 때는 터미널에서 `Ctrl + C` 두 번.
 - 처음 듣는 말이 나오면 [용어집](../guides/glossary.md)에서 찾습니다(`Ctrl/⌘ + F`).
@@ -157,7 +172,7 @@ AI에게 물어보는 글과, 안 되는 것 없이 수업을 계속하는 길�
 | `NameError: name '...' is not defined` | 위쪽 셀을 아직 실행하지 않았습니다(커널을 다시 시작한 뒤에도 그렇습니다).<br>지금 셀을 고르고 메뉴 **Run → Run All Above Selected Cell**을 누른 뒤 다시 실행 |
 | `setup.sh`가 `❌`로 멈춤 | 메시지대로 고친 뒤 `bash setup.sh` 다시.<br>안 되면 [막혔을 때](../guides/stuck-guide.md)의 순서대로 |
 | `SyntaxError`, `No module named ...`, `externally-managed-environment` | `python3`·`pip`로 실행한 것입니다.<br>`uv run ...`으로 실행하거나 노트북은 `.venv` 커널로 |
-| `[안내] ... 로컬 ollama(...)로 대신 답합니다` | 오류가 아닙니다.<br>`.env`에 키가 아직 없어 로컬 모델이 대신 답하는 중.<br>키를 넣으면(가이드 4-2) 사라집니다.<br>Upstage로 하려면 `.env`를 `LLM_PROVIDER=upstage`로 바꿉니다(크레딧이 있을 때만).<br>Kiro로 하려면 [Kiro를 LLM처럼 쓰기](../guides/cli-llm-guide.md)를 봅니다 |
+| `[안내] ... 로컬 ollama(...)로 대신 답합니다` | 오류가 아닙니다.<br>`.env`에 키가 아직 없어 로컬 모델이 대신 답하는 중.<br>키를 넣으면(가이드 4-2) 사라집니다.<br>다른 모델로 하려면 노트북 첫 코드 셀에서 쓸 줄 맨 앞의 `# `을 지웁니다.<br>Kiro는 먼저 로그인합니다: [Kiro를 LLM처럼 쓰기](../guides/cli-llm-guide.md)를 봅니다 |
 | 그 안내 뒤 `model 'gemma3:4b' not found` | 로컬 모델을 아직 안 받았습니다.<br>`bash download.sh` 다시(또는 `ollama pull gemma3:4b`) |
 | API 키가 되는지 모르겠음, `400`·`401`·`403`·`429` 오류 | `uv run python -m common.keycheck` 또는 노트북 `day1/1_04_api_keys`.<br>까닭과 할 일이 나옵니다 |
 | `.env`에 키를 넣었는데 반영이 안 됨 | 노트북 메뉴 Kernel → Restart Kernel 후 다시 실행 |

@@ -114,11 +114,11 @@ def _fail(name: str, model: str, text: str):
         raise LLMConfigError(f"{name} 에 로그인하지 않았습니다. {LOGIN[name]}.")
     if re.search(r"model.{0,80}(not available|not exist|not found)", low):
         names = "kiro-cli chat --list-models" if name == "kiro" else "haiku, sonnet, opus"
-        raise LLMConfigError(f"'{model}' 이라는 모델이 없습니다. 모델 이름을 고치거나 labs/.env 의 LLM_MODEL= 뒤를 비우세요. 쓸 수 있는 이름: {names}")
+        raise LLMConfigError(f"'{model}' 이라는 모델이 없습니다. 노트북 첫 코드 칸(예제는 labs/.env)에 적힌 이름을 고치세요. 쓸 수 있는 이름: {names}")
     if "unexpected argument" in low or "unknown option" in low:
         raise LLMConfigError(f"{EXE[name]} 가 오래된 버전입니다. 터미널에서 {EXE[name]} update 를 치세요.")
     if re.search(r"limit|quota|credit", low):
-        raise LLMConfigError(f"{name} 구독의 한도를 다 쓴 것 같습니다. labs/.env 의 LLM_PROVIDER 를 바꾸세요. (받은 글: {text[-200:]})")
+        raise LLMConfigError(f"{name} 구독의 한도를 다 쓴 것 같습니다. 노트북 첫 코드 칸(예제는 labs/.env)에서 다른 모델을 고르세요. (받은 글: {text[-200:]})")
     raise RuntimeError(f"{name} 가 답하지 못했습니다: {text[-300:] or '받은 글이 없습니다'}")
 
 

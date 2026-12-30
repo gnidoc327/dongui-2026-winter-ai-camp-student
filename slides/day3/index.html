@@ -561,7 +561,7 @@ ul.plain li span, .split ul.plain li span, .agenda span, .mini, .bars.sm .when {
 
 <section class="slide">
   <div class="crumb"><b>Day 3</b> - 1교시 : 딥러닝 시계열 예측</div>
-  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="#s4">WSL2는 이렇게</a><span><svg class="os" role="img" aria-label="브라우저"><use href="#app-web"/></svg>브라우저</span><span><svg class="os" role="img" aria-label="터미널"><use href="#app-term"/></svg>터미널</span><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>오늘부터는 내 실습 서버로 합니다</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:14px">
@@ -584,15 +584,44 @@ git pull    <span class="c"># 새 자료 받기</span>
 <span class="c"># Kiro를 쓸 때 (묻지 않고 실행합니다)</span>
 kiro-cli
 
-<span class="c"># NOTE: WSL2는 하던 대로 uv run jupyter lab</span></pre>
+<span class="c"># NOTE: 내 PC(WSL2)로 하면 다음 장</span></pre>
   </div>
   <div class="punch" style="margin-top:20px; font-size:18px"><b>서버를 껐다 켜도 주소와 파일은 그대로</b>입니다. 막히면 가이드의 <a href='https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/stuck-guide.md#내-실습-서버로-실습하기' target='_blank' rel='noopener'><b>내 실습 서버로 실습하기</b></a></div>
   <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 
+<section class="slide">
+  <div class="crumb"><b>Day 3</b> - 1교시 : 딥러닝 시계열 예측</div>
+  <h2>내 PC(WSL2)로 하려면 이렇게 켭니다</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
+    <div class="steps" style="gap:14px">
+      <div><div class="n">1</div><div><b>Docker Desktop 켜기</b><span><span class="bl"><span>Windows 시작 메뉴에서 먼저 켭니다</span><span>3일차 DB가 이 안에서 돕니다</span></span></span></div></div>
+      <div><div class="n">2</div><div><b>WSL2 터미널에 오른쪽 명령 치기</b><span><span class="bl"><span>시작 메뉴의 <b>Ubuntu 24.04</b></span><span>받아 둔 큰 파일은 저절로 건너뜁니다</span></span></span></div></div>
+      <div><div class="n">3</div><div><b>노트북 열기</b><span><span class="bl"><span>터미널에 나온 <code>localhost:8888</code> 주소를 엽니다</span><span>커널은 고르지 않아도 됩니다</span></span></span></div></div>
+      <div><div class="n">4</div><div><b>내 그래픽카드로 답하기</b><span><span class="bl"><span>첫 코드 셀의 <code>ollama:gemma3:4b</code> 줄에서<br>맨 앞 <code># </code>을 지우고 실행합니다</span><span>그대로 두면 Gemini가 답합니다</span></span></span></div></div>
+    </div>
+    <pre class="code" style="font-size:16px"><span class="c"># 새 자료 받기</span>
+cd ~/dongui-2026-winter-ai-camp-student
+git stash   <span class="c"># 내가 고친 것을 따로 보관</span>
+git pull
+
+<span class="c"># 모델과 Docker 이미지 받기</span>
+cd labs
+bash download.sh
+
+<span class="c"># 3일차 DB 켜기 (괄호까지 칩니다)</span>
+(cd day3 && docker compose up -d)
+
+<span class="c"># 노트북 켜기</span>
+uv run jupyter lab</pre>
+  </div>
+  <div class="punch" style="margin-top:20px; font-size:18px"><span class="bl"><span>실습 서버와 내 PC 중 <b>편한 곳 하나</b>로 하면 됩니다. 둘 다 써도 되지만 <b>파일은 저절로 옮겨지지 않습니다</b></span><span>WSL2가 아직이면 오늘은 실습 서버로 합니다. Kiro는 labs 폴더에서 <code>kiro-cli --v3</code>. 자세히: <a href='https://github.com/gnidoc327/dongui-2026-winter-ai-camp-student/blob/main/guides/setup-guide.md#3일차부터-wsl2로-실습하기' target='_blank' rel='noopener'><b>3일차부터 WSL2로 실습하기</b></a></span></span></div>
+  <footer class="foot"><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
+</section>
+
 <section class="slide divider">
   <div class="part"><b class="pd">Day 3</b> - 1교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-1</em></div></span></div>
-  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="#s4">WSL2는 이렇게</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>Deep Learning(딥러닝) 시계열 예측</h2>
   <p class="lede">어제의 예측을 신경망으로 다시 풀어 트리 모델과 견줍니다.</p>
   <dl class="todo">
@@ -669,7 +698,7 @@ kiro-cli
 
 <section class="slide divider">
   <div class="part"><b class="pd">Day 3</b> - 2교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-2</em></div></span></div>
-  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="#s4">WSL2는 이렇게</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>Embedding(임베딩)과 벡터 검색</h2>
   <p class="lede">글의 뜻을 숫자 여러 개(벡터)로 바꿔, 뜻이 비슷한 글을 찾습니다.</p>
   <dl class="todo">
@@ -811,7 +840,7 @@ kiro-cli
 
 <section class="slide divider">
   <div class="part"><b class="pd">Day 3</b> - 3교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-3</em></div></span></div>
-  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="#s4">WSL2는 이렇게</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>RAG: 찾아서 보여 주고 답하게</h2>
   <p class="lede">질문과 비슷한 문서 조각을 찾아, LLM에게 같이 보여 주고 답하게 합니다.</p>
   <dl class="todo">
@@ -872,7 +901,7 @@ kiro-cli
 
 <section class="slide divider">
   <div class="part"><b class="pd">Day 3</b> - 4교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-4</em></div></span></div>
-  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="#s4">WSL2는 이렇게</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>Multi-agent(멀티에이전트) 1: 전문가</h2>
   <p class="lede">문서에 없는 답은 데이터에 있습니다.<br>도구를 골라 쓰는 LLM에게 맡깁니다.</p>
   <dl class="todo">
@@ -968,7 +997,7 @@ kiro-cli
 
 <section class="slide">
   <div class="crumb"><b>Day 3</b> - 4교시 : 멀티에이전트 1</div>
-  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
+  <div class="where"><a class="wsl" href="#s4">WSL2는 이렇게</a><span><svg class="os" role="img" aria-label="Kiro CLI"><use href="#app-kiro"/></svg>Kiro CLI</span></div>
   <h2>Kiro에게 전부 허락하기: 묻지 않고 실행</h2>
   <div class="cols" style="grid-template-columns: 1fr 1.1fr; gap:44px; margin-top:24px; flex:none">
     <div class="steps" style="gap:18px">
@@ -999,7 +1028,7 @@ Trust All Tools active, confirmations are off</pre>
 
 <section class="slide divider">
   <div class="part"><b class="pd">Day 3</b> - 5교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-5</em></div></span></div>
-  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="#s4">WSL2는 이렇게</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>Multi-agent(멀티에이전트) 2: 전문가 팀</h2>
   <p class="lede">전문가 세 명을 Orchestrator(지휘자)가 이끄는 하나의 팀으로 묶습니다.</p>
   <dl class="todo">
@@ -1048,7 +1077,7 @@ Trust All Tools active, confirmations are off</pre>
 
 <section class="slide divider">
   <div class="part"><b class="pd">Day 3</b> - 6교시<span class="pk"><div class="kinds"><em class="kind t">이론</em><em class="kind p">실습: 노트북 3-6</em></div></span></div>
-  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="#s4">WSL2는 이렇게</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>Distillation(증류):<br>큰 모델의 판단을 작은 모델에</h2>
   <p class="lede">LLM(Teacher)의 답을 모아 훨씬 작은 모델(Student)을 가르칩니다.</p>
   <dl class="todo">
@@ -1107,7 +1136,7 @@ Trust All Tools active, confirmations are off</pre>
 
 <section class="slide">
   <div class="crumb"><b>Day 3</b> - 6교시 : 증류</div>
-  <div class="where"><a class="wsl" href="../day1/index.html#s48" target="_blank" rel="noopener">WSL2는 부록</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
+  <div class="where"><a class="wsl" href="#s4">WSL2는 이렇게</a><span><svg class="os" role="img" aria-label="노트북"><use href="#app-jup"/></svg>노트북</span></div>
   <h2>Distillation(증류)의 네 단계</h2>
   <div class="cols" style="grid-template-columns: 1fr 1fr; gap:56px; margin-top:26px; flex:none">
     <div class="steps" style="gap:16px">
@@ -1197,7 +1226,7 @@ Trust All Tools active, confirmations are off</pre>
     <div><h3 style="font-size:22px; margin-bottom:8px">2026년에 있던 일</h3><div class="cases" style="gap:8px"><div style="padding:7px 18px"><b>6월: 새 모델을 일부에게만</b><span>OpenAI GPT-5.6 Sol, Anthropic Mythos 5.<br>미국 정부의 보안 검토로 승인된 곳만 먼저 씀</span></div><div style="padding:7px 18px"><b>12월 18일: 연구 도움을 막음</b><span>Anthropic, 다음 Opus부터 LLM을 만드는 연구를 막겠다고 발표.<br>일반 코딩은 대상이 아님</span></div><div style="padding:7px 18px"><b>그 뒤: DeClaude(디클로드)</b><span>"Claude를 끊자"는 온라인 불매 운동</span></div></div></div>
     <div><h3 style="font-size:22px; margin-bottom:8px">양쪽의 말</h3><div class="cases" style="gap:8px"><div style="padding:7px 18px"><b>회사</b><span>위험한 모델이 퍼지는 속도를 늦추려는 것.<br>정당한 연구도 일부 막힐 것이라고 인정</span></div><div style="padding:7px 18px"><b>비판</b><span>"봉쇄는 과학 정신에 어긋난다".<br>기술이 몇몇 회사에 몰린다는 걱정</span></div><div style="padding:7px 18px"><b>증류와는 다른 이야기</b><span>답을 베끼는 증류는 전부터 막았고,<br>이번에는 새 LLM을 만드는 연구를 막음</span></div></div></div>
   </div>
-  <div class="punch" style="margin-top:12px; font-size:19px"><span class="bl"><span>남의 모델은 <b>규칙이 바뀔 수 있습니다</b></span><span>내려받은 공개 모델과 내가 가르친 Student는 내 컴퓨터에 남습니다</span><span><b>한 회사에만 기대지 않게</b> 실습 코드는 <code>.env</code>의 <code>LLM_PROVIDER</code> 한 줄로 모델을 바꿉니다</span></span></div>
+  <div class="punch" style="margin-top:12px; font-size:19px"><span class="bl"><span>남의 모델은 <b>규칙이 바뀔 수 있습니다</b></span><span>내려받은 공개 모델과 내가 가르친 Student는 내 컴퓨터에 남습니다</span><span><b>한 회사에만 기대지 않게</b> 노트북은 <b>첫 코드 셀의 한 줄</b>로 모델을 바꿉니다</span></span></div>
   <footer class="foot"><div class="src">출처: <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Anthropic 발표 (2026-12-18)</a> · <a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/24/anthropics-claude-research-ban-goes-against-the-spirit-of-science-chinese-expert" target="_blank" rel="noopener">The Star/SCMP (12-24)</a> · <a href="https://www.wgal.com/article/openai-anthropic-limit-new-ai-models-trump-approved-customers/71750949" target="_blank" rel="noopener">AP (06-26)</a></div><span>동의대 동계 AI 교육 · 3일차</span><span class="pg"></span></footer>
 </section>
 

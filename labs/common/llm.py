@@ -5,7 +5,8 @@
 
 설정 (labs/.env, 예시는 labs/.env.example):
     LLM_PROVIDER=gemini        # gemini | kiro | ollama | upstage | claude
-                               # 모델까지 고르려면 뒤에 붙인다: kiro:claude-sonnet-5.6, ollama:gemma3:4b
+                               # 모델까지 고르려면 뒤에 붙인다: gemini:gemini-3.6-flash, kiro:claude-sonnet-5.6, ollama:gemma3:4b
+                               # 노트북은 첫 코드 칸에서 고른 것이 이 줄보다 먼저다
     LLM_MODEL=                 # 비우면 기본 모델 (LLM_PROVIDER 쪽 모델 이름)
     OLLAMA_MODEL=gemma3:4b     # 로컬 모델 (setup.sh 가 사양에 맞춰 추천: python -m common.hardware)
     UPSTAGE_API_KEY=...
@@ -157,7 +158,20 @@ def get_client(provider: str | None = None):
         client.chat.completions.create = functools.partial(client.chat.completions.create, reasoning_effort="none")
     if p.key_env:   # 클라우드: 무료 등급은 1분에 보낼 수 있는 횟수가 정해져 있다 (Gemini 무료 등급 15번, 2026-12 확인)
         _wait_on_rate_limit(client, p.name)
-    return client, (model or p.default_model)
+    model = model or p.default_model
+    if p.name == "gemini" and "lite" not in model:
+        _room_to_think(client, "minimal" if model.startswith("gemma") else "low")
+    return client, model
+
+
+def _room_to_think(client, effort: str) -> None:
+    """큰 Gemini 모델은 답하기 전에 생각부터 하고, 그 생각도 max_tokens 에서 빠져 답이 잘리거나 빈다. 생각을 줄이고 자리를 더 준다."""
+    create = client.chat.completions.create
+
+    def roomy_create(*args, max_tokens: int = 1024, **kwargs):
+        return create(*args, max_tokens=max_tokens + 2048, **{"reasoning_effort": effort, **kwargs})
+
+    client.chat.completions.create = roomy_create
 
 
 def is_daily_limit(text: str) -> bool:
@@ -177,13 +191,15 @@ def _retry_seconds(err) -> float | None:
 
 
 DAILY_LIMIT_HELP = ("{name} 무료 한도(하루에 보낼 수 있는 횟수)를 다 썼습니다. 기다려도 바로 풀리지 않습니다. "
-                    "labs/.env 를 LLM_PROVIDER=kiro (Kiro 구독)나 LLM_PROVIDER=ollama (로컬 모델)로 바꾸고 다시 켜면 이어서 할 수 있습니다. "
-                    "Gemini는 한국 시각 오후 5시에 다시 찹니다.")
+                    "노트북은 첫 코드 칸에서 다른 모델(gemini-3.1-flash-lite, kiro, ollama)의 줄을 고르고 다시 실행합니다. "
+                    "예제는 labs/.env 의 LLM_PROVIDER 를 바꾸고 다시 켭니다. Gemini는 한국 시각 오후 5시에 다시 찹니다.")
+BUSY_HELP = ("{name} 서버가 붐벼 답을 받지 못했습니다. 키나 코드 문제가 아닙니다. 1~2분 뒤에 다시 하거나, "
+             "첫 코드 칸에서 다른 모델(기본은 gemini-3.5-flash-lite)을 고르고 다시 실행합니다.")
 
 
 def _wait_on_rate_limit(client, name: str, tries: int = 4) -> None:
     """client.chat.completions.create 가 분당 한도(429)에 걸리면 안내를 찍고 기다렸다가 다시 보내게 한다."""
-    from openai import APIConnectionError, InternalServerError, RateLimitError
+    from openai import APIConnectionError, APITimeoutError, InternalServerError, RateLimitError
     # 라이브러리가 말없이 다시 보내는 기능은 끈다(안내 없이 멈춘 것처럼 보인다). 다시 보내기는 아래에서 직접 한다
     create = client.with_options(max_retries=0).chat.completions.create
 
@@ -203,8 +219,10 @@ def _wait_on_rate_limit(client, name: str, tries: int = 4) -> None:
                           file=sys.stderr)
                     time.sleep(wait)
                     break
-                except (APIConnectionError, InternalServerError):   # 잠깐 끊김·서버 오류는 두 번까지 조용히 다시
+                except (APIConnectionError, InternalServerError) as e:   # 잠깐 끊김·서버 오류는 두 번까지 조용히 다시
                     hiccups += 1
+                    if isinstance(e, APITimeoutError) or (hiccups > 2 and getattr(e, "status_code", None) == 503):
+                        raise LLMConfigError(BUSY_HELP.format(name=name)) from e
                     if hiccups > 2:
                         raise
                     time.sleep(2)
