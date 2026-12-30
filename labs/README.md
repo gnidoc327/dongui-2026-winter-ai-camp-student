@@ -157,7 +157,7 @@ LLM 답 문장은 실행할 때마다, 그리고 모델(Gemini·Upstage·Ollama)
 | `check.py` | 개발환경 점검 `uv run check.py` — 맨 아래 요약 줄을 과정 슬랙 채널에 |
 | `common/` | 노트북이 같이 쓰는 함수: 데이터 읽기, 요금 계산, LLM, 임베딩, 벡터 DB, 에이전트, 증류, 내 사양에 맞는 로컬 모델 고르기(`hardware`) |
 | `tools/` | 수업용 데이터 생성기, 예측 점검(Hook용) |
-| `data/` | 수업용 데이터(생성), RAG 문서, 증류 학습 자료.<br>프로젝트 데이터는 `data/power_daton/`에(내 실습 서버에는 이미 들어 있음) |
+| `data/` | 수업용 데이터(생성), RAG 문서, 증류 학습 자료.<br>프로젝트 데이터는 `data/power_daton/`, 공장 사진은 `data/tofu_daton/`과 `data/diecasting_daton/`, 줄이지 않은 원본은 `data/daton_raw/`에(내 실습 서버에는 이미 들어 있음) |
 | `.env` | LLM 설정과 API 키 (git에 올라가지 않음. 절대 공유하지 않기) |
 | `.kiro/` | Kiro Steering 규칙, Hook 예시 |
 

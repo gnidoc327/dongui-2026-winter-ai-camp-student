@@ -77,6 +77,7 @@
 |---|---|---|
 | **실제 수집 데이터(데이톤 데이터). 프로젝트 기본** | `labs/data/power_daton/` | 실제 공장 계측 형식 그대로.<br>내 실습 서버에는 이미 들어 있습니다(아래 "실제 데이터 받기") |
 | 수업용 생성 데이터 | `labs/data/power/` | 교대 근무·주말·공휴일 패턴과 정답이 있는 이상 구간을 넣어 만든 데이터.<br>기능이 잘 되는지 확인하는 데 씁니다 |
+| 두부, 다이캐스팅 사진 (선택) | `labs/data/tofu_daton/`, `labs/data/diecasting_daton/` | 공장 불량 사진.<br>[이미지 과제](optional-vision.md)에 쓰는 법이 있습니다 |
 | 생산량 (MES 예시) | `labs/data/power/production_daily.csv` | 원가 정산 주제용.<br>**수업용 전력 데이터에서 만든 값**이라 수업용 전력 데이터와 같이 씁니다 |
 
 두 전력 데이터는 열 이름과 형식이 같습니다.  
@@ -88,7 +89,7 @@
 터미널에서 잘 있는지만 봅니다.
 
 ```bash
-ls data/power_daton     # power_1h.parquet  power_1min.parquet  power_5s_full.parquet  power_5s_sample.parquet 네 개
+ls data/power_daton     # power_1h.parquet  power_1min.parquet  power_5s_sample.parquet 세 개
 uv run check.py         # 5단계에 "[OK] 데이톤 실제 데이터 1시간 (선택)"
 ```
 
@@ -100,25 +101,33 @@ uv run check.py         # 5단계에 "[OK] 데이톤 실제 데이터 1시간 (�
 | `power_1h.parquet` | 5개월 전체, 1시간 평균 | 2MB |
 | `power_1min.parquet` | 5개월 전체, 1분 평균 | 82MB |
 | `power_5s_sample.parquet` | 5초 간격 그대로, 하루치(2025-03-03) | 5MB |
-| `power_5s_full.parquet` | 5초 간격 그대로, 5개월 전체(3,370만 줄).<br>실습 서버에만 있습니다 | 732MB |
 
 **보통은 1시간, 1분 파일로 충분합니다.**
 
-**5초 전체 파일은 통째로 열지 않습니다.**  
-메모리를 8GB 가까이 써서 서버가 멈출 수 있습니다.  
-아래처럼 설비나 기간을 골라서 엽니다.
+#### 줄이지 않은 원본 (실습 서버에만)
+
+원본은 `labs/data/daton_raw/`에 따로 모아 두었습니다.
+
+| 폴더 | 담긴 것 | 크기 |
+|---|---|---|
+| `daton_raw/power/` | 전력 5초 간격, 5개월 전체(3,370만 줄) | 732MB |
+| `daton_raw/tofu/`, `daton_raw/diecasting/` | 두부, 다이캐스팅 사진 원본([이미지 과제](optional-vision.md)) | 36GB |
+
+- **이 폴더는 다른 곳에 복사하지 않습니다.** 서버 디스크가 모자라게 됩니다. 그 자리에서 읽기만 합니다.
+- **전력 원본은 통째로 열지 않습니다.** 메모리를 8GB 가까이 써서 서버가 멈출 수 있습니다.  
+  아래처럼 설비나 기간을 골라서 엽니다.
 
 ```python
 import pandas as pd
-from common.data import SOURCES
+from common.data import DATA
 
-df = pd.read_parquet(SOURCES["daton"] / "power_5s_full.parquet",
+df = pd.read_parquet(DATA / "daton_raw/power/power_5s_full.parquet",
                      filters=[("equipment", "==", "호이스트"), ("ts", ">=", pd.Timestamp("2025-04-01"))])
 ```
 
 설비 이름은 `load_power("1h", source="daton").equipment.unique()`로 봅니다.
 
-지킬 것:
+#### 지킬 것
 
 - 파일을 과정 밖의 사람에게 넘기지 않습니다.  
   다른 드라이브, 메신저, 저장소에 올리지 않습니다.
@@ -147,8 +156,7 @@ df = pd.read_parquet(SOURCES["daton"] / "power_5s_full.parquet",
    uv run python -m zipfile -e /mnt/c/Users/*/Downloads/power_daton.zip data/    # Windows (WSL2 터미널)
    ```
 
-3. 위의 `ls`와 `check.py`로 잘 들어갔는지 확인합니다.  
-   링크로 받은 폴더에는 `power_5s_full.parquet`이 없습니다. 세 개가 맞습니다.
+3. 위의 `ls`와 `check.py`로 잘 들어갔는지 확인합니다.
 
 | 이렇게 나오면 | 이렇게 합니다 |
 |---|---|

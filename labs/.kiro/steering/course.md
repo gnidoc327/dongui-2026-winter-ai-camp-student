@@ -37,7 +37,8 @@ Kiro는 이 폴더(labs)에서 일할 때 항상 아래 규칙을 따른다.
 
 - 수업용 전력 데이터는 `data/power/` 에 있다. 없으면 `uv run python tools/generate_power.py` 로 만든다.
 - 데이터는 `common.data` 의 함수로 불러온다: `load_power("1h" | "1min" | "5s", source="sim" | "daton")`, `load_anomalies()`, `load_production()`.
-- 실습 서버에는 실제 데이터의 5초 간격 전체(3,370만 줄)가 `data/power_daton/power_5s_full.parquet` 에 있다. 통째로 열면 메모리를 8GB 가까이 써서 서버가 멈출 수 있다. 반드시 `pd.read_parquet(SOURCES["daton"] / "power_5s_full.parquet", filters=[("equipment", "==", "호이스트")])` 처럼 설비나 기간을 골라서 연다(`from common.data import SOURCES`).
+- 실습 서버에는 실제 데이터의 5초 간격 전체(3,370만 줄)가 `data/daton_raw/power/power_5s_full.parquet` 에 있다. 통째로 열면 메모리를 8GB 가까이 써서 서버가 멈출 수 있다. 반드시 `pd.read_parquet(DATA / "daton_raw/power/power_5s_full.parquet", filters=[("equipment", "==", "호이스트")])` 처럼 설비나 기간을 골라서 연다(`from common.data import DATA`).
+- 공장 사진은 `data/tofu_daton/`, `data/diecasting_daton/`(줄인 JPEG)과 `data/daton_raw/`(원본 36GB)에 있다. **사진 파일을 직접 열어 보지 않는다**(클라우드로 나간다). 사진을 읽는 일은 로컬 모델이나 코드로 한다. `data/daton_raw/` 는 복사하거나 고치지 않는다.
 - 요금·탄소는 `common.tariff.add_cost(df)` 를 쓴다.
 - 열 이름: `equipment_id, equipment, ts, active_kw, peak_kw, energy_kwh, power_factor(%), reactive_kvar, voltage_v, current_a`
 

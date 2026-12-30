@@ -22,6 +22,9 @@ labs/data/*
 !labs/data/distill/
 # 실제 데이터는 어느 폴더에 두어도 올리지 않음
 power_daton*
+tofu_daton*
+diecasting_daton*
+daton_raw*
 
 # 실습 중 생기는 파일
 labs/forecast_check.log
