@@ -21,7 +21,7 @@
 |---|---|---|
 | `labs/data/tofu_daton/` | 두부 사진 5,095장을 줄인 것.<br>`NG`(불량) 156장, `OK`(양품) 4,939장 | 181MB |
 | `labs/data/diecasting_daton/` | 다이캐스팅 사진 4,874장을 줄인 것.<br>`G2 NG 유형`(결함 종류별), `g2`와 `vw`(찍은 날, NG/OK별) | 264MB |
-| `labs/data/daton_raw/` | 줄이지 않은 원본.<br>`tofu`, `diecasting` | 36GB |
+| `labs/data/raw/` | 줄이지 않은 원본.<br>`tofu`, `diecasting` | 36GB |
 
 - **보통은 줄인 사진을 씁니다.** 긴 쪽을 512픽셀로 줄인 JPEG이고, 폴더 구조는 원본과 같습니다.  
   아래에서 쓰는 사진 임베딩 모델도 사진을 512픽셀로 줄여서 봅니다.

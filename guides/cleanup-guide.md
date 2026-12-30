@@ -212,7 +212,7 @@ rm -rf ~/team-project/labs/data/power_daton     # 팀 프로젝트 폴더에도 
 - 팀 프로젝트 폴더의 이름은 사람마다 다릅니다.  
   저장소를 만든 사람은 `~/team-project`, 받은 팀원은 `~/팀이름`입니다([프로젝트 안내](project-guide.md)의 'Gradio 화면으로 시연하는 길').
 - 브라우저의 다운로드 폴더에 받은 `power_daton.zip`도 지웁니다.
-- 두부, 다이캐스팅 사진(`tofu_daton`, `diecasting_daton`, `daton_raw`)을 내 노트북에 받았다면 그것도 지웁니다.
+- 두부, 다이캐스팅 사진(`tofu_daton`, `diecasting_daton`, `raw`)을 내 노트북에 받았다면 그것도 지웁니다.
 - 다른 곳에 복사해 둔 것(클라우드 드라이브, 메신저로 주고받은 파일)도 함께 지웁니다.
 - 실제 데이터를 **내 노트북의 DB**에 넣었다면 `bash cleanup.sh --delete`도 꼭 합니다(3-1절).  
   끄기만 하면 DB의 데이터는 남습니다.

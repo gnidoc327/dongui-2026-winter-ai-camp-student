@@ -24,7 +24,9 @@ labs/data/*
 power_daton*
 tofu_daton*
 diecasting_daton*
-daton_raw*
+**/raw/power/
+**/raw/tofu/
+**/raw/diecasting/
 
 # 실습 중 생기는 파일
 labs/forecast_check.log

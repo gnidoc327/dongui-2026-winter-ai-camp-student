@@ -106,12 +106,12 @@ uv run check.py         # 5단계에 "[OK] 데이톤 실제 데이터 1시간 (�
 
 #### 줄이지 않은 원본 (실습 서버에만)
 
-원본은 `labs/data/daton_raw/`에 따로 모아 두었습니다.
+원본은 `labs/data/raw/`에 따로 모아 두었습니다.
 
 | 폴더 | 담긴 것 | 크기 |
 |---|---|---|
-| `daton_raw/power/` | 전력 5초 간격, 5개월 전체(3,370만 줄) | 732MB |
-| `daton_raw/tofu/`, `daton_raw/diecasting/` | 두부, 다이캐스팅 사진 원본([이미지 과제](optional-vision.md)) | 36GB |
+| `raw/power/` | 전력 5초 간격, 5개월 전체(3,370만 줄) | 732MB |
+| `raw/tofu/`, `raw/diecasting/` | 두부, 다이캐스팅 사진 원본([이미지 과제](optional-vision.md)) | 36GB |
 
 - **이 폴더는 다른 곳에 복사하지 않습니다.** 서버 디스크가 모자라게 됩니다. 그 자리에서 읽기만 합니다.
 - **전력 원본은 통째로 열지 않습니다.** 메모리를 8GB 가까이 써서 서버가 멈출 수 있습니다.  
@@ -121,7 +121,7 @@ uv run check.py         # 5단계에 "[OK] 데이톤 실제 데이터 1시간 (�
 import pandas as pd
 from common.data import DATA
 
-df = pd.read_parquet(DATA / "daton_raw/power/power_5s_full.parquet",
+df = pd.read_parquet(DATA / "raw/power/power_5s_full.parquet",
                      filters=[("equipment", "==", "호이스트"), ("ts", ">=", pd.Timestamp("2025-04-01"))])
 ```
 
