@@ -16,11 +16,11 @@ ask() { local a; read -r -p "$1 " a || true; printf '%s' "$a"; }
 
 ready() {   # 도구, GitHub 로그인, 커밋에 적힐 이름
   for c in git gh uv python3; do command -v $c > /dev/null || die "$c 가 없습니다." "내 실습 서버에서 하면 다 들어 있습니다. 내 노트북이라면 guides/setup-guide.md 와 day4/README.md 의 준비를 먼저 합니다."; done
+  gh auth setup-git -h github.com --force      # git도 gh의 로그인을 쓴다. 먼저 해 두면 로그인할 때 영어 질문이 하나 준다
   if ! gh auth status -h github.com > /dev/null 2>&1; then
     say "GitHub 로그인이 필요합니다. 나온 여덟 글자 코드를 복사하고, Enter를 친 뒤, https://github.com/login/device 를 열어 붙여 넣습니다."
     gh auth login -h github.com -p https -w || die "GitHub 로그인이 끝나지 않았습니다." "다시: bash project/start.sh"
   fi
-  gh auth setup-git -h github.com
   ME=$(gh api user --jq .login) || die "GitHub 계정을 읽지 못했습니다." "gh auth login 을 다시 합니다."
   if [ -z "$(git config --global user.email || true)" ]; then
     git config --global user.name "$ME"
