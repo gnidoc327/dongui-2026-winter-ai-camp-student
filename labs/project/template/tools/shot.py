@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["playwright"]
+# dependencies = ["playwright==1.66.1"]   # 브라우저와 짝이 맞아야 해서 버전을 고정한다
 # ///
 """켜 둔 앱의 화면을 찍는다. 창은 뜨지 않는다.
 
@@ -49,7 +49,7 @@ except Error as e:
     if "Executable doesn't exist" not in str(e) and "missing dependencies" not in str(e) and "shared libraries" not in str(e):
         sys.exit(f"[실패] {str(e).splitlines()[0]}\n앱이 켜져 있는지(bash run.sh), 단추의 글자가 맞는지 봅니다.")
     print("화면을 찍을 브라우저를 받습니다. 처음 한 번만 1~2분 걸립니다.", flush=True)
-    r = subprocess.run([sys.executable, "-m", "playwright", "install", "--with-deps", "chromium"], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-m", "playwright", "install", "--with-deps", "--only-shell", "chromium"], capture_output=True, text=True)
     if r.returncode:
         sys.exit("[실패] 브라우저를 받지 못했습니다. 인터넷과 디스크(df -h /)를 봅니다.\n" + (r.stderr or r.stdout)[-500:])
     shoot()

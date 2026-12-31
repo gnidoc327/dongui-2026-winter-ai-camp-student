@@ -58,7 +58,7 @@ AI 도구(Kiro, Claude Code)가 이 저장소에서 일할 때 맨 먼저 읽는
 
 ## 서버
 
-- ARM64(Graviton) 우분투다. CPU 2~4개, 메모리 8~16GB, GPU 없음. 도커 이미지는 arm64가 되는 것만 고른다.
+- ARM64(Graviton) 우분투다. CPU는 2개나 4개, 메모리는 8GB나 16GB, GPU는 없다. 도커 이미지는 arm64가 되는 것만 고른다.
 - 밖에서 열리는 번호는 3000, 3001, 7860~7863뿐이다. 앞에 1을 붙인 주소로 열린다(7860은 `https://서버주소:17860`).
 - DB 같은 것이 필요하면 `compose.yaml`에 더해 도커로 띄운다. 포트 앞에 `127.0.0.1:`을 붙이고 `restart: unless-stopped`, `mem_limit`, 이름 붙인 볼륨을 쓴다.
 - 도커 안의 앱은 서버의 Kiro와 Ollama를 부를 수 없다. 배포한 앱의 LLM은 Gemini(`.env`의 `GEMINI_API_KEY`)로 한다.
