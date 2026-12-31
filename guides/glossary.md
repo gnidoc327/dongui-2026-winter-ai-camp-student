@@ -223,6 +223,9 @@
 | **계정 / 적요** | 돈의 종류(예: 전력비) / 무슨 돈인지 적어 두는 메모 | 노트북 5-2의 4절 |  |
 | **CSV** | 칸을 쉼표로 나눈 표 파일<br>엑셀로 열 수 있음 | 뜻풀이는 노트북 5-2의 4절 |  |
 | **README** | 저장소 첫 화면에 보이는 설명 글<br>무엇이고 어떻게 켜는지 적음 | 6교시·프로젝트 안내 | [더 보기](https://docs.github.com/ko/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) |
+| **AGENTS.md / CLAUDE.md** | AI 도구가 켤 때마다 먼저 읽는 규칙 글<br>우리 팀은 `AGENTS.md` 한 곳에만 적음 | 팀 프로젝트 | [더 보기(영어)](https://agents.md/) |
+| **스킬(Skill)** | AI에게 "이 일은 이 순서로 한다"를 적어 둔 글<br>`/team-save`처럼 이름으로 부름 | 팀 프로젝트 | [더 보기(영어)](https://kiro.dev/docs/skills/) |
+| **도커 컴포즈(Docker Compose)** | 도커로 켤 것들을 파일 하나(`compose.yaml`)에 적어 한 번에 켜는 방법 | 팀 프로젝트·배포와 서버 |  |
 | **충돌 (CONFLICT)** | 같은 파일의 같은 곳을 둘이 고쳐, git이 어느 쪽을 남길지 묻는 것 | 프로젝트 안내 | [더 보기](https://docs.github.com/ko/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/resolving-a-merge-conflict-using-the-command-line) |
 | **가동률** | 전체 시간 가운데 설비가 실제로 돌아간 시간의 비율 | 주제 10선 1번 |  |
 | **플러그인 / Power(Kiro Power)** | 도구 연결과 일하는 요령을 묶어 한 번에 설치하는 것<br>Kiro에서는 Power라고 부름 | 주제 10선 9번, 예제 08 |  |

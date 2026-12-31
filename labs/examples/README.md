@@ -84,7 +84,7 @@ uv run python examples/01_dashboard/app.py   # 다른 예제는 폴더 이름만
 - 요금 단가·탄소 배출계수는 수업용 예시 값입니다(`common/tariff.py`).
 - LLM에는 원본 데이터가 아니라 **집계한 숫자만** 보냅니다.
 - LLM을 쓰는 예제(04·06·07)는 예제가 들어 있는 `labs` 폴더의 `.env`에서 키를 읽습니다.
-  - 팀 프로젝트로 새 폴더를 만들었다면 그 폴더의 `labs/.env`에서 읽습니다.
+  - 팀 저장소(`labs/team`)의 앱은 `labs/team/.env`에서 읽습니다.
   - 지금 어느 LLM으로 도는지는 화면 맨 위에 나옵니다(예제 06은 `LLM: gemini`).
   - Gemini 하루 한도를 다 썼으면 `.env`를 `LLM_PROVIDER=kiro`로 바꿔 로그인해 둔 Kiro로 합니다([Kiro를 LLM처럼 쓰기](../../guides/cli-llm-guide.md)).
   - 키가 없으면 오류 없이 로컬 모델로 답하고, 터미널에 `[안내] labs/.env 에 … 가 아직 없어 …`가 한 번 찍힙니다.
@@ -102,5 +102,5 @@ uv run python examples/01_dashboard/app.py   # 다른 예제는 폴더 이름만
 팀 프로젝트에서 실제 데이터의 특성을 먼저 확인하는 출발점으로 쓰세요.  
 주제별로 어느 데이터로 만들지는 [프로젝트 안내의 '데이터'](../../guides/project-guide.md#데이터)에 있습니다.
 
-예제를 팀 프로젝트로 가져갈 때는 `app.py`만 복사하면 실행되지 않습니다(`common/`, `_shared.py`, `data/`를 함께 씁니다).  
-가져가는 방법은 [프로젝트 안내 '시작하는 두 가지 길'](../../guides/project-guide.md#시작하는-두-가지-길)을 보세요.
+예제를 팀 프로젝트로 가져갈 때는 손으로 복사하지 않습니다(`common/`, `_shared.py`를 함께 씁니다).  
+labs 폴더에서 `bash project/start.sh`를 치고 예제 번호를 고르면 필요한 것이 모두 들어갑니다: [팀 프로젝트, 여기부터](../project/README.md)

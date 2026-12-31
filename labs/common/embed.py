@@ -23,12 +23,13 @@ from pathlib import Path
 
 import numpy as np
 
+from .data import DATA
 from .llm import _retry_seconds, load_env, split_name
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 MODELS = {"ollama": "bge-m3", "gemini": "gemini-embedding-2"}   # 모델 이름을 안 적었을 때 쓰는 것
 DIM = 1024   # bge-m3 가 내놓는 개수. Gemini 는 개수를 정할 수 있어 여기에 맞춘다
-DOCS = Path(__file__).resolve().parent.parent / "data" / "docs"
+DOCS = DATA / "docs"
 
 
 class EmbedError(RuntimeError):

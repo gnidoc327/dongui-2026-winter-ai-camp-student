@@ -14,7 +14,9 @@ import random
 from pathlib import Path
 from typing import Callable
 
-LABELS = Path(__file__).resolve().parent.parent / "data" / "distill" / "labels.jsonl"
+from .data import DATA
+
+LABELS = DATA / "distill" / "labels.jsonl"
 EXPERTS = ["사용량 분석가", "설비 진단가", "문서 담당"]
 
 DATES = ["12월 3일", "12월 17일", "1월 8일", "1월 21일", "2월 5일", "2월 12일", "2월 26일",

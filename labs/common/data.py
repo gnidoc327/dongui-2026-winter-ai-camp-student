@@ -12,7 +12,9 @@ from pathlib import Path
 
 import pandas as pd
 
-DATA = Path(__file__).resolve().parent.parent / "data"
+ROOT = Path(__file__).resolve().parent.parent
+# 팀 저장소(labs/team)에는 데이터가 없다. 그때는 한 칸 위의 labs/data 를 읽는다
+DATA = next((p for p in (ROOT / "data", ROOT.parent / "data") if (p / "power").is_dir()), ROOT / "data")
 SOURCES = {"sim": DATA / "power", "daton": DATA / "power_daton"}
 FILES = {"1h": "power_1h.parquet", "1min": "power_1min.parquet", "5s": "power_5s_sample.parquet"}
 

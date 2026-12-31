@@ -38,3 +38,7 @@ node_modules/
 .next/
 labs/day4/lambda/model.joblib
 labs/day4/lambda/model_info.json
+
+# 팀 프로젝트: 따로 된 저장소다 (bash project/start.sh 가 만든다)
+labs/team/
+labs/team-old*/

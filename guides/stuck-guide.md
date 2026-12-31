@@ -22,7 +22,8 @@
 | Kiro 설치·로그인·MCP | [Kiro 가이드의 "문제 해결"](kiro-setup-guide.md#문제-해결) |
 | 4일차 배포, 데이터베이스, 챗봇 | [4일차 README의 "문제 해결"](../labs/day4/README.md#문제-해결) |
 | 5일차 예제 | [예제 README의 "안 될 때"](../labs/examples/README.md#안-될-때) |
-| 팀 저장소, 실제 데이터 | [프로젝트 안내](project-guide.md) |
+| 팀 저장소, 팀 프로젝트 | [팀 프로젝트의 "안 될 때"](../labs/project/README.md#안-될-때), 배포는 [서버를 다룰 때](../labs/project/deploy.md#5-서버를-다룰-때) |
+| 실제 데이터 | [프로젝트 안내](project-guide.md#실제-데이터-받기) |
 
 ## 2. AI에게 물어보기 (3분)
 
@@ -166,12 +167,13 @@ WSL2를 이미 설정한 사람은 [내 PC로 해도 됩니다](setup-guide.md#3
 | 무엇 | 켜는 법 | 알아 둘 것 |
 |---|---|---|
 | Kiro CLI | 터미널에서 `kiro-cli` | 최신 Sonnet 모델(`claude-sonnet-5.6`)로 맞춰 두었습니다.<br>얼마나 깊이 생각할지(effort)는 `xhigh`입니다.<br>바꾸려면 Kiro 안에서 `/model`이나 `/effort`를 칩니다 |
-| Claude Code | 아직 쓰지 않습니다 | 계정을 아직 나누어 주지 않았습니다. 없어도 수업은 모두 할 수 있습니다.<br>계정을 받으면 터미널에서 `claude`를 켜고 로그인합니다 |
+| Claude Code | 터미널에서 `claude` | 계정이 있는 사람만 씁니다. 켜고 나오는 대로 로그인합니다.<br>없어도 수업과 프로젝트는 Kiro로 모두 할 수 있습니다 |
 
 - Kiro 크레딧(AI를 쓰면 줄어드는 양)은 한 달에 1,000입니다.  
   지금 설정(Sonnet, `xhigh`)은 `auto`의 두 배 남짓 듭니다. 같은 작은 일을 시켰을 때 0.26과 0.11크레딧이었습니다.  
   남은 양은 Kiro 안에서 `/usage`로 봅니다.
 - 노트북과 챗봇의 답도 Kiro가 쓰게 할 수 있습니다. 모델도 고릅니다: [Kiro를 LLM처럼 쓰기](cli-llm-guide.md)
+- 두 도구의 명령과 규칙 파일(`AGENTS.md`, `CLAUDE.md`): [AI 도구 쓰는 법](../labs/project/ai-tools.md)
 
 ### 어제 Codespace에서 한 것 옮기기 (안 해도 됩니다)
 

@@ -1,0 +1,34 @@
+[project]
+name = "team-project"
+version = "0.1.0"
+description = "동의대 2026 동계 AI 교육 팀 프로젝트"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "matplotlib",
+    "koreanize-matplotlib>=0.1.1",
+    "setuptools",              # koreanize-matplotlib 가 쓴다. 지우면 화면이 안 켜진다
+    "scikit-learn",
+    "openai",
+    "pillow",
+    "gradio>=6.33.0",
+    "streamlit",
+    "mcp>=2.4.1",
+    "psycopg[binary]>=3.3.10",
+    "pgvector>=0.5.1",
+]
+
+# torch(딥러닝)를 더할 때 GPU용 몇 GB 대신 CPU용을 받는다: uv add torch torchvision
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[tool.uv]
+package = false

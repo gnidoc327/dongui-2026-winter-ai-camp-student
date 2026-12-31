@@ -1,0 +1,18 @@
+# 배포: 서버에서 앱을 계속 켜 둔다. 터미널을 닫아도, 서버를 껐다 켜도 돈다
+#   켜기, 새로 올리기   docker compose up -d --build
+#   잘 도는지          docker compose ps
+#   기록 보기          docker compose logs --tail 50 app
+#   끄기               docker compose down
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env                     # 키는 상자에 넣지 않고 켤 때 건네준다
+    environment:
+      GRADIO_SERVER_NAME: 0.0.0.0      # 상자 밖에서 온 요청도 받게
+      STREAMLIT_SERVER_ADDRESS: 0.0.0.0
+    ports:
+      - "127.0.0.1:${DEPLOY_PORT:-7863}:7860"   # 배포는 7863번. 만들 때 쓰는 7860번과 부딪치지 않는다
+    volumes:
+      - ../data:/app/data:ro           # 데이터는 빌려서 읽기만 한다
+    mem_limit: 3g

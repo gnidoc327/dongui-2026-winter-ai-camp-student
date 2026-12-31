@@ -1,0 +1,27 @@
+# 규칙과 스킬은 꼭 올린다. 컴퓨터마다 다른 전역 설정이 무시하더라도 팀원이 받을 수 있게
+!CLAUDE.md
+!/.claude/
+
+# 비밀 값: API 키
+.env
+.env.*
+!.env.example
+
+# 데이터는 올리지 않는다. 한 칸 위의 ../data 에서 읽는다
+/data/
+*.parquet
+*.bmp
+*.zip
+power_daton*
+tofu_daton*
+diecasting_daton*
+
+# 저절로 생기는 파일
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.log
+.DS_Store
+.claude/settings.local.json
+CLAUDE.local.md

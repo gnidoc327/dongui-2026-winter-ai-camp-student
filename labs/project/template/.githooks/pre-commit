@@ -1,0 +1,3 @@
+#!/bin/sh
+# 커밋 직전에 API 키와 실제 데이터가 섞였는지 본다. AI가 실수로 넣어도 여기서 멈춘다
+exec python3 check.py --commit

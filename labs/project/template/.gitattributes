@@ -1,0 +1,2 @@
+# 여럿이 같은 자리에 기록을 더해도 충돌하지 않고 둘 다 남게
+CHANGELOG.md merge=union

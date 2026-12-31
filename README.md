@@ -48,6 +48,18 @@ bash setup.sh      # Python·pip 확인 → 패키지 → 데이터 → Ollama �
 
 **막히면** [막혔을 때](guides/stuck-guide.md)를 보거나, Kiro 채팅에 오류 문구를 그대로 붙여 넣습니다.
 
+## 팀 프로젝트 (1/5부터)
+
+**[팀 프로젝트, 여기부터](labs/project/README.md)** 를 열고 위에서부터 차례로 합니다.
+
+```bash
+bash project/start.sh      # labs 폴더에서. 팀 저장소를 만들거나 받습니다
+```
+
+- [AI 도구 쓰는 법: Kiro CLI, Claude Code, AGENTS.md와 CLAUDE.md](labs/project/ai-tools.md)
+- [배포와 서버: 도커, 공개 주소, AWS 요청](labs/project/deploy.md)
+- [주제 10선](guides/project-topics.md), [일정과 내야 할 것](guides/project-guide.md)
+
 **수업이 끝나면** `bash cleanup.sh`로 켜 둔 것을 끕니다. 자세한 것은 [정리 가이드](guides/cleanup-guide.md)에 있습니다.
 
 **자료가 바뀌면** `git pull`로 받습니다. `Your local changes ... would be overwritten`으로 멈추면 이렇게 합니다.
@@ -60,7 +72,7 @@ bash setup.sh      # Python·pip 확인 → 패키지 → 데이터 → Ollama �
 
 | 폴더 | 내용 |
 |---|---|
-| [`labs/`](labs/) | 실습 노트북(일자별), 예제 프로젝트, 4일차 서비스 템플릿, 점검 스크립트 |
+| [`labs/`](labs/) | 실습 노트북(일자별), 예제 프로젝트, 4일차 서비스 템플릿, [팀 프로젝트 시작하기](labs/project/README.md), 점검 스크립트 |
 | [`guides/`](guides/) | **[용어집(처음 듣는 말 한 줄 풀이)](guides/glossary.md)**, 세팅·터미널·Kiro 가이드, [정리 가이드(끄기와 지우기)](guides/cleanup-guide.md), 프로젝트 안내·주제 10선, 선택 과제([이미지](guides/optional-vision.md), [증류 심화](guides/distill-advanced.md)) |
 | [`slides/`](slides/) | 일자별 강의 슬라이드. [브라우저에서 바로 보기](https://gnidoc327.github.io/dongui-2026-winter-ai-camp-student/slides/) (← → 이동, F 전체화면) |
 

@@ -49,8 +49,13 @@ kiro-cli
 
 `shift_saving` 도구를 부르고 **약 54,778원(671kWh)** 이라고 답하면 성공입니다.
 
-**팀 폴더에서 할 때**는 위 명령의 `~/dongui-2026-winter-ai-camp-student/labs`를 팀 폴더의 `labs`(예: `~/team-project/labs`)로 바꿔 등록합니다.  
-그대로 두면 수업 폴더의 서버가 켜져, 더한 도구가 보이지 않습니다.
+**팀 폴더에서 할 때**는 이 명령으로 등록합니다(`bash project/start.sh`에서 8번을 고른 팀).
+
+```bash
+kiro-cli mcp add --name factory-energy --command bash --args '["-lc","cd ~/dongui-2026-winter-ai-camp-student/labs/team && exec uv run python app/server.py"]' --scope global --force
+```
+
+위의 명령을 그대로 두면 수업 폴더의 서버가 켜져, 우리가 더한 도구가 보이지 않습니다.
 
 `server.py`를 고친 뒤에는 Kiro CLI를 끄고 다시 켭니다.
 
@@ -98,7 +103,7 @@ CLI에서 지울 때: `kiro-cli powers uninstall factory-energy`.
 - `power/plugin.json`: 이름과 `keywords`.  
   대화에 이 낱말이 나오면 Kiro가 이 Power를 켭니다
 - `power/mcp.json`: 어떤 서버를 켤지.  
-  **팀 폴더로 옮겼으면 이 안의 경로(`~/dongui-2026-winter-ai-camp-student/labs`)를 팀 폴더로 바꿉니다**
+  팀 저장소에서는 이 안의 경로가 이미 팀 폴더로 바뀌어 있습니다
 - `power/skills/.../SKILL.md`: 일하는 요령.  
   코드가 아니라 글입니다
 
