@@ -21,7 +21,7 @@ AI 도구에서 `/team-deploy`를 치면 다 해 줍니다. 손으로 할 때는
 docker compose up -d --build
 ```
 
-처음에는 1~2분, 다음부터는 몇 초 걸립니다.
+처음에는 3분쯤, 다음부터는 몇 초 걸립니다.
 
 | 하고 싶은 일 | 명령 (`team` 폴더에서) |
 |---|---|
@@ -80,7 +80,7 @@ AWS 서비스 이름으로 떠올렸다면, 대부분 도커로 대신할 수 �
 
 | 하고 싶은 일 | 도커로 쓰는 것 | AWS에서는 | 메모리 |
 |---|---|---|---|
-| 표로 저장하기 | PostgreSQL | RDS | 50MB |
+| 표로 저장하기 | PostgreSQL | RDS | 40MB |
 | 뜻으로 문서 찾기(RAG) | PostgreSQL + pgvector (3일차에 쓴 것), Qdrant | OpenSearch | 30MB |
 | 시간순 센서 값 모으기 | TimescaleDB | Timestream | 50MB |
 | 모양이 제각각인 자료 저장 | MongoDB | DocumentDB, DynamoDB | 120MB |
