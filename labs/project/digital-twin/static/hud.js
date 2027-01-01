@@ -99,7 +99,7 @@ export class Hud {
     }
     $('#total').textContent = num(total, 1); $('#today').textContent = num(status.kwh_today, 1); $('#count').textContent = num(status.alarms_today, 0);
     $('#score').textContent = status.tries ? `${status.caught}/${status.tries}번${status.caught ? `, 보통 ${secs(status.usually)}` : ''}` : '아직 없음';
-    $('#mini').textContent = `13대 합계 ${num(total, 1)} kW`;
+    $('#many').textContent = last.rows.length; $('#mini').textContent = `${last.rows.length}대 합계 ${num(total, 1)} kW`;
   }
 
   /** 이 설비에서 울리지 않는 범위. 사람이 정상 작업이라고 알려 준 만큼 넓어져 있다. */
@@ -460,7 +460,7 @@ export class Hud {
     const s = this.status; if (!s) return;
     if (!live) { f.textContent = '데이터가 멈췄습니다. 다시 연결하는 중입니다. 계속되면 새로고침해 주세요.'; $('#mini').textContent = '데이터가 멈췄습니다'; }      // 휴대폰에는 목록이 닫혀 있다
     else if (s.error) f.textContent = s.error;
-    else f.textContent = `다음 값까지 ${left}초. data/fake/power/${s.file}에 ${num(s.lines, 0)}줄`;
+    else f.textContent = `다음 값까지 ${left}초. ${s.file}에 ${num(s.lines, 0)}줄`;
     f.classList.toggle('bad', !live || !!s.error);
     this._left(live, left); this._count();
   }

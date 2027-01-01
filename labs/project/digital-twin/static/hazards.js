@@ -160,7 +160,11 @@ export class Hazards {
       if (p.on || was || p.t || p.always) { const live = alive && !p.m.props.has('halt'); p.show(p, dt, time, live && !p.m.props.has('power'), live); }
     }
     // 사람이 호이스트 앞에 서면 크레인이 그 앞으로 온다. 전기가 끊겼으면 움직이지 못한다
-    const h = this.hoist ??= this.plant.list.find(m => m.hook), [hx, hz] = h.view, by = Math.hypot(eye.x - hx, eye.z - hz) < 1.9 || (eye.x > 3 && eye.x < 15 && eye.z > 24 && eye.z < 30); if (eye.y < 6 && alive && h.kw > .05 && !h.props.has('power') && !h.props.has('halt')) h.play.near = clamp((h.play.near ?? 0) + (by ? dt : -dt) / 3.4);
+    const h = this.hoist ??= this.plant.list.find(m => m.hook);
+    if (h && eye.y < 6 && alive && h.kw > .05 && !h.props.has('power') && !h.props.has('halt')) {
+      const [hx, hz] = h.view, by = Math.hypot(eye.x - hx, eye.z - hz) < 1.9 || (eye.x > 3 && eye.x < 15 && eye.z > 24 && eye.z < 30);
+      h.play.near = clamp((h.play.near ?? 0) + (by ? dt : -dt) / 3.4);
+    }
     for (const b of this.burns) this._burn(b, dt, time);
     this.fires.update(dt, time, eye); this.dust.update(dt); this._point(time, eye);
   }

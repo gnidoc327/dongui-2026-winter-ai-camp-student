@@ -23,7 +23,7 @@ export class Player {
   get locked() { return document.pointerLockElement === this.canvas; }
 
   /** 마우스를 화면에 붙잡는다. 막힌 곳(다른 창 안에 든 화면 등)에서는 끌어서 둘러보면 된다. */
-  lock() { try { this.canvas.requestPointerLock()?.catch?.(() => {}); } catch { /* 끌어서 보기로 충분하다 */ } }
+  lock() { if (navigator.webdriver) return; try { this.canvas.requestPointerLock()?.catch?.(() => {}); } catch { /* 끌어서 보기로 충분하다 */ } }
 
   _listen() {
     // 글쇠 자리(code)로 읽는다. 한글 입력 상태여도 W A S D가 듣는다

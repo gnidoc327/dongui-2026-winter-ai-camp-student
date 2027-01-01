@@ -58,12 +58,12 @@ base() {   # 고른 출발점을 app/ 에 넣는다
       rm -f app/static/making.*; perl -ni -e 'print unless /making\.html/' app/static/index.html      # 만든 기록은 강사의 것이라 뺀다. 우리 기록은 CHANGELOG.md
       cp "$HERE/starters/twin/run.sh" run.sh
       perl -pi -e 's#^(\s+)uv run python project/digital-twin/(app|report)\.py.*#$1bash run.sh#; s#project/digital-twin/#app/#g' app/*.py
+      perl -pi -e 's#data/fake#fake#g' app/{app,control,learn,report,works}.py
       RULES=$(cat "$HERE/starters/twin/rules.md") perl -pi -e 's/^- 화면은 `app\/app\.py`, 계산은.*/$ENV{RULES}/' AGENTS.md
       perl -pi -e 's#mkdir /app && chown app /app#mkdir -p /app/fake && chown -R app /app#' Dockerfile
       perl -pi -e '$_ .= "      - fake:/app/fake                 # 쌓인 값과 배운 기준. 다시 배포해도 남는다\n" if m#:/app/data:ro#; $_ .= "volumes:\n  fake:\n" if eof' compose.yaml ;;
     p) cp "$HERE"/starters/photo/*.py app/ ;;
     0) cp "$HERE/starters/blank/app.py" app/; cp "$HERE/starters/blank/run.sh" run.sh ;;
-    *) die "'$from' 은 고를 수 없습니다." "1~8, t, p, 0 가운데 하나를 적습니다." ;;
   esac
   perl -pi -e 's#^실행:.*#실행:  bash run.sh#; s#labs/\.env#.env#g' app/*.py
 }
@@ -73,6 +73,8 @@ goodname() { [[ $1 =~ ^[a-z0-9][a-z0-9-]{1,38}$ ]] || die "저장소 이름은 �
 new() {   # 저장소이름 출발점 초대할아이디(쉼표나 빈칸)
   local name=$1 from=$2 friends=${3//,/ } u
   goodname "$name"
+  case $from in T | ㅅ) from=t ;; P | ㅔ) from=p ;; esac          # 큰 글자나 한글 자판으로 쳐도 알아듣는다
+  case $from in [1-8tp0]) ;; *) die "'$from' 은 고를 수 없습니다." "1~8, t, p, 0 가운데 하나를 적습니다. 다시: bash project/start.sh" ;; esac
   gh repo view "$ME/$name" > /dev/null 2>&1 && die "GitHub에 $ME/$name 이 이미 있습니다." "다른 이름을 쓰거나, 그 저장소를 받습니다: bash project/start.sh join $ME/$name"
   step 1/4 "팀 폴더 만들기: labs/project/team"
   mkdir -p "$TEAM"; cp -R "$HERE/template/." "$TEAM/"; cd "$TEAM"
@@ -139,7 +141,7 @@ case ${1:-} in
     case $(ask "번호:") in
       1)
         name=$(ask "저장소 이름 (영어 소문자, 숫자, -. 예: team-a-energy):"); goodname "$name"
-        say ""; say "무엇에서 시작할까요? 나중에 바꿀 수 있습니다."
+        say ""; say "무엇에서 시작할까요? 다른 예제의 것은 나중에 AI에게 시켜 더할 수 있습니다."
         say "  1) 전력 대시보드         2) 다음 달 요금 예측     3) 설비 이상 알리미"
         say "  4) 탄소 리포트           5) 제품별 전기 원가      6) AI 어시스턴트(채팅)"
         say "  7) 에이전트 팀           8) 공장 데이터 MCP 서버"

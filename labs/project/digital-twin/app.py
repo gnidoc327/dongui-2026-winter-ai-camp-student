@@ -32,7 +32,7 @@ from fastapi.staticfiles import StaticFiles
 
 from control import KEEP as HOLD, LIMITS, Controls, Refused, check, props_of
 from detect import SAFE, Detector, TooFar
-from place import HERE, OUT, profile
+from place import HERE, OUT, ROOT, profile
 from score import grade, hit, seconds
 from trouble import Trouble, settings
 from works import Works
@@ -88,7 +88,7 @@ class Store:
     """하루에 파일 하나. 줄을 뒤에 붙이기만 한다."""
 
     def __init__(self, folder: Path, names: dict[int, str]):
-        self.folder, self.names = folder, names
+        self.folder, self.names = folder, {i: n.replace(",", " ") for i, n in names.items()}       # 이름에 쉼표가 있으면 칸이 갈라진다
         folder.mkdir(parents=True, exist_ok=True)
 
     def path(self, ts: datetime) -> Path:
@@ -236,7 +236,7 @@ class Twin:
         secs = sorted(t["secs"] for t in trials if t["alarm"])
         return {"lines": self.lines, "kwh_today": round(used, 3), "alarms_today": self.count,
                 "tries": len(trials), "caught": len(secs), "usually": secs[len(secs) // 2] if secs else None,
-                "file": self.store.path(datetime.now(KST)).name, "error": self.error}
+                "file": self.store.path(datetime.now(KST)).as_posix().removeprefix(f"{ROOT.as_posix()}/"), "error": self.error}
 
     def hello(self) -> dict:
         p = self.profile

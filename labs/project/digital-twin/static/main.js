@@ -164,8 +164,10 @@ connect();
 // ── 그리기 ──────────────────────────────────────────────────────────────
 let last = performance.now(), time = 0, slow = 0, inside = 0, count = 0, sized = '';
 const LOW = .55, high = () => Math.min(devicePixelRatio, touch ? 1.6 : 1.75);
+// AI가 화면을 찍으려고 여는 브라우저는 그래픽카드가 없는 서버에서 돈다. 그때는 1초에 한 장만 그려야 단추가 바로 눌린다
+const robot = navigator.webdriver; let drawn = 0;
 // 느린 컴퓨터에서는 해상도를 낮춰 움직임을 부드럽게 한다
-const quality = { scale: 1, auto: true, from: Infinity, times: [], changed: 0, raised: false, wait: 4000 };
+const quality = { scale: robot ? LOW : 1, auto: !robot, from: Infinity, times: [], changed: 0, raised: false, wait: 4000 };
 /** 공장을 짓거나 탭에 돌아온 직후는 원래 느리다. 그동안은 재지 않고, 그 뒤 처음부터 새로 잰다. */
 function judgeAfter(ms) { quality.from = performance.now() + ms; quality.times = []; }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && quality.from < Infinity) judgeAfter(1000); });
@@ -223,14 +225,15 @@ function frame(now) {
   if ((slow += dt) > .15) {
     const gap = slow; slow = 0; sky.apply();
     hud.feed(alive, clamp(Math.ceil(step - (now - lastTick) / 1000), 0, step));
-    hud.drawMap(player, Math.abs(eye.x) < HALF.x && Math.abs(eye.z) < HALF.z, gap, plant?.crane.position ?? eye);
+    hud.drawMap(player, Math.abs(eye.x) < HALF.x && Math.abs(eye.z) < HALF.z, gap, plant?.crane?.position ?? eye);
     if (plant && !player.touring && !player.trip) follow(eye);
     aimed = plant && !player.touring && !player.trip && !player.flying && !touch && !carry.holding ? reach() : null; hazards?.light(aimed); carry?.light(aimed); hud.grab(aimed, !!carry?.holding);
     hud.toggle('fly', player.flying && !before); hud.toggle('above', !!before);
     hud.hint(player.touring ? '' : player.locked ? (hud.focus ? '숫자 1~6으로 이 설비를 건드리고 0으로 되돌립니다. T나 Esc를 누르면 마우스가 풀립니다' : '설비에 다가가면 건드릴 수 있습니다. Esc를 누르면 마우스가 풀립니다') : touch ? '' : '화면을 누르면 마우스로 둘러봅니다. 끌어서 볼 수도 있습니다');
   }
   if (count % 2 === 0) renderer.shadowMap.needsUpdate = true;
-  renderer.render(scene, camera);
+  if (robot && now - drawn < 1000) return;
+  renderer.render(scene, camera); drawn = performance.now();
 }
 const HALF = { x: 24, z: 36 };
 /** 화면 한가운데에 있는 물건. E를 누르면 건드린다. */

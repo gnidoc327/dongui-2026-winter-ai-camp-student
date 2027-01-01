@@ -98,7 +98,7 @@ export class Screens {
     const { g, map, text } = this.board, list = this.plant.list, total = list.reduce((s, m) => s + m.kw, 0);
     g.fillStyle = FACE; g.fillRect(0, 0, 1600, 560);
     text('전력 현황판', 40, 58, 44, { weight: 800 }); text(ts.slice(11, 19), 40, 112, 34, { color: SOFT, weight: 700 });
-    text('13대 합계', 40, 196, 30, { color: SOFT }); const w = text(total.toFixed(1), 40, 262, 96, { weight: 800, color: '#ffd766' }); text('kW', 52 + w, 280, 40, { color: SOFT });
+    text(`${list.length}대 합계`, 40, 196, 30, { color: SOFT }); const w = text(total.toFixed(1), 40, 262, 96, { weight: 800, color: '#ffd766' }); text('kW', 52 + w, 280, 40, { color: SOFT });
     text('오늘 기록', 40, 372, 30, { color: SOFT }); text(`${status.kwh_today.toFixed(1)} kWh`, 40, 416, 44, { weight: 800 });
     text('오늘 경보', 40, 478, 30, { color: SOFT }); text(`${status.alarms_today}번`, 40, 520, 44, { weight: 800 });
     g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(396, 30, 2, 500);

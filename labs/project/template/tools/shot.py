@@ -39,11 +39,10 @@ def shoot() -> None:
         page.wait_for_timeout(a.wait * 1000)
         for text in a.click:
             target = page.get_by_role("button", name=text).or_(page.get_by_role("tab", name=text)).or_(page.get_by_text(text, exact=True))
-            target.first.wait_for(timeout=10_000)       # 글자가 틀렸으면 여기서 바로 멈춘다
-            target.first.click(timeout=60_000)          # 3D 화면은 그래픽카드 없는 서버에서 누르는 데만 20초쯤 걸린다
+            target.first.click(timeout=60_000)      # 3D처럼 무거운 화면은 그래픽카드 없는 서버에서 누르는 데도 오래 걸린다
             page.wait_for_timeout(a.wait * 1000)
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-        page.screenshot(path=a.out, full_page=a.full)
+        page.screenshot(path=a.out, full_page=a.full, timeout=120_000)
         browser.close()
 
 

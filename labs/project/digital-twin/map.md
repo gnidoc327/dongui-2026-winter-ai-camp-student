@@ -45,6 +45,8 @@
 | 하고 싶은 것 | 고칠 곳 |
 |---|---|
 | 설비 이름 바꾸기 | `profile.json`의 `name` |
+| 설비 빼기 | `profile.json`의 `equipment`에서 그 줄을 지운다 |
+| 설비 더하기 | `profile.json`에 새 `id`와 이름, `static/machines.js`의 `SPEC`에 자리와 생김새, `facts.py`의 `WHAT`에 종류, `control.py`의 `OWN`에 사고 |
 | 경보 기준 바꾸기 | `profile.json`의 범위, `detect.py`의 `SAFE`(안전 한계) |
 | 사고가 나는 빈도 | `trouble.py`의 `EVERY` |
 | 새 사고 만들기 | 값: `control.py`의 `PROPS`와 `OWN`. 그림: `static/hazards.js`의 `MAKE`와 `SPOT` |
@@ -52,7 +54,7 @@
 | 리포트의 말투와 칸 | `writer.py`의 `SYSTEM`, `ASK`, `SHAPES`. 칸을 더하면 `static/inbox.js`도 |
 | 대응 요령 | `playbook.md`. 코드를 몰라도 고칠 수 있다 |
 | 설비의 자리와 생김새 | `static/machines.js`의 `SPEC`(자리)과 `press`, `crusher` 같은 함수(생김새) |
-| 단추, 색, 글자 | `static/index.html`, `style.css`, `hud.js` |
+| 단추, 색, 글자 | `static/index.html`, `style.css`, `hud.js`. '조치했어요'는 `inbox.js`, '과전류' 같은 이상의 이름은 `screens.js`와 `score.py`의 `KIND` |
 
 ## 떼어 쓰기 좋은 것
 
@@ -72,4 +74,5 @@
 - **탐지기(`detect.py`)와 리포트(`report.py`, `facts.py`, `writer.py`)에는 무엇을 건드렸는지 알려 주지 않습니다.** 알려 주면 짜고 하는 시연이 됩니다.
 - 숫자는 코드가 계산합니다. LLM은 그 숫자를 옮겨 설명만 합니다.
 - 누구나 보는 화면이라서, 서버로 온 요청은 `app.py`의 `Gate`와 `control.py`의 `check()`가 한 번 더 검사합니다.
-- 화면 파일(`static/*.js`)을 고치면 켠 채로 새로 고침만 하면 됩니다. 파이썬 파일(`*.py`)을 고치면 껐다 켭니다.
+- 화면 파일(`static/` 아래)을 고치면 브라우저를 새로 고침만 합니다.  
+  나머지(`*.py`, `profile.json`, `playbook.md`)를 고치면 `Ctrl + C`로 껐다 켭니다.

@@ -169,7 +169,8 @@ export class Carry {
   _aim(eye, dir) {
     ray.set(eye, dir); let near = 24, goal = null; const see = (at, m) => { const d = at.distanceTo(eye); if (d < near) { near = d; goal = m; } };
     for (const m of this.plant.list) if (m.box && m.id !== 2 && ray.intersectBox(m.box, W)) see(W, m);
-    for (const at of LAMPS) if (ray.distanceToPoint(W.set(...at)) < .8) see(W, this.plant.byId.get(2));
+    const lights = this.plant.byId.get(2);
+    if (lights) for (const at of LAMPS) if (ray.distanceToPoint(W.set(...at)) < .8) see(W, lights);
     return [goal ? near : 0, goal];
   }
 
