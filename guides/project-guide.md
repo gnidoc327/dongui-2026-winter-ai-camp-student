@@ -353,7 +353,8 @@ uv run check.py --final     # project/team 폴더에서
 3. 고치기 전에 `git pull --no-rebase --no-edit`로 팀원이 올린 것을 먼저 받습니다.  
    뒤의 두 낱말은 내가 커밋해 둔 것과 팀원 것을 합치라는 뜻입니다.
 
-   - 두 낱말을 빼고 `git pull`만 치면 `Need to specify how to reconcile divergent branches`로 멈출 때가 있습니다.
+   - 두 낱말을 빼고 `git pull`만 치면 `Need to specify how to reconcile divergent branches`로 멈출 때가 있습니다.  
+     `start.sh`로 만들거나 받은 폴더에서는 `git pull`만 쳐도 됩니다.
    - `Your local changes ... would be overwritten`이 나오면 내가 고치고 커밋하지 않은 것이 있는 것입니다.  
      `git add . && git commit -m "바꾼 내용"`을 먼저 하고 다시 받습니다.
    - `CONFLICT`가 나오면 아래 5번처럼 풉니다.
