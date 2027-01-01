@@ -56,6 +56,7 @@ bash setup.sh      # Python·pip 확인 → 패키지 → 데이터 → Ollama �
 bash project/start.sh      # labs 폴더에서. 팀 저장소를 만들거나 받습니다
 ```
 
+- **[강사의 본보기: 3D 공장 디지털트윈](labs/project/digital-twin/README.md)**: 강사가 AI에게 말로 시켜 만든 것. 코드와, 어떤 말로 시켰는지의 기록
 - [AI 도구 쓰는 법: Kiro CLI, Claude Code, AGENTS.md와 CLAUDE.md](labs/project/ai-tools.md)
 - [배포와 서버: 도커, 공개 주소, AWS 요청](labs/project/deploy.md)
 - [주제 10선](guides/project-topics.md), [일정과 내야 할 것](guides/project-guide.md)
