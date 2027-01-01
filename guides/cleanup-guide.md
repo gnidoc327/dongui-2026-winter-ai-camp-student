@@ -208,7 +208,7 @@ Gemini 키는 키 이름을 누르면 나오는 창에서도 지울 수 있습�
 rm -rf ~/dongui-2026-winter-ai-camp-student/labs/data/power_daton
 ```
 
-- 팀 폴더(`labs/team`)에는 실제 데이터가 들어 있지 않습니다. 한 칸 위의 `labs/data`를 읽기만 합니다.
+- 팀 폴더(`labs/project/team`)에는 실제 데이터가 들어 있지 않습니다. `labs/data`를 읽기만 합니다.
 - 브라우저의 다운로드 폴더에 받은 `power_daton.zip`도 지웁니다.
 - 두부, 다이캐스팅 사진(`tofu_daton`, `diecasting_daton`, `raw`)을 내 노트북에 받았다면 그것도 지웁니다.
 - 다른 곳에 복사해 둔 것(클라우드 드라이브, 메신저로 주고받은 파일)도 함께 지웁니다.
@@ -325,7 +325,7 @@ rm -rf ~/my-energy-service                     # 4일차에 복사한 서비스 
 uv cache clean                                 # 내려받아 둔 패키지 캐시
 ```
 
-팀 폴더(`labs/team`)는 실습 폴더 안에 있어 첫 줄에서 함께 지워집니다. GitHub에 다 올렸는지 먼저 봅니다.  
+팀 폴더(`labs/project/team`)는 실습 폴더 안에 있어 첫 줄에서 함께 지워집니다. GitHub에 다 올렸는지 먼저 봅니다.  
 4일차 서비스로 이어 간 팀은 `~/team-service`도 지웁니다.
 
 폴더를 지워도 GitHub의 팀 저장소는 그대로 남습니다.

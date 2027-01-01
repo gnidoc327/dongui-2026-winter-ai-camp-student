@@ -14,5 +14,5 @@ services:
     ports:
       - "127.0.0.1:${DEPLOY_PORT:-7863}:7860"   # 배포는 7863번. 만들 때 쓰는 7860번과 부딪치지 않는다
     volumes:
-      - ../data:/app/data:ro           # 데이터는 빌려서 읽기만 한다
+      - ../../data:/app/data:ro        # 데이터는 빌려서 읽기만 한다
     mem_limit: 3g

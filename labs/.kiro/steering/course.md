@@ -23,7 +23,8 @@ Kiro는 이 폴더(labs)에서 일할 때 항상 아래 규칙을 따른다.
 | 용어 뜻 | `../guides/glossary.md` |
 | 4일차 배포(Vercel, DB, 예측 서버) | `day4/README.md`. 켜는 명령은 3-1절과 3-2절을 **순서대로 빠짐없이** 옮긴다(`day4` 의 docker compose, `deploy_floci.sh`, `~/my-energy-service` 에서 `npm run dev`) |
 | 끄기, 지우기 | `../guides/cleanup-guide.md` |
-| 팀 프로젝트를 어떻게 시작하나, 팀 저장소, 날마다 하는 일 | `project/README.md`. 시작은 `bash project/start.sh`, 그다음부터는 `team` 폴더에서 AI 도구를 켠다 |
+| 팀 프로젝트를 어떻게 시작하나, 팀 저장소, 날마다 하는 일 | `project/README.md`. 시작은 `bash project/start.sh`, 그다음부터는 `project/team` 폴더에서 AI 도구를 켠다 |
+| 강사의 본보기(3D 공장 디지털트윈)가 무엇인지, 어떻게 만들었는지 | `project/digital-twin/README.md`, 코드는 `project/digital-twin/map.md` |
 | Kiro와 Claude Code 쓰는 법, `AGENTS.md`, `CLAUDE.md` | `project/ai-tools.md` |
 | 팀 프로젝트 배포, 도커, 공개 주소, AWS 요청 | `project/deploy.md` |
 | 팀 프로젝트 주제, 일정, 데이터 규칙, 결과물 | `../guides/project-topics.md`, `../guides/project-guide.md` |

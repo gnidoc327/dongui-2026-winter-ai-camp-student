@@ -10,8 +10,9 @@ description: 팀 프로젝트의 주제를 하나씩 물어보며 정하고, 고
 
 ## 1. 먼저 읽는다
 
-- `../../guides/project-topics.md`: 주제 목록과 예제
-- `../../guides/project-guide.md`의 '데이터' 절: 데이터에서 무엇이 보이고 무엇이 안 보이는지
+- `../../../guides/project-topics.md`: 주제 목록과 예제
+- `../digital-twin/README.md`: 강사가 만든 본보기. '우리 주제로 옮기기' 표의 다섯 칸으로 팀의 생각을 정리하면 쉽다
+- `../../../guides/project-guide.md`의 '데이터' 절: 데이터에서 무엇이 보이고 무엇이 안 보이는지
 - `docs/plan.md`: 이미 채워져 있으면 처음부터 다시 하지 않는다. 무엇을 바꾸고 싶은지 묻는다.
 
 ## 2. 하나씩 묻는다

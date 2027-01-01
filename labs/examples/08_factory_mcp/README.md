@@ -52,7 +52,7 @@ kiro-cli
 **팀 폴더에서 할 때**는 이 명령으로 등록합니다(`bash project/start.sh`에서 8번을 고른 팀).
 
 ```bash
-kiro-cli mcp add --name factory-energy --command bash --args '["-lc","cd ~/dongui-2026-winter-ai-camp-student/labs/team && exec uv run python app/server.py"]' --scope global --force
+kiro-cli mcp add --name factory-energy --command bash --args '["-lc","cd ~/dongui-2026-winter-ai-camp-student/labs/project/team && exec uv run python app/server.py"]' --scope global --force
 ```
 
 위의 명령을 그대로 두면 수업 폴더의 서버가 켜져, 우리가 더한 도구가 보이지 않습니다.

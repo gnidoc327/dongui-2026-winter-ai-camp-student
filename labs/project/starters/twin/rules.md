@@ -1,0 +1,3 @@
+- **강사의 디지털트윈에서 시작했다.** 파일마다 하는 일과 고칠 곳은 `app/map.md`에 있다. 먼저 읽고, 거기서 짚어 준 파일만 연다. 다 열면 길다.
+- 맡은 일은 이렇게 나눈다: 값과 이상 찾기(`app/control.py`, `detect.py`), 화면(`app/static/`), LLM 리포트(`app/report.py`, `writer.py`, `playbook.md`). 여럿이 같은 파일을 고치지 않는다.
+- 화면 파일(`app/static/*.js`)을 고쳤으면 `uv run tools/shot.py http://127.0.0.1:7860 screenshots/test.png --click 들어가기 --wait 8`로 찍어 본다. `[화면 오류]`가 나오면 고친다.

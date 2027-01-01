@@ -9,6 +9,7 @@
 import json
 import os
 import re
+import shutil
 import signal
 import socket
 import subprocess
@@ -71,8 +72,15 @@ def syntax() -> None:
             compile(path.read_text(encoding="utf-8"), str(path), "exec")
         except SyntaxError as e:
             no(f"문법 오류: {path.relative_to(ROOT)} {e.lineno}번째 줄 ({e.msg})", "이 줄을 AI에게 보여 주고 고쳐 달라고 합니다")
+    scripts = [p for p in sorted((ROOT / "app").rglob("*.js")) if not {"vendor", "node_modules"} & set(p.parts)]      # 직접 만든 웹 화면
+    for path in scripts if shutil.which("node") else ():
+        r = subprocess.run(["node", "--input-type=module", "--check"], input=path.read_bytes(), capture_output=True)
+        if r.returncode:
+            said = r.stderr.decode("utf-8", "replace")
+            line, why = re.search(r"\[stdin\]:(\d+)", said), re.search(r"^\w*Error: (.+)$", said, re.M)
+            no(f"문법 오류: {path.relative_to(ROOT)} {line[1] if line else '?'}번째 줄 ({why[1] if why else said[-200:]})", "이 줄을 AI에게 보여 주고 고쳐 달라고 합니다")
     if bad == n:
-        ok("파이썬 문법")
+        ok("코드 문법")
 
 
 def screen() -> None:
@@ -81,7 +89,8 @@ def screen() -> None:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
     log = tempfile.TemporaryFile("w+", encoding="utf-8", errors="replace")
-    env = {**os.environ, "PORT": str(port), "BROWSER": "true", "PYTHONUNBUFFERED": "1"}   # BROWSER=true: 점검할 때는 브라우저를 열지 않는다
+    box = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)     # 디지털트윈이 점검하는 동안 쌓는 값. 켜 둔 앱의 것과 섞이지 않게 따로 둔다
+    env = {**os.environ, "PORT": str(port), "BROWSER": "true", "PYTHONUNBUFFERED": "1", "TWIN_OUT": f"{box.name}/power"}   # BROWSER=true: 점검할 때는 브라우저를 열지 않는다
     app = subprocess.Popen(["bash", "run.sh"], cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
     opened, t0 = False, time.time()
     try:
@@ -99,6 +108,7 @@ def screen() -> None:
             app.wait(10)
         except (ProcessLookupError, subprocess.TimeoutExpired):
             pass
+        box.cleanup()
     if opened and "streamlit" in (ROOT / "run.sh").read_text(encoding="utf-8"):
         # Streamlit 은 코드가 틀려도 화면은 열린다. 그래서 한 번 돌려 보고 오류가 있는지 본다
         code = ("import sys; from streamlit.testing.v1 import AppTest; t = AppTest.from_file('app/app.py', default_timeout=80).run(); "

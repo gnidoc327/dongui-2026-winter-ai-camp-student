@@ -26,6 +26,9 @@ Gradio는 파이썬 함수를 웹 화면으로 바꿔 주는 도구입니다(노
 | [`08_factory_mcp`](08_factory_mcp/) | **공장 데이터 MCP 서버와 Kiro Power** | 노트북 3-4(도구), 1일차 MCP 연결 | #4, #9 | Kiro |
 | [`09_web_search`](09_web_search/) | **웹 검색 도구와 MCP 서버**: 에이전트가 인터넷에서 찾아 답하기 | 노트북 3-4(도구) | 어느 주제에나 붙임 | 씀 |
 
+**강사가 AI에게 시켜 만든 [3D 공장 디지털트윈](../project/digital-twin/README.md)** 은 팀 프로젝트 폴더에 있습니다.  
+이상탐지, LLM 리포트, 알림을 하나로 이은 본보기이고, 어떤 말로 시켰는지도 들어 있습니다.
+
 에이전트 하나는 예제 06에, 에이전트 여럿은 예제 07에 들어 있습니다.  
 예제 07의 문서 담당은 낱말로만 찾습니다.
 
@@ -84,7 +87,7 @@ uv run python examples/01_dashboard/app.py   # 다른 예제는 폴더 이름만
 - 요금 단가·탄소 배출계수는 수업용 예시 값입니다(`common/tariff.py`).
 - LLM에는 원본 데이터가 아니라 **집계한 숫자만** 보냅니다.
 - LLM을 쓰는 예제(04·06·07)는 예제가 들어 있는 `labs` 폴더의 `.env`에서 키를 읽습니다.
-  - 팀 저장소(`labs/team`)의 앱은 `labs/team/.env`에서 읽습니다.
+  - 팀 저장소(`labs/project/team`)의 앱은 `labs/project/team/.env`에서 읽습니다.
   - 지금 어느 LLM으로 도는지는 화면 맨 위에 나옵니다(예제 06은 `LLM: gemini`).
   - Gemini 하루 한도를 다 썼으면 `.env`를 `LLM_PROVIDER=kiro`로 바꿔 로그인해 둔 Kiro로 합니다([Kiro를 LLM처럼 쓰기](../../guides/cli-llm-guide.md)).
   - 키가 없으면 오류 없이 로컬 모델로 답하고, 터미널에 `[안내] labs/.env 에 … 가 아직 없어 …`가 한 번 찍힙니다.

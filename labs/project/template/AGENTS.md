@@ -44,15 +44,16 @@ AI 도구(Kiro, Claude Code)가 이 저장소에서 일할 때 맨 먼저 읽는
 - 전력 데이터는 `common.data`로 연다: `load_power("1h")`는 수업용, `load_power("1h", source="daton")`은 실제 데이터.
 - 요금과 탄소는 `common.tariff`의 `add_cost(df)`, LLM은 `common.llm`의 `chat()`과 `chat_json()`을 쓴다.
 - 그래프에는 `import koreanize_matplotlib`를 넣는다. 없으면 한글이 네모로 나온다.
+- 강사가 만든 본보기가 `../digital-twin`에 있다(이상 찾기, LLM 리포트, 알림, 3D 화면). 비슷한 것을 만들 때 `../digital-twin/map.md`에서 볼 파일을 찾아 참고한다. 그 폴더는 고치지 않는다.
 
 ## 데이터와 비밀 값 (꼭 지킨다)
 
-- 데이터는 이 저장소에 없다. 한 칸 위의 `../data`에 있고 **읽기만** 한다. 복사하거나 고치거나 지우지 않는다.
-- 폴더 이름의 뜻은 `../data/raw/README.md`와 각 폴더의 `README.md`에 있다.
+- 데이터는 이 저장소에 없다. 두 칸 위의 `../../data`에 있고 **읽기만** 한다. 복사하거나 고치거나 지우지 않는다.
+- 폴더 이름의 뜻은 `../../data/raw/README.md`와 각 폴더의 `README.md`에 있다.
 - 실제 데이터(`power_daton`, `tofu_daton`, `diecasting_daton`, `raw`)는 GitHub, 공개한 화면, LLM에 내보내지 않는다.
   전력은 하루 단위 이상으로 묶은 값만 내보낸다.
 - **AI 도구가 실제 데이터 파일과 공장 사진을 직접 열어 보지 않는다.** 열면 내용이 클라우드로 나간다. 코드로 세고 묶은 결과만 본다.
-- `../data/raw/power/power_5s_full.parquet`는 통째로 열지 않는다. 메모리를 8GB 쓴다. `filters=[("equipment", "==", "호이스트")]`처럼 골라서 연다.
+- `../../data/raw/power/power_5s_full.parquet`는 통째로 열지 않는다. 메모리를 8GB 쓴다. `filters=[("equipment", "==", "호이스트")]`처럼 골라서 연다.
 - API 키는 `.env`에만 둔다. 코드, 화면, 기록에 적지 않고 출력하지도 않는다.
 - 커밋이 막히면 까닭을 읽고 그 파일을 뺀다. `--no-verify`로 넘기지 않는다. `git push --force`는 쓰지 않는다.
 
@@ -62,6 +63,6 @@ AI 도구(Kiro, Claude Code)가 이 저장소에서 일할 때 맨 먼저 읽는
 - 밖에서 열리는 번호는 3000, 3001, 7860~7863뿐이다. 앞에 1을 붙인 주소로 열린다(7860은 `https://서버주소:17860`).
 - DB 같은 것이 필요하면 `compose.yaml`에 더해 도커로 띄운다. 포트 앞에 `127.0.0.1:`을 붙이고 `restart: unless-stopped`, `mem_limit`, 이름 붙인 볼륨을 쓴다.
 - 도커 안의 앱은 서버의 Kiro와 Ollama를 부를 수 없다. 배포한 앱의 LLM은 Gemini(`.env`의 `GEMINI_API_KEY`)로 한다.
-- 이 서버에는 AWS 권한이 없다. AWS가 꼭 필요하면 `../project/deploy.md`의 '강사에게 요청하기'대로 사람이 묻는다. **Bedrock과 GPU 서버는 쓸 수 없으니 제안하지 않는다.**
-- 로그인 없이 누구나 보게 여는 일(`../project/public.sh`)은 사람이 직접 한다. AI는 실행하지 않는다.
+- 이 서버에는 AWS 권한이 없다. AWS가 꼭 필요하면 `../deploy.md`의 '강사에게 요청하기'대로 사람이 묻는다. **Bedrock과 GPU 서버는 쓸 수 없으니 제안하지 않는다.**
+- 로그인 없이 누구나 보게 여는 일(`../public.sh`)은 사람이 직접 한다. AI는 실행하지 않는다.
 - 서버를 끄거나 다시 켜지 않는다. 이름이 `day3-`, `day4-`로 시작하는 컨테이너는 수업용이니 건드리지 않는다.

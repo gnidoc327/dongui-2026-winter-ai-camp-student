@@ -1,0 +1,128 @@
+{
+ "source": "data/raw/power/power_5s_full.parquet",
+ "rows": 33696013,
+ "start": "2024-12-01T00:00:00",
+ "end": "2025-04-30T00:00:00",
+ "voltage": [
+  210.0,
+  220.0
+ ],
+ "current": [
+  5.0,
+  30.0
+ ],
+ "power_factor": [
+  85.0,
+  100.0
+ ],
+ "kw_per_kva": 0.8,
+ "kvar_per_kw": [
+  0.1,
+  0.3
+ ],
+ "kw": [
+  0.864,
+  5.221
+ ],
+ "equipment": [
+  {
+   "id": 1,
+   "name": "PM-3",
+   "last_kwh": 0.0,
+   "fault": null
+  },
+  {
+   "id": 2,
+   "name": "L-1전등",
+   "last_kwh": 0.0,
+   "fault": null
+  },
+  {
+   "id": 3,
+   "name": "분쇄기(2)",
+   "last_kwh": 0.0,
+   "fault": null
+  },
+  {
+   "id": 4,
+   "name": "분쇄기(1)",
+   "last_kwh": 0.0,
+   "fault": null
+  },
+  {
+   "id": 5,
+   "name": "좌측분전반",
+   "last_kwh": 0.0,
+   "fault": null
+  },
+  {
+   "id": 11,
+   "name": "우측분전반1",
+   "last_kwh": 0.0,
+   "fault": null
+  },
+  {
+   "id": 12,
+   "name": "4호기",
+   "last_kwh": 0.0,
+   "fault": null
+  },
+  {
+   "id": 13,
+   "name": "3호기",
+   "last_kwh": 0.0,
+   "fault": {
+    "kind": "voltage",
+    "rate": 0.00503,
+    "drop": [
+     10.0,
+     20.0
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "name": "2호기",
+   "last_kwh": 0.0,
+   "fault": null
+  },
+  {
+   "id": 15,
+   "name": "예비건조기",
+   "last_kwh": 0.0,
+   "fault": {
+    "kind": "power_factor",
+    "rate": 0.01012,
+    "range": [
+     60.0,
+     75.1
+    ]
+   }
+  },
+  {
+   "id": 16,
+   "name": "호이스트",
+   "last_kwh": 0.0,
+   "fault": null
+  },
+  {
+   "id": 17,
+   "name": "6호기",
+   "last_kwh": 0.0,
+   "fault": {
+    "kind": "power_factor",
+    "rate": 0.0099,
+    "range": [
+     70.0,
+     85.0
+    ]
+   }
+  },
+  {
+   "id": 18,
+   "name": "우측분전반2",
+   "last_kwh": 0.0,
+   "fault": null
+  }
+ ]
+}

@@ -4,9 +4,9 @@
 # 물어보지 않고 하기
 #   bash project/start.sh new 저장소이름 --from 3 --invite 아이디1,아이디2
 #   bash project/start.sh join 만든사람아이디/저장소이름
-#   --from: 1~8 예제, p 공장 사진, 0 빈 화면
+#   --from: 1~8 예제, t 강사의 디지털트윈, p 공장 사진, 0 빈 화면
 set -euo pipefail
-HERE=$(cd "$(dirname "$0")" && pwd); LABS=$(dirname "$HERE"); TEAM=$LABS/team; TEACHER=gnidoc327
+HERE=$(cd "$(dirname "$0")" && pwd); LABS=$(dirname "$HERE"); TEAM=$HERE/team; TEACHER=gnidoc327
 export PATH="$HOME/.local/bin:$PATH"
 
 say() { printf '%s\n' "$*"; }
@@ -35,7 +35,7 @@ settle() {   # 받은 뒤 모두가 하는 준비
   git config core.hooksPath .githooks          # 키와 데이터가 섞인 커밋을 막는다
   git config pull.rebase false                 # git pull 만 쳐도 합치기로
   if [ ! -f .env ]; then
-    if [ -f "$LABS/.env" ]; then cp "$LABS/.env" .env; say "내 API 키(labs/.env)를 team/.env 로 옮겼습니다."; else cp .env.example .env; say "team/.env 에 GEMINI_API_KEY 를 넣습니다."; fi
+    if [ -f "$LABS/.env" ]; then cp "$LABS/.env" .env; say "내 API 키(labs/.env)를 project/team/.env 로 옮겼습니다."; else cp .env.example .env; say "project/team/.env 에 GEMINI_API_KEY 를 넣습니다."; fi
     chmod 600 .env
   fi
   say "패키지를 준비합니다. 처음에는 1분쯤 걸립니다."
@@ -52,10 +52,18 @@ base() {   # 고른 출발점을 app/ 에 넣는다
       cp "$LABS"/examples/07_agent_team/*.py "$LABS/examples/_shared.py" "$LABS"/examples/08_factory_mcp/*.py app/
       cp -R "$LABS/examples/08_factory_mcp/power" power
       perl -0pi -e 's/LABS = Path\(__file__\)\.resolve\(\)\.parents\[2\]\nsys\.path\.insert\(0, str\(LABS\)\)\nsys\.path\.insert\(0, str\(LABS \/ "examples" \/ "07_agent_team"\)\)/sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # common 폴더를 찾게/' app/server.py
-      perl -pi -e 's#/labs && exec uv run python examples/08_factory_mcp/server\.py#/labs/team && exec uv run python app/server.py#' power/mcp.json ;;
+      perl -pi -e 's#/labs && exec uv run python examples/08_factory_mcp/server\.py#/labs/project/team && exec uv run python app/server.py#' power/mcp.json ;;
+    t) # 강사의 디지털트윈을 통째로. 값, 탐지, 화면, LLM 리포트가 이미 파일로 나뉘어 있다
+      cp "$HERE"/digital-twin/*.py "$HERE"/digital-twin/{map.md,playbook.md,profile.json} app/; cp -R "$HERE/digital-twin/static" app/static
+      rm -f app/static/making.*; perl -ni -e 'print unless /making\.html/' app/static/index.html      # 만든 기록은 강사의 것이라 뺀다. 우리 기록은 CHANGELOG.md
+      cp "$HERE/starters/twin/run.sh" run.sh
+      perl -pi -e 's#^(\s+)uv run python project/digital-twin/(app|report)\.py.*#$1bash run.sh#; s#project/digital-twin/#app/#g' app/*.py
+      RULES=$(cat "$HERE/starters/twin/rules.md") perl -pi -e 's/^- 화면은 `app\/app\.py`, 계산은.*/$ENV{RULES}/' AGENTS.md
+      perl -pi -e 's#mkdir /app && chown app /app#mkdir -p /app/fake && chown -R app /app#' Dockerfile
+      perl -pi -e '$_ .= "      - fake:/app/fake                 # 쌓인 값과 배운 기준. 다시 배포해도 남는다\n" if m#:/app/data:ro#; $_ .= "volumes:\n  fake:\n" if eof' compose.yaml ;;
     p) cp "$HERE"/starters/photo/*.py app/ ;;
     0) cp "$HERE/starters/blank/app.py" app/; cp "$HERE/starters/blank/run.sh" run.sh ;;
-    *) die "'$from' 은 고를 수 없습니다." "1~8, p, 0 가운데 하나를 적습니다." ;;
+    *) die "'$from' 은 고를 수 없습니다." "1~8, t, p, 0 가운데 하나를 적습니다." ;;
   esac
   perl -pi -e 's#^실행:.*#실행:  bash run.sh#; s#labs/\.env#.env#g' app/*.py
 }
@@ -66,7 +74,7 @@ new() {   # 저장소이름 출발점 초대할아이디(쉼표나 빈칸)
   local name=$1 from=$2 friends=${3//,/ } u
   goodname "$name"
   gh repo view "$ME/$name" > /dev/null 2>&1 && die "GitHub에 $ME/$name 이 이미 있습니다." "다른 이름을 쓰거나, 그 저장소를 받습니다: bash project/start.sh join $ME/$name"
-  step 1/4 "팀 폴더 만들기: labs/team"
+  step 1/4 "팀 폴더 만들기: labs/project/team"
   mkdir -p "$TEAM"; cp -R "$HERE/template/." "$TEAM/"; cd "$TEAM"
   cp -R "$LABS/common" common
   find . -name __pycache__ -type d -prune -exec rm -r {} +
@@ -105,16 +113,16 @@ join() {   # 만든사람아이디/저장소이름
 
 bye() {
   say ""; say "이제 이렇게 합니다."
-  say "    cd team"
+  say "    cd project/team"
   say "    bash run.sh          앱 켜기. 포트(PORTS) 탭에서 7860 줄의 주소를 누릅니다"
   say "    kiro-cli             AI 켜기(Claude Code는 claude). /team 까지 치면 할 수 있는 일이 나옵니다"
 }
 
 if [ -e "$TEAM/.git" ]; then
-  say "팀 폴더가 이미 있습니다: labs/team  ($(git -C "$TEAM" remote get-url origin 2> /dev/null || echo '아직 GitHub에 없음'))"
-  say "팀원 것을 받으려면 cd team 뒤에 git pull, 다른 저장소로 바꾸려면 team 폴더의 이름을 먼저 바꿉니다: mv team team-old"; exit 0
+  say "팀 폴더가 이미 있습니다: labs/project/team  ($(git -C "$TEAM" remote get-url origin 2> /dev/null || echo '아직 GitHub에 없음'))"
+  say "팀원 것을 받으려면 cd project/team 뒤에 git pull, 다른 저장소로 바꾸려면 폴더의 이름을 먼저 바꿉니다: mv project/team project/team-old"; exit 0
 fi
-[ -e "$TEAM" ] && die "labs/team 이 있는데 저장소가 아닙니다. 하다가 멈춘 것입니다." "이름을 바꿔 두고 다시 합니다: mv team team-old"
+[ -e "$TEAM" ] && die "labs/project/team 이 있는데 저장소가 아닙니다. 하다가 멈춘 것입니다." "이름을 바꿔 두고 다시 합니다: mv project/team project/team-old"
 [ -d "$HERE/template" ] || die "template 폴더가 없습니다." "git pull 로 자료를 새로 받습니다."
 
 case ${1:-} in
@@ -135,6 +143,7 @@ case ${1:-} in
         say "  1) 전력 대시보드         2) 다음 달 요금 예측     3) 설비 이상 알리미"
         say "  4) 탄소 리포트           5) 제품별 전기 원가      6) AI 어시스턴트(채팅)"
         say "  7) 에이전트 팀           8) 공장 데이터 MCP 서버"
+        say "  t) 3D 공장 디지털트윈(강사의 본보기)"
         say "  p) 공장 사진 불량 판정(두부, 다이캐스팅)          0) 빈 화면"
         from=$(ask "번호 (모르겠으면 1):")
         friends=$(ask "초대할 팀원의 GitHub 아이디 (빈칸으로 띄워 적기. 나중에 해도 됩니다):")

@@ -15,7 +15,7 @@ AWS는 그래도 안 될 때 강사에게 요청합니다.
 `bash run.sh`로 켠 앱은 터미널을 닫으면 꺼집니다.  
 도커로 켜면 터미널을 닫아도, 서버를 껐다 켜도 계속 돕니다.
 
-AI 도구에서 `/team-deploy`를 치면 다 해 줍니다. 손으로 할 때는 `team` 폴더에서 칩니다.
+AI 도구에서 `/team-deploy`를 치면 다 해 줍니다. 손으로 할 때는 `project/team` 폴더에서 칩니다.
 
 ```bash
 docker compose up -d --build
@@ -23,7 +23,7 @@ docker compose up -d --build
 
 처음에는 3분쯤, 다음부터는 몇 초 걸립니다.
 
-| 하고 싶은 일 | 명령 (`team` 폴더에서) |
+| 하고 싶은 일 | 명령 (`project/team` 폴더에서) |
 |---|---|
 | 켜기, 고친 것 다시 올리기 | `docker compose up -d --build` |
 | 잘 도는지 보기 | `docker compose ps` |
@@ -47,6 +47,7 @@ docker compose up -d --build
 - 배포한 앱의 LLM은 **Gemini만** 됩니다. 도커 안에서는 Kiro와 Ollama를 부를 수 없습니다.  
   `team/.env`에 `LLM_PROVIDER=gemini`와 내 키가 있는지 봅니다.
 - 데이터는 앱에 넣지 않고 서버의 `labs/data`를 빌려 읽습니다. 다른 서버에서도 그대로 돕니다.
+- 디지털트윈(`t`)으로 시작한 앱은 쌓은 값을 도커 안에 따로 둡니다. 다시 배포해도 남습니다.
 - 서버가 꺼져 있으면 배포한 앱도 안 열립니다. 다시 켜지면 1~2분 뒤 저절로 켜집니다.
 
 ## 2. 누구나 보게 열기

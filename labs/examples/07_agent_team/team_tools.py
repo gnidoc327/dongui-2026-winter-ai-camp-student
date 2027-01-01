@@ -1,12 +1,11 @@
 """예제 07의 에이전트들이 쓰는 도구. 숫자는 모두 여기(코드)에서 계산하고, LLM은 고르고 읽고 말하기만 한다."""
 import re
-from pathlib import Path
 
 from common import agents as A
-from common.data import load_production
+from common.data import DATA, load_production
 from common.tariff import RATE
 
-DOCS = Path(__file__).resolve().parents[2] / "data" / "docs"
+DOCS = DATA / "docs"
 
 
 def _month(month: str):

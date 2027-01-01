@@ -7,8 +7,9 @@
 .env.*
 !.env.example
 
-# 데이터는 올리지 않는다. 한 칸 위의 ../data 에서 읽는다
+# 데이터는 올리지 않는다. 두 칸 위의 ../../data 에서 읽는다. fake 는 앱이 만들어 쌓는 것
 /data/
+/fake/
 *.parquet
 *.bmp
 *.zip

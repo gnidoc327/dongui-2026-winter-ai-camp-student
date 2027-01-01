@@ -12,11 +12,11 @@
 
 ## 켜는 법
 
-이 저장소는 실습 폴더(`labs`) 안의 `team` 폴더에 받아서 쓴다. 데이터를 한 칸 위의 `data`에서 읽기 때문이다.
+이 저장소는 실습 폴더의 `labs/project/team`에 받아서 쓴다. 데이터를 두 칸 위의 `labs/data`에서 읽기 때문이다.
 
 ```bash
 bash project/start.sh        # labs 폴더에서. 저장소를 받고 준비까지 한다
-cd team
+cd project/team
 bash run.sh                  # 켜기. 포트 탭의 7860 주소로 연다
 docker compose up -d --build # 배포. 7863번에서 계속 돈다
 ```

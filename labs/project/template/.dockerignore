@@ -3,6 +3,7 @@
 .env
 .env.*
 data
+fake
 docs
 screenshots
 **/__pycache__

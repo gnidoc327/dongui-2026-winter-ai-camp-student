@@ -3,9 +3,9 @@
   "hooks": [
     {
       "name": "고치면 점검",
-      "description": "Kiro가 앱의 파이썬 파일을 고치면 문법과 비밀 값을 바로 점검하고 check.log 에 남긴다",
+      "description": "Kiro가 앱의 코드를 고치면 문법과 비밀 값을 바로 점검하고 check.log 에 남긴다",
       "trigger": "PostFileSave",
-      "matcher": "(app|common)/.*\\.py$",
+      "matcher": "(app|common)/.*\\.(py|js)$",
       "action": { "type": "command", "command": "python3 check.py --quick > check.log 2>&1 || { cat check.log >&2; exit 1; }" },
       "timeout": 60,
       "enabled": true

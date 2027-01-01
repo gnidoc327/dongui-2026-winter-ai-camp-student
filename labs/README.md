@@ -23,6 +23,7 @@
 
 | 무엇 | 어디 |
 |---|---|
+| 강사의 본보기: 3D 공장 디지털트윈 | [project/digital-twin](project/digital-twin/README.md) |
 | 팀 저장소 만들기, 받기 | labs 폴더에서 `bash project/start.sh` |
 | Kiro와 Claude Code 쓰는 법, `AGENTS.md`와 `CLAUDE.md` | [project/ai-tools.md](project/ai-tools.md) |
 | 배포, 도커, AWS 요청 | [project/deploy.md](project/deploy.md) |
@@ -165,8 +166,7 @@ LLM 답 문장은 실행할 때마다, 그리고 모델(Gemini·Upstage·Ollama)
 | `download.sh` | 큰 파일 먼저 받기: Ollama와 모델(2교시), Docker 이미지와 화면 패키지(5교시) |
 | `setup.sh` | 실습 준비 한 번에 (여러 번 실행해도 됨, 기록은 `setup.log`) |
 | `check.py` | 개발환경 점검 `uv run check.py` — 맨 아래 요약 줄을 과정 슬랙 채널에 |
-| `project/` | **팀 프로젝트**: 시작 안내, 팀 저장소를 만드는 명령, AI 규칙과 스킬이 든 틀 |
-| `team/` | 우리 팀의 저장소(`bash project/start.sh`를 하면 생김) |
+| `project/` | **팀 프로젝트**: 시작 안내, 강사의 본보기(`digital-twin/`), 팀 저장소를 만드는 명령, AI 규칙과 스킬이 든 틀.<br>우리 팀은 `project/team/`에서 일함(`bash project/start.sh`를 하면 생김) |
 | `common/` | 노트북이 같이 쓰는 함수: 데이터 읽기, 요금 계산, LLM, 임베딩, 벡터 DB, 에이전트, 증류, 내 사양에 맞는 로컬 모델 고르기(`hardware`) |
 | `tools/` | 수업용 데이터 생성기, 예측 점검(Hook용) |
 | `data/` | 수업용 데이터(생성), RAG 문서, 증류 학습 자료.<br>프로젝트 데이터는 `data/power_daton/`, 공장 사진은 `data/tofu_daton/`과 `data/diecasting_daton/`, 줄이지 않은 원본은 `data/raw/`에(내 실습 서버에는 이미 들어 있음) |

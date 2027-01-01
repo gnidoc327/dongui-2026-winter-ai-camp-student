@@ -8,6 +8,7 @@
 | 궁금한 것 | 볼 곳 |
 |---|---|
 | 무엇부터 하나, 저장소 만들기, 날마다 하는 일 | [팀 프로젝트, 여기부터](../labs/project/README.md) |
+| 강사는 어떻게 만들었나 | [본보기: 3D 공장 디지털트윈](../labs/project/digital-twin/README.md) |
 | 주제 | [주제 10선](project-topics.md) |
 | Kiro와 Claude Code 쓰는 법, `AGENTS.md`와 `CLAUDE.md` | [AI 도구 쓰는 법](../labs/project/ai-tools.md) |
 | 배포, 도커, AWS 요청 | [배포와 서버](../labs/project/deploy.md) |
@@ -102,7 +103,7 @@ ls data/power_daton     # labs 폴더에서. power_1h.parquet  power_1min.parque
 uv run check.py         # 5단계에 "[OK] 데이톤 실제 데이터 1시간 (선택)"
 ```
 
-**팀 폴더(`labs/team`)로 복사하지 않습니다.** 팀 폴더의 앱도 `labs/data`를 그대로 읽습니다.
+**팀 폴더(`labs/project/team`)로 복사하지 않습니다.** 팀 폴더의 앱도 `labs/data`를 그대로 읽습니다.
 
 예제 01을 켜고(`uv run python examples/01_dashboard/app.py`) **데이터** 칸을 "데이톤 실제 데이터"로 바꿔 봅니다.  
 수업용 데이터와 무엇이 다른지는 아래 "실제 데이터에서 먼저 알아 둘 것"에 있습니다.
@@ -281,7 +282,7 @@ AI 활용 네 가지는 이렇게 채웁니다. 셋은 처음부터 들어 있�
 내기 전에 빠진 것이 없는지 점검합니다.
 
 ```bash
-uv run check.py --final     # team 폴더에서
+uv run check.py --final     # project/team 폴더에서
 ```
 
 내는 방법과 주의할 점:
