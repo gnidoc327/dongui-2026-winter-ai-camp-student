@@ -44,33 +44,23 @@ function picture(name) {
 }
 const facts = (rows) => rows.map(([name, value, more]) => { const dd = el('dd', '', value); if (more) dd.append(el('small', '', more)); return put(el('div'), el('dt', '', name), dd); });
 
-// ── 얼마나 걸렸나 ──
+// ── 누가 얼마나 썼나: 노랑은 강사, 검정은 AI가 일한 시간, 빗금은 기다린 시간 ──
 function jobs(d) {
-  const t = d.total, box = $('#jobs'), most = Math.max(...d.changes.map((c) => c.secs)), half = 1800 / most * 100, tip = $('#tip');
-  $('#when > h2').append(el('span', '', `${t.said}번 말했고,`), ' ', el('span', '', `${t.text.took} 걸렸습니다`));
+  const t = d.total, box = $('#jobs'), most = Math.max(...d.changes.map((c) => c.secs)), part = (secs) => `${secs / most * 100}%`;
+  const bar = (kind, secs) => { const u = el('u', kind); u.style.width = part(secs); return u; };
+  $('#when > h2').append(el('span', '', `강사는 ${t.text.mine} 말했고,`), ' ', el('span', '', `AI는 ${t.text.think} 일했습니다`));
+  $('#apart').textContent = `AI의 시간은 생각하고 코드를 쓴 시간입니다. 시험과 화면 찍기가 끝나기를 기다린 ${t.text.wait}은 따로 셌습니다.`;
   const axis = el('span');
-  for (let s = 0; s <= most + 60; s += 1800) { const i = el('i', '', s ? [s >= 3600 ? `${Math.floor(s / 3600)}시간` : '', s % 3600 ? '30분' : ''].filter(Boolean).join(' ') : '처음 말한 때'); i.style.left = `${s / most * 100}%`; axis.append(i); }
-  box.append(put(el('li', 'axis'), axis)); axis.parentElement.setAttribute('aria-hidden', 'true');
+  for (let s = 1800; s <= most + 60; s += 1800) { const i = el('i', '', [s >= 3600 ? `${Math.floor(s / 3600)}시간` : '', s % 3600 ? '30분' : ''].filter(Boolean).join(' ')); i.style.left = part(s); axis.append(i); }
+  const scale = put(el('li', 'axis'), axis); scale.setAttribute('aria-hidden', 'true'); box.append(scale);
   for (const c of d.changes) {
-    const a = el('a'), rail = el('span', 'rail'), run = el('u'); a.href = `#${c.key}`; rail.setAttribute('aria-hidden', 'true'); rail.style.setProperty('--half', `${half}%`);
-    run.style.width = `${c.secs / most * 100}%`; rail.append(run);
-    for (const x of c.asked) {
-      const f = el('i'); f.style.left = `${Math.min(c.secs, (ms(x.at) - ms(c.start)) / 1000) / most * 100}%`;
-      f.addEventListener('pointerenter', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        const text = x.parts.map((p) => p.say).join(' ').replace(/\s+/g, ' ');
-        tip.replaceChildren(el('b', '', hm(x.at)), text.length > 90 ? `${text.slice(0, 88)}...` : text); tip.hidden = false;
-        const r = f.getBoundingClientRect(), b = $('#when').getBoundingClientRect();
-        tip.style.left = `${Math.max(8, Math.min(r.left - b.left, b.width - tip.offsetWidth - 20))}px`; tip.style.top = `${r.top - b.top - tip.offsetHeight - 10}px`;
-      });
-      f.addEventListener('pointerleave', () => { tip.hidden = true; });
-      rail.append(f);
-    }
-    const took = el('span', 'took', c.text.took); took.style.left = run.style.width; rail.removeAttribute('aria-hidden'); rail.append(took);
-    a.append(put(el('span', 'name'), el('b', '', c.title), el('small', '', c.text.when.replace(/ ~ .*/, '에 시작'))), rail);
+    const a = el('a'), lanes = el('span', 'lanes'); a.href = `#${c.key}`; lanes.style.setProperty('--half', part(1800));
+    put(lanes, put(el('span', 'lane'), bar('mine', c.mine), el('span', 'much', `강사 ${c.text.mine}, ${c.asked.length}번 말함`)),
+      put(el('span', 'lane ai'), put(el('span', 'bars'), bar('work', c.think), bar('wait', c.wait)), put(el('span', 'much'), el('strong', '', `AI ${c.text.think}`), ` 기다림 ${c.text.wait}`)));
+    put(a, put(el('span', 'name'), el('b', '', c.title), el('small', '', c.text.when.replace(/ ~ .*/, '에 시작'))), lanes);
     box.append(put(el('li'), a));
   }
-  $('.sum dl').append(...facts([['쓴 모델', t.models.join(', ')], ['강사가 한 말', `${t.said}번`], ['읽은 토큰', t.text.read, `그중 캐시 ${t.text.cached}`], ['쓴 토큰', t.text.wrote]]));
+  $('.sum dl').append(...facts([['쓴 모델', t.models.join(', ')], ['강사가 한 말', `${t.said}번`, `모두 ${t.keys.toLocaleString('ko-KR')}타`], ['읽은 토큰', t.text.read, `그중 캐시 ${t.text.cached}`], ['쓴 토큰', t.text.wrote]]));
   $('.token').textContent = d.token;
 }
 
@@ -78,7 +68,7 @@ function jobs(d) {
 function change(c) {
   const box = el('article', 'change wrap'), talk = el('ol', 'talk');
   box.id = c.key;
-  const head = put(el('header'), el('h2', '', c.title), put(el('dl', 'nums'), ...facts([['시각', c.text.when], ['걸린 시간', c.text.took], ['모델', c.models.join(', ')], ['읽은 토큰', c.text.read, `그중 캐시 ${c.text.cached}`], ['쓴 토큰', c.text.wrote]])));
+  const head = put(el('header'), el('h2', '', c.title), put(el('dl', 'nums'), ...facts([['시각', c.text.when], ['AI가 일한 시간', c.text.think, `기다린 시간 ${c.text.wait}`], ['강사가 쓴 시간', c.text.mine, `${c.asked.length}번 말함`], ['읽은 토큰', c.text.read, `그중 캐시 ${c.text.cached}`], ['쓴 토큰', c.text.wrote], ['모델', c.models.join(', ')]])));
   if (c.done === false) head.append(el('p', 'doing', '아직 만드는 중입니다. 숫자가 더 늘어납니다.'));
   for (const a of c.asked) a.parts.forEach((p, i) => {
     const li = el('li', i ? 'turn' : 'turn first'), say = el('p', 'say'), left = el('div'), got = el('div', 'got'), pic = picture(p.show), shown = p.say.includes(SHOT);
@@ -95,15 +85,15 @@ function change(c) {
   if (c.people.length > 1) box.append(people(c));
   return box;
 }
-/** 누가 언제부터 언제까지 일했나. 검은 줄이 겹치는 만큼 함께 일한 것이다. */
+/** 누가 언제부터 언제까지 맡았나(회색 줄), 그중 일한 시간과 기다린 시간. 줄이 겹치는 만큼 함께 일한 것이다. */
 function people(c) {
   const from = ms(c.start), all = ms(c.end) - from, body = el('tbody'), n = c.people.length - 1;
-  const head = put(el('tr'), ...['맡은 이', '걸린 시간', '읽은 토큰', '그중 캐시', '쓴 토큰'].map((t) => { const h = el('th', '', t); h.scope = 'col'; return h; }));
+  const head = put(el('tr'), ...['맡은 이', '일한 시간', '기다린 시간', '읽은 토큰', '그중 캐시', '쓴 토큰'].map((t) => { const h = el('th', '', t); h.scope = 'col'; return h; }));
   for (const p of c.people) {
     const who = put(el('th'), el('b', '', p.name)), line = el('span', 'span'), i = el('i'); who.scope = 'row';
     i.style.left = `${Math.max(0, (ms(p.start) - from) / all * 100)}%`; i.style.width = `${Math.max(1, (ms(p.end) - ms(p.start)) / all * 100)}%`;
     put(who, put(line, i), `${hm(p.start)} ~ ${hm(p.end)}`);
-    body.append(put(el('tr'), who, ...[['took', '걸린 시간'], ['read', '읽은 토큰'], ['cached', '그중 캐시'], ['wrote', '쓴 토큰']].map(([k, name]) => { const td = el('td', '', p.text[k]); td.dataset.name = name; return td; })));
+    body.append(put(el('tr'), who, ...[['think', '일한 시간'], ['wait', '기다린 시간'], ['read', '읽은 토큰'], ['cached', '그중 캐시'], ['wrote', '쓴 토큰']].map(([k, name]) => { const td = el('td', '', p.text[k]); td.dataset.name = name; return td; })));
   }
   return put(el('details', 'who'), el('summary', '', `누가 얼마나 일했나: 본체와 작업자 ${COUNT[n] ?? n}`), put(el('table'), put(el('thead'), head), body));
 }
