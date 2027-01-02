@@ -291,7 +291,7 @@ class Facts:
                 row["secs"] += len(hits) * STEP
         learned = {(eid, kind): limit for ts, eid, kind, limit in self.lessons if start <= ts < end and self.learned.get((eid, kind)) == limit}
         return {"kwh": round(sum(each.values()), 2), "mean": round(average, 1), "peak": round(peak, 1), "peak_at": f"{peak_at:%H:%M:%S}",
-                "diff": round((average / mean(before) - 1) * 100) if min(len(before), len(ticks)) > half else None,
+                "diff": round((average / mean(before) - 1) * 100) if min(len(before), len(ticks)) > half and mean(before) else None,      # 앞의 10분에 모두 멈춰 있었으면 견줄 것이 없다
                 "filled": round(len(ticks) * STEP / 60, 1),
                 "top": [[self.names[i], round(v, 2)] for i, v in sorted(each.items(), key=lambda t: -t[1])[:3]],
                 "learned": [{"id": eid, "name": self.names[eid], "kind": KIND[kind], "limit": limit} for (eid, kind), limit in learned.items()],

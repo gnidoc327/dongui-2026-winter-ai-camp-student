@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import csv
 import json
+from collections import deque
 from datetime import datetime
 from pathlib import Path
 
@@ -28,6 +29,7 @@ class Works:
                               "limits": {k: float(r[k]) for k in KINDS if r[k]}} for r in csv.DictReader(f)]
         for eid, w in self.saved()["works"].items():        # 아직 안 끝난 작업
             self.rows.append({"id": int(eid), "start": datetime.fromisoformat(w["since"]), "end": datetime.max, "limits": {}})
+        self.rows, self.going = deque(sorted(self.rows, key=lambda r: r["start"])), []       # 아직 시작 안 한 것, 시작하고 안 끝난 것
 
     def saved(self) -> dict:
         return json.loads(self.now.read_text(encoding="utf-8")) if self.now.exists() else {"learned": {}, "works": {}}
@@ -50,12 +52,13 @@ class Works:
 
     def replay(self, detector: Detector, ts: datetime) -> None:
         """ts의 값을 다시 넣기 전에, 그때까지 시작하고 끝난 작업을 탐지기에 알린다."""
-        for r in self.rows:
-            if r["start"] < ts and "begun" not in r:
-                r["begun"] = True
-                if r["end"] >= ts:
-                    detector.quiet(r["id"], r["start"])
-            if r["end"] < ts and "done" not in r:
-                r["done"] = True
+        begun = []
+        while self.rows and self.rows[0]["start"] < ts:
+            begun.append(self.rows.popleft())
+        for r in self.going + begun:
+            if r["end"] < ts:
                 detector.works.pop(r["id"], None)
                 detector.learned[r["id"]] = r["limits"]
+            elif r not in self.going:                       # 이번에 시작한 것
+                detector.quiet(r["id"], r["start"])
+        self.going = [r for r in self.going + begun if r["end"] >= ts]      # 끝난 것은 다시 보지 않는다. 기록이 수만 줄이어도 바로 켜진다

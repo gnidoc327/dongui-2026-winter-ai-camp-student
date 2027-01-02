@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import csv
 import json
-import math
 import random
 import sys
 import time
@@ -115,9 +114,9 @@ def check(body: dict) -> dict:
     want = {}
     for key, (lo, hi) in LIMITS.items():
         x = body.get(key, CALM[key])
-        if isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x):
+        if isinstance(x, bool) or not isinstance(x, (int, float)):
             raise Refused(f"{NAMES[key]} 값이 숫자가 아닙니다.")
-        if not lo <= x <= hi:
+        if not lo <= x <= hi:           # NaN과 끝없이 큰 수도 여기서 걸린다
             raise Refused(f"{NAMES[key]}은 {lo}부터 {hi}까지만 바꿀 수 있습니다.")
         want[key] = round(float(x), 2)
     for key in ("stop", "stuck"):

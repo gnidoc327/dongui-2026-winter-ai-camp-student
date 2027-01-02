@@ -19,6 +19,7 @@ import os
 import random
 import sys
 import time
+from bisect import bisect_left
 from collections import deque
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
@@ -40,6 +41,7 @@ from works import Works
 REPORTS, CLAIMS, WATCHING = (OUT.parent / n for n in ("power_reports.jsonl", "power_claims.jsonl", ".power_watching"))
 HOST, PORT = os.environ.get("TWIN_HOST", "127.0.0.1"), int(os.environ.get("TWIN_PORT", "7862"))      # 도커 안에서는 HOST가 0.0.0.0 이어야 밖에서 열린다
 MAX_SCREENS = 300           # 한꺼번에 몰려도 데이터 쌓기가 밀리지 않게
+MAX_EACH = 100              # 한 주소에서 여는 화면. 한 사람이 자리를 다 차지하지 못하게. 교실 하나가 한 주소일 수 있어 넉넉히 둔다
 
 KST = timezone(timedelta(hours=9))
 STEP = 5            # 초. 실제 데이터와 같은 간격
@@ -166,7 +168,8 @@ class Twin:
         self.factory = Factory(profile, control=self.control)
         self.names, self.detector = names, Detector(profile)       # 건드린 것을 알려 주지 않는다. 받는 것은 배운 범위와 값뿐이다
         self.base = {e["id"]: e["last_kwh"] for e in profile["equipment"]}
-        self.screens: set[asyncio.Queue] = set()
+        self.screens: dict[asyncio.Queue, str] = {}     # 보고 있는 화면 -> 어느 주소에서 왔나
+        self.sent, self.first = 0, (None, "")           # 지금까지 보낸 수와, 처음 온 화면에 보낼 글
         self.reports = Reports(REPORTS)
         self.trouble = Trouble(self.control, list(names), every) if (every := settings()) else None
         self.claimed: dict[str, float] = {}         # 조치했다고 알린 경보 -> 알린 때
@@ -222,7 +225,7 @@ class Twin:
 
     @staticmethod
     def _alarm(a: dict) -> dict:
-        return {**{k: a.get(k) for k in ("no", "id", "kind", "value", "calm", "after", "by", "excused")}, "run": sum(t >= a["since"] for t in a["seen"]),
+        return {**{k: a.get(k) for k in ("no", "id", "kind", "value", "calm", "after", "by", "excused")}, "run": len(a["seen"]) - bisect_left(a["seen"], a["since"]),
                 "start": a["start"].isoformat(), "end": a["end"] and a["end"].isoformat()}
 
     def _alarms(self) -> dict:
@@ -260,6 +263,8 @@ class Twin:
         """정상 작업이라고 알리거나(on: true), 작업을 끝내거나(on: false), 배운 것을 지운다(forget: true)."""
         d, a = self.detector, self.control.active.get(eid)
         if body.get("forget") is True:
+            if eid not in d.learned and eid not in d.works:     # 지울 것도 없는데 되풀이해 눌러 기록만 쌓지 못하게
+                raise Refused("배운 것이 없습니다.")
             d.forget(eid)
         elif body.get("on") is True:
             if a and "halt" in a["props"]:
@@ -290,8 +295,8 @@ class Twin:
 
     def claim(self, key: str) -> int:
         """작업자가 조치했다고 알렸다. 리포트 담당이 읽을 파일에 적는다. 확인할 때까지 남은 초를 돌려준다."""
-        if key not in {f"{a['id']}|{a['kind']}|{a['start'].isoformat()}" for a in self.alarms}:
-            raise Refused("그런 이상이 없습니다.")
+        if key not in {f"{a['id']}|{a['kind']}|{a['start'].isoformat()}" for a in self.detector.open.values()}:
+            raise Refused("이미 풀렸거나 없는 이상입니다.")       # 지난 이상까지 받으면 한 사람이 하루치 LLM을 금방 다 쓴다
         now = time.time()
         left = round(self.claimed.get(key, 0) + LOOK - now)
         if left <= 0:
@@ -303,6 +308,7 @@ class Twin:
 
     def _send(self, name: str, data: dict) -> None:
         text = self._event(name, data)
+        self.sent += 1
         for q in self.screens:
             if q.full():
                 q.get_nowait()
@@ -349,18 +355,25 @@ class Twin:
             if self.screens and n % 20 == 1:
                 WATCHING.touch()
 
-    async def watch(self):
-        if len(self.screens) >= MAX_SCREENS:        # 바로 끊으면 브라우저가 자리가 날 때까지 몇 초마다 다시 묻는다
+    def welcome(self) -> str:
+        """처음 온 화면에 보낼 글. 170KB라서, 누가 쉬지 않고 들락거려도 1초에 한 번만 새로 만든다."""
+        now = self.sent, int(time.time())
+        if self.first[0] != now:
+            self.first = now, self._event("hello", self.hello())
+        return self.first[1]
+
+    async def watch(self, who: str):
+        if len(self.screens) >= MAX_SCREENS or list(self.screens.values()).count(who) >= MAX_EACH:      # 바로 끊으면 브라우저가 자리가 날 때까지 몇 초마다 다시 묻는다
             return
         q: asyncio.Queue = asyncio.Queue(maxsize=24)
-        self.screens.add(q)
+        self.screens[q] = who
         WATCHING.touch()                            # 보는 사람이 생겼다. 리포트 담당이 이때부터 LLM을 부른다
         try:
-            yield self._event("hello", self.hello())
+            yield self.welcome()
             while True:
                 yield await q.get()
         finally:
-            self.screens.discard(q)
+            self.screens.pop(q, None)
 
     @staticmethod
     def _event(name: str, data: dict) -> str:
@@ -369,7 +382,7 @@ class Twin:
 
 class Gate:
     """누구나 누를 수 있는 단추라서 너무 잦은 요청을 막는다. 물통에 차오르는 만큼만 쓸 수 있다.
-    교실 하나가 같은 주소로 들어올 수 있어 한 주소에 1초 3번, 모두 합쳐 1초 6번으로 넉넉히 둔다."""
+    교실 하나가 같은 주소로 들어올 수 있어 한 주소에 1초 3번, 한두 사람이 모두를 막지 못하게 합쳐서는 1초 20번으로 둔다."""
 
     def __init__(self):
         self.left: dict[str, tuple[float, float]] = {}
@@ -377,8 +390,8 @@ class Gate:
     def ok(self, who: str) -> bool:
         now = time.monotonic()
         if len(self.left) > 2000:
-            self.left.clear()
-        for key, size, per in ((who, 30, 3), ("모두", 60, 6)):
+            self.left = {k: v for k, v in self.left.items() if k == "모두"}
+        for key, size, per in ((who, 30, 3), ("모두", 200, 20)):
             left, at = self.left.get(key, (size, now))
             left = min(size, left + (now - at) * per)
             if left < 1:
@@ -411,30 +424,40 @@ def build(twin: Twin) -> FastAPI:
             t.cancel()
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
-    app.add_middleware(GZipMiddleware, minimum_size=1000)
+    app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=4)      # 더 세게 줄이면 그동안 값 만들기가 밀린다
+
+    def sender(request: Request) -> str:
+        return request.client.host if request.client else "?"
 
     @app.get("/stream")
-    async def stream():
+    async def stream(request: Request):
         # no-transform: 실습 서버의 code-server가 압축하느라 값을 모아 두면 화면이 멈춘다
-        return StreamingResponse(twin.watch(), media_type="text/event-stream", headers={"Cache-Control": "no-store, no-transform"})
+        return StreamingResponse(twin.watch(sender(request)), media_type="text/event-stream", headers={"Cache-Control": "no-store, no-transform"})
 
     gate = Gate()
     ids = {e["id"] for e in twin.profile["equipment"]}
 
     async def read(request: Request) -> dict:
         """화면에서 온 요청을 읽는다. 누구나 보낼 수 있으니 잦기, 크기, 모양을 먼저 본다."""
-        if not gate.ok(request.client.host if request.client else "?"):
+        if not gate.ok(sender(request)):
             raise Refused("너무 자주 눌렀습니다. 조금 뒤에 다시 누르세요.", 429)
         size = request.headers.get("content-length", "")
         try:
-            if not size.isdigit() or int(size) > 500 or "json" not in request.headers.get("content-type", ""):
+            if not size.isdigit() or int(size) > 500 or not request.headers.get("content-type", "").startswith("application/json"):     # 다른 사이트가 몰래 보낸 것도 여기서 걸린다
                 raise ValueError
-            body = json.loads(await request.body())
+            body = json.loads(await asyncio.wait_for(request.body(), 5))      # 글을 안 보내고 자리만 붙잡고 있으면 끊는다
             if not isinstance(body, dict):
                 raise ValueError
-        except ValueError:
+        except (ValueError, TimeoutError):
             raise Refused("받을 수 없는 모양입니다.") from None
         return body
+
+    def machine(body: dict) -> int:
+        """몇 번 설비인가. 파이썬에서는 1.0도 True도 1과 같다. 그대로 받아 파일에 1.0이라고 적으면 다음에 켤 때 못 읽으니, 정말 정수인지 본다."""
+        eid = body.get("id")
+        if type(eid) is not int or eid not in ids:
+            raise Refused("그런 설비가 없습니다.")
+        return eid
 
     @app.exception_handler(Refused)
     async def refused(_request: Request, e: Refused):
@@ -453,9 +476,7 @@ def build(twin: Twin) -> FastAPI:
         if body.get("restart") is True:
             c.restart()
             return twin.touched()
-        eid = body.get("id")
-        if isinstance(eid, bool) or not isinstance(eid, int) or eid not in ids:
-            raise Refused("그런 설비가 없습니다.")
+        eid = machine(body)
         if body.get("reset") is True or len(body) == 1:
             c.reset(eid)
         elif "prop" in body:
@@ -470,9 +491,7 @@ def build(twin: Twin) -> FastAPI:
     async def work(request: Request):
         """정상 작업이라고 알린다. {"id": 1, "on": true} 시작 / {"id": 1, "on": false} 끝 / {"id": 1, "forget": true} 처음 기준으로"""
         body = await read(request)
-        if isinstance(body.get("id"), bool) or body.get("id") not in ids:
-            raise Refused("그런 설비가 없습니다.")
-        return twin.work(body["id"], body)
+        return twin.work(machine(body), body)
 
     @app.post("/claim")
     async def claim(request: Request):

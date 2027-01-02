@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import sys
+from bisect import bisect_left, bisect_right
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from statistics import median
@@ -39,11 +40,10 @@ def touched(s: dict) -> list[str]:
 def hit(alarm: dict, done: list[dict], since: datetime | None = None) -> tuple[datetime, dict] | None:
     """이 경보가 본 이상한 값 가운데, 사람이 건드려서 나온 첫 값과 그 조작.
     같은 설비를, 그 값이 나올 때, 그 경보가 울릴 쪽으로 건드리고 있었어야 한다."""
-    for ts in alarm["seen"]:
-        if since and ts < since:
-            continue
-        for a in reversed(done):
-            if a["id"] == alarm["id"] and a["start"] and a["start"] <= ts <= a["end"] and CAUSE[alarm["kind"]](a["set"]):
+    mine = [a for a in reversed(done) if a["id"] == alarm["id"] and a["start"] and CAUSE[alarm["kind"]](a["set"])]
+    for ts in alarm["seen"][bisect_left(alarm["seen"], since) if since else 0:]:
+        for a in mine:
+            if a["start"] <= ts <= a["end"]:
                 return ts, a
     return None
 
@@ -64,8 +64,8 @@ def grade(done: list[dict], alarms: list[dict]) -> list[dict]:
                 trials.append(t)
             t["end"] = a["end"]
             t["steps"].append(a)
-    for t in trials:
-        found = [(ts, alarm["no"], alarm, a) for alarm in alarms if alarm["id"] == t["id"] for ts in alarm["seen"] if t["start"] <= ts <= t["end"]
+    for t in trials:            # seen은 시각 순서다. 하루 내내 울린 경보도 그 조작 동안의 것만 바로 찾는다
+        found = [(ts, alarm["no"], alarm, a) for alarm in alarms if alarm["id"] == t["id"] for ts in alarm["seen"][bisect_left(alarm["seen"], t["start"]):bisect_right(alarm["seen"], t["end"])]
                  for a in t["steps"] if a["start"] <= ts <= a["end"] and CAUSE[alarm["kind"]](a["set"]) == t["what"]]
         if found:
             ts, _, t["alarm"], a = min(found, key=lambda f: f[:2])
