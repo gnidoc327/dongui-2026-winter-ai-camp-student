@@ -4,258 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>말로 지은 공장: 디지털트윈을 만든 기록</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2312191d'/><path d='M18 4 8 18h6l-2 10 11-15h-7z' fill='%23f0b400'/></svg>">
-<style>
-/* 색은 디지털트윈의 style.css 와 같다. 노랑은 강사가 한 말, 파랑은 AI가 한 일 */
-:root {
-  color-scheme: dark;
-  --bg: #1a2328; --plate: #26323a; --ink: #eef2f1; --soft: #a4b1b1; --line: rgba(255, 255, 255, .13);
-  --say: #f0b400; --work: #338ced;
-}
-* { box-sizing: border-box; }
-html { background: var(--bg); color: var(--ink); scroll-padding-top: 28px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; font: 16px/1.65 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
-h1, h2, h3, p, dl, dd, ol, ul, table { margin: 0; padding: 0; }
-ol, ul { list-style: none; }
-a { color: inherit; }
-a:focus-visible, summary:focus-visible { outline: 2px solid var(--say); outline-offset: 3px; border-radius: 4px; }
-time, td, dd { font-variant-numeric: tabular-nums; }
-.page { max-width: 1120px; margin: 0 auto; padding: 24px max(24px, env(safe-area-inset-right)) 96px max(24px, env(safe-area-inset-left)); }
-.home { display: inline-block; padding: 6px 0; font-weight: 600; text-decoration-color: var(--say); text-decoration-thickness: 2px; text-underline-offset: 5px; }
-.home:hover { color: var(--say); }
-
-/* 맨 위: 제목과 명판 */
-.open { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 56px; align-items: end; margin: 44px 0 64px; }
-h1 { font-size: clamp(44px, 7.4vw, 88px); font-weight: 800; line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; }
-.lede { margin-top: 22px; max-width: 30em; font-size: 18px; }
-.token { margin-top: 14px; max-width: 37em; color: var(--soft); font-size: 14.5px; }
-#plate { --rivet: radial-gradient(circle, #7d8b91 0 2.5px, #11181c 3px 3.6px, transparent 4px);
-  padding: 20px 28px 16px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 5px;
-  background: var(--rivet) 6px 6px / 12px 12px no-repeat, var(--rivet) calc(100% - 6px) 6px / 12px 12px no-repeat,
-    var(--rivet) 6px calc(100% - 6px) / 12px 12px no-repeat, var(--rivet) calc(100% - 6px) calc(100% - 6px) / 12px 12px no-repeat, var(--plate); }
-#plate h2 { font-size: 15px; font-weight: 700; padding-bottom: 8px; }
-#plate div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 6px 0; border-top: 1px solid var(--line); }
-#plate dt { color: var(--soft); font-size: 14.5px; }
-#plate dd { font-size: 19px; font-weight: 700; text-align: right; }
-#plate .sub dt { padding-left: 14px; }
-#plate .sub dd { font-weight: 500; font-size: 16px; }
-
-/* 시간 띠 */
-#when h2 { font-size: 20px; font-weight: 700; }
-#band { position: relative; margin-top: 18px; }
-#band .axis, #band .row { display: grid; grid-template-columns: 92px minmax(0, 1fr); }
-#band .axis div { position: relative; height: 20px; font-size: 12.5px; color: var(--soft); }
-#band .axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
-#band .row b { align-self: end; padding-bottom: 5px; font-size: 14.5px; font-weight: 600; }
-#band .track { position: relative; height: 66px; border-bottom: 1px solid rgba(255, 255, 255, .24); }
-#band .track i { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, .07); }
-#band .job { position: absolute; bottom: 0; top: 6px; min-width: 6px; text-decoration: none; }
-#band .job::before { content: ""; position: absolute; inset: auto 0 0; height: 14px; border-radius: 4px 4px 0 0; background: var(--work); }
-#band .job::after { content: ""; position: absolute; inset: 0 -5px; }      /* 짧은 막대도 누르기 쉽게 */
-#band .job span { position: absolute; left: 0; top: 0; font-size: 13.5px; line-height: 1.5; white-space: nowrap; }
-#band .job em { font-style: normal; }
-#band .job:hover span, #band .job:focus-visible span { text-decoration: underline; text-decoration-color: var(--say); text-underline-offset: 4px; }
-#band .track u { position: absolute; bottom: 17px; width: 3px; height: 14px; margin-left: -1px; background: var(--say); box-shadow: 0 0 0 1px var(--bg); }
-#band #tip { position: absolute; z-index: 2; width: max-content; max-width: 290px; padding: 10px 14px; border-radius: 8px; background: #0f161a; border: 1px solid var(--line); font-size: 13.5px; line-height: 1.55; pointer-events: none; }
-#tip b { display: block; font-size: 14.5px; }
-#tip p { color: var(--soft); }
-.key { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 14px; font-size: 13.5px; color: var(--soft); }
-.key li { display: flex; align-items: center; gap: 9px; }
-.key li::before { content: ""; background: var(--work); width: 20px; height: 10px; border-radius: 3px 3px 0 0; }
-.key .tick::before { background: var(--say); width: 3px; height: 14px; border-radius: 0; }
-
-/* 변경점: 때, 한 말, 그래서 생긴 것 */
-.change { margin-top: 92px; }
-.change > header, .talk li, .notes { display: grid; grid-template-columns: 52px minmax(0, 5fr) minmax(0, 6fr); column-gap: 22px; }
-.change > header b { font-size: 30px; line-height: 1.25; font-weight: 800; color: var(--soft); }
-.change > header div { grid-column: 2 / -1; }
-.change h2 { font-size: clamp(24px, 3.4vw, 34px); font-weight: 800; line-height: 1.25; letter-spacing: -.025em; }
-.at { margin-top: 6px; font-size: 17px; }
-.facts { display: flex; flex-wrap: wrap; gap: 2px 26px; margin-top: 4px; font-size: 14.5px; }
-.facts div { display: flex; gap: 8px; }
-.facts dt { color: var(--soft); }
-.facts dd { font-weight: 600; }
-.facts small { font-size: inherit; font-weight: 400; color: var(--soft); }
-.doing { margin-top: 12px; color: var(--say); font-weight: 600; }
-.talk { margin-top: 30px; }
-.talk li + li { margin-top: 14px; }
-.talk li.first:not(:first-child) { margin-top: 34px; }
-.talk time { padding-top: 9px; color: var(--soft); font-size: 14px; }
-.say { justify-self: start; align-self: start; padding: 9px 15px 10px; border-radius: 16px; background: var(--say); color: #1a2328; font-weight: 600; line-height: 1.55; white-space: pre-line; }
-.first .say { border-top-left-radius: 3px; }
-.got { padding: 3px 0 3px 18px; border-left: 3px solid var(--work); }
-.got p + p { margin-top: 8px; }
-.got .yet { color: var(--soft); }
-.notes { margin-top: 34px; row-gap: 22px; }
-.notes div:first-child { grid-column: 2; }
-.notes h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
-.notes p { color: #cfd8d7; font-size: 15px; }
-details { margin: 26px 0 0 74px; }
-summary { display: inline-block; cursor: pointer; font-size: 14.5px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 5px; }
-summary:hover { text-decoration-color: var(--say); }
-table { width: 100%; max-width: 780px; margin-top: 12px; border-collapse: collapse; font-size: 14px; }
-th, td { padding: 8px 0 8px 14px; border-top: 1px solid var(--line); text-align: right; vertical-align: top; white-space: nowrap; }
-thead th { border-top: 0; color: var(--soft); font-weight: 500; font-size: 13px; }
-th:first-child { padding-left: 0; text-align: left; white-space: normal; font-weight: 600; }
-tbody th span { display: block; white-space: nowrap; font-weight: 400; font-size: 13px; color: var(--soft); }
-
-footer { margin-top: 110px; padding-top: 30px; border-top: 1px solid var(--line); }
-footer h2 { font-size: 20px; font-weight: 700; }
-#how { margin-top: 12px; max-width: 46em; font-size: 15px; color: #cfd8d7; }
-#how li { padding-left: 16px; position: relative; margin-top: 6px; }
-#how li::before { content: ""; position: absolute; left: 0; top: .72em; width: 6px; height: 2px; background: var(--soft); }
-footer > p { margin-top: 20px; font-size: 14.5px; color: var(--soft); }
-code { font: 13.5px ui-monospace, Menlo, Consolas, monospace; color: var(--ink); }
-#fail { margin-top: 40px; font-size: 18px; }
-[hidden] { display: none !important; }
-
-@media (max-width: 900px) {
-  .open { grid-template-columns: minmax(0, 1fr); gap: 34px; margin: 28px 0 52px; }
-}
-@media (max-width: 700px) {
-  .page { padding-inline: max(18px, env(safe-area-inset-left)) max(18px, env(safe-area-inset-right)); }
-  .lede { font-size: 17px; }
-  #plate { padding-inline: 24px; }
-  #band .axis, #band .row { grid-template-columns: minmax(0, 1fr); }
-  #band .axis div { margin-top: 0; }
-  #band .axis span:nth-child(3n + 2), #band .axis span:nth-child(3n + 3) { display: none; }
-  #band .axis span:first-child { transform: none; }
-  #band .axis span:last-child { transform: translateX(-100%); }
-  #band .row b { padding: 14px 0 0; }
-  #band .track { height: 54px; }
-  #band .job span em { display: none; }                  /* 좁으면 번호만 */
-  .change { margin-top: 72px; }
-  .change > header, .talk li, .notes { grid-template-columns: minmax(0, 1fr); }
-  .change > header b { font-size: 20px; }
-  .change > header div, .notes div:first-child { grid-column: 1; }
-  .talk time { padding: 0 0 5px 2px; }
-  .got { margin: 10px 0 0 14px; }
-  .talk li + li { margin-top: 20px; }
-  details { margin-left: 0; }
-  th, td { padding-left: 8px; font-size: 13px; }
-  thead th, tbody th span { font-size: 12px; }
-}
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-</style>
+<meta name="description" content="강사가 말하고 AI가 코드를 썼습니다. 어떤 말이 어떤 기능이 됐는지 시간 순서대로 적었습니다.">
+<meta name="theme-color" content="#f6c500">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23f6c500'/><path d='M18 4 8 18h6l-2 10 11-15h-7z'/></svg>">
+<link rel="preload" as="font" type="font/woff2" href="making.sign.woff2" crossorigin>
+<link rel="stylesheet" href="making.fonts.css">
+<link rel="stylesheet" href="making.css">
 </head>
 <body>
-<div class="page">
-  <a class="home" href="./">공장 보러 가기</a>
-  <noscript><p>이 화면은 자바스크립트가 필요합니다.</p></noscript>
-  <p id="fail" role="alert" hidden>기록을 읽지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>
-  <div id="all" hidden>
-    <header class="open">
-      <div><h1></h1><p class="lede"></p><p class="token"></p></div>
-      <section id="plate" aria-label="모두 합친 숫자"><h2>모두 합쳐서</h2><dl></dl></section>
-    </header>
-    <section id="when">
-      <h2>언제 말했고, 얼마나 걸렸나</h2>
-      <div id="band"></div>
-      <ul class="key"><li class="tick">강사가 말한 때</li><li>말한 때부터 다 될 때까지</li></ul>
-    </section>
-    <main id="made"></main>
-    <footer>
+<header class="hero">
+  <div class="in">
+    <h1>말로 지은 <br>공장</h1>
+        <div class="model">
+      <img class="base" src="making.factory.webp" srcset="making.factory-s.webp 1280w, making.factory.webp 2400w" sizes="(max-width: 700px) 150vw, (max-width: 980px) 108vw, 78vw" width="2400" height="1795" fetchpriority="high" alt="지붕과 앞쪽 벽을 걷어 낸 3D 공장. 프레스, 분쇄기, 건조기, 사출 성형기가 두 줄로 서 있다">
+      <img class="fix" style="--i: 1; left: 35.708%; top: 26.24%; width: 21.583%" src="making.f-log.webp" width="518" height="407" alt="통나무가 끼어 연기가 나는 프레스">
+      <img class="fix" style="--i: 2; left: 52.583%; top: 39.053%; width: 20.833%" src="making.f-fire.webp" width="500" height="518" alt="불이 붙은 사출 성형기">
+      <img class="fix" style="--i: 4; left: 2.167%; top: 42.117%; width: 49.25%" src="making.f-load.webp" width="1182" height="900" alt="너무 무거운 짐을 매달아 연기가 나는 크레인">
+      <ol class="pins" aria-label="공장에 남은 강사의 말">
+        <li style="--i: 0" class="all"><a href="#factory-160857-1">실제 설비 13개가 웹에서 오픈월드로 볼 수 있게 만들어줘</a></li>
+        <li style="--i: 1" class="log left"><a href="#alarm-115042-2">통나무 같은걸 집어넣어서 장비가 고장나게</a></li>
+        <li style="--i: 2" class="fire"><a href="#alarm-120101-1">조치를 계속 안하면 불이 난다거나</a></li>
+        <li style="--i: 3" class="box left"><a href="#alarm-123646-1">내가 들어서 장비에 집어던질 수 있으면 좋을듯?</a></li>
+        <li style="--i: 4" class="load down"><a href="#alarm-125042-1">호이스트 내가 무거운거 달았는데 딱히 뭐 연기나 불 안나는데?</a></li>
+      </ol>
+    </div>
+    <div class="intro">
+      <p class="lede">강사가 말하고 AI가 코드를 썼습니다. 어떤 말이 어떤 기능이 됐는지 시간 순서대로 적었습니다.</p>
+      <a class="go" href="./">공장 보러 가기</a>
+    </div>
+  </div>
+</header>
+<noscript><p class="wrap fail">이 화면은 자바스크립트가 필요합니다.</p></noscript>
+<p id="fail" class="wrap fail" role="alert" hidden>기록을 읽지 못했습니다. 잠시 뒤 새로고침해 주세요.</p>
+<div id="all" hidden>
+  <nav id="bar" aria-label="차례"><ol></ol></nav>
+  <section id="when" class="wrap">
+    <h2></h2>
+    <ol id="jobs"></ol>
+    <p class="key">깃발은 강사가 말한 때입니다. 줄이 길수록 오래 걸렸습니다.</p>
+    <div class="sum"><dl></dl><p class="token"></p></div>
+    <div id="tip" hidden></div>
+  </section>
+  <main id="made"></main>
+  <footer>
+    <div class="wrap">
       <h2>어떻게 세었나</h2>
       <ul id="how"></ul>
-      <p>같은 내용이 실습 폴더의 <code>labs/project/digital-twin/CHANGELOG.md</code>에도 있습니다.</p>
-    </footer>
-  </div>
+      <p class="same">같은 내용이 실습 폴더의 <code>labs/project/digital-twin/CHANGELOG.md</code>에도 있습니다.</p>
+      <a class="go" href="./">공장 보러 가기</a>
+    </div>
+  </footer>
 </div>
-<script type="module">
-// 기록은 making.json 하나다. 글은 모두 textContent 로 넣는다
-const el = (tag, cls = '', text = '') => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
-const put = (parent, ...kids) => (parent.append(...kids), parent);
-const $ = (s) => document.querySelector(s);
-const hm = (stamp) => stamp.slice(11, 16);
-const hour = (stamp) => { const [h, m, s] = stamp.slice(11).split(':').map(Number); return h + m / 60 + s / 3600; };
-const till = (c) => (c.end.slice(0, 10) === c.start.slice(0, 10) ? hour(c.end) : 24);      // 자정을 넘기면 그날 끝까지만 그린다
-const COUNT = ['', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉'];
-const fact = (name, value, more = '') => {
-  const dd = el('dd', '', value);
-  if (more) dd.append(' ', el('small', '', more));
-  return put(el('div'), el('dt', '', name), dd);
-};
-
-function plate(t) {
-  const rows = [['걸린 시간', t.text.took], ['강사가 한 말', `${t.said}번`], ['쓴 모델', t.models.join(', ')], ['읽은 토큰', t.text.read], ['그중 캐시', t.text.cached, 'sub'], ['쓴 토큰', t.text.wrote]];
-  for (const [name, value, cls] of rows) { const d = fact(name, value); if (cls) d.className = cls; $('#plate dl').append(d); }
-}
-
-function band(changes) {
-  const lo = Math.floor(Math.min(...changes.map((c) => hour(c.start)))), hi = Math.ceil(Math.max(...changes.map(till)));
-  const at = (h) => `${(h - lo) / (hi - lo) * 100}%`, hours = Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
-  const box = $('#band'), tip = el('div'), axis = el('div');
-  tip.id = 'tip'; tip.hidden = true;
-  for (const h of hours) { const s = el('span', '', `${h}시`); s.style.left = at(h); axis.append(s); }
-  box.append(put(el('div', 'axis'), el('p'), axis));
-  for (const day of new Set(changes.map((c) => c.start.slice(0, 10)))) {
-    const track = el('div', 'track');
-    for (const h of hours) { const g = el('i'); g.style.left = at(h); track.append(g); }
-    changes.forEach((c, n) => {
-      if (c.start.slice(0, 10) !== day) return;
-      const a = el('a', 'job'), name = el('span', '', `${n + 1}`);
-      name.append(el('em', '', ` ${c.short}`));
-      a.href = `#${c.key}`; a.append(name);
-      a.style.left = at(hour(c.start)); a.style.width = `${(till(c) - hour(c.start)) / (hi - lo) * 100}%`;
-      a.setAttribute('aria-label', `${n + 1}. ${c.title}. ${c.text.when}, ${c.text.took}`);
-      const show = () => {
-        tip.replaceChildren(el('b', '', c.title), el('p', '', `${hm(c.start)} ~ ${hm(c.end)}, ${c.text.took}${c.done === false ? ' (만드는 중)' : ''}`),
-          el('p', '', `말한 때 ${c.asked.map((x) => hm(x.at)).join(', ')}`), el('p', '', `읽은 토큰 ${c.text.read}, 쓴 토큰 ${c.text.wrote}`));
-        tip.hidden = false;
-        const r = a.getBoundingClientRect(), b = box.getBoundingClientRect();
-        tip.style.left = `${Math.max(0, Math.min(r.left - b.left, b.width - tip.offsetWidth))}px`;
-        tip.style.top = `${r.bottom - b.top + 8}px`;
-      };
-      const hide = () => { tip.hidden = true; };
-      a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(); });
-      a.addEventListener('pointerleave', hide); a.addEventListener('focus', () => { if (a.matches(':focus-visible')) show(); }); a.addEventListener('blur', hide);
-      track.append(a);
-      for (const x of c.asked) { const u = el('u'); u.style.left = at(hour(x.at)); track.append(u); }
-    });
-    const [, m, d] = day.split('-').map(Number);
-    box.append(put(el('div', 'row'), el('b', '', `${m}월 ${d}일`), track));
-  }
-  box.append(tip);
-}
-
-function people(c) {
-  const head = put(el('tr'), ...['맡은 이', '걸린 시간', '읽은 토큰', '그중 캐시', '쓴 토큰'].map((t) => { const h = el('th', '', t); h.scope = 'col'; return h; })), body = el('tbody');
-  for (const p of c.people) {
-    const who = put(el('th', '', p.name), el('span', '', `${hm(p.start)} ~ ${hm(p.end)}`));
-    who.scope = 'row';
-    body.append(put(el('tr'), who, ...['took', 'read', 'cached', 'wrote'].map((k) => el('td', '', p.text[k]))));
-  }
-  return put(el('details'), el('summary', '', `누가 얼마나 썼나: 본체와 작업자 ${COUNT[c.people.length - 1] ?? c.people.length - 1}`), put(el('table'), put(el('thead'), head), body));
-}
-
-function change(c, n) {
-  const box = el('article', 'change'), title = put(el('div'), el('h2', '', c.title)), talk = el('ol', 'talk');
-  box.id = c.key;
-  title.append(el('p', 'at', c.text.when), put(el('dl', 'facts'), fact('걸린 시간', c.text.took), fact('모델', c.models.join(', ')), fact('읽은 토큰', c.text.read, `(그중 캐시 ${c.text.cached})`), fact('쓴 토큰', c.text.wrote)));
-  if (c.done === false) title.append(el('p', 'doing', '아직 만드는 중입니다. 숫자가 더 늘어납니다.'));
-  for (const a of c.asked) {
-    a.parts.forEach((p, i) => {
-      const got = el('div', 'got');
-      got.append(...(p.got.length ? p.got.map((t) => el('p', '', t)) : [el('p', 'yet', '아직 만드는 중입니다.')]));
-      talk.append(put(el('li', i ? '' : 'first'), el(i ? 'span' : 'time', '', i ? '' : hm(a.at)), el('p', 'say', p.say), got));
-    });
-  }
-  box.append(put(el('header'), el('b', '', `${n + 1}`), title), talk);
-  const notes = [['처음에 안 됐던 것', c.fixed], ['확인한 방법', c.checked]].filter(([, t]) => t).map(([h, t]) => put(el('div'), el('h3', '', h), el('p', '', t)));
-  if (notes.length) box.append(put(el('div', 'notes'), ...notes));
-  if (c.people.length > 1) box.append(people(c));
-  return box;
-}
-
-try {
-  const r = await fetch('making.json');
-  if (!r.ok) throw new Error(r.status);
-  const d = await r.json();
-  $('h1').textContent = d.title; $('.lede').textContent = d.lede; $('.token').textContent = d.token;
-  plate(d.total); band(d.changes); $('#made').append(...d.changes.map(change)); $('#how').append(...d.how.map((t) => el('li', '', t)));
-  $('#all').hidden = false;
-  if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();      // 주소에 붙은 곳으로
-} catch { $('#fail').hidden = false; }
-</script>
+<script type="module" src="making.js"></script>
 </body>
 </html>

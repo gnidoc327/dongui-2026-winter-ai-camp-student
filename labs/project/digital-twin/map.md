@@ -38,6 +38,7 @@
 | `static/carry.js`, `sprinkler.js` | 상자 들고 던지기, 스프링클러 |
 | `static/world.js`, `sky.js`, `player.js` | 건물과 풍경, 하늘, 걷기와 날기 |
 | `static/kit.js` | 모양을 그리는 도구. 위의 파일들이 함께 쓴다 |
+| `static/making.*` | 만든 기록 화면. 글과 숫자는 `making.json`, 모양은 `making.css`, 그리는 일은 `making.js`. 그림은 이 공장의 3D 장면을 오려 낸 것이다. 팀 폴더에는 들어가지 않는다 |
 | `static/vendor/` | 남이 만든 3D 도구 [three.js](https://threejs.org) r188 (MIT). 고치지 않는다 |
 
 ## 이것을 바꾸려면
